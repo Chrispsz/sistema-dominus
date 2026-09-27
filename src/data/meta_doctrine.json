@@ -1,0 +1,121 @@
+{
+  "version": "1.0.0",
+  "atualizado": "2026-09-28",
+  "principio": "Matemática absoluta: toda nota nasce de simulação determinística da máquina de estados oficial (chase automaton) com multiplicadores reais das descrições oficiais. Zero viés de aquisição, zero peso de opinião. O que não é medido não entra no ranking; o que é medido é reproduzível.",
+  "condicoesDeVitoria": [
+    {
+      "id": "burst",
+      "nome": "BURST — Decapitação",
+      "formula": "matar o carry inimigo antes da 1ª mística dele",
+      "requer": ["iniciativa (frente age primeiro)", "dano concentrado no alvo", "打断 para suspender a mística de defesa"],
+      "sinais": ["mística 120%+单体", "chase com dano alto no mesmo alvo", "custo de chakra <= 40"],
+      "era": "sempre válida; domina quando o meta tem carries frágeis"
+    },
+    {
+      "id": "lock",
+      "nome": "LOCK — Corrente de Controle",
+      "formula": "CC em cascata (imobilizar/confundir/selar) mantém o inimigo em 0 ações",
+      "requer": ["2+ tipos de CC distintos", "místicas de custo baixo (rodar todo round)", "imunidade própria para não ser refletido"],
+      "sinais": ["定身/混乱/封穴 em 2+ unidades", "cooldown <= 1"],
+      "era": "domina eras pré-imunidade; recua quando 免疫 se torna padrão de kit"
+    },
+    {
+      "id": "overflow",
+      "nome": "OVERFLOW — Combo Infinito",
+      "formula": "autômato de estados fecha ciclo (Flut.Baixa→Repulsão→Derrubado→Flut.Baixa...) com perseguidores sobrando → hits × multiplicador explode",
+      "requer": ["2+ relés por estado", "chases com times>=2", "abertura própria de estado", "pets de limiar 5/10/20/30连"],
+      "sinais": ["cadeia >= 8 golpes", "追加普攻", "成长 acumulativo"],
+      "era": "rei absoluto dos modos de dano limitado por rodada (福禄丸/丰饶/试训)"
+    },
+    {
+      "id": "sustain",
+      "nome": "SUSTAIN — Muralha que Sangra",
+      "formula": "cura+escudo+DoT por rodada > dano recebido por rodada",
+      "requer": ["cura >= 25% ninjutsu", "DoT empilhado", "tanque na frente absorvendo o foco"],
+      "sinais": ["回复[30%]+", "护盾", "点燃/中毒"],
+      "era": "domina lutas longas (Sobrevivência, Exame de desgaste)"
+    },
+    {
+      "id": "punish",
+      "nome": "PUNISH — Contragolpe",
+      "formula": "anular a win-con inimiga (imunidade/revive/redirect) e punir a janela vazia",
+      "requer": ["免疫 em rodada crítica", "复活 como segunda vida", "打断 no combo inimigo"],
+      "sinais": ["免疫不良状态", "复活", "打断"],
+      "era": "a resposta padrão contra BURST; define o meta de alta rotação"
+    }
+  ],
+  "corridaArmamentista": [
+    { "mecanica": "Chase básico (estado→estado)", "era": "2018", "resposta": "cadeias de 3-5 golpes eram o teto" },
+    { "mecanica": "驱散 (dispel) + 打断", "era": "2019", "resposta": "matar times de buff/controle dependente" },
+    { "mecanica": "复活/不可选取", "era": "2019-2020", "resposta": "Burst puro perde valor; sustain sobe" },
+    { "mecanica": "必中 + 无视防御", "era": "2020-2021", "resposta": "esquiva/escudo viram papel; stats crus ditam" },
+    { "mecanica": "成长 acumulativo (成长[X%]五行攻)", "era": "2022+", "resposta": "lutas longas favorecem kits que escalam; dano fixo envelhece" },
+    { "mecanica": "消耗生命 (cast por vida) + 追加普攻", "era": "2023+", "resposta": "economia de chakra quebra; rodada 1 fica letal" },
+    { "mecanica": "追打 sem teto + pets de limiar (连击)", "era": "2024+", "resposta": "combo infinito vira arquitetura de time, não bônus" },
+    { "mecanica": "Imunidade de equipe + limpeza passiva", "era": "2025-2026", "resposta": "LOCK puro morre; híbridos burst+sustain reinam" }
+  ],
+  "eras": [
+    {
+      "id": "genese",
+      "periodo": "2018 — 2019",
+      "nome": "Gênese",
+      "reis": ["Time 7 (Naruto/Sasuke/Sakura)", "Raio-Fúria (loop de repulsão ×2)", "Névoa Sangrenta (Zabuza+Haku)", "Controle Shikamaru/Ino"],
+      "porque_caiu": "kits sem resposta a 打断/驱散; multiplicadores fixos baixos (chases 20-25%); qualquer counter-loop de estado os supera",
+      "licao": "quem controla o autômato de estados controla a luta — mas o teto é o multiplicador"
+    },
+    {
+      "id": "imortais",
+      "periodo": "2019 — 2020",
+      "nome": "Akatsuki & Imortais",
+      "reis": ["Hidan (imortalidade)", "Chiyo 10 Marionetes (auto-loop)", "Sasori/Deidara (marcadores de combo)", "Pain Tendo (repulsão em área)"],
+      "porque_caiu": "onda SS de stats + anti-ressurreição; dano fixo perdeu para multiplicadores novos",
+      "licao": "win-cons passivos (imortal/loop) perdem para pressão de stats quando o jogo infla raridade"
+    },
+    {
+      "id": "edo",
+      "periodo": "2020 — 2022",
+      "nome": "Edo & Six-Paths",
+      "reis": ["Itachi Edo Tensei", "Madara (ambas formas)", "Minato Kurama", "Orochimaru Akatsuki"],
+      "porque_caiu": "必中/无视防御 anularam defesa passiva; a coroa passou para quem tem kit de nova geração",
+      "licao": "quando penetração vira padrão, sobrevivência exige imunidade, não armadura"
+    },
+    {
+      "id": "mains",
+      "periodo": "2022 — 2023",
+      "nome": "Revanche dos Mains",
+      "reis": ["风主 refresh (cooldown zero)", "红莲追打次数+", "水主 吸血", "Mitsuki (cadeia em A)"],
+      "porque_caiu": "os 5 mains ganharam rework; times deixaram de ser 3 carries e viraram main+2 enablers",
+      "licao": "o Main é o único unit que o jogador sempre tem no teto — builds dele multiplicam o pool inteiro"
+    },
+    {
+      "id": "otsutsuki",
+      "periodo": "2023 — 2024",
+      "nome": "Otsutsuki & Caminho do Ninja",
+      "reis": ["Homem Mascarado RTN", "Hinata RTN", "Sasuke RTN", "消耗生命 builds (Naruto Sennin)"],
+      "porque_caiu": "cada wave nova trazia flag inédita (vida-como-custo, imunidade seletiva) que o meta anterior não tinha resposta",
+      "licao": "power creep hoje é de KEYWORD, não de número: a flag nova é o julgamento final"
+    },
+    {
+      "id": "dominus",
+      "periodo": "2025 — 2026",
+      "nome": "Era Dominus (atual)",
+      "reis": ["Teuchi (成长30%+imunidade+打断 — escala sozinho)", "Hanabi Fada", "Chiyo 10SS (auto-alimenta cadeia)", "Madara F. Konoha", "Minato ×2"],
+      "porque_caiu": "—",
+      "licao": "o meta definitivo do MOMENTO é híbrido: carry que auto-escala (成长) + relay de cadeia + 1 resposta de era (打断/免疫). Em rodadas limitadas, OVERFLOW com pets de limiar não tem rival"
+    }
+  ],
+  "fukurukumaro": {
+    "quem": "福禄丸 — chefe-evento semanal do dinheiro (gato gordo: 又肉又吝啬), também forma de invocação",
+    "regra": "rodadas limitadas contra HP gigante e defesa inflada, imune a controle",
+    "doutrina": "dano total = Σ (hits × multiplicador × stats) − defesa. Como CC é inútil e o tempo é fixo, TODO o valor vem do OVERFLOW: cadeias que se auto-alimentam, chases com times>=2, 追加普攻, 成长 e pets de limiar (忍犬5/蜘蛛10/山椒鱼20-30/福禄丸) que transformam volume de hits em dano extra em área",
+    "composicao_padrao": "1 abridor de estado confiável + 2-3 relés cobrindo o ciclo (LF→RP→KD→LF) + pet de limiar + growth se possível",
+    "adaptacao": "o motor testa TODAS as aberturas × relés × talentos e mede a simulação real: quem fecha o ciclo com sobra de relés vence; quem depende de um único encadeamento quebra no meio"
+  },
+  "porqueNinjasCaem": [
+    "Multiplicador fixo vs inflação: um chase de 20% em 2018 é piso em 2026 — a DESCRIÇÃO é o DNA, e ela não muda",
+    "Keyword faltante: sem 打断/免疫/必中, o kit não responde às flags da era seguinte",
+    "Dependência de estado ignorado: se sua chase só gatilha de 倒地 e o meta não produz 倒地, você é espectador",
+    "Custo de oportunidade: mística com entryCd 1 + cd 3 perde janelas inteiras de rodada",
+    "Estatística não é kit: stats médios idênticos entre graus (mediana 400) provam que raridade compra KEYWORDS, não números"
+  ]
+}
