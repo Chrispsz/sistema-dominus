@@ -13,7 +13,7 @@
 //              de invocação + pico de combo (doutrina do
 //              combo infinito).
 // ============================================================
-import { SimUnit, SimSide, EnemySpec, SimReport, scaleStats } from './sim'
+import { SimUnit, SimSide, EnemySpec, SimReport, scaleStats, HP_SCALE } from './sim'
 import { UnitKit, parseLeaderKit, parseNinjaKit, petChaseKit } from './kit'
 import { Leader, LeaderCfg, Ninja, Pet, MOVE_SET } from './nol'
 
@@ -243,6 +243,34 @@ export function buildEraPhase(avg: typeof STAT0): EnemySpec {
   }
 }
 
+/** 激战九尾 — BATALHA DAS NOVE-CAUDAS (evento com ranking; guia oficial jan/2026).
+ *  2 tentativas/dia, recompensa por DANO ACUMULADO; a cada 10M/60M o chefe troca
+ *  de fase e a AURA muda completamente o requisito do time:
+ *    Fase 1: perseguição +500%                          → cadeia de chase rege
+ *    Fase 2: normal +100% e o chefe fica IMUNE a chase  → normais extras reagem
+ *    Fase 3: mística +1000% e imune a chase             → burst de mística rege
+ *  A aura é aplicada DENTRO da simulação (dano por tipo) — o ranking separa
+ *  naturalmente quem atende o requisito de cada fase de quem não atende. */
+export function buildKyuubi(avg: typeof STAT0, phase: 1 | 2 | 3): EnemySpec {
+  const bossKit = kitOf({ dmg: 70, targets: 4, cooldown: 2 }, [])
+  const boss = enemyUnit('Nove-Caudas', 0, 1, avg, 1.0, bossKit, true)
+  // HP ×15 (como o Gato). O veneno/ignição é % do HP MÁXIMO no jogo real —
+  // multiplicadores gigantes saturariam qualquer nota; por isso a nota da
+  // Nove-Caudas é por DANO ACUMULADO BRUTO (dmgTotal / refHp), igual ao
+  // evento real (marcos de 10M → fase 2, 60M → fase 3, ranking por total).
+  boss.hpMax *= 15
+  boss.def *= 1.15
+  boss.res *= 1.15
+  boss.atk *= 0.5
+  const baseHp = avg.life * HP_SCALE // HP "1×" do chefe, sem multiplicador
+  const aura: EnemySpec['aura'] = phase === 1
+    ? { chase: 6 }                       // +500% de perseguição
+    : phase === 2
+      ? { chase: 0, normal: 2 }          // imune a chase · normal +100%
+      : { chase: 0, mystic: 11 }         // imune a chase · mística +1000%
+  return { name: `Nove-Caudas · Fase ${phase}`, units: [boss], ccImmune: true, weFirst: true, maxRounds: 8, mode: 'damage', interruptRhythm: 0, aura, refHp: baseHp * 10 }
+}
+
 // ---------------- Nota 0..200 por cenário ----------------
 const clamp200 = (x: number) => Math.max(0, Math.min(200, Math.round(x)))
 
@@ -323,6 +351,15 @@ export function scenarioScore(sc: string, r: SimReport): number {
       else s -= 18
       if (r.ourAlive === 4) s += 10
       return clamp200(s)
+    }
+    case 'kyuubi1':
+    case 'kyuubi2':
+    case 'kyuubi3': {
+      // DANO ACUMULADO BRUTO (como o evento real): hits + veneno/ignição,
+      // com a AURA da fase já multiplicando dentro da simulação. Normalizado
+      // pela referência do chefe (refHp = HP base ×10, o marco da fase 1) —
+      // não satura: quem mais dano causou, mais pontua, sempre.
+      return clamp200(100 * r.dmgTotal / Math.max(1, r.refHp))
     }
     default:
       return clamp200(100 + 0.9 * (r.enemyHpLostPct - r.ourHpLostPct))

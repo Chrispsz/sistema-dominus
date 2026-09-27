@@ -44,6 +44,11 @@ export interface EnemySpec {
   maxRounds: number
   mode: 'kill' | 'damage' | 'survive'
   interruptRhythm: number // 0 = nunca; N = bloqueia místicas inimigas a cada N rodadas
+  /** AURA de fase (Nove-Caudas): multiplicadores no dano que o chefe RECEBE por tipo.
+   *  chase: 0 = imune a perseguição. chase 6 = perseguição +500%. mystic 11 = mística +1000%. */
+  aura?: { chase?: number; normal?: number; mystic?: number }
+  /** Referência de normalização p/ cenários de DANO ACUMULADO (default = maxHp). */
+  refHp?: number
 }
 
 export interface SimReport {
@@ -55,6 +60,8 @@ export interface SimReport {
   ttk: number
   dmgTotal: number
   dmgByRound: number[]
+  dmgTypes: { chase: number; normal: number; mystic: number } // nosso dano ao chefe, por tipo
+  refHp: number // referência de normalização (chefe de dano acumulado); default = maxHp real
   comboPeak: number
   chainHits: number
   petTriggers: number
@@ -68,7 +75,7 @@ export interface SimReport {
 // ---------------- Escalas calibradas ----------------
 const ATK_SCALE = 11
 const DEF_SCALE = 6.2
-const HP_SCALE = 62
+export const HP_SCALE = 62
 const K_DEF = 900
 const CHAKRA_START = 20
 const CHAKRA_REGEN = 20
@@ -104,6 +111,7 @@ interface LiveState {
   campCharge: number      // cargas de 五山跳 (própria chase)
   campReleased: number    // liberações na rodada atual
   comboFrac: number       // acumulador fracionário de 连击率 (determinístico)
+  taken?: { chase?: number; normal?: number; mystic?: number } // aura do lado DEFENSOR (chefe de fase)
 }
 
 interface PendingState { target: number; state: string }
@@ -112,6 +120,7 @@ interface Tally {
   dmg: number; combo: number; chainHits: number; petTriggers: number
   campReleases: number; chaseBonusRounds: number
   dmgByRound: number[]
+  dmgTypes: { chase: number; normal: number; mystic: number }
 }
 
 /** Mods do lado na rodada corrente (aura + místicas de buff + condicionais). */
@@ -122,10 +131,10 @@ interface RoundMods {
   enemyMysticSeen: boolean // inimigo JÁ lançou 奥义 na batalha (九面兽, sticky)
 }
 
-const newLive = (u: SimUnit): LiveState => ({
+const newLive = (u: SimUnit, taken?: LiveState['taken']): LiveState => ({
   hp: u.hpMax, growth: 0, cc: new Map(), dots: [], immune: 0,
   revived: false, mysticCd: u.kit.mystic.entryCd || 0, refreshUsed: false,
-  campCharge: 0, campReleased: 0, comboFrac: 0,
+  campCharge: 0, campReleased: 0, comboFrac: 0, taken,
 })
 
 const blocksAction = (cc: Map<string, number>) =>
@@ -161,9 +170,13 @@ function aliveIdxs(units: SimUnit[], live: LiveState[]): number[] {
   return out
 }
 
-function applyDamage(live: LiveState, raw: number, tally: Tally): void {
-  live.hp -= raw
-  tally.dmg += raw
+function applyDamage(live: LiveState, raw: number, tally: Tally, type?: 'chase' | 'normal' | 'mystic'): void {
+  // aura de fase do defensor (Nove-Caudas): multiplica o dano recebido por tipo
+  const mult = type && live.taken ? (live.taken[type] ?? 1) : 1
+  const dmg = raw * mult
+  live.hp -= dmg
+  tally.dmg += dmg
+  if (type) tally.dmgTypes[type] += dmg
 }
 
 function checkDeaths(units: SimUnit[], live: LiveState[]): void {
@@ -198,8 +211,8 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     units.flatMap((u, oi) => relayChases([u.kit]).map(c => ({ ...c, _used: 0, _owner: oi })))
   const ourChases = mkRelay(ours.units)
   const enemyChases = mkRelay(enemy.units)
-  const ourLive = ours.units.map(newLive)
-  const enemyLive = enemy.units.map(newLive)
+  const ourLive = ours.units.map(u => newLive(u))
+  const enemyLive = enemy.units.map(u => newLive(u, enemy.aura))
 
   // auras passivas de 连击率/忍术 do time (enquanto o dono está vivo)
   const auraCombo = (units: SimUnit[], live: LiveState[]) =>
@@ -214,8 +227,8 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       ? Math.max(...units.map(u => u.kit.onEnemyMysticChaseBonus || 0))
       : 0
 
-  const ourTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, dmgByRound: [] }
-  const enemyTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, dmgByRound: [] }
+  const ourTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, dmgByRound: [], dmgTypes: { chase: 0, normal: 0, mystic: 0 } }
+  const enemyTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, dmgByRound: [], dmgTypes: { chase: 0, normal: 0, mystic: 0 } }
   let ourCcRounds = 0
   let enemyCcRounds = 0
   let mysticsCast = 0
@@ -250,7 +263,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         const pow = unitsSelf[pet._owner].atk * (1 + liveSelf[pet._owner].growth / 100)
         const victims = aliveIdxs(foeUnits, foeLive).slice(0, Math.max(1, Math.min(pet.targets, 4)))
         for (const v of victims) {
-          applyDamage(foeLive[v], (pet.dmg / 100) * pow * mit(foeUnits[v].def), tally)
+          applyDamage(foeLive[v], (pet.dmg / 100) * pow * mit(foeUnits[v].def), tally, 'chase')
           for (const id of pet.cc) {
             if (!ccImmune && foeLive[v].immune <= 0) foeLive[v].cc.set(id, Math.max(foeLive[v].cc.get(id) || 0, 1))
           }
@@ -282,7 +295,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     const per = victims.map(v => ((cd.total / 100) * pow * mit(foeUnits[v].def)) *
       (cd.igniteDouble && foeLive[v].dots.length > 0 ? 2 : 1))
       .reduce((a, b) => a + b, 0) / victims.length
-    for (const v of victims) applyDamage(foeLive[v], per, tally)
+    for (const v of victims) applyDamage(foeLive[v], per, tally, 'chase')
   }
 
   // resolução do autômato de perseguições (com orçamento dinâmico)
@@ -313,7 +326,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         const ninAura = ch.ninjutsuBased ? (1 + auraNin(selfUnits, selfLive) / 100) : 1
         const pow = (ch.ninjutsuBased ? u.nin : u.atk) * ninAura * (1 + st.growth / 100)
         const defPow = ch.ninjutsuBased ? foeUnits[p.target].res : foeUnits[p.target].def
-        applyDamage(foeLive[p.target], (ch.dmg / 100) * pow * mit(defPow), tally)
+        applyDamage(foeLive[p.target], (ch.dmg / 100) * pow * mit(defPow), tally, 'chase')
         tally.combo++
         tally.chainHits++
         for (const id of ch.cc) {
@@ -389,7 +402,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         const victims = aliveIdxs(foeUnits, foeLive).slice(0, Math.max(1, Math.min(m.targets, 4)))
         for (const v of victims) {
           const defPow = m.ninjutsuBased ? foeUnits[v].res : foeUnits[v].def
-          applyDamage(foeLive[v], (m.dmg / 100) * pow * mit(defPow), tally)
+          applyDamage(foeLive[v], (m.dmg / 100) * pow * mit(defPow), tally, 'mystic')
           for (const id of m.cc) {
             if (!ccImmuneFoe && foeLive[v].immune <= 0) foeLive[v].cc.set(id, Math.max(foeLive[v].cc.get(id) || 0, 1))
           }
@@ -416,7 +429,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       }
       const v = frontMostIdx(foeUnits, foeLive)
       if (v < 0) return
-      applyDamage(foeLive[v], (u.kit.normal.dmg / 100) * u.atk * (1 + st.growth / 100) * mit(foeUnits[v].def), tally)
+      applyDamage(foeLive[v], (u.kit.normal.dmg / 100) * u.atk * (1 + st.growth / 100) * mit(foeUnits[v].def), tally, 'normal')
       const pend = u.kit.normal.moveStates.map(s => ({ target: v, state: s }))
       resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
     }
@@ -428,7 +441,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         st.comboFrac -= 1
         const v = frontMostIdx(foeUnits, foeLive)
         if (v < 0) break
-        applyDamage(foeLive[v], (u.kit.normal.dmg / 100) * u.atk * (1 + st.growth / 100) * mit(foeUnits[v].def), tally)
+        applyDamage(foeLive[v], (u.kit.normal.dmg / 100) * u.atk * (1 + st.growth / 100) * mit(foeUnits[v].def), tally, 'normal')
         const pend = u.kit.normal.moveStates.map(s => ({ target: v, state: s }))
         resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
       }
@@ -498,11 +511,16 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     if (enemyMods.chaseBonus > 0) enemyTally.chaseBonusRounds++
 
     // fim de rodada: DoT, durações, cooldowns
-    for (const [live, units] of [[ourLive, ours.units], [enemyLive, enemy.units]] as [LiveState[], SimUnit[]][]) {
+    // DoT = % do HP MÁXIMO da vítima (jogo real) — o dano é atribuído ao TALLY
+    // do lado que APLICOU (nossos venenos/ignições no chefe = nosso dano).
+    for (const [side, live, units] of [[0, ourLive, ours.units], [1, enemyLive, enemy.units]] as [0 | 1, LiveState[], SimUnit[]][]) {
+      const dotTally = side === 0 ? enemyTally : ourTally // dots em NOSSO lado foram causados pelo inimigo e vice-versa
       live.forEach((st, k) => {
         if (st.hp <= 0 || units[k].hpMax <= 0) return
         if (st.dots.length) {
-          st.hp -= st.dots.reduce((a, d) => a + (d.pct / 100) * units[k].hpMax, 0)
+          const dotDmg = st.dots.reduce((a, d) => a + (d.pct / 100) * units[k].hpMax, 0)
+          st.hp -= dotDmg
+          dotTally.dmg += dotDmg
           st.dots = st.dots.map(d => ({ ...d, rounds: d.rounds - 1 })).filter(d => d.rounds > 0)
         }
         st.cc.forEach((v, id) => { if (v <= 1) st.cc.delete(id); else st.cc.set(id, v - 1) })
@@ -541,6 +559,8 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     ttk,
     dmgTotal: ourTally.dmg,
     dmgByRound: ourTally.dmgByRound,
+    dmgTypes: ourTally.dmgTypes,
+    refHp: enemy.refHp || enemyMaxHp,
     comboPeak: ourTally.combo,
     chainHits: ourTally.chainHits,
     petTriggers: ourTally.petTriggers,

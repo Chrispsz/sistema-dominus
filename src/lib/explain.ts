@@ -78,24 +78,39 @@ export function whyThisComp(r: DominusResult, scId: string): string[] {
         break
       case 'abExp':
         out.push(s.enemyAlive === 0 && s.ourAlive === 4
-          ? `onda EXP varrida em ${s.ttk} rodadas com os 4 de pé — 3★ e 扫荡 (sweep) garantidos`
+          ? `onda EXP varrida em ${s.ttk} rodadas com os 4 de pé — 3★ e a VARREDURA (sweep) garantidos`
           : s.enemyAlive === 0
-            ? `onda limpa, mas só ${s.ourAlive}/4 terminam de pé — SEM 3★, sem sweep: a renda diária morre`
+            ? `onda limpa, mas só ${s.ourAlive}/4 terminam de pé — SEM 3★, sem varredura: a renda diária morre`
             : `onda EXP não termina: ${s.enemyAlive} inimigo(s) de pé (a simulação pune isso)`)
         break
       case 'abCoin':
         out.push(s.enemyAlive === 0
-          ? `NPC do Bounty cai em ${s.ttk} rodadas — dentro do limite de tempo, cobre no teto`
-          : `NPC do Bounty sobrevive ao limite de tempo (${Math.round(s.enemyHpLostPct)}% de dano) — tentativa desperdiçada`)
+          ? `NPC da Masmorra de Moedas cai em ${s.ttk} rodadas — dentro do limite de tempo, moeda no teto`
+          : `NPC sobrevive ao limite de tempo (${Math.round(s.enemyHpLostPct)}% de dano) — tentativa desperdiçada`)
         break
       case 'abRepute':
         out.push(s.enemyAlive === 0
-          ? `chefe + 2 adds limpos em ${s.ttk} rodadas — 声望 no teto para treinar 通灵术`
-          : `chefe + adds não caem no limite (${Math.round(s.enemyHpLostPct)}% de dano) — 声望 parcial`)
+          ? `chefe + 2 adicionais limpos em ${s.ttk} rodadas — reputação no teto para treinar invocações`
+          : `chefe + adicionais não caem no limite (${Math.round(s.enemyHpLostPct)}% de dano) — reputação parcial`)
         break
       case 'abWolves':
         out.push(`${6 - s.enemyAlive}/6 lobos abatidos com ${s.ourAlive}/4 de pé — quem AGUENTA a matilha pontua no ranking`)
         break
+      case 'kyuubi1':
+      case 'kyuubi2':
+      case 'kyuubi3': {
+        const t = s.dmgTypes
+        const tot = Math.max(1, t.chase + t.normal + t.mystic)
+        const share = (x: number) => Math.round((x / tot) * 100)
+        const acc = Math.round((100 * s.dmgTotal) / Math.max(1, s.refHp))
+        if (scId === 'kyuubi1')
+          out.push(`dano acumulado ${acc}% da referência · ${share(t.chase)}% saiu de PERSEGUIÇÕES (aura ×6) — o requisito da fase é volume de cadeia`)
+        else if (scId === 'kyuubi2')
+          out.push(`dano acumulado ${acc}% da referência · ${share(t.normal)}% veio de ATAQUES NORMAIS (aura ×2) — perseguição causa ZERO nesta fase`)
+        else
+          out.push(`dano acumulado ${acc}% da referência · ${share(t.mystic)}% veio de MÍSTICAS (aura ×11) — burst de alto coeficiente rege`)
+        break
+      }
       case 'abEra':
         out.push(s.enemyAlive === 0
           ? `esquadrão elite da época limpo em ${s.ttk} rodadas — item de troca do evento garantido`
@@ -105,7 +120,7 @@ export function whyThisComp(r: DominusResult, scId: string): string[] {
         out.push(`margem de ${Math.round(s.enemyHpLostPct - s.ourHpLostPct)}% contra o espelho do meta (iniciativa média ida e volta)`)
     }
     // 2) sobrevivência (o outro lado da moeda)
-    if (['farm', 'exam', 'fukuru', 'abRepute', 'abWolves', 'abEra'].includes(scId)) {
+    if (['farm', 'exam', 'fukuru', 'abRepute', 'abWolves', 'kyuubi1', 'kyuubi2', 'kyuubi3', 'abEra'].includes(scId)) {
       if (s.ourAlive === 4 && s.ourHpLostPct < 40) {
         out.push(`os 4 terminam de pé com ${Math.round(100 - s.ourHpLostPct)}% de vida — margem para erros e lutas seguidas`)
       } else if (s.ourAlive < 4) {

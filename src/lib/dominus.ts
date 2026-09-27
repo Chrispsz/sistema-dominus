@@ -33,7 +33,7 @@ import { SimReport, simulateBattle } from './sim'
 import {
   buildOurs, buildMirror, buildBoss, buildWave, buildAttrition, buildMoneyCat,
   buildExpTrial, buildCoinBoss, buildReputeTrial, buildWolfPack, buildEraPhase,
-  scenarioScore,
+  buildKyuubi, scenarioScore,
 } from './scenarios'
 import { parseLeaderKit, UnitKit } from './kit'
 import { kitOfNinjaCache } from './kitcache'
@@ -282,6 +282,16 @@ const DOM_W: Record<string, { power: number; combo: number; cc: number; util: nu
   // Gato: corrida de dano contra boneco imune a CC — raridade pesa MENOS que
   // volume de cadeia (o guia oficial chama 汉 de "必备" aqui; poder dele é só "S")
   fukuru:   { power: 0.55, combo: 1.60, cc: 0.30, util: 0.70, minChain: 5 },
+  // Mas morras da Sala da Abundância (Trial Room)
+  abExp:    { power: 0.85, combo: 0.80, cc: 0.30, util: 1.50, minChain: 3 },
+  abCoin:   { power: 1.00, combo: 1.30, cc: 0.50, util: 0.50, minChain: 5 },
+  abRepute: { power: 0.85, combo: 0.80, cc: 0.60, util: 1.60, minChain: 3 },
+  abWolves: { power: 0.85, combo: 1.10, cc: 0.50, util: 1.30, minChain: 4 },
+  abEra:    { power: 0.90, combo: 1.00, cc: 0.90, util: 1.10, minChain: 4 },
+  // Nove-Caudas: a AURA da fase manda — F1 chase-stack, F2 normal-stack, F3 mística
+  kyuubi1:  { power: 0.55, combo: 1.60, cc: 0.30, util: 0.60, minChain: 5 },
+  kyuubi2:  { power: 0.85, combo: 0.90, cc: 0.40, util: 0.80, minChain: 3 },
+  kyuubi3:  { power: 0.90, combo: 0.80, cc: 0.30, util: 0.70, minChain: 4 },
 }
 
 const weightsFor = (sc: Scenario) => DOM_W[sc.id] || DOM_W.arena
@@ -335,7 +345,7 @@ function avgStatsOf(pool: Ninja[]): { life: number; attack: number; defense: num
 
 export function simLine(sc: string, r: SimReport): string {
   if (sc === 'abExp')
-    return `⚔️ SIM: onda EXP limpa em ${r.ttk} rodadas · ${r.ourAlive === 4 ? '3★ — sweep liberado' : `SEM 3★ (${r.ourAlive}/4 de pé)`}`
+    return `⚔️ SIM: onda EXP limpa em ${r.ttk} rodadas · ${r.ourAlive === 4 ? '3★ — varredura liberada' : `SEM 3★ (${r.ourAlive}/4 de pé)`}`
   if (sc === 'abCoin')
     return r.enemyAlive > 0
       ? `⚔️ SIM: NPC ainda de pé no limite de tempo (${Math.round(r.enemyHpLostPct)}% de dano) — falhou`
@@ -346,8 +356,16 @@ export function simLine(sc: string, r: SimReport): string {
     return `⚔️ SIM: ${6 - r.enemyAlive}/6 lobos abatidos · ${r.ourAlive}/4 de pé com ${Math.round(100 - r.ourHpLostPct)}% de vida`
   if (sc === 'abEra')
     return `⚔️ SIM: fase Boruto ${r.enemyAlive === 0 ? `limpa em ${r.ttk} rodadas` : `${r.enemyAlive} de pé`} · ${r.ourAlive === 4 ? '4/4' : `${r.ourAlive}/4`} · margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%`
+  if (sc === 'kyuubi1' || sc === 'kyuubi2' || sc === 'kyuubi3') {
+    const t = r.dmgTypes
+    const tot = Math.max(1, t.chase + t.normal + t.mystic)
+    const part = (x: number) => Math.round((x / tot) * 100)
+    const nota = sc === 'kyuubi1' ? 'perseguições (aura ×6)' : sc === 'kyuubi2' ? 'ataques normais (aura ×2)' : 'místicas (aura ×11)'
+    const acc = Math.round((100 * r.dmgTotal) / Math.max(1, r.refHp))
+    return `⚔️ SIM: dano acumulado ${acc}% da referência da fase em ${r.rounds} rodadas · ${part(sc === 'kyuubi1' ? t.chase : sc === 'kyuubi2' ? t.normal : t.mystic)}% veio de ${nota}`
+  }
   if (sc === 'fukuru')
-    return `⚔️ SIM: ${Math.round(r.enemyHpLostPct)}% do Gato em ${r.rounds} rodadas · ${r.petTriggers} gatilhos de invocação · pico ${r.comboPeak} combos${r.campReleases > 0 ? ` · 五山跳 ×${r.campReleases}` : ''}${r.chaseBonusRounds > 0 ? ` · 追打+1 em ${r.chaseBonusRounds} rodadas` : ''}`
+    return `⚔️ SIM: ${Math.round(r.enemyHpLostPct)}% do Gato em ${r.rounds} rodadas · ${r.petTriggers} gatilhos de invocação · pico ${r.comboPeak} combos${r.campReleases > 0 ? ` · campo ×${r.campReleases}` : ''}${r.chaseBonusRounds > 0 ? ` · chase+1 em ${r.chaseBonusRounds} rodadas` : ''}`
   if (sc === 'exam')
     return r.enemyAlive > 0
       ? `⚔️ SIM: chefe a ${Math.round(100 - r.enemyHpLostPct)}% de vida após ${r.rounds} rodadas`
@@ -371,6 +389,9 @@ function runScenarioSims(sc: string, side: ReturnType<typeof buildOurs>, avg: Re
   if (sc === 'abRepute') return simulateBattle(side, buildReputeTrial(avg))
   if (sc === 'abWolves') return simulateBattle(side, buildWolfPack(avg))
   if (sc === 'abEra') return simulateBattle(side, buildEraPhase(avg))
+  if (sc === 'kyuubi1') return simulateBattle(side, buildKyuubi(avg, 1))
+  if (sc === 'kyuubi2') return simulateBattle(side, buildKyuubi(avg, 2))
+  if (sc === 'kyuubi3') return simulateBattle(side, buildKyuubi(avg, 3))
   return simulateBattle(side, buildMirror(avg, false)) // arena/beginner (nós primeiro)
 }
 

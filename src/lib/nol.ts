@@ -211,7 +211,7 @@ export function teamMetrics(team: Team, chains: Chain[]): TeamMetrics {
 // ---------------- Cenários ----------------
 export type ScenarioId =
   | 'arena' | 'exam' | 'farm' | 'survival' | 'beginner' | 'fukuru'
-  | 'abExp' | 'abCoin' | 'abRepute' | 'abWolves' | 'abEra'
+  | 'abExp' | 'abCoin' | 'abRepute' | 'abWolves' | 'kyuubi1' | 'kyuubi2' | 'kyuubi3' | 'abEra'
 export interface Scenario {
   id: ScenarioId; name: string; icon: string; desc: string
   modes: string[]; tips: string[]
@@ -256,45 +256,66 @@ export const SCENARIOS: Scenario[] = [
     gradeCap: ['B', 'A'],
   },
   {
-    id: 'fukuru', name: 'Fukurukumaro (Combo Infinito)', icon: '🐱',
-    desc: 'Chefe do dinheiro 福禄丸 e modos de dano em rodadas limitadas (丰饶/试训): HP gigante, imune a controle — só o OVERFLOW vence.',
-    modes: ['讨伐福禄丸', '丰饶之间', '通灵兽追打试训', 'Boss de dano'],
-    tips: ['Combo infinito = autômato fechado: LF→RP→KD→LF com relés sobrando', 'Pets de limiar (5/10/20/30连) convertem volume de hits em dano em área', '成长 (acúmulo) e 追加普攻 escalam cada rodada — CC é inútil aqui'],
+    id: 'fukuru', name: 'Gato Infinito (Fukurukumaru)', icon: '🐱',
+    desc: 'Masmorra do Gato do Dinheiro: chefe de HP gigante, imune a controle, rodadas limitadas — a recompensa escala com o DANO total (cupons/moedas). Só o combo infinito vence.',
+    modes: ['Evento do Gato (janela)', 'Corrida de dano', 'Boss de score'],
+    tips: ['Combo infinito = autômato fechado: a cadeia volta ao mesmo estado e recomeça com relés sobrando', 'Invocações de limiar (5/10/20/30 combos) convertem volume de hits em dano em área', 'Amplicadores de perseguição (chase +N) e crescimento por rodada escalam cada rodada — controle é inútil aqui'],
     weights: { chain: 3.0, hits: 1.4, control: 0.5, dot: 5, aoe: 2, heal: 1, chakra: 0.2, power: 5 },
   },
   {
-    id: 'abExp', name: 'Treino de EXP (经验)', icon: '💠',
-    desc: '丰饶之间·经验修炼: onda de ninjas fracos para EXP da conta. 3★ = 4 de pé → libera 扫荡 (sweep) para sempre.',
-    modes: ['经验修炼', 'EXP diário', '扫荡 3★'],
-    tips: ['3★ NÃO é detalhe: sem os 4 de pé não há sweep — a renda diária depende disso', 'ÓTIMAs em área varrem a onda em 2-3 rodadas (Sasuke AOE é o guia CN)', 'Rápido = menos tempo por dia: o trial repete TODA semana'],
+    id: 'abExp', name: 'Masmorra de EXP', icon: '💠',
+    desc: 'Trial Room · Experience Trial (diária): onda fraca de ninjas para EXP da conta. Terminar com os 4 de pé = 3★ → libera a VARREDURA (sweep) — a renda diária automática.',
+    modes: ['Experience Trial', 'Masmorra de EXP', 'Varredura 3★'],
+    tips: ['3★ NÃO é detalhe: sem os 4 de pé não há varredura — você volta a farmar na mão todo dia', 'ÓTIMAs em área varrem a onda em 2-3 rodadas (Sasuke AOE é o guia CN)', 'Rápido = menos tempo por dia: a masmorra repete TODA semana'],
     weights: { chain: 1.6, hits: 0.8, control: 2, dot: 2, aoe: 14, heal: 2, chakra: 0.3, power: 4 },
   },
   {
-    id: 'abCoin', name: 'Bounty de Cobre (铜币)', icon: '🪙',
-    desc: '丰饶之间·赏金试炼 (铜币): NPC ÚNICO que precisa cair DENTRO do limite de tempo. Níveis abrem lv19/32/44/56 (下忍→影).',
-    modes: ['赏金试炼', '铜币争夺', 'NPC único c/ tempo'],
-    tips: ['Não matar no tempo = falhou: dano/rodada manda, CC ajuda (o NPC é controlável)', 'Cadeia no alvo único (estilo Exame) — dano em área desperdiça o timer', 'Equipamento come mais cobre do que produz — nunca perca a tentativa'],
+    id: 'abCoin', name: 'Masmorra de Moedas', icon: '🪙',
+    desc: 'Trial Room · Bounty Trial (diária): NPC ÚNICO que precisa cair DENTRO do limite de tempo. Níveis abrem por level (19/32/44/56).',
+    modes: ['Bounty Trial', 'Masmorra de Moedas', 'NPC único c/ tempo'],
+    tips: ['Não matar no tempo = FALHOU: dano por rodada manda, controle ajuda (o NPC é controlável)', 'Cadeia no alvo único (estilo chefe) — dano em área desperdiça o timer', 'Equipamento come mais moeda do que produz — nunca perca a tentativa'],
     weights: { chain: 3.0, hits: 1.2, control: 3, dot: 5, aoe: -1, heal: 2, chakra: 0.15, power: 8 },
   },
   {
-    id: 'abRepute', name: 'Reputação (声望)', icon: '📜',
-    desc: '丰饶之间·声望试炼: chefe + aliados, recompensa 声望 que treina 通灵术 (invocações — o próprio combustível do loop de chase).',
-    modes: ['声望试炼', '通灵术', 'Chefe + adds'],
-    tips: ['声望 alimenta as invocações que alimentam a cadeia — renda composta', 'Sustentação vence luta mais longa: cura/escudo preservam os 4', 'Controle os adds para não tomar dano cruzado'],
+    id: 'abRepute', name: 'Masmorra de Reputação', icon: '📜',
+    desc: 'Trial Room · Repute Trial (diária): chefe + adicionais. A reputação treina as INVOCAÇÕES — o combustível do próprio combo infinito.',
+    modes: ['Repute Trial', 'Masmorra de Reputação', 'Chefe + adds'],
+    tips: ['Reputação alimenta as invocações que alimentam a cadeia — renda composta', 'Sustentação vence luta mais longa: cura/escudo preservam os 4', 'Controle os adicionais para não tomar dano cruzado'],
     weights: { chain: 1.8, hits: 0.8, control: 6, dot: 4, aoe: 4, heal: 12, chakra: 0.25, power: 5 },
   },
   {
-    id: 'abWolves', name: 'Lobos Infinitos (无限狼)', icon: '🐺',
-    desc: '丰饶无限·无限狼: MATILHA que ataca em grupo e não acaba — score/ranking por volume. Guia CN: clones absorvem, mística TODO round, AOE limpa o bando.',
-    modes: ['无限狼', '丰饶无限', 'Ranking de score'],
-    tips: ['6 lobos batendo juntos: quem aguenta o bando pontua, não quem mata 1 lobo rápido', 'Mística de baixo custo todo round = volume (chakra enxuto vira critério)', 'AOE atinge a matilha inteira; dano em alvo único desperdiça turns'],
-    weights: { chain: 1.8, hits: 1.0, control: 3, dot: 3, aoe: 12, heal: 8, chakra: 0.35, power: 4 },
+    id: 'abWolves', name: 'Lobo Infinito (Masmorra do Lobo)', icon: '🐺',
+    desc: 'A matilha que não acaba: score por LOBOS ABATIDOS com o time de pé (ranking semanal). Doutrina BR: carry principal posicionado POR ÚLTIMO, suportes buffando antes; invocação Panda (Cão para iniciantes).',
+    modes: ['Masmorra do Lobo', 'Lobo Infinito', 'Ranking de abates'],
+    tips: ['Carry (estilo Gengetsu) entra POR ÚLTIMO: recebe os buffs dos suportes e carrega o placar', 'Matilha batendo junto: quem AGUENTA pontua, não quem mata 1 lobo rápido', 'ÓTIMAs em área atinge o bando inteiro; invocação Panda amplifica o farm'],
+    weights: { chain: 1.8, hits: 1.0, control: 3, dot: 3, aoe: 10, heal: 8, chakra: 0.35, power: 4 },
+  },
+  {
+    id: 'kyuubi1', name: 'Nove-Caudas · Fase 1', icon: '🦊',
+    desc: 'Batalha das Nove-Caudas (2 tentativas/dia, dano ACUMULADO = recompensa + ranking). AURA da fase 1: dano de PERSEGUIÇÃO +500% — cadeia enorme é o único caminho.',
+    modes: ['Fase 1 · chase +500%', 'Dano acumulado', 'Ranking por fase'],
+    tips: ['REQUISITO da fase: perseguições em volume — quem tem +chases no time multiplica tudo por 6', 'Ninjas que AUMENTAM perseguições do esquadrão (chase +N) valem ouro aqui', 'Mata a fase 1 rápido: cada fase muda a regra do jogo'],
+    weights: { chain: 3.0, hits: 1.4, control: 0.5, dot: 3, aoe: 2, heal: 1, chakra: 0.2, power: 5 },
+  },
+  {
+    id: 'kyuubi2', name: 'Nove-Caudas · Fase 2', icon: '🥊',
+    desc: 'AURA da fase 2: ATAQUE NORMAL +100% e o chefe fica IMUNE a perseguição — a cadeia de chase causa ZERO. Times de normais extras (e quem cresce) vencem.',
+    modes: ['Fase 2 · normal +100%', 'Imune a chase', 'Troca de doutrina'],
+    tips: ['REQUISITO da fase: perseguição NÃO funciona — leve o time de normais extras', 'Amplicadores de ataque normal (normal +N do esquadrão) dobram o fluxo', 'Suportes que crescem o ataque próprio continuam escalando'],
+    weights: { chain: 0.8, hits: 1.6, control: 0.5, dot: 3, aoe: 2, heal: 1, chakra: 0.2, power: 6 },
+  },
+  {
+    id: 'kyuubi3', name: 'Nove-Caudas · Fase 3', icon: '💥',
+    desc: 'AURA da fase 3: MÍSTICA +1000% e imune a perseguição — estourar a mística de maior coeficiente (e fazê-la crescer) é o único caminho para o topo do ranking.',
+    modes: ['Fase 3 · mística +1000%', 'Imune a chase', 'Burst de mística'],
+    tips: ['REQUISITO da fase: mística de alto coeficiente disparando TODO round', 'Chakra enxuto + recargas baixas mantêm o ritmo de mística', 'Crescimento (acúmulo) empilha com a aura — cada rodada vale mais'],
+    weights: { chain: 1.0, hits: 0.8, control: 0.5, dot: 3, aoe: 2, heal: 2, chakra: 0.1, power: 8 },
   },
   {
     id: 'abEra', name: 'Fase de Evento (Boruto)', icon: '🎆',
-    desc: '丰饶之间·fase rotativa de época (新世代再来/慕留人): esquadrão ELITE da era atual com perseguições — cair dá item de troca p/ loja de evento.',
-    modes: ['新世代再来', 'Fases 慕留人 (Boruto)', 'Loja de troca'],
-    tips: ['Elite com chase de verdade: Cadeia e interrupt dos dois lados', 'Limpar com 4 de pé mantém o item diário no teto', 'Jogue todo dia a janela aberta e decida a loja só no fim'],
+    desc: 'Fase rotativa de época dentro da Sala da Abundância (ex.: Boruto/Nova Geração): esquadrão ELITE com perseguições — derrotar dá o item de troca da loja do evento.',
+    modes: ['Fase de evento', 'Loja de troca', 'Elite da época'],
+    tips: ['Elite com chase de verdade: cadeia e interrupt dos dois lados', 'Limpar com 4 de pé mantém o item diário no teto', 'Jogue todo dia a janela aberta e decida a loja só no fim'],
     weights: { chain: 2.0, hits: 0.8, control: 8, dot: 4, aoe: 6, heal: 6, chakra: 0.25, power: 6 },
   },
 ]

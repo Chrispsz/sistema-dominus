@@ -367,3 +367,24 @@ Work Log:
 Stage Summary:
 - A Sala da Abundância agora é PRIMEIRA CLASSE no engine: 6 cenários próprios (gata + 5 novos), cada um com adversário de referência modelado pela mecânica real do modo e nota que pune falhar o requisito (sem 3★, NPC vivo, matilha de pé) — a comp "perfeita" passa a ser por MODO, não genérica.
 - Pendência de calibração: fatores HP/def/stats dos adversários são estimativas dos guias — prints do jogo do usuário refinam buildX() (fatores são constantes nomeadas em scenarios.ts).
+
+---
+Task ID: community-scenarios-v74
+Agent: main (Super Z)
+Task: Estudar os 3 canais YouTube da comunidade BR (tiojeffreybr2234, ferus9908/Eveline, Mizutmoon) e refazer os cenários de farm/eventos alinhados aos requisitos reais + linguagem da comunidade (usuário: "achei bem ruim... sequer consegui entender o que significa alguns")
+
+Work Log:
+- Transcrições YouTube: watch page 429 (flag de IP em TODAS as rotas — fetch, embed, innertube player/get_transcript, agent-browser, Invidious/Piped sweep 19 instâncias, tactiq/kome/notegpt). Fallback: listagem completa dos 3 canais via ytInitialData+lockupViewModel e paginação innertube /browse (yt_page.mjs) → ~150 títulos/datas salvos em scripts/yt_data/.
+- Web-search + guias oficiais CN (jan/2026, ali213/9game/bilibili): CONFIRMADO — Trial Room (丰饶之间) = Experience/Bounty/Repute Trial; 无限猫 = "Gato/Fukurukumaru infinito" (renda de cupons, doutrina 汉); 无限狼 = "Masmorra do Lobo" (ranking de abates, doutrina BR Gengetsu POR ÚLTIMO + Panda/Cão); 激战九尾 NOVE-CAUDAS = evento 2×/dia, dano acumulado, 3 FASES com aura: F1 chase+500% · F2 normal+100% e IMUNE a chase · F3 mística+1000% e imune a chase.
+- sim.ts: EnemySpec.aura (multiplicadores de dano por tipo) + dmgTypes no SimReport + DoT atribuído ao tally do lado que aplicou (veneno/ignição = % do HP máximo da vítima, fiel ao jogo) + EnemySpec.refHp (referência de dano acumulado).
+- scenarios.ts: buildKyuubi(avg, phase) — chefe HP×15 imune a CC, aura por fase; nota da Nove-Caudas = dano ACUMULADO BRUTO (dmgTotal/refHp, como o evento real) — não satura (lição v7 do Gato); calibração via probe (hpMul 10/14/18/28/1000 testados).
+- nol.ts: SCENARIOS reescrito em linguagem da comunidade BR (Gato Infinito (Fukurukumaru), Masmorra de EXP/Moedas/Reputação, Lobo Infinito (Masmorra do Lobo), Nove-Caudas F1/F2/F3, Fase de Evento (Boruto)) — ZERO jargão CN nos nomes/descs/tips; +3 cenários (14 total).
+- dominus.ts: DOM_W para todos os cenários da Abundância (antes caíam no fallback arena!) + Nove-Caudas; simLine kyuubi = dano acumulado % da referência + share do tipo da aura; runScenarioSims kyuubi1/2/3.
+- explain.ts: desfechos por fase (share de chase/normal/mística + dano acumulado) + CN removido dos textos.
+- intel.json: bloco abundance reescrito (7 modos com cadência diária/semanal/janela + Gato + Nove-Caudas 2×/dia) + DOUTRINA CORRIGIDA pela comunidade: SS do meta (classe Gengetsu) PRIMEIRO — ele é o carry da Masmorra do Lobo; equipes de farm anti-bestas (Han/Deidara/Kidomaru/Ringo) num segundo momento (scripts/rewrite_abundance_intel.mjs).
+- QA: tsc src 0 erros · eslint limpo · test_engine TODOS os invariantes (442.800 triplas, 20.293 batalhas, FUKURU×HAN intacto, determinismo) · test_explain verde (14 cenários) · browser QA conta lv20/9 ninjas: chips 14 com nomes da comunidade, F1 "59% veio de perseguições (aura ×6)", F2 "80% veio de ataques normais (aura ×2)", F3 "88% veio de místicas (aura ×11)", Lobo "6/6 lobos · 4/4 de pé", porquê+TrustPanel ok, 0 erros de página (sessão limpa) · screenshot download/dominus-community-scenarios.png.
+- Scripts persistidos: yt_study.mjs (list/grab/study), yt_page.mjs (paginação de canal), yt_sweep.mjs (instâncias), yt_research*.mjs, probe_kyuubi_hp.ts, qa_community_scenarios.js, rewrite_abundance_intel.mjs; dados em scripts/yt_data/.
+
+Stage Summary:
+- v7.4-FERRAMENTA · 14 cenários: os modos de farm/eventos agora falam a língua da comunidade BR (Gato, Lobo, Masmorras, Nove-Caudas) e o engine modela os REQUISITOS reais por modo/fase — a aura das Nove-Caudas troca o arquétipo vencedor por fase (chase/normal/mística), medido dentro da simulação determinística.
+- Pendências de calibração (prints do usuário): fatores HP/def dos adversários, marcos de dano reais das janelas do Gato, nome exato das masmorras na UI do servidor BR, identidade das "3 masmorras" do vídeo da Eveline (a transcript segue bloqueada p/ esta sessão).
