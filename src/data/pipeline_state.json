@@ -1,13 +1,13 @@
 {
  "version": 2,
- "updatedAt": "2026-09-27T20:19:39.331Z",
+ "updatedAt": "2026-09-27T21:27:02.355Z",
  "runs": {
   "sync-official": {
-   "at": "2026-09-27T20:19:37.718Z",
-   "atBrt": "2026-09-27 17:19 BRT",
+   "at": "2026-09-27T21:27:00.702Z",
+   "atBrt": "2026-09-27 18:27 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 445,
+   "ms": 414,
    "changes": [
     "calendário admin: nenhum ninja novo"
    ],
@@ -15,6 +15,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T21:27:00.702Z",
+     "atBrt": "2026-09-27 18:27 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 414,
+     "changes": [
+      "calendário admin: nenhum ninja novo"
+     ],
+     "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
+     "error": ""
+    },
     {
      "at": "2026-09-27T20:19:37.718Z",
      "atBrt": "2026-09-27 17:19 BRT",
@@ -148,28 +160,15 @@
      ],
      "summary": "calendário admin 343 · releases 343 · zlk 0 · pets 12",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T17:44:21.880Z",
-     "atBrt": "2026-09-27 14:44 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 239,
-     "changes": [
-      "calendário admin: nenhum ninja novo",
-      "269 campo(s) alterado(s) no calendário: 11106201.how, 11001101.how, 11002101.how, 11004101.how, 11005101.how…"
-     ],
-     "summary": "calendário admin 343 · releases 343 · zlk 0 · pets 12",
-     "error": ""
     }
    ]
   },
   "sync-news": {
-   "at": "2026-09-27T20:19:39.274Z",
-   "atBrt": "2026-09-27 17:19 BRT",
+   "at": "2026-09-27T21:27:02.324Z",
+   "atBrt": "2026-09-27 18:27 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 1555,
+   "ms": 1621,
    "changes": [
     "canal 5687: status -2",
     "canal 5688: status -2",
@@ -181,6 +180,22 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T21:27:02.324Z",
+     "atBrt": "2026-09-27 18:27 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1621,
+     "changes": [
+      "canal 5687: status -2",
+      "canal 5688: status -2",
+      "canal 18703: status -2",
+      "canal 18705: status -2",
+      "nenhuma notícia nova"
+     ],
+     "summary": "0 nova(s) notícia(s) em 9 canais",
+     "error": ""
+    },
     {
      "at": "2026-09-27T20:19:39.274Z",
      "atBrt": "2026-09-27 17:19 BRT",
@@ -344,8 +359,8 @@
    ]
   },
   "sync-codes": {
-   "at": "2026-09-27T20:19:39.276Z",
-   "atBrt": "2026-09-27 17:19 BRT",
+   "at": "2026-09-27T21:27:02.326Z",
+   "atBrt": "2026-09-27 18:27 BRT",
    "status": "ok",
    "attempts": 1,
    "ms": 1,
@@ -356,6 +371,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T21:27:02.326Z",
+     "atBrt": "2026-09-27 18:27 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1,
+     "changes": [
+      "nenhum sinal de código novo no feed"
+     ],
+     "summary": "0 sinal(is), 0 com códigos",
+     "error": ""
+    },
     {
      "at": "2026-09-27T20:19:39.276Z",
      "atBrt": "2026-09-27 17:19 BRT",
@@ -477,11 +504,11 @@
    ]
   },
   "qa-tests": {
-   "at": "2026-09-27T20:19:39.285Z",
-   "atBrt": "2026-09-27 17:19 BRT",
+   "at": "2026-09-27T21:27:02.335Z",
+   "atBrt": "2026-09-27 18:27 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 8,
+   "ms": 9,
    "changes": [
     "todos os checks passaram"
    ],
@@ -489,6 +516,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T21:27:02.335Z",
+     "atBrt": "2026-09-27 18:27 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 9,
+     "changes": [
+      "todos os checks passaram"
+     ],
+     "summary": "11 checks · 0 problema(s)",
+     "error": ""
+    },
     {
      "at": "2026-09-27T20:19:39.285Z",
      "atBrt": "2026-09-27 17:19 BRT",
@@ -625,8 +664,8 @@
    ]
   },
   "translate-audit": {
-   "at": "2026-09-27T20:19:39.293Z",
-   "atBrt": "2026-09-27 17:19 BRT",
+   "at": "2026-09-27T21:27:02.344Z",
+   "atBrt": "2026-09-27 18:27 BRT",
    "status": "ok",
    "attempts": 1,
    "ms": 8,
@@ -637,6 +676,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T21:27:02.344Z",
+     "atBrt": "2026-09-27 18:27 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 8,
+     "changes": [
+      "cobertura de tradução estável"
+     ],
+     "summary": "nomes 100% · releases 100% · kits 99%",
+     "error": ""
+    },
     {
      "at": "2026-09-27T20:19:39.293Z",
      "atBrt": "2026-09-27 17:19 BRT",
@@ -760,11 +811,11 @@
    ]
   },
   "completeness-scan": {
-   "at": "2026-09-27T20:19:39.304Z",
-   "atBrt": "2026-09-27 17:19 BRT",
+   "at": "2026-09-27T21:27:02.355Z",
+   "atBrt": "2026-09-27 18:27 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 10,
+   "ms": 11,
    "changes": [
     "checklist da obra: 99/143 presentes no jogo CN"
    ],
@@ -772,6 +823,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T21:27:02.355Z",
+     "atBrt": "2026-09-27 18:27 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 11,
+     "changes": [
+      "checklist da obra: 99/143 presentes no jogo CN"
+     ],
+     "summary": "em jogo: 99 · fora: 44 · maior cobertura: 377 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
+     "error": ""
+    },
     {
      "at": "2026-09-27T20:19:39.304Z",
      "atBrt": "2026-09-27 17:19 BRT",
@@ -1213,7 +1276,7 @@
   "autofixedThisRun": 0
  },
  "qa": {
-  "ranAt": "2026-09-27 17:19 BRT",
+  "ranAt": "2026-09-27 18:27 BRT",
   "total": 11,
   "issues": 0,
   "checks": [
@@ -1276,7 +1339,7 @@
   "topIssues": []
  },
  "completeness": {
-  "ranAt": "2026-09-27 17:19 BRT",
+  "ranAt": "2026-09-27 18:27 BRT",
   "checklistSize": 143,
   "inGame": 99,
   "missing": 44,
@@ -1587,9 +1650,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-09-27T20:19:37.273Z",
-  "atBrt": "2026-09-27 17:19 BRT",
+  "at": "2026-09-27T21:27:00.288Z",
+  "atBrt": "2026-09-27 18:27 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-27 17:19 BRT"
+ "updatedAtBrt": "2026-09-27 18:27 BRT"
 }
