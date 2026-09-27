@@ -388,3 +388,21 @@ Work Log:
 Stage Summary:
 - v7.4-FERRAMENTA · 14 cenários: os modos de farm/eventos agora falam a língua da comunidade BR (Gato, Lobo, Masmorras, Nove-Caudas) e o engine modela os REQUISITOS reais por modo/fase — a aura das Nove-Caudas troca o arquétipo vencedor por fase (chase/normal/mística), medido dentro da simulação determinística.
 - Pendências de calibração (prints do usuário): fatores HP/def dos adversários, marcos de dano reais das janelas do Gato, nome exato das masmorras na UI do servidor BR, identidade das "3 masmorras" do vídeo da Eveline (a transcript segue bloqueada p/ esta sessão).
+
+---
+Task ID: smart-scenario-ui-v74
+Agent: main (Super Z)
+Task: Explicar o PORQUÊ das comps da comunidade por modo + "atualizar as tasks e deixar mais inteligente" + resolver "módulos demais" (usuário)
+
+Work Log:
+- Resposta da dúvida: doutrina por modo conectada à mecânica real do engine (Gato=autômato fechado/HP gigante imune a CC → volume de cadeia; Lobo=matilha+ordem de ação por CÉLULA → suportes antes do carry; EXP=4 de pé=3★→sweep; Moedas=NPC único+timer→cadeia alvo-único; Reputação=luta longa→sustentação; Nove-Caudas=aura troca o arquétipo por fase).
+- dominus.tsx reestruturado (anti-"parede de 14 cartões"):
+  · SC_GROUPS — 4 grupos com cadência (MASMORRAS DIÁRIAS ~10min / FARM DE RENDA ranking semanal / EVENTO janela / PVP & PROGRESSÃO); pills compactas (icon+nome), descrição só no box do cenário selecionado (desc+2 tips).
+  · todayFocus(mainLevel) — "🎯 O QUE IMPORTA HOJE" determinístico: diárias (EXP→Moedas→Reputação→Lobo) sempre; lv<25 prepend 🌱 Conta Nova; domingo/segunda ganham nota de reset do ranking semanal; cauda fixa "Nove-Caudas 2×/dia e Gato quando a janela abrir".
+  · Smart default: o DOMINUS agora ABRE no cenário nº1 de hoje (autoSetRef acompanha enquanto o usuário não escolher outro).
+  · Padrão setTimeout(0) no effect (regra react-hooks de setState síncrono em effect).
+- QA: tsc 0 · eslint limpo · browser (pool lv20/9): strip com 5 badges clicáveis, 4 grupos renderizados, default = Conta Nova (lv20<25), ranking 8 cards com ⚔️ SIM e "por quê" — 0 erros de página · screenshot download/dominus-smart-ui.png. Commit.
+
+Stage Summary:
+- 14 cenários continuam no engine (rigor por modo intacto), mas a UI agora organiza em 4 grupos + prioridade do dia — a ferramenta diz O QUE fazer hoje em vez de cuspir 14 módulos iguais.
+- A doutrina da comunidade está codificada nos descs/tips de cada cenário (o porquê mora na ferramenta, não só na resposta).

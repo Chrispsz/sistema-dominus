@@ -40,14 +40,58 @@ const ENGINE_CACHE = new Map<string, EngineData>()
 const cacheKey = (owned: string[], scenarioId: string, account: DominusAccount, leaderFilter: string, limit: number) =>
   `${scenarioId}|${leaderFilter}|${limit}|${account.mainLevel}|${account.petId}|${account.petVariant}|${JSON.stringify(account.unlocked)}|${owned.slice().sort().join(',')}`
 
+// grupos de cenários — a UI AGRUPA para não virar parede de cartões;
+// o engine continua com os 14 cenários completos (rigor por modo intacto)
+const SC_GROUPS: { label: string; cadence: string; ids: ScenarioId[] }[] = [
+  { label: 'Mas morras diárias', cadence: 'Trial Room · todo dia, ~10 min', ids: ['abExp', 'abCoin', 'abRepute'] },
+  { label: 'Farm de renda', cadence: 'cupons/recursos · ranking semanal', ids: ['abWolves', 'fukuru'] },
+  { label: 'Evento', cadence: 'só quando a janela abre', ids: ['kyuubi1', 'kyuubi2', 'kyuubi3', 'abEra'] },
+  { label: 'PvP & progressão', cadence: 'sempre', ids: ['arena', 'exam', 'farm', 'survival', 'beginner'] },
+]
+
+/** O que importa HOJE: prioridade determinística por dia da semana + nível da conta.
+ *  Roda no cliente (useEffect) — sem risco de mismatch de hidratação. */
+function todayFocus(mainLevel: number): { ids: ScenarioId[]; note: string } {
+  const ids: ScenarioId[] = ['abExp', 'abCoin', 'abRepute', 'abWolves']
+  const parts: string[] = []
+  if (mainLevel < 25) {
+    ids.unshift('beginner')
+    parts.push('conta nova → comece por 🌱 Conta Nova')
+  }
+  const weekday = new Date().getDay() // 0 dom · 1 seg … 6 sáb
+  if (weekday === 1) parts.push('segunda = ranking semanal zerou — Lobo e Nove-Caudas valem mais hoje')
+  else if (weekday === 0) parts.push('domingo: fecha o ranking da semana antes do reset')
+  parts.push('🦊 Nove-Caudas 2×/dia e 🐱 Gato quando a janela do evento abrir')
+  return { ids, note: parts.join(' · ') }
+}
+
 export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: Props) {
   const [scenario, setScenario] = useState<ScenarioId>('arena')
   const [leaderFilter, setLeaderFilter] = useState<string>('auto')
   const [progress, setProgress] = useState<EngineProgress | null>(null)
   const [data, setData] = useState<EngineData | null>(null)
   const [err, setErr] = useState('')
+  const [today, setToday] = useState<{ ids: ScenarioId[]; note: string } | null>(null)
+  const autoSetRef = useRef<ScenarioId | null>(null)
 
   const sc = SCENARIOS.find(s => s.id === scenario)!
+
+  // 🎯 O que importa HOJE: prioridade por dia da semana + nível da conta.
+  // Se o usuário ainda não escolheu outro cenário, acompanha a prioridade.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const f = todayFocus(account.mainLevel)
+      setToday(f)
+      setScenario(cur => {
+        if (autoSetRef.current === null || cur === autoSetRef.current) {
+          autoSetRef.current = f.ids[0]
+          return f.ids[0]
+        }
+        return cur
+      })
+    }, 0)
+    return () => clearTimeout(t)
+  }, [account.mainLevel])
   const limit = leaderFilter === 'auto' ? 30 : 8
   const runIdRef = useRef(0)
 
@@ -127,20 +171,59 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
               🎯 ajustar Main/invocação
             </Button>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2">
-            {SCN.map(s => (
-              <button
-                key={s.id}
-                onClick={() => setScenario(s.id)}
-                className={`rounded-lg border p-2.5 text-left transition-colors ${scenario === s.id
-                  ? 'border-emerald-400 bg-emerald-500/10 shadow shadow-emerald-500/10'
-                  : 'border-stone-700 bg-stone-800/50 hover:border-stone-500'}`}
-              >
-                <span className="text-lg">{s.icon}</span>
-                <p className={`text-xs font-bold mt-0.5 ${scenario === s.id ? 'text-emerald-300' : 'text-slate-200'}`}>{s.name}</p>
-                <p className="text-[10px] text-slate-500 leading-tight mt-0.5">{s.desc}</p>
-              </button>
+          {/* 🎯 O QUE IMPORTA HOJE — a ferramenta decide a prioridade do dia */}
+          {today && (
+            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-3 py-2 mb-3">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-[11px] font-black text-emerald-300 uppercase tracking-wider">🎯 O que importa hoje:</span>
+                {today.ids.map(id => {
+                  const s = SCN.find(x => x.id === id)
+                  if (!s) return null
+                  return (
+                    <button key={id} onClick={() => setScenario(id)}
+                      className={`px-2 py-0.5 rounded-md border text-[11px] font-bold ${scenario === id ? 'border-emerald-400 text-emerald-300 bg-emerald-500/10' : 'border-stone-700 text-slate-300 hover:border-emerald-500/50'}`}>
+                      {s.icon} {s.name}
+                    </button>
+                  )
+                })}
+              </div>
+              <p className="text-[10px] text-slate-500 mt-1">{today.note}</p>
+            </div>
+          )}
+          {/* cenários agrupados: pills compactas + detalhe SÓ do selecionado */}
+          <div className="space-y-2">
+            {SC_GROUPS.map(g => (
+              <div key={g.label}>
+                <div className="flex items-baseline gap-2 mb-1">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">{g.label}</span>
+                  <span className="text-[10px] text-slate-600">{g.cadence}</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {g.ids.map(id => {
+                    const s = SCN.find(x => x.id === id)
+                    if (!s) return null
+                    const on = scenario === id
+                    return (
+                      <button key={id} onClick={() => setScenario(id)}
+                        className={`px-2.5 py-1 rounded-md border text-[11px] transition-colors ${on
+                          ? 'border-emerald-400 bg-emerald-500/10 text-emerald-300 font-bold shadow shadow-emerald-500/10'
+                          : 'border-stone-700 bg-stone-800/50 text-slate-300 hover:border-stone-500'}`}>
+                        {s.icon} {s.name}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
             ))}
+          </div>
+          {/* detalhe do cenário selecionado */}
+          <div className="mt-2.5 rounded-lg border border-stone-700 bg-stone-800/40 p-3">
+            <p className="text-[11px] text-slate-300 leading-relaxed"><b className="text-slate-100">{sc.icon} {sc.name}</b> — {sc.desc}</p>
+            <ul className="mt-1.5 space-y-0.5">
+              {sc.tips.slice(0, 2).map((t, i) => (
+                <li key={i} className="text-[10px] text-slate-500 leading-snug">▸ {t}</li>
+              ))}
+            </ul>
           </div>
           <div className="mt-2 flex gap-2 flex-wrap items-center">
             <span className="text-[11px] uppercase tracking-wider text-slate-500 font-bold">Main:</span>
