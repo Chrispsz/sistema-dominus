@@ -7,7 +7,7 @@ import {
   SCENARIOS, ScenarioId, NINJA_BY_ID, LEADER_BY_ID, leaderAvatarUrl, SCENARIOS as SCN, PETS,
 } from '@/lib/nol'
 import {
-  optimizeDominus, bestMainVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit, DominusAccount,
+  optimizeDominus, bestMainVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit, DominusAccount, OptMode,
 } from '@/lib/dominus'
 import { CURATED_FORMATIONS } from '@/lib/nol'
 import { GradeBadge, StateFlow, NinjaFace, LeaderFace } from './ui-bits'
@@ -22,22 +22,26 @@ interface Props {
 export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: Props) {
   const [scenario, setScenario] = useState<ScenarioId>('arena')
   const [leaderFilter, setLeaderFilter] = useState<string>('auto')
+  const [mode, setMode] = useState<OptMode>('perfect')
 
   const sc = SCENARIOS.find(s => s.id === scenario)!
 
+  // Busca ÚNICA em modo auto (evita rodar o motor 2x); filtro de main usa busca própria
+  const full = useMemo(() => {
+    if (ownedIds.length < 4) return [] as DominusResult[]
+    try { return optimizeDominus(ownedIds, sc, 30, 'auto', account, mode) } catch { return [] as DominusResult[] }
+  }, [ownedIds, sc, account, mode])
+
   const results = useMemo(() => {
-    if (ownedIds.length < 4) return []
-    try {
-      return optimizeDominus(ownedIds, sc, 8, leaderFilter, account)
-    } catch { return [] }
-  }, [ownedIds, sc, leaderFilter, account])
+    if (ownedIds.length < 4) return [] as DominusResult[]
+    if (leaderFilter === 'auto') return full.slice(0, 8)
+    try { return optimizeDominus(ownedIds, sc, 8, leaderFilter, account, mode) } catch { return [] as DominusResult[] }
+  }, [full, leaderFilter, ownedIds, sc, account, mode])
 
   const verdicts = useMemo(() => {
-    if (ownedIds.length < 4) return [] as MainVerdict[]
-    try {
-      return bestMainVerdicts(ownedIds, sc, account).slice(0, 3)
-    } catch { return [] }
-  }, [ownedIds, sc, account])
+    if (ownedIds.length < 4 || leaderFilter !== 'auto' || !full.length) return [] as MainVerdict[]
+    try { return bestMainVerdicts(ownedIds, sc, account, mode, full).slice(0, 3) } catch { return [] as MainVerdict[] }
+  }, [full, leaderFilter, ownedIds, sc, account, mode])
 
   if (ownedIds.length < 4) {
     return (
@@ -92,6 +96,23 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
             ))}
           </div>
           <div className="mt-3 flex gap-2 flex-wrap items-center">
+            <span className="text-[11px] uppercase tracking-wider text-slate-500 font-bold">Prioridade:</span>
+            <button
+              onClick={() => setMode('perfect')}
+              className={`px-3 py-1 rounded-md border text-xs font-black ${mode === 'perfect'
+                ? 'border-amber-400 text-amber-300 bg-amber-500/10 shadow shadow-amber-500/10' : 'border-stone-700 text-slate-400 hover:border-stone-500'}`}
+            >
+              🔥 PERFEIÇÃO (poder absoluto)
+            </button>
+            <button
+              onClick={() => setMode('economy')}
+              className={`px-3 py-1 rounded-md border text-xs font-black ${mode === 'economy'
+                ? 'border-emerald-400 text-emerald-300 bg-emerald-500/10 shadow shadow-emerald-500/10' : 'border-stone-700 text-slate-400 hover:border-stone-500'}`}
+            >
+              💰 ECONOMIA F2P
+            </button>
+          </div>
+          <div className="mt-2 flex gap-2 flex-wrap items-center">
             <span className="text-[11px] uppercase tracking-wider text-slate-500 font-bold">Main:</span>
             <button
               onClick={() => setLeaderFilter('auto')}
@@ -133,7 +154,7 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
                       <img src={leaderAvatarUrl(l.id)} alt={l.namePt} className="w-9 h-9 rounded-lg border border-stone-600 object-cover" />
                       <div className="min-w-0">
                         <p className="text-xs font-bold text-slate-100 truncate">{l.namePt.split(' (')[0]}</p>
-                        <p className="text-[10px] text-slate-500">Combo máx: {v.maxChain} · F2P {Math.round(v.f2pAvg * 100)}%</p>
+                        <p className="text-[10px] text-slate-500">Poder {v.powerAvg} · Combo máx {v.maxChain}{mode === 'economy' ? ` · F2P ${Math.round(v.f2pAvg * 100)}%` : ''}</p>
                       </div>
                     </div>
                   </div>
@@ -151,8 +172,10 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
             <h3 className="font-black text-emerald-300 tracking-widest text-sm">
               🏆 RANKING DE FORMAÇÕES — {sc.name.toUpperCase()}
             </h3>
-            <Badge variant="outline" className="text-[10px] border-emerald-500/40 text-emerald-300 font-mono">
-              score = chases + CC + F2P + posição
+            <Badge variant="outline" className="text-[10px] border-emerald-500/40 text-emerald-300 font-mono whitespace-normal max-w-[70vw] text-right">
+              {mode === 'perfect'
+                ? 'score = PODER + cadeia + CC real + utilidade'
+                : 'score = PODER(F2P) + cadeia + CC + utilidade + 💰'}
             </Badge>
           </div>
           {results.length === 0 ? (
@@ -162,7 +185,7 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
           ) : (
             <div className="space-y-3">
               {results.map((r, i) => (
-                <DominusCard key={i} rank={i + 1} r={r} onLoadTeam={onLoadTeam} />
+                <DominusCard key={i} rank={i + 1} r={r} mode={mode} onLoadTeam={onLoadTeam} />
               ))}
             </div>
           )}
@@ -223,7 +246,7 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
   )
 }
 
-function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; onLoadTeam: Props['onLoadTeam'] }) {
+function DominusCard({ rank, r, mode, onLoadTeam }: { rank: number; r: DominusResult; mode: OptMode; onLoadTeam: Props['onLoadTeam'] }) {
   const leader = LEADER_BY_ID[r.leaderId]
   const [showAll, setShowAll] = useState(false)
   const chains = showAll ? r.chains.slice(0, 4) : r.chains.slice(0, 1)
@@ -231,9 +254,10 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
 
   return (
     <div className="rounded-xl border border-stone-700 bg-stone-800/40 p-4 hover:border-emerald-500/40 transition-colors">
-      <div className="flex items-center gap-2 mb-3 flex-wrap">
+      <div className="flex items-center gap-2 mb-2 flex-wrap">
         <span className="w-7 h-7 rounded-full bg-emerald-500 text-black font-black text-sm flex items-center justify-center">{rank}</span>
         <Badge className="bg-emerald-500/15 text-emerald-300 border-emerald-500/40 font-mono">SCORE {r.score}</Badge>
+        <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40 font-mono" title="Poder médio das 4 unidades (raridade × recência × meta × kit)">🔥 PODER {r.powerAvg}</Badge>
         <Badge className="bg-orange-500/15 text-orange-300 border-orange-500/40">Combo {r.metrics.maxChain}</Badge>
         {r.petName && (
           <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40">🐾 {r.petName}</Badge>
@@ -241,11 +265,13 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
         {r.metrics.controlCount > 0 && (
           <Badge className="bg-purple-500/15 text-purple-300 border-purple-500/40">CC {r.metrics.controlCount}</Badge>
         )}
-        <Badge className={r.f2p >= 0.7
-          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
-          : 'bg-slate-500/15 text-slate-300 border-slate-500/40'}>
-          F2P {Math.round(r.f2p * 100)}%
-        </Badge>
+        {mode === 'economy' && (
+          <Badge className={r.f2p >= 0.7
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+            : 'bg-slate-500/15 text-slate-300 border-slate-500/40'}>
+            F2P {Math.round(r.f2p * 100)}%
+          </Badge>
+        )}
         <Badge variant="outline" className="border-stone-600 text-slate-400 text-[10px]">
           {r.chainCount} aberturas de cadeia
         </Badge>
@@ -253,6 +279,18 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
           onClick={() => onLoadTeam(r.leaderId, r.memberIds, { mystic: r.cfg.mystic, normal: r.cfg.normal, chase: r.cfg.chase }, r.petName ? petIdByName(r.petName) : null, r.petVariantIdx ?? 0)}>
           Simulador →
         </Button>
+      </div>
+
+      {/* Decomposição do score — transparência total da decisão */}
+      <div className="flex gap-1.5 flex-wrap mb-2 font-mono text-[10px] text-slate-500 max-w-full">
+        <span className="text-amber-300/90">🔥 poder {r.breakdown.power}</span>
+        <span>·</span><span className="text-orange-300/80">⛓️ cadeia {r.breakdown.combo}</span>
+        <span>·</span><span className="text-purple-300/80">🎯 cc {r.breakdown.cc}</span>
+        <span>·</span><span className="text-sky-300/80">💚 utilidade {r.breakdown.utility}</span>
+        <span>·</span><span>🧭 {r.breakdown.position}</span>
+        {r.breakdown.f2p > 0 && <><span>·</span><span className="text-emerald-300/80">💰 {r.breakdown.f2p}</span></>}
+        {r.breakdown.pet > 0 && <><span>·</span><span className="text-amber-300/80">🐾 {r.breakdown.pet}</span></>}
+        {r.breakdown.chakra < 0 && <><span>·</span><span>chakra {r.breakdown.chakra}</span></>}
       </div>
 
       <div className="flex gap-4 flex-wrap">
@@ -289,7 +327,18 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
           <p className="text-xs text-slate-300 mb-2">
             <b className="text-emerald-300">{leader?.namePt}</b>
             <span className="text-slate-500"> + </span>
-            {r.memberIds.map(id => NINJA_BY_ID[id]?.namePt).filter(Boolean).join(', ')}
+            {r.memberIds.map(id => {
+              const n = NINJA_BY_ID[id]
+              if (!n) return null
+              const isCarry = r.carries.includes(n.namePt)
+              return (
+                <span key={id}>
+                  <span className={isCarry ? 'text-amber-300 font-bold' : ''}>{n.namePt}</span>
+                  {isCarry && <span title="Carry validado do meta atual">⭐</span>}
+                  <span className="text-slate-500">, </span>
+                </span>
+              )
+            })}
           </p>
           {r.bestChain && (
             <div className="rounded-lg bg-stone-900/60 border border-stone-700 p-2 mb-2">
@@ -314,7 +363,7 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
           )}
           <div className="flex gap-1.5 flex-wrap">
             {r.reasons.map((r2, i) => (
-              <Badge key={i} variant="outline" className="text-[10px] border-emerald-500/30 text-emerald-300/90">✦ {r2}</Badge>
+              <Badge key={i} variant="outline" className="text-[10px] border-emerald-500/30 text-emerald-300/90 whitespace-normal h-auto py-0.5 max-w-full">✦ {r2}</Badge>
             ))}
           </div>
           {r.chains.length > 1 && (

@@ -165,6 +165,8 @@ export interface TeamMetrics {
 const GRADE_W: Record<string, number> = { SS: 4, S: 3, A: 2, B: 1 }
 const gradeW = (g: string) => GRADE_W[g] || 2
 
+const CTRL_EFFECTS = ['40000201', '40000202', '40000203', '40000204', '40000205', '40000206'] // cegueira+paralisia incluídos
+
 export function teamMetrics(team: Team, chains: Chain[]): TeamMetrics {
   const members = [null, ...team.members] // idx0 = líder
   const controls = new Set<string>()
@@ -179,7 +181,7 @@ export function teamMetrics(team: Team, chains: Chain[]): TeamMetrics {
     chakra += lm.chakra || 0
     if (aoeRe.test(lm.des)) aoe++
     if (healRe.test(lm.des)) heal++
-    lm.effects.forEach(e => { if (['40000203','40000204','40000205','40000206'].includes(e)) controls.add(e) })
+    lm.effects.forEach(e => { if (CTRL_EFFECTS.includes(e)) controls.add(e) })
     ;(lm.effects || []).forEach(e => { if (e === '40000101' || e === '40000102') dots.add(e) })
   }
   // membros
@@ -189,11 +191,11 @@ export function teamMetrics(team: Team, chains: Chain[]): TeamMetrics {
     if (healRe.test(m.mystic.des)) heal++
     chakra += m.mystic.chakra || 0
     m.mystic.effects.forEach(e => {
-      if (['40000203','40000204','40000205','40000206'].includes(e)) controls.add(e)
+      if (CTRL_EFFECTS.includes(e)) controls.add(e)
       if (e === '40000101' || e === '40000102') dots.add(e)
     })
     m.chases.forEach(c => (c.allEffects || []).forEach(e => {
-      if (['40000203','40000204','40000205','40000206'].includes(e)) controls.add(e)
+      if (CTRL_EFFECTS.includes(e)) controls.add(e)
       if (e === '40000101' || e === '40000102') dots.add(e)
     }))
     m.passives.forEach(p => { if (healRe.test(p.des)) heal++ })

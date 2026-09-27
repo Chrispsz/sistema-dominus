@@ -150,3 +150,25 @@ Work Log:
 Stage Summary:
 - Agendamento agora é 100% sandbox: camada local in-process JÁ VIVA (alimenta/audita nos horários BRT, zero LLM) + 5 longtasks prontos para o usuário ativar no painel da plataforma (camada inteligente: QA de UI, correções, tradução fina, caça anti-fake, git push quando a key chegar)
 - Arquitetura de tradução definida e documentada: conversão PT-BR embutida (baked-in) com glossário >> tradução de página em runtime; banco atualizável com segurança (validação dupla + autopreenchimento conservador + ledger + QA)
+
+---
+Task ID: 8
+Agent: main (Super Z)
+Task: v2.5 — Motor DOMINUS v3 "precisão absoluta": modelo de PODER, busca exaustiva em 2 estágios, modos PERFEIÇÃO/ECONOMIA (usuário denunciou ranking com ninjas velhos/fracos mesmo com pool cheio)
+
+Work Log:
+- DIAGNÓSTICO (causa raiz do bug denunciado): pool de 346 cortado para 22 ordenando por chases.length×1000 (ninjas A/B de 2018 com 4 chases genéricas expulsavam SS novos); power = média de grau com SS=4 vs A=2 (gap irreal); F2P dava até +23 pts para times baratos; CC ignorava Paralisia e Cegueira (CC 1 sempre); zero peso de recência/meta
+- NOVO MODELO DE PODER (src/lib/power.ts): grau (SS 120/S 92/A 64/B 46) + qualidade de kit (chases, ÓTIMA em área, interrupção, CC distinto, custo chakra/cooldown, aberturas de cadeia, passivas, dot) + RECÊNCIA de lançamento (releases.json: ≤6m +20 … >3a 0 = power creep real) + META VALIDADA T1/T2 (ingameIds confirmados nas minerações do projeto: Teuchi, Homem Mascarado RTN, Hanabi Fada, Hinata RTN, Sasuke RTN, Chiyo 10SS, Minato×2, Madara×2, Itachi Susanoo/Edo, Orochimaru Akatsuki, Mitsuki). Stats crus descartados como sinal (API normaliza: mediana 400 em TODOS os graus — medido)
+- MOTOR v3 (src/lib/dominus.ts reescrito): Estágio 1 testa TODAS as triplas do pool (cap 40 por PODER, não por chases) × 5 mains com teto de cadeia união (todos os talentos) → sobrevivem cadeia≥minChain OU poder≥p62 OU contém carry T1 (lógica de individualidade: carries entram mesmo sem cadeia); Estágio 2 varre TODOS os talentos do Main nas sobreviventes (shortlist 800, rank por união×8+poder×120), escolhe melhor cfg por trio
+- SCORE NOVO (0~250): PODER 120 (norm calibrada 95-195 contra a população real: min 57/p90 153/max 198, medido) + cadeia 70 com retornos decrescentes (comboN^0.75 × 0.85 + variedade 0.15) + CC real 30 (6 estados) + utilidade 25 (área/cura/dot por cenário) + posição 8 + invocação (agora premia também CC do pet) − chakra. Pesos por cenário DOM_W (arena cc×1.4; exam combo×1.3; farm util×1.6; survival util×1.9; beginner f2p)
+- F2P virou MODO: toggle UI 🔥 PERFEIÇÃO (padrão, poder absoluto, sem bônus barato) / 💰 ECONOMIA (pool ordenado por poder×f2p, +45×f2p no score) — modo iniciante mantém natureza F2P
+- teamMetrics (nol.ts): CC agora inclui Cegueira 40000201 e Paralisia 40000202
+- UI (dominus.tsx): badges 🔥 PODER + ⭐ carry no nome, linha de decomposição do score (🔥/⛓️/🎯/💚/🧭/💰/🐾/chakra), F2P chip só no modo economia, veredito de Main mostra Poder médio; busca única compartilhada (full 30 → slice 8 + vereditos) = motor roda 1x em vez de 2x; overflow mobile corrigido (badges com whitespace-normal; reason encurtado); intro da aba atualizada para a lógica v3
+- RESULTADO (pool 346, Main lv60, arena PERFEIÇÃO, 1.4s): #1 S179 Homem Mascarado[SS]+Madara[F. Konoha][SS]+Itachi Susanoo[SS] 🔥180 ⛓️8 🎯3 ⭐2; Teuchi[SS] e Hanabi[S] entram no top com ⭐; ECONOMIA: Boruto[A]+Itachi SS+Minato SS (âncora barata + carries fortes, F2P 34%)
+- QA agent-browser: conta cheia injetada (346 ids, lv60), pool 346 na UI, toggle funciona nos 2 sentidos, f2pChips 8↔0, fluxo Simulador ✓, desktop+390px sem overflow, console/erros 0; lint 0; tsc src 0
+- Artefatos: src/lib/power.ts (novo), scripts/test_engine.ts (smoke test do motor), screenshots em research/pipeline/qa_v25_*.png
+
+Stage Summary:
+- Ranking "apanhar para os novos" RESOLVIDO: com pool cheio, o topo agora é o meta real (Homem Mascarado, Madara, Itachi Susanoo, Minato Kurama, Killer Bee, Teuchi, Hanabi) com PODER/CC/decomposição transparentes
+- Busca exaustiva real: todas as triplas relevantes × todos os talentos × posições × invocações, com poda matematicamente segura (união de cadeias + poder) em ~1.4s
+- Próximo: tradução dos nomes de skills das cadeias (CN→PT no melhor-cadeia), modo ECONOMIA com filtro de orçamento
