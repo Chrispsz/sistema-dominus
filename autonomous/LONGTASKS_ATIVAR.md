@@ -68,3 +68,24 @@ se o longtask concluir, a qualidade sobe de nível.
 2. Pronto — `scripts/git_sync.sh` roda ao fim de cada rodada (local e longtask):
    commit + push automáticos → a Vercel re-deploya sozinha. Sem key, ele só
    commita local (seguro).
+
+## 6 · `meta-study` — ESTUDO DE META · diário 20:30 BRT · cron `30 20 * * *`
+
+O algoritmo aprende com a comunidade: minera composições por modo REAL (斗祭/竞技场, 丰饶之间·打猫, 组织战/GGN, 忍者考试, 通灵兽试训, eventos semanais como lobos/福禄丸), extrai padrões mecânicos (refresh de habilidade, anti-ressurreição, foco no backrow), valida anti-fake e alimenta `src/data/meta_comps.json` (seção 🧠 META DA COMUNIDADE na UI). Padrões novos que o motor não modela viram PROPOSTAS DE CALIBRAÇÃO no worklog — pesos do motor só mudam com 2 confirmações independentes.
+
+```
+[SISTEMA DOMINUS — ESTUDO DE META (diário, auto-aprimoramento)] Primeiro, leia /home/z/my-project/worklog.md. Missão (execução direta, sem perguntar ao usuário): 1) Pesquise composições da comunidade CN por modo REAL do jogo — 斗祭战场/竞技场 (PvP temporada), 丰饶之间 incluindo 打猫 (diárias), 组织战 (guerra de organização/GGN), 忍者考试 (Exame), 通灵兽试训 (treino de invocações), eventos semanais rotativos (lobos, 福禄丸, 幻象试炼 etc.) — nas fontes: Bilibili, Tieba, TapTap, 4399, 9game, douyin, e o feed oficial do projeto (canais searchNews). Use busca com termos como '火影忍者OL手游 <modo> 阵容'. 2) Extraia de cada comp: membros, por que funciona, onde usar, contadores e padrões mecânicos (ex.: refresh de habilidade, anti-ressurreição, foco no backrow). REGRA ANTI-FAKE: só entra comp com TODOS os membros resolvidos no banco (nome exato em src/data/ninjas.json via scripts/build_meta_comps.py find()); fonte duvidosa → anota como 'não confirmado', nunca insere. 3) Atualize o array MODES em scripts/build_meta_comps.py (novas comps nos modos, padrões novos) e rode `python3 scripts/build_meta_comps.py` → regenera src/data/meta_comps.json. 4) Se detectar padrão mecânico que o motor NÃO modela ainda (ex.: reset de cooldown, anti-revive, dano % por HP perdido), registre no worklog como PROPOSTA DE CALIBRAÇÃO — só altere pesos do motor (DOM_W em src/lib/dominus.ts) com 2 rodadas de confirmação em fontes independentes, e documente a mudança. 5) Rode `node scripts/pipeline/run.mjs --only=qa-tests`, `bash scripts/git_sync.sh` e atualize /home/z/my-project/worklog.md (o que aprendeu hoje, padrões novos, propostas de calibração). Falhas → retry até concluir. Seja limpo e direto ao ponto.
+```
+
+---
+
+## Divisão FINAL (6 longtasks — cabe na cota, nunca desatualiza)
+
+| Longtask | Quando (BRT) | Camada | Justificativa |
+|---|---|---|---|
+| `feed-manha` | diário 06:30 | local + LLM | pós-manutenção CN = códigos/avisos |
+| `polish-manha` | diário 07:30 | LLM | resgate + QA dados/tradução + UI |
+| `feed-noite` | diário 18:30 | local + LLM | eventos 20h CN, anúncios da tarde |
+| `polish-noite` | diário 19:30 | LLM | QA de UI completo + melhorias |
+| `varredura` | dom 10:00 | LLM | caça de ausentes da obra (anti-fake) |
+| `meta-study` | diário 20:30 | LLM | aprende composições da comunidade por modo → auto-aprimoramento |

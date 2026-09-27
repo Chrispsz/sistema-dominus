@@ -172,3 +172,23 @@ Stage Summary:
 - Ranking "apanhar para os novos" RESOLVIDO: com pool cheio, o topo agora é o meta real (Homem Mascarado, Madara, Itachi Susanoo, Minato Kurama, Killer Bee, Teuchi, Hanabi) com PODER/CC/decomposição transparentes
 - Busca exaustiva real: todas as triplas relevantes × todos os talentos × posições × invocações, com poda matematicamente segura (união de cadeias + poder) em ~1.4s
 - Próximo: tradução dos nomes de skills das cadeias (CN→PT no melhor-cadeia), modo ECONOMIA com filtro de orçamento
+
+---
+Task ID: 9
+Agent: main (Super Z)
+Task: v2.6 — Purga total do viés F2P (decisão 100% por dados reais) + META DA COMUNIDADE por modo real + task meta-study (auto-aprimoramento diário)
+
+Work Log:
+- Diretriz do usuário: F2P era figura de linguagem, NUNCA parâmetro — "jogar com personagens iniciantes não faz sentido"; remover todo pensamento limitador e decidir por dados reais (nível, main, habilidades, movesets)
+- MOTOR v4 (dominus.ts): modo ECONOMIA/toggle removidos; f2pScore/F2P_UNIT/STARTER_PACK fora do otimizador; DOM_W sem campo f2p (beginner virou conta-nova com power 1.0 — restrição REAL de pool B/A, não viés); pool cap ordena por PODER apenas; reasons sem motivo F2P; MainVerdict sem f2pAvg; princípio documentado no header: rótulos de aquisição ficam na intel de recursos, JAMAIS no ranking
+- UI: toggle PERFEIÇÃO/ECONOMIA removido, chips F2P removidos, intro v4 na aba, cenário renomeado 'Iniciante F2P' → 'Conta Nova' com descrição de restrição real
+- MINERAÇÃO de metas (web-search CN ×5 consultas): padrões mecânicos por modo — 斗祭/竞技场: foco no backrow (guia oficial), iniciativa/打断 decide, anti-revive; 丰饶之间: janela de 5 rodadas → refresh de habilidade (风主) > cadeia, multi-hit normal core do 打猫, Água brilha aqui e não em PvP (17173); 组织战: sobrevivência primeiro, posição do Main bloqueia ressurreição, shark (Samehada) supera Madara despertado; 通灵兽试训: pet deve casar gatilhos com chases do time
+- NOVO DATASET src/data/meta_comps.json (via scripts/build_meta_comps.py, idempotente): 6 modos reais (fenji/fengrao/zuzhizhan/renkao/tonglin/douji) com why + patterns + comps de referência; ANTI-FAKE: todo membro resolvido contra ninjas.json (namePt exato/prefixo + desempate por grau), líder via leaders.json, não resolvido = excluído (3 comps aprovadas: Tubarão Anti-Madara, Loop do Gato com Deidara [Gênese Akatsuki], Névoa do Exame)
+- UI: seção 🧠 META DA COMUNIDADE — POR MODO REAL no tab DOMINUS (chips por modo, why, padrões, comps com badge de posse '✓ VOCÊ TEM TUDO' / 'faltam N', Carregar → simulador); mains tratados como sempre disponíveis (protagonistas)
+- TASK META-STUDY (6º longtask, diário 20:30 BRT, localSkip): minera comps por modo real nas fontes CN, valida anti-fake, regenera meta_comps.json, registra PROPOSTAS DE CALIBRAÇÃO no worklog (pesos DOM_W só mudam com 2 confirmações independentes); scheduler local pula (localSkip); job_prompts.json + SCHEDULE + LONGTASKS_ATIVAR.md + texto da aba Automação atualizados (6 longtasks)
+- VERIFICAÇÃO: tsc src 0 erros, lint 0, engine 1.3s pool 346 (topo mantido: Mascarado/Madara/Itachi Susanoo/Minato Kurama/Teuchi/Hanabi), browser: meta section com 6 modos + comps + badges de posse ✓, 0 chips F2P, 0 toggle, console 0 erros, mobile 390px sem overflow
+
+Stage Summary:
+- Decisão de composição 100% por dados reais da conta — zero viés de aquisição em ranking/tips/labels
+- Motor agora tem canal de APRENDIZADO contínuo: meta-study diário alimenta padrões da comunidade por modo real e propõe calibrações com governança anti-fake
+- Site cobre os modos que o usuário citou: PvP temporada, Salão da Abundância (打猫), GGN/organização, Exame, Treino de Invocações — com why + padrões + comps carregáveis

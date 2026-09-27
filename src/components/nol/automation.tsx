@@ -64,7 +64,7 @@ export default function Automation() {
               SISTEMA AUTÔNOMO · VIDA PRÓPRIA
             </h2>
             <p className="text-xs text-slate-400 mt-1 font-mono">
-              6 agentes · 5 longtasks/dia no cron nativo do sandbox (2 alimentação + 2 polimento + 1 varredura semanal) · retry até concluir · ledger persistido {state.updatedAtBrt ? `· última varredura ${state.updatedAtBrt}` : ''}
+              6 agentes · 6 longtasks no cron nativo do sandbox (2 alimentação + 2 polimento + 1 varredura semanal + 1 estudo de meta) · retry até concluir · ledger persistido {state.updatedAtBrt ? `· última varredura ${state.updatedAtBrt}` : ''}
             </p>
           </div>
           <div className="flex items-center gap-2">

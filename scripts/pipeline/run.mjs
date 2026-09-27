@@ -51,6 +51,11 @@ export const SCHEDULE = [
     timesBrt: ['dom 10:00'], cronBrt: ['0 10 * * 0'], engine: 'sandbox-longtask',
     why: 'Domingo = comunidade CN mais ativa; caça personagens ausentes da obra com validação dupla (anti-fake).',
   },
+  {
+    job: 'meta-study', agents: ['(estudo LLM: composições da comunidade por modo)'], role: 'ESTUDO DE META',
+    timesBrt: ['20:30'], cronBrt: ['30 20 * * *'], engine: 'sandbox-longtask', localSkip: true,
+    why: 'Minera comps da comunidade por modo REAL (斗祭/丰饶打猫/组织战/忍考/通灵兽/eventos) → meta_comps.json; o motor aprende padrões e se aprimora.',
+  },
 ];
 
 const args = process.argv.slice(2);

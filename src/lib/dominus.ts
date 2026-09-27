@@ -1,5 +1,5 @@
 // ============================================================
-// SISTEMA DOMINUS — Módulo A: Chase Engine de Permutações v3
+// SISTEMA DOMINUS — Módulo A: Chase Engine de Permutações v4
 // BUSCA EXAUSTIVA EM 2 ESTÁGIOS (precisão absoluta):
 //   Estágio 1 — TODAS as triplas do pool (até C(40,3)=9.880) × 5 mains:
 //     teto de cadeia (grafo de perseguições com TODOS os talentos
@@ -8,13 +8,15 @@
 //   Estágio 2 — varredura COMPLETA de talentos do Main nas sobreviventes,
 //     com score centrado em PODER:
 //       PODER (raridade × recência × meta × kit) > cadeia (retornos
-//       decrescentes) > CC real (paralisia/selo/imobilizar/confusão/
-//       sono/cegueira) > utilidade (área/cura/dot) > posição > invocação.
-//   F2P NÃO é mais bônus automático: virou MODO ECONOMIA (opcional),
-//     porque premiar unidades baratas corrompia o ranking absoluto.
+//       decrescentes) > CC real > utilidade (área/cura/dot) > posição
+//       > invocação.
+//   PRINCÍPIO: ZERO viés de aquisição. A decisão usa APENAS dados
+//   reais da conta (nível do Main, pool marcado, habilidades, movesets).
+//   Rótulos como 'F2P' ficam restritos à intel de recursos (quando
+//   gastar), JAMAIS ao ranking de composições.
 // ============================================================
 import {
-  NINJA_BY_ID, LEADERS, PETS, buildChains, teamMetrics, STARTER_PACK,
+  NINJA_BY_ID, LEADERS, PETS, buildChains, teamMetrics,
   Team, TeamMetrics, Chain, LeaderCfg, DEFAULT_LEADER_CFG, Scenario, MOVE_SET, Leader, Ninja,
 } from './nol'
 import { ninjaPower, leaderPower, TeamPower } from './power'
@@ -76,20 +78,6 @@ function permutations<T>(arr: T[]): T[][] {
   return out
 }
 
-// ---------------- Viabilidade F2P (agora: MODO, não bônus) ----------------
-const F2P_UNIT: Record<string, number> = { B: 1.0, A: 0.8, S: 0.35, SS: 0.1 }
-const STARTER = new Set(STARTER_PACK)
-
-export function f2pScore(leaderGrade: string, memberIds: string[]): number {
-  const units = [leaderGrade, ...memberIds.map(id => NINJA_BY_ID[id]?.grade || 'A')]
-  const v = units.reduce((acc, g, i) => {
-    let s = F2P_UNIT[g] ?? 0.5
-    if (i > 0 && STARTER.has(memberIds[i - 1])) s = Math.min(1, s + 0.25)
-    return acc + s
-  }, 0)
-  return v / units.length
-}
-
 // ---------------- Conta + escada de talento ----------------
 export interface DominusAccount {
   mainLevel: number
@@ -120,11 +108,9 @@ export const DEFAULT_ACCOUNT: DominusAccount = {
 }
 
 // ---------------- Resultado ----------------
-export type OptMode = 'perfect' | 'economy'
-
 export interface ScoreBreakdown {
   power: number; combo: number; cc: number; utility: number
-  position: number; chakra: number; f2p: number; pet: number
+  position: number; chakra: number; pet: number
 }
 
 export interface DominusResult {
@@ -140,7 +126,6 @@ export interface DominusResult {
   carries: string[]
   plan: MemberFit[]
   positionQuality: number
-  f2p: number
   reasons: string[]
   bestChain: Chain | null
   chainCount: number
@@ -151,28 +136,21 @@ export interface DominusResult {
 }
 
 // ---------------- Pesos por cenário (nova geração) ----------------
-const DOM_W: Record<string, { power: number; combo: number; cc: number; util: number; f2p: number; minChain: number }> = {
-  arena:    { power: 1.00, combo: 0.85, cc: 1.40, util: 0.80, f2p: 0, minChain: 4 },
-  exam:     { power: 1.00, combo: 1.30, cc: 0.60, util: 0.55, f2p: 0, minChain: 5 },
-  farm:     { power: 0.85, combo: 0.80, cc: 0.55, util: 1.60, f2p: 0, minChain: 3 },
-  survival: { power: 0.85, combo: 0.65, cc: 1.10, util: 1.90, f2p: 0, minChain: 3 },
-  beginner: { power: 0.65, combo: 0.90, cc: 0.80, util: 1.20, f2p: 1, minChain: 3 },
+// minChain = cadeia mínima p/ sobreviver à poda em cenários de cadeia;
+// carries T1 e times de elite sempre passam (burst/individualidade).
+const DOM_W: Record<string, { power: number; combo: number; cc: number; util: number; minChain: number }> = {
+  arena:    { power: 1.00, combo: 0.85, cc: 1.40, util: 0.80, minChain: 4 },
+  exam:     { power: 1.00, combo: 1.30, cc: 0.60, util: 0.55, minChain: 5 },
+  farm:     { power: 0.85, combo: 0.80, cc: 0.55, util: 1.60, minChain: 3 },
+  survival: { power: 0.85, combo: 0.65, cc: 1.10, util: 1.90, minChain: 3 },
+  beginner: { power: 1.00, combo: 0.90, cc: 0.80, util: 1.00, minChain: 3 },
 }
 
-function weightsFor(sc: Scenario, mode: OptMode) {
-  const w = DOM_W[sc.id] || DOM_W.arena
-  const isBeginner = sc.id === 'beginner'
-  const economy = mode === 'economy' || isBeginner
-  return {
-    ...w,
-    f2p: economy ? (isBeginner ? Math.max(w.f2p, 1) : 0.9) : 0,
-    power: economy && !isBeginner ? w.power * 0.75 : w.power,
-  }
-}
+const weightsFor = (sc: Scenario) => DOM_W[sc.id] || DOM_W.arena
 
 function makeBreak(
   w: ReturnType<typeof weightsFor>, tp: TeamPower, m: TeamMetrics,
-  chainCount: number, positionQuality: number, f2p: number,
+  chainCount: number, positionQuality: number,
 ): ScoreBreakdown {
   const comboN = Math.min(m.maxChain, 12) / 12
   const ccN = Math.min(m.controlCount, 6) / 6
@@ -187,12 +165,11 @@ function makeBreak(
     utility: Math.round(25 * w.util * utilN),
     position: Math.round(8 * positionQuality),
     chakra: -Math.round(8 * Math.min(1, m.chakraTotal / 120)),
-    f2p: Math.round(45 * w.f2p * f2p),
     pet: 0, // preenchido pelo attachPet
   }
 }
 const sumBreak = (b: ScoreBreakdown) =>
-  b.power + b.combo + b.cc + b.utility + b.position + b.chakra + b.f2p + b.pet
+  b.power + b.combo + b.cc + b.utility + b.position + b.chakra + b.pet
 
 // ---------------- Estágio 1: teto de cadeia (união de talentos) ----------------
 interface UnionEval { max: number; openings: number }
@@ -303,8 +280,8 @@ function attachPet(r: DominusResult, account: DominusAccount): DominusResult {
 }
 
 /**
- * Otimizador DOMINUS v3 — busca exaustiva em 2 estágios, score centrado em PODER.
- * @param mode 'perfect' (padrão: poder absoluto) | 'economy' (otimiza sob restrição F2P)
+ * Otimizador DOMINUS v4 — busca exaustiva em 2 estágios, score centrado em PODER.
+ * Decisão 100% por dados reais da conta: nível do Main, pool, habilidades, movesets.
  */
 export function optimizeDominus(
   ownedIds: string[],
@@ -312,7 +289,6 @@ export function optimizeDominus(
   limit = 8,
   leaderFilter: string = 'auto',
   account: DominusAccount = DEFAULT_ACCOUNT,
-  mode: OptMode = 'perfect',
 ): DominusResult[] {
   let pool = ownedIds.map(id => NINJA_BY_ID[id]).filter(Boolean)
   if (pool.length < 3) return []
@@ -320,18 +296,14 @@ export function optimizeDominus(
     const capped = pool.filter(n => scenario.gradeCap!.includes(n.grade))
     if (capped.length >= 6) pool = capped
   }
-  const w = weightsFor(scenario, mode)
+  const w = weightsFor(scenario)
 
-  // CAP INTELIGENTE: nunca mais por nº de chases — simulação Monte Carlo provou
-  // que cortar por chases expulsa carries do meta. Corte por PODER (ou poder×F2P
-  // no modo economia). Triplas além do teto não podem vencer.
+  // CAP INTELIGENTE: corte por PODER absoluto (nunca por nº de chases — isso
+  // expulsava carries do meta). Triplas fora do teto não podem vencer.
   if (pool.length > POOL_CAP) {
-    const key = (n: (typeof pool)[number]) => {
-      const p = ninjaPower(n).total
-      if (w.f2p > 0) return p * (0.55 + 0.45 * (F2P_UNIT[n.grade] ?? 0.5))
-      return p
-    }
-    pool = [...pool].sort((a, b) => key(b) - key(a)).slice(0, POOL_CAP)
+    pool = [...pool]
+      .sort((a, b) => ninjaPower(b).total - ninjaPower(a).total)
+      .slice(0, POOL_CAP)
   }
 
   const leaders = leaderFilter === 'auto' ? LEADERS : LEADERS.filter(l => l.id === leaderFilter)
@@ -400,8 +372,7 @@ export function optimizeDominus(
         const chains = buildChains(team)
         if (!chains.length) continue
         const metrics = teamMetrics(team, chains)
-        const f2p = f2pScore(leader.grade, s.combo)
-        const breakdown = makeBreak(w, s.tp, metrics, chains.length, info.quality, f2p)
+        const breakdown = makeBreak(w, s.tp, metrics, chains.length, info.quality)
         const r: DominusResult = {
           leaderId: leader.id,
           memberIds: s.combo,
@@ -415,8 +386,7 @@ export function optimizeDominus(
           carries: info.carries,
           plan: info.plan,
           positionQuality: info.quality,
-          f2p,
-          reasons: dominusReasons(w, s.tp, metrics, chains.length, f2p, mode, info.plan),
+          reasons: dominusReasons(w, s.tp, metrics, chains.length, info.plan),
           bestChain: chains[0] || null,
           chainCount: chains.length,
           petName: null,
@@ -457,12 +427,12 @@ export function optimizeDominus(
 
 function dominusReasons(
   w: ReturnType<typeof weightsFor>, tp: TeamPower, m: TeamMetrics,
-  chainCount: number, f2p: number, mode: OptMode, plan: MemberFit[],
+  chainCount: number, plan: MemberFit[],
 ): string[] {
   const r: string[] = []
-  // PODER primeiro — é o novo rei do score
-  if (tp.avg >= 340) r.push(`Poder de fogo ABSOLUTO (média ${tp.avg}) — topo do jogo`)
-  else if (tp.avg >= 290) r.push(`Núcleo forte da geração atual (média ${tp.avg})`)
+  // PODER primeiro — é o rei do score
+  if (tp.avg >= 180) r.push(`Poder de fogo ABSOLUTO (média ${tp.avg}) — topo do jogo`)
+  else if (tp.avg >= 165) r.push(`Núcleo forte da geração atual (média ${tp.avg})`)
   if (tp.carries.length >= 1) r.push(`⭐ Carry do meta no núcleo (${tp.carries.length})`)
   if (m.maxChain >= 8) r.push(`Combo devastador: ${m.maxChain} golpes encadeados`)
   else if (m.maxChain >= 5) r.push(`Combo forte: ${m.maxChain} golpes encadeados`)
@@ -472,7 +442,6 @@ function dominusReasons(
   if (m.aoeCount >= 2) r.push('Múltiplas ÓTIMAs em área')
   if (m.healCount >= 2) r.push('Sustentação de cura presente')
   if (m.dotCount >= 1) r.push('Dano contínuo (Ignição/Veneno)')
-  if (w.f2p > 0 && f2p >= 0.6) r.push('Otimizado para conta F2P (modo economia)')
   const front = plan.find(p => p.role === 'FRENTE')
   if (front && m.maxChain >= 4) r.push('Tanque na frente · alcance no fundo')
   return r.slice(0, 6)
@@ -483,16 +452,15 @@ export interface MainVerdict {
   leaderId: string
   bestScore: number
   avgTopScore: number
-  f2pAvg: number
   maxChain: number
   powerAvg: number
 }
 
 export function bestMainVerdicts(
   ownedIds: string[], scenario: Scenario, account: DominusAccount = DEFAULT_ACCOUNT,
-  mode: OptMode = 'perfect', precomputed?: DominusResult[],
+  precomputed?: DominusResult[],
 ): MainVerdict[] {
-  const perLeader = precomputed ?? optimizeDominus(ownedIds, scenario, 30, 'auto', account, mode)
+  const perLeader = precomputed ?? optimizeDominus(ownedIds, scenario, 30, 'auto', account)
   const byLeader: Record<string, DominusResult[]> = {}
   perLeader.forEach(r => {
     byLeader[r.leaderId] = byLeader[r.leaderId] || []
@@ -504,7 +472,6 @@ export function bestMainVerdicts(
       leaderId,
       bestScore: rs[0]?.score || 0,
       avgTopScore: Math.round(top.reduce((a, r) => a + r.score, 0) / Math.max(1, top.length)),
-      f2pAvg: top.reduce((a, r) => a + r.f2p, 0) / Math.max(1, top.length),
       maxChain: Math.max(...top.map(r => r.metrics.maxChain), 0),
       powerAvg: Math.round(top.reduce((a, r) => a + r.powerAvg, 0) / Math.max(1, top.length)),
     }

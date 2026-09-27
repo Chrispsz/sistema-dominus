@@ -28,6 +28,7 @@ function brtStamp() {
 }
 
 function dueNow(job) {
+  if (job.localSkip) return false; // meta-study: tarefa exclusiva de longtask LLM
   const { day, hhmm, weekday } = brtStamp();
   if (lastFired[job.job] === `${day} ${hhmm}`) return false; // já disparou neste minuto
   for (const t of job.timesBrt) {

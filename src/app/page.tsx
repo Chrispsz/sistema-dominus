@@ -127,10 +127,10 @@ export default function Home() {
 
           <TabsContent value="dominus">
             <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; ENGINE DE PERMUTAÇÕES v3: varre seu pool inteiro (busca exaustiva em 2 estágios), testa todas as
+              &gt; ENGINE DE PERMUTAÇÕES v4: varre seu pool inteiro (busca exaustiva em 2 estágios), testa todas as
               triplas × posições do grid 3×3 × talentos desbloqueados do Main (nível {account.mainLevel}) × invocações e
-              ranqueia por PODER (raridade × recência × meta × kit), cadeia com retornos decrescentes, CC real e utilidade.
-              Modo PERFEIÇÃO = poder absoluto · modo ECONOMIA = melhor sob restrição F2P.
+              ranqueia por PODER (raridade × recência × meta × kit), cadeia com retornos decrescentes, CC real e
+              utilidade — decisão 100% por dados reais da sua conta, zero viés de aquisição.
             </p>
             <Dominus ownedIds={ownedIds} account={account} onLoadTeam={loadTeam} goToRoster={() => setTab('roster')} />
           </TabsContent>
