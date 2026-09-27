@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-Hans-CN">
+<head>
+    <meta charset="gbk">
+    <meta name="robots" content="all">
+    <meta name="author" content="Tencent-TGideas">
+    <meta name="Copyright" content="Tencent">
+    <meta name="Description" content="火影忍者Online,火影忍者中文网页游戏,火影OL是国内唯一获得正版火影忍者漫画授权及正版火影忍者游戏改编权的游戏,腾讯游戏 魔方工作室出品"/>
+    <meta name="Keywords"
+          content="火影，火影ol，火影online，火影页游，火影手游，火影策略手游，火影卡牌，火影回合制，回合制手游，策略手游，忍者，羁绊，鸣人，佐助，小樱，火影回合制手游，火影正版手游，忍者大师, 火影忍者,火影游戏,火影忍者动漫,火影忍者在线漫画,火影忍者在线观看,火影忍者online,火影ol,火影忍者ol,火影忍者漫画,火影忍者最新,火影网页版,火影网页游戏,火影忍者全集,火影忍者疾风传,火影忍者中文网,海贼王,海贼王漫画,死神,死神漫画,漩涡鸣人,宇智波佐助,春野樱,鹿丸,日向宁次,小李,大蛇丸,宇智波鼬,自来也,卡卡西,火影ol手游,火影忍者ol手游"/>
+    <title>火影忍者-忍者新世代官方网站-腾讯游戏</title>
+    <!-- 设计：cp | 制作：cp | 创建时间：2018-06-19 | 团队博客： -->
+    <!--[if lte IE 9]>
+    <script>window.location.href = "//hyrzol.qq.com/browser.html";</script><![endif]-->
+    <link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/web201811/reset.css">
+    <link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/web201811/common.css"><!-- #t6Hl8#EDEF458F124977F714C3B6CFFD9503E8 -->
+<link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/web201811/style/list-news.css">
+<script type="text/javascript">
+    (function () {
+        var ua = navigator.userAgent.toLowerCase();
+        var is_iPad = ua.match(/(ipad)/i) != null;
+        var is_mobile = !!ua.match(/applewebkit.*mobile.*/);
+        var is_mobi = ua.toLowerCase().match(
+            /(ipod|iphone|android|coolpad|mmp|smartphone|midp|wap|xoom|symbian|j2me|blackberry|win ce)/i) !=
+            null;
+        is_mobi = is_mobi || is_mobile;
+        if (is_mobi) {
+            var mql = window.matchMedia("(orientation: portrait)");
+            if (mql.matches) {
+                // 竖屏
+                window.location.href = "//hyrzol.qq.com/cp/a20180905reserve/index.htm"
+            } else {
+                // 横屏
+                window.location.href = "//hyrzol.qq.com/cp/a20180612reserve/m/index_m.html"
+            }
+
+        } else {
+            // var ref = document.referrer.indexOf("hyrzol.qq.com/cp/a20180612reserve/"),
+            //     ref2 = document.referrer.indexOf("hyrzol.qq.com");
+            // if (ref == -1 && ref2 == -1) {
+            // window.location.href = "//hyrzol.qq.com/cp/a20180612reserve/index_p.html"
+            // }
+        }
+    })();
+</script>
+<style>
+    .kfpop{
+        width: 607px;
+        height: 412px;
+        background: url(//game.gtimg.cn/images/hyrzol/web201811/dlpopbg.png) no-repeat center / cover;
+        color: #523c17;
+    }
+    .popClose{
+        width: 47px;
+        height: 42px;
+        position: absolute;
+        right: -60px;
+        top: -20px;
+        background: url(//game.gtimg.cn/images/hyrzol/web201811/popclose.png) no-repeat center / cover;
+    }
+    .kfbox{
+        width: 466px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        padding-top: 60px;
+        text-align: center;
+        line-height: 60px;
+    }
+    .kfbox .qrbox{
+        /* width: 191px; */
+        font-size: 26px;
+    }
+    .kfbox img{
+        width: 230px;
+        height: 230px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+    }
+    .showTips {
+        width: 863px;
+        height: 498px;
+        background: url(//game.gtimg.cn/images/yw/web201905/pc/PCkuang.png) no-repeat center;
+        display: none
+    }
+
+    .childtips {
+        width: 50px;
+        height: 65px;
+        background: url(//game.gtimg.cn/images/yw/web201905/pc/sltips.png) no-repeat center;
+        position: fixed;
+        right: 180px;
+        top: 132px;
+        background-size: 100%;
+        z-index: 66
+    }
+
+    .childtips:hover {
+        transform: scale(1.2)
+    }
+
+    .showTipsCon {
+        width: 700px;
+        margin: 76px auto 0
+    }
+
+    .showTipsCon ul {
+        height: 316px;
+        overflow-y: scroll
+    }
+
+    .showTipsCon ul li {
+        margin-top: 10px
+    }
+
+    .showTipsCon ul li p {
+        text-indent: 2em;
+        margin-top: 10px
+    }
+
+    .showTipsCon ul::-webkit-scrollbar {
+        width: 8px;
+        height: 9px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0)
+    }
+
+    .showTipsCon ul::-webkit-scrollbar-thumb {
+        border-radius: 15px;
+        background: #7e6958
+    }
+
+    .showTipsCon ul::-webkit-scrollbar-track {
+        border-radius: 8px
+    }
+
+    .showTips .closeDia {
+        color: #656262;
+        font-size: 30px;
+        position: absolute;
+        right: 70px;
+        top: 60px;
+        height: 44px;
+        line-height: 28px;
+        width: 44px;
+        text-align: center;
+        z-index: 9999;
+        line-height: 44px;
+        text-decoration: none
+    }
+</style>
+
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="header">
+    <div class="w1200 clearfix">
+        <a class="header-logo float-l" href="#"></a>
+        <ul class="clearfix header-list">
+            <li><a href="//hyrzol.qq.com/web201811/main.html">官网首页</a></li>
+            <li><a href="//hyrzol.qq.com/web201811/list-news.html">忍界资讯</a></li>
+            <!--<li><a href="javascript:;" onclick="PTTSendClick('btn','btnGl','游戏攻略');">游戏攻略</a></li>-->
+            <li><a href="javascript:;">游戏资料</a></li>
+            <li><a href="//hyrzol.qq.com/web201811/list-ninja.html">忍者资料库</a></li>
+            <!--<li><a href="javascript:;" onclick="PTTSendClick('btn','btn-fl','福利中心');">福利中心</a></li>-->
+            <!--<li><a href="//hyrzol.qq.com/cp/a20180930welfare/index.html" onclick="PTTSendClick('btn','btnWjfl','老玩家福利');">老玩家福利</a></li>-->
+            <!-- <li><a href="//hyrzol.qq.com/cp/a20181229mnq/index.html"  onclick="PTTSendClick('btn','mnq','阵容模拟器');">阵容模拟器</a></li> -->
+            <li><a href="//hyrzol.qq.com/cp/a20180807cdk/index.html"  onclick="PTTSendClick('btn','CDK','CDK兑换中心');">CDK兑换中心</a></li>
+            <li><a href="javascript:showTips('kfpop');">客服专区</a></li>
+        </ul>
+        <a class="btn btn-explore float-r" href="//hyrzol.qq.com/cp/a20180706explore/index.html"></a>
+        <!--a class="btn btn-forum float-r" onclick="PTTSendClick('btn','forum','官方论坛');" href="//bbs.hyrzol.qq.com"></a-->
+    </div>
+    <div class="details">
+        <div class="w1200">
+            <ul class="clearfix">
+                <li>
+                    <!--<a href="javascript:;" onclick="PTTSendClick('btn','btn-xw','新闻公告');">新闻公告</a>-->
+                </li>
+                <!--<li>-->
+                <!--<a href="javascript:;" onclick="PTTSendClick('btn','btn-xs','新手指引');">新手指引</a>-->
+                <!--<a href="javascript:;" onclick="PTTSendClick('btn','btn-yxgl','游戏攻略2');">游戏攻略</a>-->
+                <!--</li>-->
+                <li>
+                    <a href="//hyrzol.qq.com/web201811/list-ninja.html">忍者资料</a>
+                    <a href="//hyrzol.qq.com/web201811/protagonist-details.html">五大主角</a>
+                    <a href="//hyrzol.qq.com/web201811/video-list.html">游戏视频</a>
+                    <a href="https://hyrzol.qq.com/web201811/search-index.html" target="_blank">游戏攻略</a>
+                </li>
+                <li>
+                    <!--<a href="" onclick="PTTSendClick('btn','btn-lbdh','官网礼包兑换');">官网礼包兑换</a>-->
+                    <!--<a href="//hyrzol.qq.com/cp/a20180930welfare/index.html" onclick="PTTSendClick('btn','btn-wjfl','老玩家福利');">老玩家福利</a>-->
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- #t6Hl8#26D849F42716CF3EB8C3DAFE81EEF0C3 -->
+        <div class="header-wrapper">
+            <div class="cloundl"></div>
+            <div class="cloundr"></div>
+            <h2 class="title"></h2>
+        </div>
+        <div class="main">
+            <div class="w1200">
+                <div class="detail_nav">
+                    <div class="cnav"><a href="//hyrzol.qq.com/">首页</a>&gt;<a href="javascript:;">忍界资讯</a></div>
+                    <a href="//hyrzol.qq.com/" class="retbtn">返回</a>
+                </div>
+                <ul class="news-list-tab">
+                    <li class="active">
+                        最新
+                    </li>
+                    <li>
+                        新闻
+                    </li>
+                    <li>
+                        公告
+                    </li>
+                    <li>
+                        攻略
+                    </li>
+                </ul>
+                <div class="lists">
+                    <ul class="news-list-item">
+                        <!--<li>-->
+                        <!--<a href="list-news-info.html">-->
+                        <!--<span>《火影忍者OL》精英首测今日开启测今日开启测今日开启测今日开启测今日开启测今日开启测今日开启要你品鉴</span>-->
+                        <!--<span>2018-05-31</span>-->
+                        <!--</a>-->
+                        <!--</li>-->
+                    </ul>
+                    <div class="page-turn">
+                        <a class="page-turntop" href="javascript:;"></a><i class="current"></i><i>/</i><i
+                            class="total"></i><a class="page-turnbot" href="javascript:;"></a>
+                    </div>
+                </div>
+                <div class="lists hide">
+                    <ul class="news-list-item ">
+                        <!--<li>-->
+                        <!--<a href="">-->
+                        <!--<span>《火影忍者OL》22222222精英首测今日开启测今日开启测今日开启测今日开启测今日开启测今日开启测今日开启要你品鉴</span>-->
+                        <!--<span>2018-05-31</span>-->
+                        <!--</a>-->
+                        <!--</li>-->
+                    </ul>
+                    <div class="page-turn">
+                        <a class="page-turntop" href="javascript:;"></a><i class="current"></i><i>/</i><i
+                            class="total"></i><a class="page-turnbot" href="javascript:;"></a>
+                    </div>
+                </div>
+                <div class="lists hide">
+                    <ul class="news-list-item ">
+                        <!--<li>-->
+                        <!--<a href="">-->
+                        <!--<span>《火影忍者OL》22222222精英首测今日开启测今日开启测今日开启测今日开启测今日开启测今日开启测今日开启要你品鉴</span>-->
+                        <!--<span>2018-05-31</span>-->
+                        <!--</a>-->
+                        <!--</li>-->
+                    </ul>
+                    <div class="page-turn">
+                        <a class="page-turntop" href="javascript:;"></a><i class="current"></i><i>/</i><i
+                            class="total"></i><a class="page-turnbot" href="javascript:;"></a>
+                    </div>
+                </div>
+                <div class="lists hide">
+                    <ul class="news-list-item ">
+                        <!--<li>-->
+                        <!--<a href="">-->
+                        <!--<span>《火影忍者OL》22222222精英首测今日开启测今日开启测今日开启测今日开启测今日开启测今日开启测今日开启要你品鉴</span>-->
+                        <!--<span>2018-05-31</span>-->
+                        <!--</a>-->
+                        <!--</li>-->
+                    </ul>
+                    <div class="page-turn">
+                        <a class="page-turntop" href="javascript:;"></a><i class="current"></i><i>/</i><i
+                            class="total"></i><a class="page-turnbot" href="javascript:;"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 客服弹窗 -->
+    <div class="kfpop" id="kfpop" style="display: none;">
+        <a class="popClose" href="javascript:showO();">&times;</a>
+        <div class="showcon">
+            <div class="kfbox">
+                <div class="qrbox">
+                    <img src="//game.gtimg.cn/images/hyrzol/web201811/kf-qr.png">
+                    <p>微信扫一扫，联系客服</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="side-nav">
+    <a href="javascript:;" class="go-top"></a>
+    <img src="//game.gtimg.cn/images/hyrzol/common/downqrcode.jpg" alt="浜岀淮鐮�" class="qr">
+    <a href="//hyrzol.qq.com/zlkdatasys/mct/d/play.shtml" class="btn btn-app" target="_blank"
+       onclick="PTTSendClick('btn','iosdownload2','ios涓嬭浇');"></a>
+    <a href="//hyrzol.qq.com/zlkdatasys/mct/d/play.shtml" class="btn btn-android" target="_blank"
+       onclick="PTTSendClick('btn','androiddownload2','android涓嬭浇');"></a>
+    <a href="javascript:;" class="btn btn-reward" onclick="PTTSendClick('btn','btnReward','棰嗗彇绀煎寘');">
+        <div class="code">
+            <img src="//game.gtimg.cn/images/hyrzol/common/ewm-lbdh.png" alt="浜岀淮鐮�" class="code1">
+        </div>
+    </a>
+    <div class="icon-list clearfix">
+        <!-- <a class="qq icon" href="javascript:;">
+            <span class="imlay">
+                <img src="//game.gtimg.cn/images/hyrzol/common/ewm-sq.png" alt="浜岀淮鐮�" class="">
+                <p>鍏虫敞鐏奖<br>鎵婹閮ㄨ惤</p>
+            </span>
+        </a> -->
+        <a class="weibo icon" href="javascript:;">
+            <span class="imlay">
+                <img src="//game.gtimg.cn/images/hyrzol/web201811/ewm-tb.jpg" alt="浜岀淮鐮�" class="">
+                <p>鐏奖蹇嶈��<br>QQ棰戦亾</p>
+            </span>
+        </a>
+        <a class="wechat icon" href="javascript:;">
+            <span class="imlay">
+                <img src="//game.gtimg.cn/images/hyrzol/common/ewm-wxgzh.png" alt="浜岀淮鐮�" class="">
+                <p>鍏虫敞寰俊<br>鍏紬鍙�</p>
+            </span>
+        </a>
+    </div>
+</div>
+<div id="gfooter" ams="35321/35322/m20436/" dark="1" ieg-logo="1">
+    <div class="foot_top">
+        <p class="hy_copyright">&copy;2002 MASASHI KISHIMOTO / 2007 SHIPPUDEN All Rights Reserved.</p>
+        <p class="hy_copyright">&copy;2002 MASASHI KISHIMOTO / 2017 BORUTO All Rights Reserved.</p>
+        <p class="hy_copyright">&copy;Bandai Namco Entertainment Inc.</p>
+    </div>
+    <a target="_blank" href="javascript:void(0)" title="榄旀柟宸ヤ綔瀹ょ兢" class="foot_left logo1"><img src="//game.gtimg.cn/images/hyrzol/web201811/mf-logo-dark.png" alt=""></a>
+    <a target="_blank" href="//www.bandainamcoent.com.cn/digital.html?v=9" title="NBGI" class="foot_left logo2"><img src="//game.gtimg.cn/images/hyrzol/web201811/bandai-logo.png" alt=""></a>
+    <!-- <a target="_blank" href="http://sq.ccm.gov.cn:80/ccnt/sczr/service/business/emark/gameNetTag/4028c08c506afa2c01506f5590140c13" class="foot_left logo3"><img src="//ossweb-img.qq.com/images/js/morefunAssets/images/emark-icon.png" alt=""></a> -->
+</div>
+<script src="//ossweb-img.qq.com/images/js/jquery/jquery-1.9.1.min.js"></script>
+<script src="//ossweb-img.qq.com/images/js/title.js" charset="gbk"></script>
+<script src="//game.gtimg.cn/images/js/2018foot/foot.js"></script>
+<script>
+    //澶撮儴绉诲叆
+    $('.header .header-list').on('mouseover', function () {
+        $('.header .details').addClass('show');
+    });
+    $('.header .details').hover(function () {
+    }, function () {
+        $('.header .details').removeClass('show');
+    });
+    //渚ц竟鏍�(鍏抽棴渚ц竟鏍�)
+    // $(window).on("scroll", function () {
+    //     var scrollTop = $(window).scrollTop();
+    //     scrollTop >= 1000 ? $('.side-nav').fadeIn() : $('.side-nav').fadeOut();
+    // });
+    $('.go-top').click(function () {
+        $("html,body").animate({
+            scrollTop: 0
+        }, 300)
+    });
+</script><!-- #t6Hl8#3CB0BAD8D95B38D02F9217C3E0011052 -->
+</body>
+<!-- <script src="/web201811/js/fit1920.js"></script> -->
+<script>
+    $('.news-list-tab').on('click', 'li', function () {
+        $(this).addClass('active').siblings().removeClass('active');
+        $('.lists').eq($(this).index()).show().siblings('.lists').hide();
+    })
+</script>
+<script src="//ossweb-img.qq.com/images/js/PTT/ping_tcss_tgideas_https_min.js"></script>
+<!--引入资讯js-->
+<script src="//game.gtimg.cn/images/js/fillnewsgicp/v1.1.js" charset="UTF-8"></script>
+<script src="//ossweb-img.qq.com/images/js/comm/showDialog.min.js"></script>
+<script>
+    function showTips(id) { showDialog.show({ "id": id, "bgcolor": '#000', "opacity": 50 }) };
+    function showO() { showDialog.hide() };
+    var wraps = $('.w1200 .news-list-item');
+    //页码显示的容器
+    var pageBtn = $(".page-turn")
+    //上一页按钮
+    var preBtn = $(".page-turntop");
+    //x下一页按钮
+    var nexBtn = $(".page-turnbot");
+    var chanelID = [5684, 5685, 5686, 18704];
+    // var chanelName=['新闻','活动','攻略']
+    for (var i = 0; i < wraps.length; i++) {
+        (function (j) {
+            fillNews.list({
+                gameID: 102,
+                type: 'iTag',
+                id: chanelID[j],
+                newsType: 'news',
+                source: 'web_pc',
+                detailURL: 'list-news-info.html',
+                pageSize: 10,
+                tpl: '<li><a href="{url}"><span>{sTitle}</span><span>{sIdxTimeShort}</span></a></li>',
+                wrap: wraps[j],
+                prevBtn: preBtn[j],
+                nextBtn: nexBtn[j],
+                callback: function (result) {
+                    // 填充完的回调
+                    if (result.status == 0 && result.msg.totalpage != 1) {
+                        $(".current").eq(j).html(result.msg.page);
+                        $(".total").eq(j).html(result.msg.totalpage);
+                        $(".page-turn").eq(j).show();
+                    }
+                    console.log(result);
+                }
+            })
+
+        })(i);
+
+    }
+    function getList(data) {
+        console.log("viddata", data)
+        if (data && data[0].sHeaderImageHoriz) {
+            var result = data.filter(item => item.iHeaderImgType === "1");
+            $(".header-wrapper").css({
+                "background": "url(" + result[0].sHeaderImageHoriz + ") no-repeat top",
+                "background-size": "cover"
+            });
+        }
+    }
+    function getNinjaUrl(id) {
+        var getDataUrl = "//hyrzol.qq.com/act/a20241212hyol_admin_json/home_header_img/header_image.json"
+        var script = document.createElement('script');
+        script.src = getDataUrl;
+        document.body.appendChild(script);
+    }
+    getNinjaUrl();
+    // fillNews.list({
+    //     gameID:73, // 不同游戏不一样，需要咨询内部重构
+    //     type:'iTag', // 查询类型（一级分类：iType，二级分类：iSubType，关键字：iKeyword，推荐位：iTarget;标签：iTag；不传该参数时，查询全部分类的内容，但最多只返回240条内容）
+    //     id:'5612', //类型id，可多个，英文逗号分隔，在gicp建完频道就能看到
+    //     newsType:'news', //news | video 图文新闻或者视频新闻
+    //
+    //     pageSize:5, // 每一页文章条数
+    //     // noFadeIn:true, // 不使用淡入动画，不填写这一项则默认有动画
+    //     source:'web_pc', //数据上报用的，表明本页面用于pc或者移动；在gicp建，常见的移动官网是web_m ，PC官网是 web_pc
+    //     detailURL:'demo-detail-news.html', // 新闻的详情页，会在后面加上?newsid=XXX
+    //     tpl:'<li><a href="{url}"><img src="{sCoverMap.One}"><p>{sTitle}</p><p>阅读量：{iTotalPlay}</p></a></li>', // 模板字符串。新闻id{iNewsId} 标题{sTitle} 摘要{sDesc} 发布时间{sIdxTime} 作者{sAuthor} 详情地址{url} 封面图1{sCoverMap.One} 封面图2{sCoverMap.Two} 封面图3{sCoverMap.Three} 视频在gicp系统的id，不是vid{iVideoId}
+    //     wrap:'#newsWrap', //填充进去的容器
+    //     callback:function(result){
+    //         // 填充完的回调
+    //         console.log(result);
+    //     }
+    // });
+</script>
+
+</html>

@@ -8,17 +8,28 @@ import Dominus from '@/components/nol/dominus'
 import Intel from '@/components/nol/intel'
 import NinjaDatabase from '@/components/nol/database'
 import Guide from '@/components/nol/guide'
-import { Team, LEADERS, DEFAULT_LEADER_CFG, NINJA_BY_ID, NINJAS } from '@/lib/nol'
+import { Team, LEADERS, DEFAULT_LEADER_CFG, NINJA_BY_ID, NINJAS, PETS } from '@/lib/nol'
+import { DominusAccount, DEFAULT_ACCOUNT, unlockedAtLevel } from '@/lib/dominus'
 
 const OWNED_KEY = 'nol-owned-v1'
+const ACCOUNT_KEY = 'nol-account-v1'
 
-function makeTeam(leaderId: string, memberIds: string[], cfg?: { mystic?: number; normal?: number; chase?: number }): Team {
+function makeTeam(
+  leaderId: string,
+  memberIds: string[],
+  cfg?: { mystic?: number; normal?: number; chase?: number },
+  petId?: string | null,
+  petVariant?: number,
+): Team {
+  const pet = petId && petId !== 'none' && petId !== 'auto'
+    ? PETS.find(p => p.id === petId) || null
+    : null
   return {
     leader: LEADERS.find(l => l.id === leaderId) || LEADERS[1],
     cfg: { ...DEFAULT_LEADER_CFG, ...cfg },
     members: [0, 1, 2].map(i => (memberIds[i] ? NINJA_BY_ID[memberIds[i]] || null : null)),
-    pet: null,
-    petVariant: 0,
+    pet,
+    petVariant: pet ? Math.max(0, petVariant || 0) : 0,
   }
 }
 
@@ -26,6 +37,7 @@ export default function Home() {
   const [tab, setTab] = useState('dominus')
   const [team, setTeam] = useState<Team>(() => makeTeam('63', ['1', '2', '3']))
   const [ownedIds, setOwnedIds] = useState<string[]>([])
+  const [account, setAccount] = useState<DominusAccount>(DEFAULT_ACCOUNT)
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
@@ -33,6 +45,11 @@ export default function Home() {
       try {
         const raw = localStorage.getItem(OWNED_KEY)
         if (raw) setOwnedIds(JSON.parse(raw))
+        const acc = localStorage.getItem(ACCOUNT_KEY)
+        if (acc) {
+          const parsed = JSON.parse(acc) as DominusAccount
+          if (parsed && typeof parsed.mainLevel === 'number' && parsed.unlocked) setAccount(parsed)
+        }
       } catch { /* ignore */ }
       setLoaded(true)
     }, 0)
@@ -43,8 +60,22 @@ export default function Home() {
     if (loaded) localStorage.setItem(OWNED_KEY, JSON.stringify(ownedIds))
   }, [ownedIds, loaded])
 
-  const loadTeam = (leaderId: string, memberIds: string[], cfg?: { mystic?: number; normal?: number; chase?: number }) => {
-    setTeam(makeTeam(leaderId, memberIds, cfg))
+  useEffect(() => {
+    if (loaded) localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account))
+  }, [account, loaded])
+
+  const setMainLevel = (lv: number) => {
+    setAccount(a => ({ ...a, mainLevel: lv, unlocked: unlockedAtLevel(lv) }))
+  }
+
+  const loadTeam = (
+    leaderId: string,
+    memberIds: string[],
+    cfg?: { mystic?: number; normal?: number; chase?: number },
+    petId?: string | null,
+    petVariant?: number,
+  ) => {
+    setTeam(makeTeam(leaderId, memberIds, cfg, petId, petVariant))
     setTab('sim')
   }
 
@@ -73,6 +104,9 @@ export default function Home() {
                 POOL: {ownedIds.length}
               </Badge>
             )}
+            <Badge variant="outline" className="border-amber-500/40 text-amber-300 text-[10px] font-mono">
+              MAIN LV.{account.mainLevel} {account.petId === 'auto' ? '· KUCHIYOSE AUTO' : account.petId === 'none' ? '· SEM INVOCACAO' : `· ${PETS.find(p => p.id === account.petId)?.namePt || ''}`}
+            </Badge>
           </div>
         </div>
       </header>
@@ -92,9 +126,10 @@ export default function Home() {
           <TabsContent value="dominus">
             <p className="text-xs text-slate-400 mb-3 font-mono">
               &gt; ENGINE DE PERMUTAÇÕES: varre seu pool inteiro, testa todas as triplas × posições do grid 3×3 ×
-              talentos do Main e ranqueia por chases efetivos, controle (CC) e viabilidade F2P.
+              talentos desbloqueados do Main (nível {account.mainLevel}) × invocações e ranqueia por chases efetivos,
+              controle (CC) e viabilidade F2P.
             </p>
-            <Dominus ownedIds={ownedIds} onLoadTeam={loadTeam} goToRoster={() => setTab('roster')} />
+            <Dominus ownedIds={ownedIds} account={account} onLoadTeam={loadTeam} goToRoster={() => setTab('roster')} />
           </TabsContent>
 
           <TabsContent value="sim">
@@ -106,7 +141,7 @@ export default function Home() {
           </TabsContent>
 
           <TabsContent value="roster">
-            <Roster ownedIds={ownedIds} setOwned={setOwnedIds} />
+            <Roster ownedIds={ownedIds} setOwned={setOwnedIds} account={account} setAccount={setAccount} setMainLevel={setMainLevel} />
           </TabsContent>
 
           <TabsContent value="intel">

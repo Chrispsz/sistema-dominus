@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="zh-Hans-CN">
+<head>
+    <meta charset="gbk">
+    <meta name="robots" content="all">
+    <meta name="author" content="Tencent-TGideas">
+    <meta name="Copyright" content="Tencent">
+    <meta name="Description" content="火影忍者Online,火影忍者中文网页游戏,火影OL是国内唯一获得正版火影忍者漫画授权及正版火影忍者游戏改编权的游戏,腾讯游戏 魔方工作室出品"/>
+    <meta name="Keywords"
+          content="火影，火影ol，火影online，火影页游，火影手游，火影策略手游，火影卡牌，火影回合制，回合制手游，策略手游，忍者，羁绊，鸣人，佐助，小樱，火影回合制手游，火影正版手游，忍者大师, 火影忍者,火影游戏,火影忍者动漫,火影忍者在线漫画,火影忍者在线观看,火影忍者online,火影ol,火影忍者ol,火影忍者漫画,火影忍者最新,火影网页版,火影网页游戏,火影忍者全集,火影忍者疾风传,火影忍者中文网,海贼王,海贼王漫画,死神,死神漫画,漩涡鸣人,宇智波佐助,春野樱,鹿丸,日向宁次,小李,大蛇丸,宇智波鼬,自来也,卡卡西,火影ol手游,火影忍者ol手游"/>
+    <title>火影忍者-忍者新世代官方网站-腾讯游戏</title>
+    <!-- 设计：cp | 制作：cp | 创建时间：2018-06-19 | 团队博客： -->
+    <!--[if lte IE 9]>
+    <script>window.location.href = "//hyrzol.qq.com/browser.html";</script><![endif]-->
+    <link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/web201811/reset.css">
+    <link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/web201811/common.css"><!-- #t6Hl8#EDEF458F124977F714C3B6CFFD9503E8 -->
+<!--替换轮播图样式-->
+<link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/web201811/style/swiper.min.css">
+<link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/web201811/style/index.css">
+<script type="text/javascript">
+    function isIPad() {
+        return /iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+    (function () {
+        if (/Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+            var a = document.referrer,
+                b = {
+                    "baidu.com": "seo_baidu",
+                    "sogou.com": "seo_sogou",
+                    "sm.cn": "seo_sm",
+                    "so.com": "seo_360",
+                    "bing.com": "seo_bing",
+                    "google.com": "seo_google"
+                },
+                c;
+            for (c in b) {
+                if (-1 != a.indexOf(c)) {
+                    a = b[c];
+                    if (window.sessionStorage) {
+                        sessionStorage.setItem("channel", a)
+                    } else {
+                        var d = d || 0,
+                            b = "";
+                        0 != d && (b = new Date, b.setTime(b.getTime() + 1000 * d), b = "; expires=" + b
+                            .toGMTString());
+                        document.cookie = "channel=" + escape(a) + b + "; path=/"
+                    }
+                    break
+                }
+            }
+            window.location.href = "//hyrzol.qq.com/m/m201811/main.html" + location.search
+        };
+    })();
+
+
+    // 使用示例
+    // if (isIPad()) {
+    //     window.location.href = "//hyrzol.qq.com/m/m201811/main.html" + location.search
+    // }
+</script>
+
+<style>
+    .simulator {
+        position: fixed;
+        width: 386px;
+        height: 417px;
+        background: url(//game.gtimg.cn/images/hyrzol/web201811/simulator-bg.png) no-repeat center/cover;
+        /*top: 50%;*/
+        bottom: -28px;
+        left: -43px;
+        transform: scale(.75) translateY(-50%);
+        z-index: 999;
+        display: none;
+    }
+
+    .simulator .btn {
+        position: absolute;
+        width: 139px;
+        height: 50px;
+        background: url(//game.gtimg.cn/images/hyrzol/web201811/simulator-btn.png) no-repeat center/cover;
+        top: 347px;
+        right: 75px;
+        animation: btnBig 1.5s linear infinite;
+    }
+
+    @keyframes btnBig {
+        from {
+            -webkit-transform: scale3d(0.98, 0.98, 0.98);
+            -moz-transform: scale3d(0.98, 0.98, 0.98);
+            transform: scale3d(0.98, 0.98, 0.98);
+        }
+
+        50% {
+            -webkit-transform: scale3d(1.05, 1.05, 1.05);
+            -moz-transform: scale3d(1.05, 1.05, 1.05);
+            transform: scale3d(1.05, 1.05, 1.05);
+        }
+
+        to {
+            -webkit-transform: scale3d(0.98, 0.98, 0.98);
+            -moz-transform: scale3d(0.98, 0.98, 0.98);
+            transform: scale3d(0.98, 0.98, 0.98);
+        }
+    }
+
+    @media screen and (max-width: 1600px) {
+        .simulator {
+            transform: scale(.55) translateY(-50%);
+            left: 85px;
+            display: none;
+        }
+    }
+
+    .page-bg .bg1 {
+        height: 721px;
+        background: url(//game.gtimg.cn/images/hyrzol/web201811/kv-zz.jpg) no-repeat center top;
+    }
+
+    .page1 .download {
+        display: none;
+        bottom: 45px;
+    }
+
+    .page1 .page1-play-icon {
+        position: absolute;
+        width: 63px;
+        height: 63px;
+        bottom: 228px;
+        right: 168px;
+    }
+
+    .page1 .page1-play-icon .page1-play-icon-wrap {
+        background: url("//game.gtimg.cn/images/hyrzol/web201811/page1-play-icon.png") no-repeat center;
+        background-size: 100% 100%;
+        -webkit-animation: rotate 1000ms linear infinite both;
+        animation: rotate 1000ms linear infinite both;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .page1 .page1-play-icon .page1-play-icon-center {
+        position: absolute;
+        background: url("//game.gtimg.cn/images/hyrzol/web201811/page1-play-icon-center.png") no-repeat center;
+        background-size: 100% 100%;
+        width: 11px;
+        height: 12px;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        z-index: 1;
+    }
+
+    @keyframes rotate {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @-webkit-keyframes rotate {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    #gfooter {
+        margin-top: 50px;
+    }
+
+    .page4 .page4-list .list-item .reel p {
+        font-size: 22px;
+    }
+
+    .showTips {
+        width: 863px;
+        height: 498px;
+        background: url(//game.gtimg.cn/images/yw/web201905/pc/PCkuang.png) no-repeat center;
+        display: none
+    }
+
+    .childtips {
+        width: 50px;
+        height: 65px;
+        background: url(//game.gtimg.cn/images/yw/web201905/pc/sltips.png) no-repeat center;
+        position: fixed;
+        right: 180px;
+        top: 132px;
+        background-size: 100%;
+        z-index: 66
+    }
+
+    .childtips:hover {
+        transform: scale(1.2)
+    }
+
+    .showTipsCon {
+        width: 700px;
+        margin: 76px auto 0
+    }
+
+    .showTipsCon ul {
+        height: 316px;
+        overflow-y: scroll
+    }
+
+    .showTipsCon ul li {
+        margin-top: 10px
+    }
+
+    .showTipsCon ul li p {
+        text-indent: 2em;
+        margin-top: 10px
+    }
+
+    .showTipsCon ul::-webkit-scrollbar {
+        width: 8px;
+        height: 9px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0)
+    }
+
+    .showTipsCon ul::-webkit-scrollbar-thumb {
+        border-radius: 15px;
+        background: #7e6958
+    }
+
+    .showTipsCon ul::-webkit-scrollbar-track {
+        border-radius: 8px
+    }
+
+    .showTips .closeDia {
+        color: #656262;
+        font-size: 30px;
+        position: absolute;
+        right: 70px;
+        top: 60px;
+        height: 44px;
+        line-height: 28px;
+        width: 44px;
+        text-align: center;
+        z-index: 9999;
+        line-height: 44px;
+        text-decoration: none
+    }
+</style>
+</head>
+
+
+<body>
+    <div class="wrap">
+        <div class="menu-receiveDown">
+            <div class="main">
+                <a href="javascript:showTips('dlpop');" class="btn-receive-f"></a>
+                <a href="javascript:showTips('rulepop');" class="text-rule"></a>
+            </div>
+            <a href="javascript:;" class="btn-change open"></a>
+        </div>
+        <div class="page-bg">
+            <div class="big-video">
+                <img src="//game.gtimg.cn/images/hyrzol/web201811/kv241113.jpg" id="mkv">
+            </div>
+            <div class="bg bg2"></div>
+        </div>
+        <div class="header">
+    <div class="w1200 clearfix">
+        <a class="header-logo float-l" href="#"></a>
+        <ul class="clearfix header-list">
+            <li><a href="//hyrzol.qq.com/web201811/main.html">官网首页</a></li>
+            <li><a href="//hyrzol.qq.com/web201811/list-news.html">忍界资讯</a></li>
+            <!--<li><a href="javascript:;" onclick="PTTSendClick('btn','btnGl','游戏攻略');">游戏攻略</a></li>-->
+            <li><a href="javascript:;">游戏资料</a></li>
+            <li><a href="//hyrzol.qq.com/web201811/list-ninja.html">忍者资料库</a></li>
+            <!--<li><a href="javascript:;" onclick="PTTSendClick('btn','btn-fl','福利中心');">福利中心</a></li>-->
+            <!--<li><a href="//hyrzol.qq.com/cp/a20180930welfare/index.html" onclick="PTTSendClick('btn','btnWjfl','老玩家福利');">老玩家福利</a></li>-->
+            <!-- <li><a href="//hyrzol.qq.com/cp/a20181229mnq/index.html"  onclick="PTTSendClick('btn','mnq','阵容模拟器');">阵容模拟器</a></li> -->
+            <li><a href="//hyrzol.qq.com/cp/a20180807cdk/index.html"  onclick="PTTSendClick('btn','CDK','CDK兑换中心');">CDK兑换中心</a></li>
+            <li><a href="javascript:showTips('kfpop');">客服专区</a></li>
+        </ul>
+        <a class="btn btn-explore float-r" href="//hyrzol.qq.com/cp/a20180706explore/index.html"></a>
+        <!--a class="btn btn-forum float-r" onclick="PTTSendClick('btn','forum','官方论坛');" href="//bbs.hyrzol.qq.com"></a-->
+    </div>
+    <div class="details">
+        <div class="w1200">
+            <ul class="clearfix">
+                <li>
+                    <!--<a href="javascript:;" onclick="PTTSendClick('btn','btn-xw','新闻公告');">新闻公告</a>-->
+                </li>
+                <!--<li>-->
+                <!--<a href="javascript:;" onclick="PTTSendClick('btn','btn-xs','新手指引');">新手指引</a>-->
+                <!--<a href="javascript:;" onclick="PTTSendClick('btn','btn-yxgl','游戏攻略2');">游戏攻略</a>-->
+                <!--</li>-->
+                <li>
+                    <a href="//hyrzol.qq.com/web201811/list-ninja.html">忍者资料</a>
+                    <a href="//hyrzol.qq.com/web201811/protagonist-details.html">五大主角</a>
+                    <a href="//hyrzol.qq.com/web201811/video-list.html">游戏视频</a>
+                    <a href="https://hyrzol.qq.com/web201811/search-index.html" target="_blank">游戏攻略</a>
+                </li>
+                <li>
+                    <!--<a href="" onclick="PTTSendClick('btn','btn-lbdh','官网礼包兑换');">官网礼包兑换</a>-->
+                    <!--<a href="//hyrzol.qq.com/cp/a20180930welfare/index.html" onclick="PTTSendClick('btn','btn-wjfl','老玩家福利');">老玩家福利</a>-->
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- #t6Hl8#26D849F42716CF3EB8C3DAFE81EEF0C3 -->
+        <div class="main">
+            <a href="javascript:;" onclick="showTips('showTips')" id="showTipsBtn" class="childtips"></a>
+            <div class="page1">
+                <div class="download clearfix">
+                    <img class="float-l" src="//game.gtimg.cn/images/hyrzol/common/downqrcode.jpg" alt="">
+                    <div class="download-channel float-r">
+                        <h6>立即下载</h6>
+                        <div>
+                            <a href="//hyrzol.qq.com/zlkdatasys/mct/d/play.shtml"></a>
+                            <a href="//hyrzol.qq.com/zlkdatasys/mct/d/play.shtml"></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- <a class="page1-play-icon" onclick="PTTSendClick('btn','main-play-icon','首页播放视频');" href="javascript:ShowVideo('a08459yhnf9');">
+                    <i class="page1-play-icon-wrap"></i>
+                    <i class="page1-play-icon-center"></i>
+                </a> -->
+            </div>
+            <h3 class="page2-title"></h3>
+            <div class="page2">
+                <div class="ggBox">
+                    <div class="swiper-container" id="swiperContainer">
+                        <div class="swiper-wrapper" id="swiper">
+
+                        </div>
+                    </div>
+                    <!-- Add Pagination -->
+                    <div class="swiper-pagination"></div>
+                </div>
+                <div class="page2-right">
+                    <ul class="right-tab clearfix">
+                        <li class="active">最新<i>/</i></li>
+                        <li>新闻<i>/</i></li>
+                        <li>公告<i>/</i></li>
+                        <li>攻略</li>
+                        <a class="btn-more" href="/web201811/list-news.html" target="_blank">更多内容</a>
+                    </ul>
+                    <div class="right-cen">
+                        <ul class="right-list">
+                            <!--<li class="clearfix"><a href="list-news-info.html"><span>1111111111《火影忍者OL》精英首测今精英首测精英首测精英首测日开启 邀你品鉴</span><span>2018-05-28</span></a>-->
+                            <!--</li>-->
+                        </ul>
+                        <ul class="right-list hide">
+                            <!--<li class="clearfix"><a href="list-news-info.html"><span>222222222222《火影忍者OL》精英首测今精英首测精英首测精英首测日开启 邀你品鉴</span><span>2018-05-28</span></a>-->
+                            <!--</li>-->
+                        </ul>
+                        <ul class="right-list hide">
+                            <!--<li class="clearfix"><a href="list-news-info.html"><span>33333333333《火影忍者OL》精英首测今精英首测精英首测精英首测日开启 邀你品鉴</span><span>2018-05-28</span></a>-->
+                            <!--</li>-->
+                        </ul>
+                        <ul class="right-list hide">
+                            <!--<li class="clearfix"><a href="list-news-info.html"><span>33333333333《火影忍者OL》精英首测今精英首测精英首测精英首测日开启 邀你品鉴</span><span>2018-05-28</span></a>-->
+                            <!--</li>-->
+                        </ul>
+                    </div>
+                </div>
+                <a href="javascript:;" class="ggdetail"></a>
+            </div>
+            <!-- <div class="page3">
+             <h3 class="page3-title"></h3>
+             <div class="page3-cen clearfix">
+                 <div class="cen-left float-l">
+                     <a class="btn-submission" href="javascript:;"></a>
+                     <a href="javascript:;"></a>
+                 </div>
+                 <div class="cen-right float-r">
+                     <ul class="right-tab clearfix">
+                         <li class="active">忍者攻略<i>/</i></li>
+                         <li >忍者考试<i>/</i></li>
+                         <li >竞技场<i>/</i></li>
+                         <li>其他</li>
+                         <a class="btn-more" href="javascript:;"></a>
+                     </ul>
+                     <div class="right-cen">
+                         <ul class="right-list">
+                             <li class="clearfix"><a href=""><span>1111111111111《火影忍者OL》精英首测今日英首测今日英首日英首日英首日英首日英首测今日英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                         </ul>
+                         <ul class="right-list hide">
+                             <li class="clearfix"><a href=""><span>12222221《火影忍者OL》精英首测今日英首测今日英首日英首日英首日英首日英首测今日英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                         </ul>
+                         <ul class="right-list hide">
+                             <li class="clearfix"><a href=""><span>133333333331《火影忍者OL》精英首测今日英首测今日英首日英首日英首日英首日英首测今日英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                         </ul>
+                         <ul class="right-list hide">
+                             <li class="clearfix"><a href=""><span>11444444444《火影忍者OL》精英首测今日英首测今日英首日英首日英首日英首日英首测今日英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                             <li class="clearfix"><a href=""><span>《火影忍者OL》精英首测今日开启 邀你品鉴</span><span>2018-05-28</span></a></li>
+                         </ul>
+                     </div>
+                 </div>
+             </div>
+         </div>-->
+            <div class="page4">
+                <h3 class="page4-title"></h3>
+                <ul class="page4-tab clearfix">
+                    <li><a href="javascript:;">最新忍者</a><i>/</i>
+                    </li>
+                    <li class="active"><a href="javascript:;">热门忍者</a><i>/</i>
+                    </li>
+                    <li><a href="javascript:;">原创主角</a></li>
+                </ul>
+                <div class="page4-cen">
+                    <ul class="page4-list page4-list1 hide  clearfix">
+                        <li class="list-item curr" data-index='0' style="width: 1200px;">
+                            <div class="reel" rzId="1">
+                                <!--<p>漩涡鸣人</p>-->
+                                <!--<div class="icon-tx">-->
+                                <!--<img src="//game.gtimg.cn/images/hyrzol/web201811/icon-tx-mr.png" alt="">-->
+                                <!--</div>-->
+                            </div>
+                            <div class="reel-cen" style="width: 1120px;display: block;">
+                                <div>
+                                    <!--查看更多更多忍者-->
+                                    <!-- <a href="/web201811/list-ninja.html" class="more-info rz-list" target="_blank">查看忍者列表</a> -->
+                                    <div class="img-peo">
+                                        <!--<img class="cen-character" src="//game.gtimg.cn/images/hyrzol/web201811/icon-mr.png" alt="">-->
+                                    </div>
+                                    <div class="cen-content mr-con">
+                                        <!--<h4>-->
+                                        <!--漩涡鸣人<span>[螺旋丸]</span>-->
+                                        <!--</h4>-->
+                                        <!--<h5>-->
+                                        <!--<span>CV：<i>竹内顺子</i></span><span>忍者等级：<i>A</i></span>-->
+                                        <!--</h5>-->
+                                        <!--<span class="icon-line"></span>-->
+                                        <!--<div class="clearfix aoyi">-->
+                                        <!--<span class="float-l"></span>-->
+                                        <!--<span class="float-l">-->
+                                        <!--<i>奥义</i>-->
+                                        <!--<i>螺旋丸</i>-->
+                                        <!--</span>-->
+                                        <!--</div>-->
+                                        <!--<p class="aoyi-text">对选定敌人造成【120%】伤害和击退。此时若场上存在影分身，冷却回合变为1。</p>-->
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-item active" data-index='1' style="width: 95px;">
+                            <div class="reel" rzId="2">
+                            </div>
+                            <div class="reel-cen">
+                                <div>
+                                    <!--查看更多更多忍者-->
+                                    <!-- <a href="/web201811/list-ninja.html" class="more-info rz-list" target="_blank">查看忍者列表</a> -->
+                                    <div class="img-peo">
+
+                                    </div>
+                                    <div class="cen-content mr-con">
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-item" data-index='2'>
+                            <div class="reel" rzId="3">
+
+                            </div>
+                            <div class="reel-cen">
+                                <div>
+                                    <!--查看更多更多忍者-->
+                                    <!-- <a href="/web201811/list-ninja.html" class="more-info rz-list" target="_blank">查看忍者列表</a> -->
+                                    <div class="img-peo"></div>
+                                    <div class="cen-content"></div>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                    <ul class="page4-list page4-list2 clearfix">
+                        <li class="list-item curr" style="width: 1200px;">
+                            <div class="reel" rzId="25">
+                                <!--<p>漩涡博人</p>-->
+                                <!--<div class="icon-tx">-->
+                                <!--<img src="//game.gtimg.cn/images/hyrzol/web201811/icon-xwbr.png" alt="">-->
+                                <!--</div>-->
+                            </div>
+                            <div class="reel-cen" style="width: 1120px;display: block;">
+                                <div>
+                                    <!--查看更多更多博人忍者-->
+                                    <!-- <a href="/web201811/list-ninja.html" class="more-info br-list" target="_blank">查看忍者列表</a> -->
+                                    <div class="img-peo">
+                                        <!--<img class="cen-character" src="//game.gtimg.cn/images/hyrzol/web201811/icon-br.png" alt="">-->
+                                    </div>
+                                    <div class="cen-content br-con">
+                                        <!--<h4>漩涡博人<span></span></h4>-->
+                                        <!--<span class="icon-line"></span>-->
+                                        <!--<div class="clearfix aoyi">-->
+                                        <!--<span class="float-l"></span>-->
+                                        <!--<span class="float-l"><i>奥义</i><i>螺旋丸</i></span>-->
+                                        <!--</div>-->
+                                        <!--<p class="aoyi-text">对选定敌人造成【120%】伤害和击退。此时若场上存在影分身，冷却回合变为1。</p>-->
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-item ">
+                            <div class="reel" rzId="37"></div>
+                            <div class="reel-cen">
+                                <div>
+                                    <!--查看更多更多博人忍者-->
+                                    <!-- <a href="/web201811/list-ninja.html" class="more-info br-list" target="_blank">查看忍者列表</a> -->
+                                    <div class="img-peo"></div>
+                                    <div class="cen-content br-con"></div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-item ">
+                            <div class="reel" rzId="37"></div>
+                            <div class="reel-cen">
+                                <div>
+                                    <div class="img-peo"></div>
+                                    <div class="cen-content br-con"></div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="page4-list page4-list3 hide clearfix">
+                        <li class="list-item">
+                            <div class="reel">
+                                <p>原创主角</p>
+                            </div>
+                            <div class="reel-cen reel-cenwz">
+                                <!--查看更多更多博人忍者-->
+                                <a href="/web201811/protagonist-details.html" class="more-info br-list"
+                                    target="_blank">查看详情</a>
+                                <a href="/web201811/protagonist-details.html?active=0" target="_blank"
+                                    class="img-name img-jfwz">
+                                    <img src="//game.gtimg.cn/images/hyrzol/web201811/img-feng.png" alt="疾风舞者">
+                                    <span>疾风舞者</span>
+                                </a>
+                                <a href="/web201811/protagonist-details.html?active=1" target="_blank"
+                                    class="img-name img-hyzr">
+                                    <img src="//game.gtimg.cn/images/hyrzol/web201811/img-lei.png" alt="黑夜之刃">
+                                    <span>黑夜之刃</span>
+
+                                </a>
+                                <a href="/web201811/protagonist-details.html?active=2" target="_blank"
+                                    class="img-name img-hlzt">
+                                    <img src="//game.gtimg.cn/images/hyrzol/web201811/img-huo.png" alt="红莲之瞳">
+                                    <span>红莲之瞳</span>
+
+                                </a>
+                                <a href="/web201811/protagonist-details.html?active=3" target="_blank"
+                                    class=" img-name img-blzy">
+                                    <img src="//game.gtimg.cn/images/hyrzol/web201811/img-shui.png" alt="碧蓝之刃">
+                                    <span>碧蓝之刃</span>
+
+                                </a>
+                                <a href="/web201811/protagonist-details.html?active=4" target="_blank"
+                                    class="img-name img-csyq active">
+                                    <img src="//game.gtimg.cn/images/hyrzol/web201811/img-tu.png" alt="赤色岩泉">
+                                    <span>赤色岩泉</span>
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                    <a href="/web201811/list-ninja.html" class="more-info rz-list" target="_blank">查看忍者列表</a>
+                </div>
+            </div>
+            <div class="page5">
+                <h3 class="page5-title"></h3>
+                <div class="page5-cen">
+                    <div class="cen-con">
+                        <div id="videoLeft">
+                            <!--<a class="float-l" href="javascript:  ShowVideo('g0784j11phu');" >-->
+                            <!--<img src="//game.gtimg.cn/images/hyrzol/web201811/video-img1.png" alt="">-->
+                            <!--<p>攻略推荐《火影忍者OL》精英首测今日开启 邀你品鉴</p>-->
+                            <!--</a>-->
+                        </div>
+
+                        <ul class="video-right" id="videoRight">
+                            <!--<li>-->
+                            <!--<a href="">-->
+                            <!--<img src="//game.gtimg.cn/images/hyrzol/web201811/video-img2.png" alt="">-->
+                            <!--<p>攻略推荐《火影忍者OL》精英首测今日开启 邀你品鉴</p>-->
+                            <!--</a>-->
+                            <!--</li>-->
+                        </ul>
+                    </div>
+                </div>
+                <a href="//hyrzol.qq.com/web201811/video-list.html" class="more-info rz-list" target="_blank">查看更多视频</a>
+            </div>
+            <div class="page6">
+                <h3 class="page6-title"></h3>
+                <div class="carousel-container" style="width: 1400px; margin: 0 auto;">
+                    <div class="swiper-container">
+                        <div class="swiper-wrapper" id="pointPicsBox">
+
+                        </div>
+                    </div>
+                </div>
+                <!-- 导航按钮 -->
+                <div class="btn-prev"></div>
+                <div class="btn-next"></div>
+            </div>
+        </div>
+        <div class="side-nav">
+    <a href="javascript:;" class="go-top"></a>
+    <img src="//game.gtimg.cn/images/hyrzol/common/downqrcode.jpg" alt="浜岀淮鐮�" class="qr">
+    <a href="//hyrzol.qq.com/zlkdatasys/mct/d/play.shtml" class="btn btn-app" target="_blank"
+       onclick="PTTSendClick('btn','iosdownload2','ios涓嬭浇');"></a>
+    <a href="//hyrzol.qq.com/zlkdatasys/mct/d/play.shtml" class="btn btn-android" target="_blank"
+       onclick="PTTSendClick('btn','androiddownload2','android涓嬭浇');"></a>
+    <a href="javascript:;" class="btn btn-reward" onclick="PTTSendClick('btn','btnReward','棰嗗彇绀煎寘');">
+        <div class="code">
+            <img src="//game.gtimg.cn/images/hyrzol/common/ewm-lbdh.png" alt="浜岀淮鐮�" class="code1">
+        </div>
+    </a>
+    <div class="icon-list clearfix">
+        <!-- <a class="qq icon" href="javascript:;">
+            <span class="imlay">
+                <img src="//game.gtimg.cn/images/hyrzol/common/ewm-sq.png" alt="浜岀淮鐮�" class="">
+                <p>鍏虫敞鐏奖<br>鎵婹閮ㄨ惤</p>
+            </span>
+        </a> -->
+        <a class="weibo icon" href="javascript:;">
+            <span class="imlay">
+                <img src="//game.gtimg.cn/images/hyrzol/web201811/ewm-tb.jpg" alt="浜岀淮鐮�" class="">
+                <p>鐏奖蹇嶈��<br>QQ棰戦亾</p>
+            </span>
+        </a>
+        <a class="wechat icon" href="javascript:;">
+            <span class="imlay">
+                <img src="//game.gtimg.cn/images/hyrzol/common/ewm-wxgzh.png" alt="浜岀淮鐮�" class="">
+                <p>鍏虫敞寰俊<br>鍏紬鍙�</p>
+            </span>
+        </a>
+    </div>
+</div>
+<div id="gfooter" ams="35321/35322/m20436/" dark="1" ieg-logo="1">
+    <div class="foot_top">
+        <p class="hy_copyright">&copy;2002 MASASHI KISHIMOTO / 2007 SHIPPUDEN All Rights Reserved.</p>
+        <p class="hy_copyright">&copy;2002 MASASHI KISHIMOTO / 2017 BORUTO All Rights Reserved.</p>
+        <p class="hy_copyright">&copy;Bandai Namco Entertainment Inc.</p>
+    </div>
+    <a target="_blank" href="javascript:void(0)" title="榄旀柟宸ヤ綔瀹ょ兢" class="foot_left logo1"><img src="//game.gtimg.cn/images/hyrzol/web201811/mf-logo-dark.png" alt=""></a>
+    <a target="_blank" href="//www.bandainamcoent.com.cn/digital.html?v=9" title="NBGI" class="foot_left logo2"><img src="//game.gtimg.cn/images/hyrzol/web201811/bandai-logo.png" alt=""></a>
+    <!-- <a target="_blank" href="http://sq.ccm.gov.cn:80/ccnt/sczr/service/business/emark/gameNetTag/4028c08c506afa2c01506f5590140c13" class="foot_left logo3"><img src="//ossweb-img.qq.com/images/js/morefunAssets/images/emark-icon.png" alt=""></a> -->
+</div>
+<script src="//ossweb-img.qq.com/images/js/jquery/jquery-1.9.1.min.js"></script>
+<script src="//ossweb-img.qq.com/images/js/title.js" charset="gbk"></script>
+<script src="//game.gtimg.cn/images/js/2018foot/foot.js"></script>
+<script>
+    //澶撮儴绉诲叆
+    $('.header .header-list').on('mouseover', function () {
+        $('.header .details').addClass('show');
+    });
+    $('.header .details').hover(function () {
+    }, function () {
+        $('.header .details').removeClass('show');
+    });
+    //渚ц竟鏍�(鍏抽棴渚ц竟鏍�)
+    // $(window).on("scroll", function () {
+    //     var scrollTop = $(window).scrollTop();
+    //     scrollTop >= 1000 ? $('.side-nav').fadeIn() : $('.side-nav').fadeOut();
+    // });
+    $('.go-top').click(function () {
+        $("html,body").animate({
+            scrollTop: 0
+        }, 300)
+    });
+</script><!-- #t6Hl8#3CB0BAD8D95B38D02F9217C3E0011052 -->
+    </div>
+    <div class="right-nav">
+        <ul class="nav-list">
+            <li class="active">
+                <a data-scroll="0" href="javascript:;">回到顶部</a>
+            </li>
+            <li>
+                <a href="javascript:;" data-scroll="850">忍界资讯</a>
+            </li>
+            <li>
+                <a href="javascript:;" data-scroll="1500">忍者资料库</a>
+            </li>
+            <li>
+                <a href="javascript:;" data-scroll="2500">游戏视频</a>
+            </li>
+            <li>
+                <a href="javascript:;" data-scroll="3300">游戏特色</a>
+            </li>
+        </ul>
+        <img class="nav-code" src="//game.gtimg.cn/images/hyrzol/common/downqrcode.jpg" alt="">
+        <div class="nav-bottom">
+            <a class="ios_mct_download_btn" href="//hyrzol.qq.com/zlkdatasys/mct/d/play.shtml"></a>
+            <a class="android_mct_download_btn" href="//hyrzol.qq.com/zlkdatasys/mct/d/play.shtml"></a>
+            <!-- <a href="javascript:;" onclick="PTTSendClick('btn','reward','礼包领取中心');" class="gn-bg-right">
+                <span class="imlay">
+                    <img src="//game.gtimg.cn/images/hyrzol/common/ewm-lbdh.png" alt="礼包领取中心">
+                </span>
+            </a> -->
+        </div>
+        <a href="//hyrzol.qq.com/cp/a20180807cdk/index.html" class="btn-cdk"></a>
+        <a href="javascript:;" class="btn-nav"></a>
+        <div class="nav-bottom2 clearfix">
+            <!-- <a class="icon qq" href="javascript:;">
+                <span class="imlay">
+                    <img src="//game.gtimg.cn/images/hyrzol/common/ewm-sq.png" alt="二维码" class="">
+                    <p>关注火影</p>
+                    <p>手Q部落</p>
+                </span>
+            </a> -->
+            <a class="icon weibo" href="javascript:;">
+                <span class="imlay imlay1">
+                    <img src="//game.gtimg.cn/images/hyrzol/web201811/ewm-tb.jpg" alt="二维码" class="">
+                    <p>火影忍者<br>QQ频道</p>
+                </span>
+            </a>
+            <a class="icon wechat" href="javascript:;">
+                <span class="imlay">
+                    <img src="//game.gtimg.cn/images/hyrzol/common/ewm-wxgzh.png" alt="二维码" class="">
+                    <p>关注微信<br>公众号</p>
+                </span>
+            </a>
+        </div>
+        <a class="nav-hide" href="javascript:;"></a>
+    </div>
+    <div class="simulator">
+        <a class="btn" href="//hyrzol.qq.com/cp/a20181229mnq/index.html"></a>
+    </div>
+    <a class="nav-right-show" href="javascript:;"></a>
+    <!--视频弹窗-->
+    <div id="showMore" class="showMore" style="display: none">
+        <div class="container" id="container"></div>
+        <a href="javascript:showDialog.hide();$('#videobox').html('');" class="btn-hide">×</a>
+    </div>
+    <!-- 适龄提示 -->
+    <div class="showTips" id="showTips">
+        <a class="closeDia" id="closeDia" href="javascript:showO();">&times;</a>
+        <div class="showTipsCon">
+            <h3 class="poptit">适龄提示</h3>
+            <ul>
+                <li>1）本游戏是一款角色扮演类游戏，适用于年满12周岁及以上的用户，建议未成年人在家长监护下使用游戏产品。</li>
+
+                <li>2）本游戏以知名动漫作品《火影忍者》为背景，涉及的情节、环境、场景均为虚构，不会与现实生活相混淆。游戏玩法基于简单操作，设有竞技对抗比赛，鼓励玩家提升和挑战自我。游戏中有基于文字和语音的陌生人社交系统。
+                </li>
+
+                <li>
+                    3）根据国家相关要求，游戏中有用户实名认证系统，未通过实名认证的用户不可进入游戏；认证为未成年人的用户除周五、周六、周日及法定节假日每日20时至21时外其他时间均不可进入游戏。
+                    <p>游戏中部分玩法和道具需要付费。根据腾讯健康系统管理规定，认证为未成年人的用户将接受以下管理：</p>
+                    <p>未满12周岁的用户不能付费；12周岁以上未满16周岁的未成年人用户，单次充值金额不得超过50元人民币，每月充值金额累计不得超过200元人民币；16周岁以上的未成年人用户，单次充值金额不得超过100元人民币，每月充值金额累计不得超过400元人民币。
+                    </p>
+                </li>
+
+                <li>4）游戏中情节设计积极正向，倡导正向价值观，凸显正义与公平。游戏设有组队模式，并设有团队任务和比赛，需要玩家互相配合完成比赛，有助于培养玩家的团队协作能力。
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- 下载弹窗 -->
+    <div class="dlpop" id="dlpop" style="display: none;">
+        <a class="popClose" href="javascript:showO();">&times;</a>
+        <div class="showcon">
+            <div class="dlicobox">
+                <div class="qrbox">
+                    <img src="//game.gtimg.cn/images/hyrzol/web201811/dlico.png">
+                    <p>iOS下载</p>
+                </div>
+                <div class="qrbox">
+                    <img src="//game.gtimg.cn/images/hyrzol/web201811/dlico.png">
+                    <p>android下载</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 客服弹窗 -->
+    <div class="kfpop" id="kfpop" style="display: none;">
+        <a class="popClose" href="javascript:showO();">&times;</a>
+        <div class="showcon">
+            <div class="kfbox">
+                <div class="qrbox">
+                    <img src="//game.gtimg.cn/images/hyrzol/web201811/kf-qr.png">
+                    <p>微信扫一扫，联系客服</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 规则弹窗 -->
+    <div class="rulepop" id="rulepop" style="display: none;">
+        <a class="popClose" href="javascript:showO();">&times;</a>
+        <div class="showcon">
+            <h3 class="poptit">活动规则</h3>
+            <ul>
+                <li>1、展示奖励为游戏虚拟道具，所有道具均需下载游戏并创建角色后体验领取；</li>
+                <li>2、福利内容仅为部分奖励，实际福利领取请以游戏内为准；</li>
+                <li>3、如有任何疑问请联系游戏客服进行反馈。</li>
+            </ul>
+            <h3 class="poptit">获取说明</h3>
+            <ul>
+                <li>1、封印卷轴*50：登录游戏达到一定天数即可分批次领取；</li>
+                <li>2、鸣人[少年篇]、佐助[少年篇]、樱[少年篇]：完成新手指引后即可获得。</li>
+            </ul>
+        </div>
+    </div>
+    <div class="navclose"></div>
+</body>
+<script src="//ossweb-img.qq.com/images/spiderMediaData/hyrzol_new/mediaURLData_https.js"></script>
+<script src="//vm.gtimg.cn/tencentvideo/txp/js/txplayer.js"></script>
+<script src="//imgcache.qq.com/tencentvideo_v1/tvp/js/tvp.player_v2_jq.js" charset="utf-8"></script>
+<script src="//ossweb-img.qq.com/images/js/comm/tgAds.min.js"></script>
+<script src="//ossweb-img.qq.com/images/js/comm/showDialog.min.js"></script>
+<script src="//game.gtimg.cn/images/hyrzol/web201811/swiper.js"></script>
+<script>
+    var ninjaID = [];
+    // 强忍
+    var borenID = [];
+    var tempArray = [];
+
+    function getNinjaList(data) {
+        //console.log("data.list", data.list)
+        data.list.forEach(item => {
+            // 如果 jb1 是 "热门"，推送 rzwyID 到 ninjaID 数组
+            if (item.jb1 === '热门') {
+                borenID.push(item.rzwyID);
+            }
+
+            // 如果 jb3 是 "最新"，推送 rzwyID 到 borenID 数组
+            if (item.jb3 === '最新') {
+                tempArray.push({ id: item.rzwyID, time: new Date(item.rzsxsj) });
+            }
+        });
+        tempArray.sort((a, b) => b.time - a.time); // b - a 实现降序排序
+        tempArray.forEach(item => {
+            ninjaID.push(item.id);
+        });
+    }
+    //console.log("ninjaID", ninjaID)
+    //console.log("borenID", borenID)
+</script>
+<script
+    src="//hyrzol.qq.com/act/a20241212hyol_admin_json/ninja-data/ninja_list.json?callback=getNinjaList&_=1739517139861"></script>
+<script>
+    function showTips(id) { showDialog.show({ "id": id, "bgcolor": '#000', "opacity": 50 }) };
+    function showO() { showDialog.hide() };
+    // $("#kv_video").attr("src",mediaURLData['5581'])
+    // 缩小
+    var zoom;
+    var body = $('body');
+    var wrapper = $('.wrap');
+    var isIe8 = false;
+    if (navigator.appName == "Microsoft Internet Explorer" && navigator.appVersion.match(/8./i) == "8.") {
+        isIe8 = true;
+    }
+
+    function autoFit() {
+        var wid = $(window).width();
+        if (wid > 1920) {
+            zoom = getHeight() / 960;
+            body.css({
+                'zoom': zoom
+            });
+            if (!!window.ActiveXObject || "ActiveXObject" in window || body.attr("style").indexOf("zoom") == -1) {
+                isIe8 || wrapper.css({
+                    'transform': 'scale(' + zoom + ')',
+                    'transform-origin': '50% 0%',
+                    '-webkit-transform': 'scale(' + zoom + ')',
+                    '-webkit-transform-origin': '50% 0%',
+                    'zoom': '1'
+                });
+                isIe8 || $('.right-nav').css({
+                    'transform': 'scale(' + zoom + ')',
+                    'transform-origin': '100% 50%',
+                    '-webkit-transform': 'scale(' + zoom + ')',
+                    '-webkit-transform-origin': '100% 50%',
+                    'zoom': '1'
+                });
+                isIe8 || $('.simulator').css({
+                    'transform': 'scale(' + zoom + ')',
+                    'transform-origin': '0% 50%',
+                    '-webkit-transform': 'scale(' + zoom + ')',
+                    '-webkit-transform-origin': '0% 50%',
+                    'zoom': '1'
+                });
+                isIe8 || body.css({
+                    'overflow-x': 'hidden'
+                });
+            }
+        }
+    }
+
+    function getHeight() {
+        if (window.innerHeight != undefined) {
+            return window.innerHeight;
+        } else {
+            var B = document.body,
+                D = document.documentElement;
+            return Math.min(D.clientHeight, B.clientHeight);
+        }
+    }
+    $(window).resize(function () {
+        //autoFit();
+        if ($(".big-video").height() > 986) {
+            $(".page-bg .bg2").css("marginTop", $(".big-video").height() -250 + "px")
+        } else {
+            $(".page-bg .bg2").css("marginTop", ($(window).width() / 1920) * 800 - 180 + "px")
+        }
+        $(".page1").css("height", ($(window).width() / 1920) * 800 + "px")
+    });
+    //autoFit();
+    //下背景切换
+    function kvBottom(num) {
+        $('.bg1 .kv-bottom img').eq(num).animate({
+            'opacity': '1',
+            'filter': 'alpha(opacity=100)'
+        }, 800, 'linear');
+        $('.bg1 .kv-bottom img').eq(num).siblings().animate({
+            'opacity': '0',
+            'filter': 'alpha(opacity=0)'
+        }, 500, 'linear')
+    }
+
+    //云层动画
+    function cloub() {
+        $('.kv-public .kv-public-left').animate({
+            'top': '0',
+            'left': '0'
+        }, 2000, 'linear', function () {
+            $(this).animate({
+                'top': '-5%',
+                'left': '0'
+            }, 2000, 'linear', function () {
+                // $(this).animate({'top':'0','left':'0'},1000,'linear',function () {
+                //     $(this).animate({'top':'-5%','left':'0'},1000,'linear',function () {
+                //
+                //     })
+                // })
+            })
+        });
+        $('.kv-public .kv-public-right').animate({
+            'top': '0',
+            'right': '0'
+        }, 2000, 'swing', function () {
+            $(this).animate({
+                'top': '-5%',
+                'right': '0'
+            }, 2000, 'linear', function () {
+                // $(this).animate({'top':'0','left':'0'},1000,'linear',function () {
+                //     $(this).animate({'top':'-5%','left':'0'},1000,'linear',function () {
+                //
+                //     })
+                // })
+            })
+        });
+    }
+
+    cloub();
+    setInterval(function () {
+        cloub();
+    }, 4000);
+
+
+    // showDia('bindRole')
+    //黑夜之刃KV动画
+    function hyzrdh() {
+        $('.bg1 .slide-bg .kv1-slide-bg').animate({
+            'opacity': '1',
+            'filter': 'alpha(opacity=100)'
+        }, 300, 'linear', function () {
+            $('.kv1-slide .kv-hyzr').animate({
+                'width': '866px',
+                'height': '1058px',
+                'top': '100px',
+                'opacity': '1',
+                'filter': 'alpha(opacity=100)'
+            }, 500, 'linear', function () {
+                $('.kv1-slide .kv-mr').animate({
+                    'width': '565px',
+                    'height': '678px',
+                    'top': '294px',
+                    'margin-left': '-710px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing');
+                $('.kv1-slide .kv-xy').animate({
+                    'width': '506px',
+                    'height': '818px',
+                    'top': '236px',
+                    'margin-left': '-30px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing');
+                $('.kv1-slide .kv-zz').animate({
+                    'width': '514px',
+                    'height': '733px',
+                    'top': '315px',
+                    'margin-left': '205px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing', function () {
+                    setTimeout(function () {
+                        $('.bg1 .slide-bg .kv1-slide-bg').removeAttr('style');
+                        $('.kv1-slide .kv-mr').removeAttr('style');
+                        $('.kv1-slide .kv-hyzr').removeAttr('style');
+                        $('.kv1-slide .kv-xy').removeAttr('style');
+                        $('.kv1-slide .kv-zz').removeAttr('style');
+                    }, 500);
+                });
+            });
+        });
+    }
+
+    // hyzrdh();
+    //疾风舞者KV动画
+    function jfwzdh() {
+        $('.bg1 .slide-bg .kv2-slide-bg').animate({
+            'opacity': '1',
+            'filter': 'alpha(opacity=100)'
+        }, 300, 'linear', function () {
+            $('.kv2-slide .kv-jfwz').animate({
+                'width': '968px',
+                'height': '1048px',
+                'top': '-6px',
+                'margin-left': '-316px',
+                'opacity': '1',
+                'filter': 'alpha(opacity=100)'
+            }, 500, 'linear', function () {
+                $('.kv2-slide .kv-wal').animate({
+                    'width': '531px',
+                    'height': '802px',
+                    'top': '170px',
+                    'margin-left': '-400px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing');
+                $('.kv2-slide .kv-sj').animate({
+                    'width': '586px',
+                    'height': '665px',
+                    'top': '287px',
+                    'margin-left': '-750px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing');
+                $('.kv2-slide .kv-s').animate({
+                    'width': '488px',
+                    'height': '676px',
+                    'top': '235px',
+                    'margin-left': '240px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing', function () {
+                    setTimeout(function () {
+                        $('.bg1 .slide-bg .kv2-slide-bg').animate({
+                            'opacity': '0',
+                            'filter': 'alpha(opacity=0)'
+                        }, 300, 'linear');
+                        $('.kv2-slide .kv-sj').removeAttr('style');
+                        $('.kv2-slide .kv-wal').removeAttr('style');
+                        $('.kv2-slide .kv-jfwz').removeAttr('style');
+                        $('.kv2-slide .kv-s').removeAttr('style');
+                    }, 500);
+                });
+
+            });
+        });
+    }
+
+    // jfwzdh();
+    //红莲之瞳KV动画
+    function hlztdh() {
+        $('.bg1 .slide-bg .kv3-slide-bg').animate({
+            'opacity': '1',
+            'filter': 'alpha(opacity=100)'
+        }, 300, 'linear', function () {
+            $('.kv3-slide .kv-hlzt').animate({
+                'width': '732px',
+                'height': '1173px',
+                'top': '85px',
+                'margin-left': '-220px',
+                'opacity': '1',
+                'filter': 'alpha(opacity=100)'
+            }, 500, 'linear', function () {
+                $('.kv3-slide .kv-jy').animate({
+                    'width': '521px',
+                    'height': '978px',
+                    'top': '197px',
+                    'margin-left': '253px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing');
+                $('.kv3-slide .kv-dc').animate({
+                    'width': '624px',
+                    'height': '677px',
+                    'top': '294px',
+                    'margin-left': '-725px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing');
+                $('.kv3-slide .kv-lw').animate({
+                    'width': '733px',
+                    'height': '894px',
+                    'top': '206px',
+                    'margin-left': '-500px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing', function () {
+                    setTimeout(function () {
+                        $('.bg1 .slide-bg .kv3-slide-bg').animate({
+                            'opacity': '0',
+                            'filter': 'alpha(opacity=0)'
+                        }, 300, 'linear');
+                        $('.kv3-slide .kv-dc').removeAttr('style');
+                        $('.kv3-slide .kv-jy').removeAttr('style');
+                        $('.kv3-slide .kv-hlzt').removeAttr('style');
+                        $('.kv3-slide .kv-lw').removeAttr('style');
+                    }, 500);
+                });
+
+            });
+        });
+    }
+
+    // hlztdh();
+    //碧蓝之牙动画
+    function blzydh() {
+        $('.bg1 .slide-bg .kv4-slide-bg').animate({
+            'opacity': '1',
+            'filter': 'alpha(opacity=100)'
+        }, 300, 'linear', function () {
+            $('.kv4-slide .kv-blzy').animate({
+                'width': '652px',
+                'height': '1084px',
+                'top': '-25px',
+                'margin-left': '-240px',
+                'opacity': '1',
+                'filter': 'alpha(opacity=100)'
+            }, 500, 'linear', function () {
+                $('.kv4-slide .kv-ct').animate({
+                    'width': '347px',
+                    'height': '729px',
+                    'top': '210px',
+                    'margin-left': '-340px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing');
+                $('.kv4-slide .kv-zn').animate({
+                    'width': '468px',
+                    'height': '722px',
+                    'top': '294px',
+                    'margin-left': '216px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing');
+                $('.kv4-slide .kv-y').animate({
+                    'width': '498px',
+                    'height': '711px',
+                    'top': '220px',
+                    'margin-left': '-600px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing', function () {
+                    setTimeout(function () {
+                        $('.bg1 .slide-bg .kv4-slide-bg').animate({
+                            'opacity': '0',
+                            'filter': 'alpha(opacity=0)'
+                        }, 300, 'linear');
+                        $('.kv4-slide .kv-zn').removeAttr('style');
+                        $('.kv4-slide .kv-ct').removeAttr('style');
+                        $('.kv4-slide .kv-blzy').removeAttr('style');
+                        $('.kv4-slide .kv-y').removeAttr('style');
+                    }, 500);
+                });
+
+            });
+        });
+    }
+    // blzydh();
+    //赤色岩拳动画
+    function csyqdh() {
+        $('.bg1 .slide-bg .kv5-slide-bg').animate({
+            'opacity': '1',
+            'filter': 'alpha(opacity=100)'
+        }, 300, 'linear', function () {
+            $('.kv5-slide .kv-csyq').animate({
+                'width': '795px',
+                'height': '1123px',
+                'top': '100px',
+                'opacity': '1',
+                'filter': 'alpha(opacity=100)'
+            }, 500, 'linear', function () {
+                $('.kv5-slide .kv-lc').animate({
+                    'width': '435px',
+                    'height': '779px',
+                    'top': '300px',
+                    'margin-left': '360px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing');
+                $('.kv5-slide .kv-tt').animate({
+                    'width': '439px',
+                    'height': '812px',
+                    'top': '232px',
+                    'margin-left': '40px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing');
+                $('.kv5-slide .kv-xl').animate({
+                    'width': '476px',
+                    'height': '657px',
+                    'top': '248px',
+                    'margin-left': '-790px',
+                    'opacity': '1',
+                    'filter': 'alpha(opacity=100)'
+                }, 500, 'swing', function () {
+                    setTimeout(function () {
+                        $('.bg1 .slide-bg .kv5-slide-bg').animate({
+                            'opacity': '0',
+                            'filter': 'alpha(opacity=0)'
+                        }, 300, 'linear');
+                        $('.kv5-slide .kv-lc').removeAttr('style');
+                        $('.kv5-slide .kv-csyq').removeAttr('style');
+                        $('.kv5-slide .kv-tt').removeAttr('style');
+                        $('.kv5-slide .kv-xl').removeAttr('style');
+                    }, 500);
+                });
+
+            });
+        });
+    }
+    // csyqdh();
+    var index = 0;
+    $(function () {
+        // hyzrdh();
+        // setInterval(function () {
+        //     kvBottom(index);
+        //     index++;
+        //     switch (index) {
+        //         case 1:
+        //             csyqdh();
+        //             break;
+        //         case 2:
+        //             blzydh();
+        //             break;
+        //         case 3:
+        //             hlztdh();
+        //             break;
+        //         case 4:
+        //             hyzrdh();
+        //             index = 0;
+        //             break;
+        //         case 5:
+        //             // jfwzdh();
+        //             // index = 0;
+        //             break;
+        //     }
+        // }, 2000)
+    });
+</script>
+<script>
+    //侧边栏显示/隐藏
+    $('.right-nav .nav-hide').click(function () {
+        $('.right-nav').animate({
+            'right': '-175px'
+        }, 500, function () {
+            $('.nav-right-show').show();
+        })
+    });
+    $('.nav-right-show').click(function () {
+        $(this).hide();
+        $('.right-nav').animate({
+            'right': '0px'
+        }, 500)
+    });
+    $(".right-nav .nav-list li a").on('click', function () {
+        var num = $(this).data("scroll");
+        $("html,body").animate({
+            scrollTop: num
+        });
+    });
+    //导航滑动跟随
+    $(window).scroll(function () {
+        var top = $(window).scrollTop();
+        // console.log(top);
+        if (top <= $('.page1').offset().top) {
+            // $('.nav-right').hide();
+            $('.right-nav .nav-list li').eq(0).addClass('active').siblings().removeClass('active');
+        } else if (top >= $('.page1').offset().top && top <= $('.page2').offset().top) {
+            // $('.nav-right').show();
+            $('.right-nav .nav-list li').eq(1).addClass('active').siblings().removeClass('active');
+        } else if (top >= $('.page2').offset().top && top <= $('.page4').offset().top) {
+            $('.right-nav .nav-list li').eq(2).addClass('active').siblings().removeClass('active');
+        } else if (top >= $('.page4').offset().top && top <= $('.page5').offset().top) {
+            $('.right-nav .nav-list li').eq(3).addClass('active').siblings().removeClass('active');
+        } else if (top >= $('.page5').offset().top && top <= $('.page6').offset().top) {
+            $('.right-nav .nav-list li').eq(4).addClass('active').siblings().removeClass('active');
+        }
+    });
+    //tab切换
+    $('.right-tab').on('click', 'li', function () {
+        $(this).addClass('active').siblings().removeClass('active');
+        $(this).parent().siblings().children().eq($(this).index()).show().siblings().hide();
+    });
+    //page4切换
+    $('.page4 .page4-tab').on('click', 'li', function () {
+        $(this).addClass('active').siblings().removeClass('active');
+        $('.page4-cen .page4-list').eq($(this).index()).show().siblings().hide();
+        $(".rz-list").show()
+    });
+    //peg4手风琴
+    var pageIndex1 = 0
+    var pageIndex2 = 0
+    $('.page4-list1 li,.page4-list2 li').on('click', function () {
+        //console.log("切换", $(this).index())
+        if (currNinjaTab == 0) {
+            pageIndex1 = $(this).index()
+        } else if (currNinjaTab == 1) {
+            pageIndex2 = $(this).index()
+        }
+
+        if (!$(this).hasClass('curr')) {
+            $(this).addClass('curr').siblings().removeClass('curr');
+            $(this).children('.reel-cen').show();
+            $('.curr .reel-cen').animate({
+                'width': '1120'
+            }, 300, 'linear');
+            $(this).animate({
+                width: 1200
+            }, 300, 'linear');
+            $(this).siblings().animate({
+                width: 95
+            }, 300, 'linear');
+            $('.page4-list1 li,.page4-list2 li').not('.curr').children('.reel-cen').animate({
+                'width': '0'
+            }, 300, 'linear', function () {
+                $(this).hide();
+            });
+        };
+
+    });
+    $(document).on('click', '.skbtn', function (event) {
+        event.stopPropagation();
+        var skTitle = $(this).attr("data-title")
+        var skText = $(this).attr("data-info")
+        if (currNinjaTab == 0) {
+            $(".page4-list1 .skillcode").eq(pageIndex1).find('.skiicobg').removeClass("cvon")
+            //console.log("pageIndex1", pageIndex1)
+        } else if (currNinjaTab == 1) {
+            $(".page4-list2 .skillcode").eq(pageIndex2).find('.skiicobg').removeClass("cvon")
+            //console.log("pageIndex2", pageIndex2)
+        }
+
+        $(this).parent().addClass("cvon")
+        $("#infoShow .aoyi-tit").html(skTitle)
+        $("#infoShow .aoyi-text").html(skText)
+    })
+    var changeDiv = true;
+    function changeShow() {
+        if (changeDiv) {
+            $('.menu-receiveDown').removeClass('show').addClass('close');
+            $('#wrap').css('padding-bottom', '0');
+            changeDiv = false;
+        } else {
+            $('.menu-receiveDown').removeClass('close').addClass('show');
+            $('#wrap').css('padding-bottom', '168px');
+            changeDiv = true;
+        }
+    }
+    $('.menu-receiveDown .btn-change').on('click', function () {
+        changeShow();
+    });
+    $('.btn-nav').on('click', function () {
+        changeShow();
+    });
+
+    //五主切换
+    $(".reel-cenwz .img-name").on("click", function () {
+        $(this).addClass("active").siblings().removeClass("active");
+    })
+    var Json = {
+        title: ['[少年篇]', '[螺旋丸]', '[九尾查克拉]'],
+        grade: ['A', 'B', 'C'],
+    };
+    var Json2 = {
+        skill: [
+            '虽然之前关于是否成为忍者这件事在心里还很模糊，但是经过毕业考试之后已经决定成为忍者了。继承了过去父亲鸣人所组成的第七班的意志，与佐良娜，巳月组队完成了很多任务。但是，他似乎已经厌倦了单调的任务，想要挑战更有难度的任务。。。。',
+            '2虽然之前关于是否成为忍者这件事在心里还很模糊，但是经过毕业考试之后已经决定成为忍者了。继承了过去父亲鸣人所组成的第七班的意志，与佐良娜，巳月组队完成了很多任务。但是，他似乎已经厌倦了单调的任务，想要挑战更有难度的任务。。。。',
+            '3虽然之前关于是否成为忍者这件事在心里还很模糊，但是经过毕业考试之后已经决定成为忍者了。继承了过去父亲鸣人所组成的第七班的意志，与佐良娜，巳月组队完成了很多任务。但是，他似乎已经厌倦了单调的任务，想要挑战更有难度的任务。。。。',
+            '4虽然之前关于是否成为忍者这件事在心里还很模糊，但是经过毕业考试之后已经决定成为忍者了。继承了过去父亲鸣人所组成的第七班的意志，与佐良娜，巳月组队完成了很多任务。但是，他似乎已经厌倦了单调的任务，想要挑战更有难度的任务。。。。',
+            '5虽然之前关于是否成为忍者这件事在心里还很模糊，但是经过毕业考试之后已经决定成为忍者了。继承了过去父亲鸣人所组成的第七班的意志，与佐良娜，巳月组队完成了很多任务。但是，他似乎已经厌倦了单调的任务，想要挑战更有难度的任务。。。。'
+        ]
+    };
+    //忍者资料鸣人切换
+    // $('.btn-mr').on('click', 'li', function () {
+    //     var index = $(this).index();
+    //     $(this).addClass('active').siblings().removeClass('active');
+    //     $('.mr-con h4 span').text(Json.title[index]);
+    //     $('.mr-con h5 span:nth-child(2) i').text(Json.grade[index]);
+    // });
+    //博人切换
+    $('.btn-br').on('click', 'li', function () {
+        var index = $(this).index();
+        $(this).addClass('active').siblings().removeClass('active');
+        // $('.br-con>p').text(Json2.skill[index]);
+    });
+</script>
+<script>
+  //拉取常规配置项
+  var pageCommonCfg = {
+    cfgAjax:
+      $.ajax({
+        type: 'get',
+        url: '/zlkdatasys/common_cfg.json',
+        async: true,
+        dataType: 'jsonp',
+        jsonp: "callback",
+        jsonpCallback: "getCommonCfg",
+      }),
+    detail:{
+      defaultVideovid:"r0803hcvyus",
+      mainVideovid:"",
+      // pointPics:[],
+      pcPointPics:[],
+      mPointPics:[]
+    }
+  };
+  pageCommonCfg.cfgAjax.done(function(res){
+    pageCommonCfg.detail.mainVideovid = res.sykvspvid_35;
+    // pageCommonCfg.detail.pointPics = res.symdt_d1;
+    pageCommonCfg.detail.pcPointPics = res.pcsymdt_f9;
+    pageCommonCfg.detail.mPointPics = res.ydsymdt_1f;
+  });
+</script>
+
+<script>
+    // $.when(pageCommonCfg.cfgAjax).done(function () {
+    //     //卖点图轮播
+    //     var pics = pageCommonCfg.detail.pcPointPics,
+    //         picsLen = pics.length,
+    $pointPicsBox = $("#pointPicsBox");
+    //     if (picsLen !== 0) {
+    var str = "";
+    for (var i = 1; i < 6; i++) {
+        str += '<div class="swiper-slide"><img src="https://game.gtimg.cn/images/hyrzol/web201811/img' + [i] + '.jpg"></div>'
+    }
+    $pointPicsBox.append(str);
+
+    var swiper = new Swiper('.page6 .swiper-container', {
+        slidesPerView: 'auto',
+        centeredSlides: true,
+        simulateTouch: false,
+        loop: true,
+        speed: 600,
+        spaceBetween: -175, // 负值使幻灯片重叠
+
+        // 效果配置
+        effect: 'coverflow',
+        coverflowEffect: {
+            rotate: 0,
+            stretch: 0,
+            depth: 100,
+            modifier: 1,
+            slideShadows: false,
+        },
+        navigation: {
+            nextEl: '.page6 .btn-next',
+            prevEl: '.page6 .btn-prev',
+        },
+        on: {
+            init: function () {
+                //console.log('轮播初始化完成');
+            },
+            slideChange: function () {
+                //console.log('幻灯片切换');
+            }
+        }
+    });
+    //     }
+    // });
+    // /*广告位轮播*/
+    // var adSwiper = new Swiper('.ggBox .swiper-container', {
+    //     loop: true,
+    //     autoplay: {
+    //         delay: 3000,
+    //         disableOnInteraction: false
+    //     },
+    //     pagination: {
+    //         el: '.ggBox .swiper-pagination',
+    //         clickable: true
+    //     }
+    // });
+    $("#swiper").html('<div class="swiper-slide"><a href="//hyrzol.qq.com/web201811/ninja-detail.html?ingame_id=' + ninjaID[0] + '"><img src="//game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/ninja/' + ninjaID[0] + '/' + ninjaID[0] + '_hb.jpg"></a></div><div class="swiper-slide"><a href="//hyrzol.qq.com/web201811/ninja-detail.html?ingame_id=' + ninjaID[1] + '"><img src="//game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/ninja/' + ninjaID[1] + '/' + ninjaID[1] + '_hb.jpg"></a></div><div class="swiper-slide"><a href="//hyrzol.qq.com/web201811/ninja-detail.html?ingame_id=' + ninjaID[2] + '"><img src="//game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/ninja/' + ninjaID[2] + '/' + ninjaID[2] + '_hb.jpg"></a></div>')
+    $(".ggdetail").attr("href", "https://hyrzol.qq.com/web201811/ninja-detail.html?ingame_id=" + ninjaID[0] + "")
+</script>
+<!--引入资讯js-->
+<script src="//game.gtimg.cn/images/js/fillnewsgicp/v1.1.js" charset="UTF-8"></script>
+<script>
+    //显示弹框
+    function showDia(e) {
+        showDialog.show({
+            id: e, //需要弹出的id，如果是弹出页面上的div，则该选项为必选
+            bgcolor: "#000", //弹出“遮罩”的颜色，格式为"#FF6600"，可选，默认为"#fff"
+            opacity: 70 //弹出“遮罩”的透明度，格式为｛10-100｝，可选
+        });
+    }
+
+    //视频播放
+    function ShowVideo(vid) {
+        showDia('showMore');
+        var config = {
+            containerId: 'container',
+            vid: vid,
+            width: '915',
+            height: '435',
+            autoplay: true,
+        };
+        var player = new Txplayer(config);
+    };
+    //公用配置
+    fillNews.setDefault({
+        gameID: 102, // 不同游戏不一样，需要咨询内部重构
+        source: 'web_pc' //数据上报用的，表明本页面用于pc或者移动；在gicp建，常见的移动官网是web_m ，PC官网是 web_pc
+    })
+    //广告位
+    // fillNews.list({
+    //     type: 'iTarget',
+    //     id: 2902,
+    //     newsType: 'news',
+    //     pageSize: 3,
+    //     detailURL: '/web201811/list-news-info.html',
+    //     tpl: '<div class="swiper-slide"><a href="{url}"><img src="{sIMG}" alt=""></a></div>',
+    //     wrap: "#swiper",
+    //     noFadeIn: true,
+    //     callback: function (result) {
+    //         console.log("广告位:", result);
+    //         /*广告位轮播*/
+    //         var adSwiper = new Swiper('.ggBox .swiper-container', {
+    //             loop: true,
+    //             observer: true,
+    //             observeParents: true,
+    //             autoplay: {
+    //                 delay: 3000,
+    //                 disableOnInteraction: false
+    //             },
+    //             pagination: {
+    //                 el: '.ggBox .swiper-pagination',
+    //                 clickable: true
+    //             }
+    //         });
+    //     }
+    // })
+    var adSwiper = new Swiper('.ggBox .swiper-container', {
+        loop: false,
+        observer: true,
+        observeParents: true,
+        autoplay: {
+            delay: 3000,
+            disableOnInteraction: false
+        },
+        pagination: {
+            el: '.ggBox .swiper-pagination',
+            clickable: true
+        },
+        on: {
+            slideChange: function () {
+                //console.log('Slide changed to: ' + this.activeIndex);
+                if (this.activeIndex == 0) {
+                    $(".ggdetail").attr("href", "https://hyrzol.qq.com/web201811/ninja-detail.html?ingame_id=" + ninjaID[0] + "")
+                } else if (this.activeIndex == 1) {
+                    $(".ggdetail").attr("href", "https://hyrzol.qq.com/web201811/ninja-detail.html?ingame_id=" + ninjaID[1] + "")
+                } else if (this.activeIndex == 2) {
+                    $(".ggdetail").attr("href", "https://hyrzol.qq.com/web201811/ninja-detail.html?ingame_id=" + ninjaID[2] + "")
+                }
+
+            }
+        },
+    });
+    // 资讯
+    var wraps = $('.right-cen .right-list');
+    var chanelID = [5684, 5685, 5686, 18704];
+    var skillDiv1 = ''
+    var skillDiv2 = ''
+    for (var i = 0; i < wraps.length; i++) {
+        fillNews.list({
+            gameID: 102,
+            type: 'iTag',
+            id: chanelID[i],
+            newsType: 'news',
+            detailURL: '/web201811/list-news-info.html',
+            pageSize: 5,
+            tpl: '<li class="clearfix" ><a href="{url}"><span>{sTitle}</span><span>{sIdxTimeShort}</span></a></li>',
+            wrap: wraps[i],
+            callback: function (result) {
+
+            }
+        })
+    }
+    function createSkillHtml(skill, isFirstSkill) {
+        let imgSrc = skill.sVideoCover ? skill.sVideoCover : 'https://puui.qpic.cn/vpic_cover/' + skill.sVideoVid + '/' + skill.sVideoVid + '_hz.jpg/640'; // 使用默认图片
+        let titleValue = skill.sVideoDesc ? skill.sVideoDesc : ''; // 使用默认标题
+        let infoValue = skill.sVideoVid ? skill.sVideoVid : ''; // 使用默认信息
+        const className = isFirstSkill ? 'on' : '';
+        if (isFirstSkill) {
+            return `<a class="bigvid" href="javascript:ShowVideo('${infoValue}');"><img src="${imgSrc}" alt=""><p>${titleValue}</p></a>`
+        } else {
+            return `<li class="vidli ${className}"><a class="vidbtn" href="javascript:ShowVideo('${infoValue}');">
+                            <img src="${imgSrc}">
+                            <p>${titleValue}</p>
+                            </a>
+                        </li>`;
+        }
+
+    }
+    function getList(data) {
+        console.log("viddata", data[0].sKvImageHoriz)
+        if (data && data[0].sKvImageVert) {
+            console.log("换背景图")
+            $("#mkv").attr("src", decodeURIComponent(data[0].sKvImageHoriz))
+            if ($(".big-video").height() > 986) {
+                $(".page-bg .bg2").css("marginTop", $(".big-video").height() -250 + "px")
+            } else {
+                $(".page-bg .bg2").css("marginTop", ($(window).width() / 1920) * 800 - 180 + "px")
+            }
+            $(".page1").css("height", ($(window).width() / 1920) * 800 + "px")
+        } else {
+            console.log("换视频")
+            data.forEach((element, index) => {
+                if (index === 0) {
+                    console.log("element",element)
+                    skillDiv1 += createSkillHtml(element, true);
+                } else if( index > 0 && index < 3) {
+                    skillDiv2 += createSkillHtml(element, false);
+                }
+            });
+            $('#videoLeft').html(skillDiv1);
+            $('#videoRight').html(skillDiv2);
+        }
+    }
+    function getNinjaUrl(id) {
+        if (id == 0) {
+            var getDataUrl = "//hyrzol.qq.com/act/a20241212hyol_admin_json/home_kv_img/kv_image.json"
+        } else {
+            var getDataUrl = "//hyrzol.qq.com/act/a20241212hyol_admin_json/home_video/home_video.json"
+        }
+
+        var script = document.createElement('script');
+        script.src = getDataUrl;
+        document.body.appendChild(script);
+    }
+
+    getNinjaUrl(0);
+    getNinjaUrl(1);
+    //左侧视频
+    // fillNews.list({
+    //     type: 'iTarget',
+    //     id: 2903,
+    //     newsType: 'video',
+    //     pageSize: 1,
+    //     tpl: '<a class="bigvid" href="javascript:ShowVideo(\'{sVID}\');" >' +
+    //         '<img src="{sCoverMap.One}" alt="">' +
+    //         '<p>{sTitle}</p>' +
+    //         '</a>',
+    //     wrap: "#videoLeft",
+    //     callback: function (result) {
+    //         console.log("左侧视频:", result)
+    //     }
+    // })
+    //右侧视频
+    // fillNews.list({
+    //     type: 'iTarget',
+    //     id: 2904,
+    //     newsType: 'video',
+    //     pageSize: 4,
+    //     tpl: '<li>' +
+    //         '<a href="javascript:ShowVideo(\'{sVID}\');">' +
+    //         '<img src="{sCoverMap.One}" alt="">' +
+    //         '<p>{sTitle}</p>' +
+    //         '</a>' +
+    //         '</li>',
+    //     wrap: "#videoRight",
+    //     callback: function (result) {
+    //         console.log("右侧视频:", result)
+    //     }
+    // })
+</script>
+<!--引入资料库-->
+<script>
+    //忍者资料
+    var currNinjaTab = 1
+    $(".page4-tab li").on('click', function () {
+        currNinjaTab = $(this).index()
+        console.log("currNinjaTab", currNinjaTab)
+        $(this).addClass("active").siblings().removeClass("active");
+        $(".page4-cen .page4-list").hide().eq($(this).index()).show().siblings().hide();
+        setRank()
+    });
+
+    //形态id数组
+    // var ninjaID=[11001301,11003201,11031101,11032101];
+    // var ninjaID = [11056301, 11053101, 11090101];
+    //博人id
+    // var borenID = [11059101, 11058101, 11061101, 11031101];
+    // 新忍
+    // var ninjaData = [];
+    // var renzeData = [];
+    var requests1 = [];
+    var requests2 = [];
+    function detail(select, requests) {
+        requests.forEach((element, index) => {
+            var html = '';
+            html += '<p>' + element[0].children[2].value + '</p>';
+            html += '<div class="icon-tx">';
+            html += '<img src="//game.gtimg.cn/images/hyrzol/web201811/page4-ctx.png" class="najcov" alt="">';
+            html += '<img src="' + element[1].children[0].value + '" class="najcimg" alt="">';
+            html += '<img src="//game.gtimg.cn/images/hyrzol/web201811/levl' + element[0].children[4].value +
+                '.png" class="najlevl" alt="">';
+            html += '</div>';
+            html += '<a href="//hyrzol.qq.com/web201811/ninja-detail.html?ingame_id=' + element[0].children[0].value + '" class="njdinfo"></a>';
+            select.find('.reel').eq(index).html(html);
+            var img = '<img class="nlevl" src="//game.gtimg.cn/images/hyrzol/web201811/levl' + element[0].children[4].value +
+                '.png" alt="忍者评级"><img class="cen-character" src="' + element[1].children[1].value + '" alt="形态头像">';
+            select.find('.img-peo').eq(index).html(img);
+            //    详细信息
+            // var skillName = data[i].skill_1_name.match(/\【(.*?)\】/),
+            //     skillNameStr = skillName ? skillName[1] : data[i].skill_1_name;
+            // var h5 = '';
+            // if (data[i].CV == null) {
+            //     h5 = '<span>忍者等级：<i>' + data[i].game_grade + '</i></span>';
+            // } else {
+            //     h5 = '<span>CV:<i>' + data[i].CV + '</i></span><span>忍者等级：<i>' + data[i].game_grade + '</i></span>';
+            // }
+            //console.log("element[0]", element[0].children)
+            const hqfsItem = element[0].children.find(item => item.name === 'hqfs') || "";
+            const rzxzItem = element[0].children.find(item => item.name === 'rzxz') || "";
+            const rzmcItem = element[0].children.find(item => item.name === 'rzmc') || "";
+            const rzwyIDItem = element[0].children.find(item => item.name === 'rzwyIDItem') || "";
+            const jn1mcItem = element[2].children[1].children[0].children.find(item => item.name === 'jn1mc') || "";
+            const jn1msItem = element[2].children[1].children[0].children.find(item => item.name === 'jn1ms') || "";
+            //console.log("jn1mcItem", jn1mcItem)
+            //console.log("jn1msItem", jn1msItem)
+            var HTML = '';
+            var baseUrl = "//game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/" + rzwyIDItem.value,
+                skill1Url = baseUrl + "/icon-skill-1.png";
+
+            HTML += '<h4>' + ((rzmcItem && rzmcItem.value !== undefined) ? rzmcItem.value : '') + '</h4>';
+            HTML += '<h5>' + ((rzxzItem && rzxzItem.value !== undefined) ? rzxzItem.value : '') + '</h5>';
+            HTML += '<span class="icon-line"></span>';
+            HTML += '<div class="clearfix aoyi">';
+            HTML += '<div class="skifx"><i>获取方式：</i><span>' + ((hqfsItem && hqfsItem.value !== undefined) ? hqfsItem.value : '') + '</span></div>';
+            HTML += '<div class="skifx skillcode"><i>技能展示：</i></div>';
+            HTML += '</div>';
+            HTML += '<div class="vidcontent"<div id="infoShow"><p class="aoyi-tit">' + ((jn1mcItem && jn1mcItem.value !== undefined) ? jn1mcItem.value : '') + '</p><p class="aoyi-text">' + ((jn1msItem && jn1msItem.value !== undefined) ? jn1msItem.value : '') + '</p></div></div>';
+            //HTML += '<div class="vidcontent"><div class="vidcover"><img src="//game.gtimg.cn/images/hyrzol/web201811/icon-brjn1.png" alt=""><a href="javascript:;" class="vbtn"></a></div><div id="infoShow"><p class="aoyi-tit">' + ((jn1mcItem && jn1mcItem.value !== undefined) ? jn1mcItem.value : '') + '</p><p class="aoyi-text">' + ((jn1msItem && jn1msItem.value !== undefined) ? jn1msItem.value : '' )+ '</p></div></div>';
+            select.find('.cen-content').eq(index).html(HTML);
+
+            // 插入忍者普通技能
+            var skillDiv1 = ''
+            var skillDiv2 = ''
+            $.each(element, function (index, category) {
+                if (element[index].name === 'rzjn') {
+                    $.each(element[index].children[1].children, function (idx1, skill) {
+                        if (idx1 == 0) {
+                            skillDiv1 += `<div class="sklico"><div class="skiicobg cvon"><a href="javascript:;" data-info="${skill.children[2].value}" data-title="${skill.children[1].value}" class="skbtn"><img src="${skill.children[0].value}" alt=""></a><div class="sklon"></div></div></div>`;
+                        } else {
+                            skillDiv2 += `<div class="sklico"><div class="skiicobg"><a href="javascript:;" data-info="${skill.children[2].value}" data-title="${skill.children[1].value}" class="skbtn"><img src="${skill.children[0].value}" alt=""></a><div class="sklon"></div></div></div>`;
+                        }
+                    });
+                }
+            });
+            select.find('.skillcode').eq(index).append(skillDiv1);
+            // 插入忍者奥义
+            $.each(element, function (index, category) {
+                if (element[index].name === 'rzjn') {
+                    $.each(element[index].children[0].children, function (idx2, ultimate) {
+                        skillDiv2 += `<div class="sklico"><div class="skiicobg"><a href="javascript:;" data-info="${ultimate.children[2].value}" data-title="${ultimate.children[1].value}" class="skbtn"><img src="${ultimate.children[0].value}" alt=""></a><div class="sklon"></div></div></div>`;
+                    });
+                }
+            });
+            select.find('.skillcode').eq(index).append(skillDiv2);
+        });
+    }
+
+    function ajaxData(id) {
+        var url = '//hyrzol.qq.com/act/a20241212hyol_admin_json/ninja-data/' + id + '.json';
+        //console.log("请求的 URL:", url); // 记录 URL
+
+        return $.ajax({
+            url: url,
+            method: 'GET',
+            dataType: 'jsonp',
+            jsonpCallback: "getNinjaData",
+        }).done(function (data) {
+            //console.log("id", id);
+            //console.log('成功获取数据:', data);
+
+            if (currNinjaTab == 0) {
+                requests1.push(data);
+            } else if (currNinjaTab == 1) {
+                requests2.push(data);
+            }
+        }).fail(function (error) {
+            //console.error('请求错误:', error, 'ID:', id);
+            setRank()
+        });
+    }
+
+    function setRank() {
+        if (currNinjaTab == 0) {
+            if (requests1.length === 0) {
+                ajaxData(ninjaID[0])
+                setTimeout(() => {
+                    ajaxData(ninjaID[1])
+                }, 100);
+                setTimeout(() => {
+                    ajaxData(ninjaID[2])
+                }, 200);
+
+                var t1 = setInterval(() => {
+                    if (requests1.length == 3) {
+                        clearInterval(t1)
+                        var pagesList = $(".page4-list1");
+                        detail(pagesList, requests1)
+                    }
+                }, 100);
+            }
+
+        } else if (currNinjaTab == 1) {
+            if (requests2.length === 0) {
+                ajaxData(borenID[0])
+                setTimeout(() => {
+                    ajaxData(borenID[1])
+                }, 100);
+                setTimeout(() => {
+                    ajaxData(borenID[2])
+                }, 200);
+                var t2 = setInterval(() => {
+                    if (requests2.length == 3) {
+                        clearInterval(t2)
+                        var pagesList = $(".page4-list2");
+                        detail(pagesList, requests2)
+                    }
+                }, 100);
+            }
+
+        }
+    }
+    setRank()
+
+</script>
+
+</html>

@@ -8,7 +8,7 @@
 // Reutiliza o motor de cadeias espelhado do combo.js oficial.
 // ============================================================
 import {
-  NINJA_BY_ID, LEADERS, buildChains, teamMetrics, STARTER_PACK,
+  NINJA_BY_ID, LEADERS, PETS, buildChains, teamMetrics, STARTER_PACK,
   Team, TeamMetrics, Chain, LeaderCfg, DEFAULT_LEADER_CFG, Scenario,
 } from './nol'
 
@@ -91,6 +91,46 @@ export function f2pScore(leaderGrade: string, memberIds: string[]): number {
   return v / units.length
 }
 
+// ---------------- Configuração da conta (Fase 2) ----------------
+/**
+ * Estado de conta que o usuário marca em "Minha Conta":
+ * - mainLevel: desbloqueia talentos do Main conforme o nível sobe;
+ * - unlocked: override manual dos slots de talento (autoridade máxima);
+ * - petId: 'none' | 'auto' | id da invocação (Kuchiyose);
+ * - petVariant: -1 = escolher a melhor variante automaticamente.
+ */
+export interface DominusAccount {
+  mainLevel: number
+  unlocked: { mystic: boolean[]; normal: boolean[]; chase: boolean[] }
+  petId: string
+  petVariant: number
+}
+
+/**
+ * Escada de desbloqueio por nível do Main (padrão da comunidade CN — ajuste
+ * manual nos toggles de "Minha Conta" tem prioridade sobre estes valores).
+ */
+export const TALENT_LADDER = {
+  normal: [1, 20, 45],
+  chase: [1, 15, 40],
+  mystic: [1, 25, 50],
+} as const
+
+export function unlockedAtLevel(level: number): DominusAccount['unlocked'] {
+  return {
+    normal: TALENT_LADDER.normal.map(lv => level >= lv),
+    chase: TALENT_LADDER.chase.map(lv => level >= lv),
+    mystic: TALENT_LADDER.mystic.map(lv => level >= lv),
+  }
+}
+
+export const DEFAULT_ACCOUNT: DominusAccount = {
+  mainLevel: 30,
+  unlocked: unlockedAtLevel(30),
+  petId: 'auto',
+  petVariant: -1,
+}
+
 // ---------------- Resultado ----------------
 export interface DominusResult {
   leaderId: string
@@ -108,6 +148,11 @@ export interface DominusResult {
   reasons: string[]
   bestChain: Chain | null
   chainCount: number // nº de cadeias distintas que o time produz
+  // Kuchiyose (invocação)
+  petName: string | null
+  petVariantIdx: number | null
+  petBonus: number
+  petChainGain: number
 }
 
 // ---------------- Otimizador principal ----------------
@@ -121,6 +166,66 @@ function makeTeam(leaderId: string, memberIds: string[], cfg: LeaderCfg): Team {
     members: memberIds.map(id => NINJA_BY_ID[id] || null),
     pet: null,
     petVariant: 0,
+  }
+}
+
+/** Candidatos de invocação para o modo auto/fixo. */
+function petCandidates(account: DominusAccount): { petId: string | null; variant: number }[] {
+  if (account.petId === 'none') return [{ petId: null, variant: 0 }]
+  if (account.petId === 'auto') {
+    const out: { petId: string; variant: number }[] = []
+    for (const p of PETS) for (let v = 0; v < p.variants.length; v++) out.push({ petId: p.id, variant: v })
+    return out
+  }
+  const p = PETS.find(x => x.id === account.petId)
+  if (!p) return [{ petId: null, variant: 0 }]
+  if (account.petVariant >= 0 && p.variants[account.petVariant]) return [{ petId: p.id, variant: account.petVariant }]
+  return p.variants.map((_, v) => ({ petId: p.id, variant: v }))
+}
+
+/** Anexa a melhor invocação ao resultado: recalcade cadeias com cada candidato. */
+function attachPet(
+  r: DominusResult,
+  account: DominusAccount,
+): DominusResult {
+  const leader = LEADERS.find(l => l.id === r.leaderId)
+  if (!leader) return r
+  let best = { name: null as string | null, v: null as number | null, bonus: 0, gain: 0, chains: r.chains, metrics: r.metrics }
+  for (const cand of petCandidates(account)) {
+    if (!cand.petId) continue
+    const pet = PETS.find(p => p.id === cand.petId)!
+    const team: Team = {
+      leader,
+      cfg: r.cfg,
+      members: r.memberIds.map(id => NINJA_BY_ID[id] || null),
+      pet,
+      petVariant: cand.variant,
+    }
+    const chains = buildChains(team)
+    if (!chains.length) continue
+    const metrics = teamMetrics(team, chains)
+    const gain = chains[0].length - (r.metrics.maxChain)
+    const hitsGain = metrics.teamHits - r.metrics.teamHits
+    const bonus = Math.max(0, gain) * 6 + hitsGain * 1.5
+    if (bonus >= best.bonus) {
+      best = { name: pet.name, v: cand.variant, bonus, gain: chains[0].length, chains, metrics }
+    }
+  }
+  if (!best.name) return { ...r, petName: null, petVariantIdx: null, petBonus: 0, petChainGain: r.metrics.maxChain }
+  const petReason = best.gain > r.metrics.maxChain
+    ? `Invocação ${best.name} estende a cadeia para ${best.gain} golpes`
+    : `Invocação ${best.name} complementa o ciclo de perseguições`
+  return {
+    ...r,
+    chains: best.chains,
+    metrics: best.metrics,
+    petName: best.name,
+    petVariantIdx: best.v,
+    petBonus: Math.round(best.bonus),
+    petChainGain: best.gain,
+    score: r.score + Math.round(best.bonus),
+    bestChain: best.chains[0] || r.bestChain,
+    reasons: [petReason, ...r.reasons].slice(0, 6),
   }
 }
 
@@ -140,6 +245,7 @@ export function optimizeDominus(
   scenario: Scenario,
   limit = 8,
   leaderFilter: string = 'auto',
+  account: DominusAccount = DEFAULT_ACCOUNT,
 ): DominusResult[] {
   let pool = ownedIds.map(id => NINJA_BY_ID[id]).filter(Boolean)
   if (pool.length < 3) return []
@@ -158,12 +264,15 @@ export function optimizeDominus(
   const results: DominusResult[] = []
   const seen = new Set<string>()
   const combos = kCombinations(pool.map(p => p.id), 3)
+  const un = account.unlocked
 
   for (const leader of leaders) {
     const cfgs: LeaderCfg[] = []
     for (const chase of [0, 1, 2]) for (const mystic of [0, 1, 2]) for (const normal of [0, 1, 2]) {
+      if (!un.chase[chase] || !un.mystic[mystic] || !un.normal[normal]) continue // talento ainda bloqueado no nível do Main
       cfgs.push({ mystic, normal, chase, passA: 0, passB: 0 })
     }
+    if (!cfgs.length) cfgs.push(DEFAULT_LEADER_CFG)
     for (const combo of combos) {
       for (const cfg of cfgs) {
         const key = comboKey(leader.id, combo, cfg)
@@ -195,11 +304,25 @@ export function optimizeDominus(
           reasons: dominusReasons(metrics, chains.length, f2p, plan),
           bestChain: chains[0] || null,
           chainCount: chains.length,
+          petName: null,
+          petVariantIdx: null,
+          petBonus: 0,
+          petChainGain: 0,
         })
       }
     }
   }
   results.sort((a, b) => b.score - a.score)
+  // Kuchiyose: anexa a melhor invocação nos melhores candidatos (custo controlado)
+  const petEnabled = account.petId !== 'none'
+  if (petEnabled) {
+    const head = results.slice(0, 40)
+    const rest = results.slice(40)
+    const withPet = head.map(r => attachPet(r, account))
+    withPet.sort((a, b) => b.score - a.score)
+    results.length = 0
+    results.push(...withPet, ...rest)
+  }
   // Diversidade: máx. 3 por main no topo, sem repetir o trio de membros
   const perLeader: Record<string, number> = {}
   const perTrio = new Set<string>()
@@ -259,8 +382,8 @@ export interface MainVerdict {
 }
 
 /** Roda o otimizador em modo leve (teto de grade reduzido) e resume cada Main. */
-export function bestMainVerdicts(ownedIds: string[], scenario: Scenario): MainVerdict[] {
-  const perLeader = optimizeDominus(ownedIds, scenario, 30, 'auto')
+export function bestMainVerdicts(ownedIds: string[], scenario: Scenario, account: DominusAccount = DEFAULT_ACCOUNT): MainVerdict[] {
+  const perLeader = optimizeDominus(ownedIds, scenario, 30, 'auto', account)
   const byLeader: Record<string, DominusResult[]> = {}
   perLeader.forEach(r => {
     byLeader[r.leaderId] = byLeader[r.leaderId] || []

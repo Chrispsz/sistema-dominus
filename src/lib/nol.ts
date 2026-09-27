@@ -109,7 +109,7 @@ export function buildChains(team: Team): Chain[] {
   leaderChases(team).forEach((c, k) =>
     memberChases.push([{ ...c, memberIdx: 0, key: `L${k}` }]))
   team.members.forEach((m, i) => {
-    const list: CombatChase[] = (m?.chases || []).map((c, k) => ({ ...c, memberIdx: i + 1, key: `${m.id}-${k}` }))
+    const list: CombatChase[] = (m?.chases || []).map((c, k) => ({ ...c, memberIdx: i + 1, key: `${m?.id ?? 'x'}-${k}` }))
     memberChases.push(list)
   })
   const all: CombatChase[] = memberChases.flat()

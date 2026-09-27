@@ -62,3 +62,26 @@ Stage Summary:
 - SISTEMA DOMINUS v2.0 completo e verificado: 6 abas, engine de permutações + central de inteligência PT-BR
 - README.md com instruções de deploy Vercel (100% client-side, sem banco)
 - Artefatos novos: src/lib/dominus.ts, src/data/intel.json, src/components/nol/{dominus,intel}.tsx, README.md
+
+---
+Task ID: 4
+Agent: main (Super Z)
+Task: Refresh total de dados (dia 27/09/2026) + Modo AUTO de composições (nível/talentos do Main + invocações)
+
+Work Log:
+- Diferença da API oficial: zlkdatasys/ninja_form_list (255) e tls_list (12 pets) SEM novo ninja desde a última mineração — banco local validado como atual (últimos: 小樱[百豪]SS id252, 天天[忍界大战]S id253, 红豆[泳装]A id251)
+- DESCOBERTA de nova fonte oficial: estação a20241212hyol_admin_json/ninja-data/ninja_list.json com rzsxsj (DATA EXATA de lançamento), rzpj (grau) e hqfs (método de obtenção) → research/release_calendar.json
+- Feed oficial de notícias descoberto e parseado: apps.game.qq.com/wmp/v3.1/?p0=102&p1=searchNewsKeywordsList&p2=5684 + detail searchNews.php (6 artigos de set/2026 baixados em research/news_*.txt)
+- Códigos: modelo antigo (HY6666 etc., listas set/2025) removido — confirmado que nascem SÓ no WeChat 公众号 após manutenção com queda (~12:00 CN) e expiram (lote 10/09 vale até 30/09 23:59 CN). intel.json agora rastreia JANELAS ATIVAS, não listas congeladas
+- Intel renovado: eventos oficiais set/out (斗祭战场 18h novo horário, 双生试炼 2v2, 月满金秋, Expedição S25 com fases de 粮草, 时空间 BO3, 轻松减负), calendário 2026 completo (SS Teuchi 11/09 via expedição, Hanabi 01/10, Hinata RTN etc.), 9 novos servidores (WeChat 524 八岐大蛇 24/09 recomendado), invocações novas (bijuu 幼年矶抚 via loja, 猿魔 de organização lv120), patch notes (玄猫/幽冥 adornos), fusão 21/09, HarmonyOS
+- src/lib/dominus.ts: DominusAccount (mainLevel + unlocked talents + petId/petVariant), TALENT_LADDER (普攻1/20/45, 追打1/15/40, 奥义1/25/50 — estimativa comunitária com override manual), optimizeDominus filtra cfgs bloqueados, attachPet() testa 36 variantes (12 pets × 3) no top-40 e anexa a melhor invocação ao score
+- page.tsx: estado da conta persistido (nol-account-v1), makeTeam/loadTeam com pet, badge MAIN LV no header
+- roster.tsx: card "Main & Invocação" (slider de nível + toggles de talento + select Kuchiyose)
+- dominus.tsx: consome account, badge 🐾 no ranking, botão ajustar, helpers talentCount/petIdByName
+- intel.tsx: seções novas (calendário, servidores, invocações, patch notes) + CDKeys por janela ativa; fix m.id possivelmente nulo em nol.ts
+- Verificação tsc/eslint limpos; agent-browser: pool 20, ranking com 🐾 猿魔 estendendo cadeia p/ 8 golpes, Intel completo, card Minha Conta ok, mobile 390px ok, console sem erros
+
+Stage Summary:
+- Dados substituídos por versão 27/09/2026 com fontes primárias oficiais (feed gicp + estação de lançamentos + APIs zlkdatasys)
+- Modo AUTO entregue: composições respeitam nível do Main, talentos desbloqueados e escolhem a invocação ótima automaticamente
+- SISTEMA DOMINUS v2.1 operacional

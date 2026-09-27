@@ -42,7 +42,11 @@ export default function Intel() {
     dailyReset: { cn: string; br: string; desc: string }
     weeklyReset: { cn: string; br: string; desc: string }
     events: IntelEvent[]
-    cdkeys: { howTo: string[]; codes: { code: string; reward: string; status: string; source: string }[]; officialChannels: { name: string; url: string; desc: string }[]; wechatRoutine: string[] }
+    cdkeys: { model: string[]; activeWindows: { label: string; reward: string; validUntilCn: string; validUntilBr: string; status: string; where: string }[]; howTo: string[]; wechatRoutine: string[]; officialChannels: { name: string; url: string; desc: string }[] }
+    releaseCalendar: { title: string; note: string; entries: { date: string; pt: string; cn: string; grade: string; how: string; status: string }[]; pattern: string[] }
+    newServers: { title: string; note: string; entries: { date: string; br: string; zone: string; name: string; status: string }[]; advice: string[] }
+    summonsNews: { title: string; items: { name: string; type: string; detail: string; why: string }[] }
+    patchNotes: { title: string; items: string[] }
     servers: { zones: { name: string; desc: string; verdict: string }[]; loginTips: string[] }
     sources: IntelSource[]
     searchKeywords: { cn: string; pt: string }[]
@@ -105,28 +109,31 @@ export default function Intel() {
         </CardContent>
       </Card>
 
-      {/* CDKeys */}
+      {/* CDKeys — modelo de janela */}
       <Card className="bg-stone-900/70 border-amber-500/20">
         <CardContent className="p-4">
-          <h3 className="font-black text-amber-300 tracking-widest text-sm mb-1">🎁 CDKEYS & CÓDIGOS (atualizado {meta.updated})</h3>
-          <p className="text-[11px] text-slate-500 mb-3">Status “verificar” = código público ainda não confirmado como expirado — teste o resgate, é instantâneo.</p>
+          <h3 className="font-black text-amber-300 tracking-widest text-sm mb-1">🎁 CDKEYS & CÓDIGOS (modelo de janela · atualizado {meta.updated})</h3>
+          <p className="text-[11px] text-slate-500 mb-3">Códigos NÃO circulam na web aberta: nascem no WeChat após cada manutenção com queda e morrem no prazo. Este painel rastreia a JANELA, não listas congeladas.</p>
           <div className="grid md:grid-cols-2 gap-2 mb-3">
-            {meta.cdkeys.codes.map((c, i) => (
-              <div key={i} className="rounded-lg border border-amber-500/25 bg-amber-500/5 p-3 flex items-center gap-3">
-                <code className="font-mono font-black text-amber-200 text-lg">{c.code}</code>
-                <div className="min-w-0">
-                  <p className="text-xs text-slate-200">{c.reward}</p>
-                  <p className="text-[10px] text-slate-500">{c.source} · <span className="text-amber-400">{c.status}</span></p>
+            {meta.cdkeys.activeWindows.map((w, i) => (
+              <div key={i} className="rounded-lg border border-amber-500/25 bg-amber-500/5 p-3">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-mono font-black text-amber-200 text-sm">{w.label}</span>
+                  <Badge className={`text-[9px] border ${w.status.includes('ATIVA') ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-slate-500/15 text-slate-300 border-slate-500/40'}`}>{w.status}</Badge>
                 </div>
-                <Button
-                  size="sm" variant="outline"
-                  className="ml-auto border-amber-500/40 text-amber-300 h-7 px-2 text-[10px]"
-                  onClick={() => navigator.clipboard?.writeText(c.code)}
-                >
-                  copiar
-                </Button>
+                <p className="text-xs text-slate-300 mt-1.5">{w.reward}</p>
+                <p className="text-[11px] text-slate-400 mt-1 font-mono">🇨🇳 vale até {w.validUntilCn} <span className="text-emerald-400">→</span> 🇧🇷 até {w.validUntilBr}</p>
+                <p className="text-[10px] text-slate-500 mt-1">📍 {w.where}</p>
               </div>
             ))}
+          </div>
+          <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-3 mb-3">
+            <p className="text-xs font-bold text-amber-200 mb-2"> Como os códigos nascem de verdade (verificado 10/09/2026)</p>
+            <ul className="space-y-1">
+              {meta.cdkeys.model.map((h, i) => (
+                <li key={i} className="text-[11px] text-slate-300 flex gap-1.5"><span className="text-amber-400">{i + 1}.</span>{h}</li>
+              ))}
+            </ul>
           </div>
           <div className="grid md:grid-cols-2 gap-3">
             <div className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
@@ -155,6 +162,85 @@ export default function Intel() {
               </a>
             ))}
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Calendário de lançamentos */}
+      <Card className="bg-stone-900/70 border-fuchsia-500/20">
+        <CardContent className="p-4">
+          <h3 className="font-black text-fuchsia-300 tracking-widest text-sm mb-1">🚀 {meta.releaseCalendar.title}</h3>
+          <p className="text-[11px] text-slate-500 mb-3">{meta.releaseCalendar.note}</p>
+          <div className="space-y-1.5">
+            {meta.releaseCalendar.entries.map((e, i) => (
+              <div key={i} className="flex items-center gap-2 rounded border border-stone-800 bg-stone-900/50 px-2.5 py-1.5 flex-wrap">
+                <code className="font-mono text-[11px] text-fuchsia-300">{e.date}</code>
+                <GradeDot grade={e.grade} />
+                <span className="text-xs font-bold text-slate-100">{e.pt}</span>
+                <span className="text-[10px] text-slate-500">{e.cn}</span>
+                <Badge variant="outline" className="ml-auto text-[9px] border-stone-600 text-slate-400">{e.how}</Badge>
+                <span className={`text-[9px] font-black font-mono ${e.status.includes('PRÓXIMO') ? 'text-fuchsia-300' : e.status.includes('AO VIVO') ? 'text-emerald-300' : 'text-slate-600'}`}>{e.status}</span>
+              </div>
+            ))}
+          </div>
+          <ul className="mt-3 space-y-1">
+            {meta.releaseCalendar.pattern.map((p, i) => (
+              <li key={i} className="text-[11px] text-slate-400 flex gap-1.5"><span className="text-fuchsia-400">▸</span>{p}</li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
+
+      {/* Servidores novos */}
+      <Card className="bg-stone-900/70 border-cyan-500/20">
+        <CardContent className="p-4">
+          <h3 className="font-black text-cyan-300 tracking-widest text-sm mb-1">🆕 {meta.newServers.title}</h3>
+          <p className="text-[11px] text-slate-500 mb-3">{meta.newServers.note}</p>
+          <div className="grid md:grid-cols-3 gap-1.5">
+            {meta.newServers.entries.map((s, i) => (
+              <div key={i} className={`rounded border p-2 ${s.status.includes('RECOMENDADO') ? 'border-cyan-400/60 bg-cyan-500/10' : 'border-stone-800 bg-stone-900/50'}`}>
+                <p className="text-[10px] font-mono text-cyan-300">{s.zone}</p>
+                <p className="text-xs font-bold text-slate-100">{s.name}</p>
+                <p className="text-[10px] text-slate-500 font-mono">🇨🇳 {s.date} → 🇧🇷 {s.br}</p>
+                {s.status !== 'aberto' && <p className={`text-[9px] font-black mt-0.5 ${s.status.includes('PRÓXIMO') ? 'text-fuchsia-300' : 'text-emerald-300'}`}>{s.status}</p>}
+              </div>
+            ))}
+          </div>
+          <ul className="mt-3 space-y-1">
+            {meta.newServers.advice.map((a, i) => (
+              <li key={i} className="text-[11px] text-slate-400 flex gap-1.5"><span className="text-cyan-400">▸</span>{a}</li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
+
+      {/* Invocações */}
+      <Card className="bg-stone-900/70 border-orange-500/20">
+        <CardContent className="p-4">
+          <h3 className="font-black text-orange-300 tracking-widest text-sm mb-3">🐾 {meta.summonsNews.title}</h3>
+          <div className="grid md:grid-cols-2 gap-2">
+            {meta.summonsNews.items.map((s, i) => (
+              <div key={i} className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <p className="text-xs font-bold text-slate-100">{s.name}</p>
+                  <Badge variant="outline" className="text-[9px] border-orange-500/40 text-orange-300">{s.type}</Badge>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-1">{s.detail}</p>
+                <p className="text-[10px] text-orange-300/90 mt-1">✦ {s.why}</p>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Patch notes relevantes */}
+      <Card className="bg-stone-900/60 border-stone-700/60">
+        <CardContent className="p-4">
+          <h3 className="font-black text-slate-100 text-sm mb-3">🔧 {meta.patchNotes.title}</h3>
+          <ul className="space-y-1.5">
+            {meta.patchNotes.items.map((p, i) => (
+              <li key={i} className="text-[11px] text-slate-400 flex gap-1.5"><span className="text-slate-600">▸</span>{p}</li>
+            ))}
+          </ul>
         </CardContent>
       </Card>
 
@@ -267,5 +353,17 @@ export default function Intel() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+function GradeDot({ grade }: { grade: string }) {
+  const style: Record<string, string> = {
+    SS: 'bg-gradient-to-br from-amber-500 to-red-500 text-white',
+    S: 'bg-gradient-to-br from-yellow-400 to-orange-500 text-black',
+    A: 'bg-gradient-to-br from-violet-500 to-indigo-500 text-white',
+    B: 'bg-gradient-to-br from-slate-500 to-slate-600 text-white',
+  }
+  return (
+    <span className={`text-[9px] font-black px-1.5 py-0.5 rounded ${style[grade] || style.B}`}>{grade}</span>
   )
 }

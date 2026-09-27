@@ -4,21 +4,22 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
-  SCENARIOS, ScenarioId, NINJA_BY_ID, LEADER_BY_ID, leaderAvatarUrl, SCENARIOS as SCN,
+  SCENARIOS, ScenarioId, NINJA_BY_ID, LEADER_BY_ID, leaderAvatarUrl, SCENARIOS as SCN, PETS,
 } from '@/lib/nol'
 import {
-  optimizeDominus, bestMainVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit,
+  optimizeDominus, bestMainVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit, DominusAccount,
 } from '@/lib/dominus'
 import { CURATED_FORMATIONS } from '@/lib/nol'
 import { GradeBadge, StateFlow, NinjaFace, LeaderFace } from './ui-bits'
 
 interface Props {
   ownedIds: string[]
-  onLoadTeam: (leaderId: string, memberIds: string[], cfg?: { mystic?: number; normal?: number; chase?: number }) => void
+  account: DominusAccount
+  onLoadTeam: (leaderId: string, memberIds: string[], cfg?: { mystic?: number; normal?: number; chase?: number }, petId?: string | null, petVariant?: number) => void
   goToRoster: () => void
 }
 
-export default function Dominus({ ownedIds, onLoadTeam, goToRoster }: Props) {
+export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: Props) {
   const [scenario, setScenario] = useState<ScenarioId>('arena')
   const [leaderFilter, setLeaderFilter] = useState<string>('auto')
 
@@ -27,16 +28,16 @@ export default function Dominus({ ownedIds, onLoadTeam, goToRoster }: Props) {
   const results = useMemo(() => {
     if (ownedIds.length < 4) return []
     try {
-      return optimizeDominus(ownedIds, sc, 8, leaderFilter)
+      return optimizeDominus(ownedIds, sc, 8, leaderFilter, account)
     } catch { return [] }
-  }, [ownedIds, sc, leaderFilter])
+  }, [ownedIds, sc, leaderFilter, account])
 
   const verdicts = useMemo(() => {
     if (ownedIds.length < 4) return [] as MainVerdict[]
     try {
-      return bestMainVerdicts(ownedIds, sc).slice(0, 3)
+      return bestMainVerdicts(ownedIds, sc, account).slice(0, 3)
     } catch { return [] }
-  }, [ownedIds, sc])
+  }, [ownedIds, sc, account])
 
   if (ownedIds.length < 4) {
     return (
@@ -66,9 +67,14 @@ export default function Dominus({ ownedIds, onLoadTeam, goToRoster }: Props) {
             <div>
               <h3 className="font-black text-emerald-300 tracking-widest text-sm">MÓDULO DOMINUS · CHASE ENGINE</h3>
               <p className="text-xs text-slate-400">
-                {ownedIds.length} ninjas no pool · varredura completa: triplas × posições 3×3 × 27 builds de talento × 5 mains
+                {ownedIds.length} ninjas no pool · Main lv.{account.mainLevel} ({talentCount(account)} talentos) ·
+                {account.petId === 'auto' ? ' invocação AUTO' : account.petId === 'none' ? ' sem invocação' : ' invocação fixa'} ·
+                triplas × posições 3×3 × 5 mains
               </p>
             </div>
+            <Button size="sm" variant="outline" className="ml-auto border-amber-500/40 text-amber-300 text-[11px]" onClick={goToRoster}>
+              🎯 ajustar Main/invocação
+            </Button>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
             {SCN.map(s => (
@@ -229,6 +235,9 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
         <span className="w-7 h-7 rounded-full bg-emerald-500 text-black font-black text-sm flex items-center justify-center">{rank}</span>
         <Badge className="bg-emerald-500/15 text-emerald-300 border-emerald-500/40 font-mono">SCORE {r.score}</Badge>
         <Badge className="bg-orange-500/15 text-orange-300 border-orange-500/40">Combo {r.metrics.maxChain}</Badge>
+        {r.petName && (
+          <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40">🐾 {r.petName}</Badge>
+        )}
         {r.metrics.controlCount > 0 && (
           <Badge className="bg-purple-500/15 text-purple-300 border-purple-500/40">CC {r.metrics.controlCount}</Badge>
         )}
@@ -241,7 +250,7 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
           {r.chainCount} aberturas de cadeia
         </Badge>
         <Button size="sm" className="ml-auto bg-emerald-500 hover:bg-emerald-600 text-black font-bold"
-          onClick={() => onLoadTeam(r.leaderId, r.memberIds, { mystic: r.cfg.mystic, normal: r.cfg.normal, chase: r.cfg.chase })}>
+          onClick={() => onLoadTeam(r.leaderId, r.memberIds, { mystic: r.cfg.mystic, normal: r.cfg.normal, chase: r.cfg.chase }, r.petName ? petIdByName(r.petName) : null, r.petVariantIdx ?? 0)}>
           Simulador →
         </Button>
       </div>
@@ -332,4 +341,16 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
       </div>
     </div>
   )
+}
+
+/** Total de slots de talento desbloqueados (normal+chase+mística). */
+function talentCount(a: DominusAccount): number {
+  return a.unlocked.normal.filter(Boolean).length +
+    a.unlocked.chase.filter(Boolean).length +
+    a.unlocked.mystic.filter(Boolean).length
+}
+
+/** Resolve o id da invocação pelo nome (badge → Simulador). */
+function petIdByName(name: string): string | null {
+  return PETS.find(p => p.name === name)?.id ?? null
 }

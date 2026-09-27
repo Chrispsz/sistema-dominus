@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-Hans-CN">
+<head>
+    <meta charset="gbk">
+    <meta name="robots" content="all">
+    <meta name="author" content="Tencent-TGideas">
+    <meta name="Copyright" content="Tencent">
+    <meta name="Description" content="火影忍者Online,火影忍者中文网页游戏,火影OL是国内唯一获得正版火影忍者漫画授权及正版火影忍者游戏改编权的游戏,腾讯游戏 魔方工作室出品"/>
+    <meta name="Keywords"
+          content="火影，火影ol，火影online，火影页游，火影手游，火影策略手游，火影卡牌，火影回合制，回合制手游，策略手游，忍者，羁绊，鸣人，佐助，小樱，火影回合制手游，火影正版手游，忍者大师, 火影忍者,火影游戏,火影忍者动漫,火影忍者在线漫画,火影忍者在线观看,火影忍者online,火影ol,火影忍者ol,火影忍者漫画,火影忍者最新,火影网页版,火影网页游戏,火影忍者全集,火影忍者疾风传,火影忍者中文网,海贼王,海贼王漫画,死神,死神漫画,漩涡鸣人,宇智波佐助,春野樱,鹿丸,日向宁次,小李,大蛇丸,宇智波鼬,自来也,卡卡西,火影ol手游,火影忍者ol手游"/>
+    <title>火影忍者-忍者新世代官方网站-腾讯游戏</title>
+    <!-- 设计：cp | 制作：cp | 创建时间：2018-06-19 | 团队博客： -->
+    <!--[if lte IE 9]>
+    <script>window.location.href = "//hyrzol.qq.com/browser.html";</script><![endif]-->
+    <link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/web201811/reset.css">
+    <link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/web201811/common.css"><!-- #t6Hl8#EDEF458F124977F714C3B6CFFD9503E8 -->
+<link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/web201811/style/protagonist-details.css">
+<script type="text/javascript">
+    (function () {
+        var ua = navigator.userAgent.toLowerCase();
+        var is_iPad = ua.match(/(ipad)/i) != null;
+        var is_mobile = !!ua.match(/applewebkit.*mobile.*/);
+        var is_mobi = ua.toLowerCase().match(
+            /(ipod|iphone|android|coolpad|mmp|smartphone|midp|wap|xoom|symbian|j2me|blackberry|win ce)/i) !=
+            null;
+        is_mobi = is_mobi || is_mobile;
+        if (is_mobi) {
+            var mql = window.matchMedia("(orientation: portrait)");
+            if (mql.matches) {
+                // 竖屏
+                window.location.href = "//hyrzol.qq.com/cp/a20180905reserve/style/index.htm"
+            } else {
+                // 横屏
+                window.location.href = "//hyrzol.qq.com/cp/a20180612reserve/m/index_m.html"
+            }
+
+        } else {
+            // var ref = document.referrer.indexOf("hyrzol.qq.com/cp/a20180612reserve/"),
+            //     ref2 = document.referrer.indexOf("hyrzol.qq.com");
+            // if (ref == -1 && ref2 == -1) {
+            // window.location.href = "//hyrzol.qq.com/cp/a20180612reserve/index_p.html"
+            // }
+        }
+    })();
+</script>
+<style>
+    .kfpop{
+        width: 607px;
+        height: 412px;
+        background: url(//game.gtimg.cn/images/hyrzol/web201811/dlpopbg.png) no-repeat center / cover;
+        color: #523c17;
+    }
+    .popClose{
+        width: 47px;
+        height: 42px;
+        position: absolute;
+        right: -60px;
+        top: -20px;
+        background: url(//game.gtimg.cn/images/hyrzol/web201811/popclose.png) no-repeat center / cover;
+    }
+    .kfbox{
+        width: 466px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        padding-top: 60px;
+        text-align: center;
+        line-height: 60px;
+    }
+    .kfbox .qrbox{
+        /* width: 191px; */
+        font-size: 26px;
+    }
+    .kfbox img{
+        width: 230px;
+        height: 230px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+    }
+    .showTips {
+        width: 863px;
+        height: 498px;
+        background: url(//game.gtimg.cn/images/yw/web201905/pc/PCkuang.png) no-repeat center;
+        display: none
+    }
+
+    .childtips {
+        width: 50px;
+        height: 65px;
+        background: url(//game.gtimg.cn/images/yw/web201905/pc/sltips.png) no-repeat center;
+        position: fixed;
+        right: 180px;
+        top: 132px;
+        background-size: 100%;
+        z-index: 66
+    }
+
+    .childtips:hover {
+        transform: scale(1.2)
+    }
+
+    .showTipsCon {
+        width: 700px;
+        margin: 76px auto 0
+    }
+
+    .showTipsCon ul {
+        height: 316px;
+        overflow-y: scroll
+    }
+
+    .showTipsCon ul li {
+        margin-top: 10px
+    }
+
+    .showTipsCon ul li p {
+        text-indent: 2em;
+        margin-top: 10px
+    }
+
+    .showTipsCon ul::-webkit-scrollbar {
+        width: 8px;
+        height: 9px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0)
+    }
+
+    .showTipsCon ul::-webkit-scrollbar-thumb {
+        border-radius: 15px;
+        background: #7e6958
+    }
+
+    .showTipsCon ul::-webkit-scrollbar-track {
+        border-radius: 8px
+    }
+
+    .showTips .closeDia {
+        color: #656262;
+        font-size: 30px;
+        position: absolute;
+        right: 70px;
+        top: 60px;
+        height: 44px;
+        line-height: 28px;
+        width: 44px;
+        text-align: center;
+        z-index: 9999;
+        line-height: 44px;
+        text-decoration: none
+    }
+</style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="header">
+    <div class="w1200 clearfix">
+        <a class="header-logo float-l" href="#"></a>
+        <ul class="clearfix header-list">
+            <li><a href="//hyrzol.qq.com/web201811/main.html">官网首页</a></li>
+            <li><a href="//hyrzol.qq.com/web201811/list-news.html">忍界资讯</a></li>
+            <!--<li><a href="javascript:;" onclick="PTTSendClick('btn','btnGl','游戏攻略');">游戏攻略</a></li>-->
+            <li><a href="javascript:;">游戏资料</a></li>
+            <li><a href="//hyrzol.qq.com/web201811/list-ninja.html">忍者资料库</a></li>
+            <!--<li><a href="javascript:;" onclick="PTTSendClick('btn','btn-fl','福利中心');">福利中心</a></li>-->
+            <!--<li><a href="//hyrzol.qq.com/cp/a20180930welfare/index.html" onclick="PTTSendClick('btn','btnWjfl','老玩家福利');">老玩家福利</a></li>-->
+            <!-- <li><a href="//hyrzol.qq.com/cp/a20181229mnq/index.html"  onclick="PTTSendClick('btn','mnq','阵容模拟器');">阵容模拟器</a></li> -->
+            <li><a href="//hyrzol.qq.com/cp/a20180807cdk/index.html"  onclick="PTTSendClick('btn','CDK','CDK兑换中心');">CDK兑换中心</a></li>
+            <li><a href="javascript:showTips('kfpop');">客服专区</a></li>
+        </ul>
+        <a class="btn btn-explore float-r" href="//hyrzol.qq.com/cp/a20180706explore/index.html"></a>
+        <!--a class="btn btn-forum float-r" onclick="PTTSendClick('btn','forum','官方论坛');" href="//bbs.hyrzol.qq.com"></a-->
+    </div>
+    <div class="details">
+        <div class="w1200">
+            <ul class="clearfix">
+                <li>
+                    <!--<a href="javascript:;" onclick="PTTSendClick('btn','btn-xw','新闻公告');">新闻公告</a>-->
+                </li>
+                <!--<li>-->
+                <!--<a href="javascript:;" onclick="PTTSendClick('btn','btn-xs','新手指引');">新手指引</a>-->
+                <!--<a href="javascript:;" onclick="PTTSendClick('btn','btn-yxgl','游戏攻略2');">游戏攻略</a>-->
+                <!--</li>-->
+                <li>
+                    <a href="//hyrzol.qq.com/web201811/list-ninja.html">忍者资料</a>
+                    <a href="//hyrzol.qq.com/web201811/protagonist-details.html">五大主角</a>
+                    <a href="//hyrzol.qq.com/web201811/video-list.html">游戏视频</a>
+                    <a href="https://hyrzol.qq.com/web201811/search-index.html" target="_blank">游戏攻略</a>
+                </li>
+                <li>
+                    <!--<a href="" onclick="PTTSendClick('btn','btn-lbdh','官网礼包兑换');">官网礼包兑换</a>-->
+                    <!--<a href="//hyrzol.qq.com/cp/a20180930welfare/index.html" onclick="PTTSendClick('btn','btn-wjfl','老玩家福利');">老玩家福利</a>-->
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- #t6Hl8#26D849F42716CF3EB8C3DAFE81EEF0C3 -->
+        <div class="pro-top">
+            <div class="w1200">
+                <div class="procenterbox">
+                    <div class=" protagonist-f active"></div>
+                    <div class="protagonist-l"></div>
+                    <div class="protagonist-h "></div>
+                    <div class="protagonist-s"></div>
+                    <div class="protagonist-t"></div>
+                </div>
+                <ul class="pro-tab clearfix">
+                    <li class="pro-tab-f active"></li>
+                    <li class="pro-tab-l"></li>
+                    <li class="pro-tab-h"></li>
+                    <li class="pro-tab-s"></li>
+                    <li class="pro-tab-t"></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pro-bottom">
+            <div class="detail_nav">
+                <div class="cnav"><a href="//hyrzol.qq.com/">首页</a>&gt;<a href="javascript:;">五大主角</a></div>
+                <a href="//hyrzol.qq.com/" class="retbtn">返回</a>
+            </div>
+            <div class="w1200">
+                <div class="tab-content ">
+                    <div class="playerkv">
+                        <img src="//game.gtimg.cn/images/hyrzol/web201811/protagonist1-0.png" id="nkv">
+                    </div>
+                    <div class="infobox">
+                        <div class="info">
+                            <div class="infol">
+                                <h3 class="info0" id="infoName"></h3>
+                                <h4 class="info-specialty">特长：群体 分身</h4>
+                            </div>
+                            <p class="info-instructions">
+                                <span>多使用风遁忍术和影分身攻击来进行战斗；战斗时的动作犹如华丽的舞蹈，可以很好地激励队伍中同伴的斗志；长期游历各国修行，对社会人情有着独特的见解。</span>
+                            </p>
+                        </div>
+                        <div class="skillbox">
+                            <ul class="skillul">
+                                <li class="on"><a href="javascript:;" class="skbtn">奥义</a></li>
+                                <li><a href="javascript:;" class="skbtn">普攻</a></li>
+                                <li><a href="javascript:;" class="skbtn">追打</a></li>
+                                <li><a href="javascript:;" class="skbtn">被动</a></li>
+                            </ul>
+                            <div class="skillico">
+
+                            </div>
+                            <div class="video-cont f-cont">
+                                <!-- <ul class="tabs tab4-list">
+                                    <li class="active spr-img2 ay-img" data-vid="f0749i2frfv"></li>
+                                    <li class="spr-img2 ay-img" data-vid="l0749mgildb"></li>
+                                    <li class="spr-img2 ay-img" data-vid="n0749b66myq"></li>
+                                </ul> -->
+                                <div class="p2-v-bg">
+                                    <!-- <div id="mod_player0" class="tab-com">
+
+                                    </div> -->
+                                    <div class="videoCon" id="videoCon">
+
+                                    </div>
+                                </div>
+                                <div class="sktxtbox">
+                                    <p class="sktit"></p>
+                                    <p class="sktxt"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 客服弹窗 -->
+        <div class="kfpop" id="kfpop" style="display: none;">
+            <a class="popClose" href="javascript:showO();">&times;</a>
+            <div class="showcon">
+                <div class="kfbox">
+                    <div class="qrbox">
+                        <img src="//game.gtimg.cn/images/hyrzol/web201811/kf-qr.png">
+                        <p>微信扫一扫，联系客服</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="side-nav">
+    <a href="javascript:;" class="go-top"></a>
+    <img src="//game.gtimg.cn/images/hyrzol/common/downqrcode.jpg" alt="浜岀淮鐮�" class="qr">
+    <a href="//hyrzol.qq.com/zlkdatasys/mct/d/play.shtml" class="btn btn-app" target="_blank"
+       onclick="PTTSendClick('btn','iosdownload2','ios涓嬭浇');"></a>
+    <a href="//hyrzol.qq.com/zlkdatasys/mct/d/play.shtml" class="btn btn-android" target="_blank"
+       onclick="PTTSendClick('btn','androiddownload2','android涓嬭浇');"></a>
+    <a href="javascript:;" class="btn btn-reward" onclick="PTTSendClick('btn','btnReward','棰嗗彇绀煎寘');">
+        <div class="code">
+            <img src="//game.gtimg.cn/images/hyrzol/common/ewm-lbdh.png" alt="浜岀淮鐮�" class="code1">
+        </div>
+    </a>
+    <div class="icon-list clearfix">
+        <!-- <a class="qq icon" href="javascript:;">
+            <span class="imlay">
+                <img src="//game.gtimg.cn/images/hyrzol/common/ewm-sq.png" alt="浜岀淮鐮�" class="">
+                <p>鍏虫敞鐏奖<br>鎵婹閮ㄨ惤</p>
+            </span>
+        </a> -->
+        <a class="weibo icon" href="javascript:;">
+            <span class="imlay">
+                <img src="//game.gtimg.cn/images/hyrzol/web201811/ewm-tb.jpg" alt="浜岀淮鐮�" class="">
+                <p>鐏奖蹇嶈��<br>QQ棰戦亾</p>
+            </span>
+        </a>
+        <a class="wechat icon" href="javascript:;">
+            <span class="imlay">
+                <img src="//game.gtimg.cn/images/hyrzol/common/ewm-wxgzh.png" alt="浜岀淮鐮�" class="">
+                <p>鍏虫敞寰俊<br>鍏紬鍙�</p>
+            </span>
+        </a>
+    </div>
+</div>
+<div id="gfooter" ams="35321/35322/m20436/" dark="1" ieg-logo="1">
+    <div class="foot_top">
+        <p class="hy_copyright">&copy;2002 MASASHI KISHIMOTO / 2007 SHIPPUDEN All Rights Reserved.</p>
+        <p class="hy_copyright">&copy;2002 MASASHI KISHIMOTO / 2017 BORUTO All Rights Reserved.</p>
+        <p class="hy_copyright">&copy;Bandai Namco Entertainment Inc.</p>
+    </div>
+    <a target="_blank" href="javascript:void(0)" title="榄旀柟宸ヤ綔瀹ょ兢" class="foot_left logo1"><img src="//game.gtimg.cn/images/hyrzol/web201811/mf-logo-dark.png" alt=""></a>
+    <a target="_blank" href="//www.bandainamcoent.com.cn/digital.html?v=9" title="NBGI" class="foot_left logo2"><img src="//game.gtimg.cn/images/hyrzol/web201811/bandai-logo.png" alt=""></a>
+    <!-- <a target="_blank" href="http://sq.ccm.gov.cn:80/ccnt/sczr/service/business/emark/gameNetTag/4028c08c506afa2c01506f5590140c13" class="foot_left logo3"><img src="//ossweb-img.qq.com/images/js/morefunAssets/images/emark-icon.png" alt=""></a> -->
+</div>
+<script src="//ossweb-img.qq.com/images/js/jquery/jquery-1.9.1.min.js"></script>
+<script src="//ossweb-img.qq.com/images/js/title.js" charset="gbk"></script>
+<script src="//game.gtimg.cn/images/js/2018foot/foot.js"></script>
+<script>
+    //澶撮儴绉诲叆
+    $('.header .header-list').on('mouseover', function () {
+        $('.header .details').addClass('show');
+    });
+    $('.header .details').hover(function () {
+    }, function () {
+        $('.header .details').removeClass('show');
+    });
+    //渚ц竟鏍�(鍏抽棴渚ц竟鏍�)
+    // $(window).on("scroll", function () {
+    //     var scrollTop = $(window).scrollTop();
+    //     scrollTop >= 1000 ? $('.side-nav').fadeIn() : $('.side-nav').fadeOut();
+    // });
+    $('.go-top').click(function () {
+        $("html,body").animate({
+            scrollTop: 0
+        }, 300)
+    });
+</script><!-- #t6Hl8#3CB0BAD8D95B38D02F9217C3E0011052 -->
+</body>
+<script src='//vm.gtimg.cn/tencentvideo/txp/js/txplayer.js'></script>
+<script src="//imgcache.qq.com/tencentvideo_v1/tvp/js/tvp.player_v2_jq.js" charset="utf-8"></script>
+<script src="//ossweb-img.qq.com/images/js/comm/showDialog.min.js"></script>
+<!-- <script src="/web201811/js/fit1920.js"></script> -->
+<script>
+    function showTips(id) { showDialog.show({ "id": id, "bgcolor": '#000', "opacity": 50 }) };
+    function showO() { showDialog.hide() };
+    var playVideo;
+    function popVideo(vid) {
+        var config = {
+            containerId: 'videoCon',
+            vid: vid,
+            autoplay: true,
+            width: '100%',
+            height: '100%'
+        }
+        playVideo = new Txplayer(config);
+    };
+    const ninjaId = [14001101, 14001201, 14001401, 14001301, 14001501];
+    const nanjiaShow = [{ "sps": "特长：群体 分身", "txt": "多使用风遁忍术和影分身攻击来进行战斗；战斗时的动作犹如华丽的舞蹈，可以很好地激励队伍中同伴的斗志；长期游历各国修行，对社会人情有着独特的见解。" }, { "sps": "特长：单体 快攻", "txt": "主要使用雷遁忍术与剑术战斗；是擅长暗杀术的赏金猎人，非常爱财；为人冷峻，信奉实用主义。" }, { "sps": "特长：群攻 控制", "txt": "偏好使用火遁忍术进行主攻，也会使用幻术来战斗；在战斗中沉着冷静，擅长分析对手的弱点；对于世间的忍术都充满了兴趣；外表抢眼，但性格也十分努力务实。" }, { "sps": "特长：毒伤 治疗", "txt": "主要以水遁忍术、毒、和医疗忍术进行战斗；好奇心强，富有同情心，立志医治忍者世界的疑难杂症；性格活泼，常常表现出少女情怀。" }, { "sps": "特长：防反 护盾", "txt": "擅长使用土遁忍术和体术进行战斗；身材魁梧，坚如磐石，是一名非常可靠的伙伴；其实年龄尚小还是少年，与成熟的外表有着很大的反差。" }]
+    let currId = 14001101;
+    let nidIndex = 0;
+    let skillIndex = 0;
+    let skillData = [];
+    var skillDiv1 = ''
+    var skillDiv2 = ''
+    var skillDiv3 = ''
+    let infoObject = {
+        nid0: [],
+        nid1: [],
+        nid2: [],
+        nid3: [],
+        nid4: []
+    };
+
+    function getNinjaData(data) {
+        console.log(data);
+        switch (currId) {
+            case 14001101:
+                infoObject.nid0.push(data);
+                break;
+            case 14001201:
+                infoObject.nid1.push(data);
+                break;
+            case 14001401:
+                infoObject.nid2.push(data);
+                break;
+            case 14001301:
+                infoObject.nid3.push(data);
+                break;
+            case 14001501:
+                infoObject.nid4.push(data);
+                break;
+            default:
+                console.error('Unknown id:', currId);
+        }
+        $("#infoName").removeClass().addClass("info" + nidIndex)
+        $(".info-specialty").html(nanjiaShow[nidIndex].sps)
+        $(".info-instructions span").html(nanjiaShow[nidIndex].txt)
+        for (let key in infoObject[`nid${nidIndex}`]) {
+            const element = infoObject[`nid${nidIndex}`][key];
+            for (const index in element) {
+                if (element.hasOwnProperty.call(element, index)) {
+                    const elem = element[index];
+                    console.log("elem", elem)
+                    if (elem.name === 'rzjn') {
+                        console.log("category1", index)
+                        // 处理孩子技能
+                        skillData.push(elem)
+                        // 处理忍者奥义
+                        $.each(elem.children[0].children, function (idx2, ultimate) {
+                            if (idx2 === 0) {
+                                skillDiv1 += createSkillHtml(ultimate, true, false); // 第一个技能
+                                skillDiv3 += createSkillHtml(ultimate, true, true); // 第一个视频
+                            } else {
+                                skillDiv2 += createSkillHtml(ultimate, false, false); // 后续技能
+                            }
+                        });
+                        $('.skillico').append(skillDiv1);
+                        $('.skillico').append(skillDiv2);
+                        $('.videoCon').html(skillDiv3);
+                    }
+                }
+            }
+        }
+        $('.sktit').html(skillData[0].children[0].children[0].children[1].value);
+        $('.sktxt').html(skillData[0].children[0].children[0].children[2].value);
+    }
+    function getNinjaUrl(id) {
+        currId = id
+        var script = document.createElement('script');
+        script.src = '//hyrzol.qq.com/act/a20241212hyol_admin_json/ninja-data/' + id + '.json';
+        document.body.appendChild(script);
+    }
+    getNinjaUrl(14001101)
+    // var $video = $(".video-cont");
+    // $video.each(function (i) {
+    //     var $ayImg = $(this).find(".ay-img"),
+    //         defaultVid = $ayImg.eq(0).data("vid");
+    //     var player = new Txplayer({
+    //         containerId: 'mod_player' + i, //点播容器dom的ID
+    //         vid: defaultVid, //点播vid
+    //         width: '430',
+    //         height: '235',
+    //         autoplay: false,
+    //         playStartTime: 60
+    //     });
+
+    //     $ayImg.each(function () {
+    //         var item = $(this),
+    //             vid = item.data("vid");
+    //         item.on("click", function () {
+    //             $ayImg.removeClass("active");
+    //             item.addClass("active");
+    //             player.play(vid);
+    //         })
+    //     });
+    // });
+    $('.pro-tab').on('click', 'li', function () {
+        nidIndex = $(this).index()
+        skillData = []
+        skillDiv1 = ''
+        skillDiv2 = ''
+        skillDiv3 = ''
+        $('.skillico').html("")
+        $(this).addClass('active').siblings().removeClass('active');
+        $("#nkv").attr("src", "//game.gtimg.cn/images/hyrzol/web201811/protagonist1-" + nidIndex + ".png")
+        $('.procenterbox div').eq($(this).index()).addClass('active').siblings().removeClass('active');
+        $('.skillul>li').removeClass('on');
+        $(".skillul li").eq(0).addClass('on');
+        if (infoObject[`nid${nidIndex}`].length == 0) {
+            getNinjaUrl(ninjaId[nidIndex])
+            console.log("nidIndex", nidIndex)
+        } else {
+            $("#infoName").removeClass().addClass("info" + nidIndex)
+            $(".info-specialty").html(nanjiaShow[nidIndex].sps)
+            $(".info-instructions span").html(nanjiaShow[nidIndex].txt)
+            for (let key in infoObject[`nid${nidIndex}`]) {
+                const element = infoObject[`nid${nidIndex}`][key];
+                for (const index in element) {
+                    if (element.hasOwnProperty.call(element, index)) {
+                        const elem = element[index];
+                        console.log("elem", elem)
+                        if (elem.name === 'rzjn') {
+                            console.log("category1", index)
+                            // 处理孩子技能
+                            skillData.push(elem)
+                            // 处理忍者奥义
+                            $.each(elem.children[0].children, function (idx2, ultimate) {
+                                if (idx2 === 0) {
+                                    skillDiv1 += createSkillHtml(ultimate, true, false); // 第一个技能
+                                    skillDiv3 += createSkillHtml(ultimate, true, true); // 第一个视频
+                                } else {
+                                    skillDiv2 += createSkillHtml(ultimate, false, false); // 后续技能
+                                }
+                            });
+                            $('.skillico').append(skillDiv1);
+                            $('.skillico').append(skillDiv2);
+                            $('.videoCon').html(skillDiv3);
+                            $('.sktit').html($(".skillico .skicowb").eq(0).attr("data-title"));
+                            $('.sktxt').html($(".skillico .skicowb").eq(0).attr("data-info"));
+                        }
+                    }
+                }
+            }
+        }
+    });
+    $('.skillul').on('click', 'li', function () {
+        skillDiv1 = ""
+        skillDiv2 = ""
+        skillDiv3 = ''
+        $('.skillul>li').removeClass('on');
+        $(this).addClass('on');
+        if ($(this).index() == 0) {
+            $(".skillico").html("")
+            // 处理忍者奥义
+            $.each(skillData[0].children[0].children, function (idx2, ultimate) {
+                if (idx2 === 0) {
+                    skillDiv1 += createSkillHtml(ultimate, true, false); // 第一个技能
+                    skillDiv3 += createSkillHtml(ultimate, true, true); // 第一个视频
+                } else {
+                    skillDiv2 += createSkillHtml(ultimate, false, false); // 后续技能
+                }
+            });
+            $('.skillico').append(skillDiv1);
+            $('.skillico').append(skillDiv2);
+            $('.videoCon').html(skillDiv3);
+            $('.sktit').html($(".skillico .skicowb").eq(0).attr("data-title"));
+            $('.sktxt').html($(".skillico .skicowb").eq(0).attr("data-info"));
+        } else if ($(this).index() == 1) {
+            $(".skillico").html("")
+            for (let i = 0; i <= 2; i++) { // 填充 0, 1, 2
+                if (i === 0) {
+                    skillDiv1 += createSkillHtml(skillData[0].children[1].children[0], true, false); // 第一个技能
+                    skillDiv3 += createSkillHtml(skillData[0].children[1].children[0], true, true); // 第一个视频
+                } else {
+                    skillDiv2 += createSkillHtml(skillData[0].children[1].children[i], false, false); // 后续技能
+                }
+                console.log("skillDiv3", skillDiv3)
+            }
+            $('.skillico').append(skillDiv1);
+            $('.skillico').append(skillDiv2);
+            $('.videoCon').html(skillDiv3);
+            $('.sktit').html($(".skillico .skicowb").eq(0).attr("data-title"));
+            $('.sktxt').html($(".skillico .skicowb").eq(0).attr("data-info"));
+        } else if ($(this).index() == 2) {
+            $(".skillico").html("")
+            for (let i = 3; i <= 5; i++) { // 填充 3, 4, 5
+                if (i === 3) {
+                    skillDiv1 += createSkillHtml(skillData[0].children[1].children[3], true), false; // 第一个技能
+                    skillDiv3 += createSkillHtml(skillData[0].children[1].children[3], true, true); // 第一个视频
+                } else {
+                    skillDiv2 += createSkillHtml(skillData[0].children[1].children[i], false, false); // 后续技能
+                }
+                console.log(skillData[0].children[1].children[i])
+            }
+            $('.skillico').append(skillDiv1);
+            $('.skillico').append(skillDiv2);
+            $('.videoCon').html(skillDiv3);
+            $('.sktit').html($(".skillico .skicowb").eq(0).attr("data-title"));
+            $('.sktxt').html($(".skillico .skicowb").eq(0).attr("data-info"));
+        } else {
+            $(".skillico").html("")
+            for (let i = 6; i <= skillData[0].children[1].children.length - 1; i++) { // 填充剩下的
+                if (i === 6) {
+                    skillDiv1 += createSkillHtml(skillData[0].children[1].children[6], true, false); // 第一个技能
+                    skillDiv3 += createSkillHtml(skillData[0].children[1].children[6], true, true); // 第一个视频
+                } else {
+                    skillDiv2 += createSkillHtml(skillData[0].children[1].children[i], false, false); // 后续技能
+                }
+                console.log(skillData[0].children[1].children[i])
+            }
+            $('.skillico').append(skillDiv1);
+            $('.skillico').append(skillDiv2);
+            $('.videoCon').html(skillDiv3);
+            $('.sktit').html($(".skillico .skicowb").eq(0).attr("data-title"));
+            $('.sktxt').html($(".skillico .skicowb").eq(0).attr("data-info"));
+        }
+    })
+    $(".skillico").on("click", ".skicowb", function () {
+        var vidText = $(this).attr("data-video")
+        $(this).addClass('on').siblings().removeClass('on');
+        $('.sktit').html($(this).attr("data-title"));
+        $('.sktxt').html($(this).attr("data-info"));
+        if (vidText === '' || vidText === null) {
+            $(".p2-v-bg").css("display", "none")
+        } else {
+            $("#videoCon").html("").html(`<img src="//puui.qpic.cn/vpic_cover/${vidText}/${vidText}_hz.jpg/640" alt="" style="height: 100%;"><a href="javascript:popVideo('${vidText}')" class="part1-btn-play"></a>`);
+        }
+    })
+    // (function ($) {
+    //     $.getUrlParam = function (name) {
+    //         var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
+    //         var r = window.location.search.substr(1).match(reg);
+    //         if (r != null) return unescape(r[2]);
+    //         return null;
+    //     }
+    // })(jQuery);
+    function createSkillHtml(skill, isFirstSkill, isVideo) {
+        const imgSrc = skill.children[0]?.value || '//game.gtimg.cn/images/hyrzol/web201811/blank.png'; // 使用默认图片
+        const titleValue = skill.children[1]?.value || ''; // 使用默认标题
+        const infoValue = skill.children[2]?.value || ''; // 使用默认信息
+        const vidValue = skill.children[3]?.value || ''; // 使用默认信息
+        // 根据是否是第一个技能来决定类名
+        const className = isFirstSkill ? 'on' : '';
+        if (isVideo) {
+            console.log("skill", skill)
+            console.log("vidValue", vidValue)
+            if (vidValue === '' || vidValue === null) {
+                $(".p2-v-bg").css("display", "none")
+                $(".sktxtbox").addClass("sktxtboxw100")
+            } else {
+                $(".p2-v-bg").css("display", "block")
+                $(".sktxtbox").removeClass("sktxtboxw100")
+                return `
+        <img src="//puui.qpic.cn/vpic_cover/${vidValue}/${vidValue}_hz.jpg/640" alt="" style="height: 100%; width: 100%;">
+        <a href="javascript:;" class="part1-btn-play" onclick="popVideo('${vidValue}'); return false;"></a>`;
+            }
+        } else {
+            return `<div class="skicowb ${className}" data-info="${infoValue}" data-title="${titleValue}" data-video="${vidValue}">
+                            <img src="${imgSrc}">
+                        </div>`;
+        }
+    }
+    function changeLead() {
+        var activeIndex = $.getUrlParam('active');
+        if (activeIndex == null) {
+            return;
+        } else {
+            $('.pro-tab li').eq(activeIndex).addClass('active').siblings().removeClass('active');
+            $('.pro-top .w1200>div').eq(activeIndex).addClass('active').siblings().removeClass('active');
+            $('.tab-content').eq(activeIndex).show().siblings('.tab-content').hide();
+        }
+
+    }
+    changeLead();
+</script>
+
+</html>

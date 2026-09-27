@@ -6,15 +6,19 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { NINJAS, STARTER_PACK } from '@/lib/nol'
+import { NINJAS, STARTER_PACK, PETS } from '@/lib/nol'
+import { DominusAccount, TALENT_LADDER, unlockedAtLevel } from '@/lib/dominus'
 import { GradeBadge, ElementChip, NinjaFace, SectionTitle } from './ui-bits'
 
 interface Props {
   ownedIds: string[]
   setOwned: (ids: string[]) => void
+  account: DominusAccount
+  setAccount: (a: DominusAccount) => void
+  setMainLevel: (lv: number) => void
 }
 
-export default function Roster({ ownedIds, setOwned }: Props) {
+export default function Roster({ ownedIds, setOwned, account, setAccount, setMainLevel }: Props) {
   const [search, setSearch] = useState('')
   const [element, setElement] = useState('all')
   const [grade, setGrade] = useState('all')
@@ -48,9 +52,89 @@ export default function Roster({ ownedIds, setOwned }: Props) {
 
   return (
     <div className="space-y-4">
+      {/* Main & Invocação — configuração da conta */}
+      <Card className="bg-stone-900/70 border-amber-500/25">
+        <CardContent className="p-4">
+          <SectionTitle icon="🎯" title="Main & Invocação" sub="O nível do Main desbloqueia talentos (escada padrão da comunidade CN — ajuste os toggles se a sua conta divergir). A invocação entra na cadeia como um perseguidor a mais." />
+          <div className="grid md:grid-cols-3 gap-3">
+            {/* Nível */}
+            <div className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
+              <p className="text-xs font-bold text-slate-200 mb-2">Nível do Main</p>
+              <div className="flex items-center gap-2">
+                <Input
+                  type="number" min={1} max={100}
+                  value={account.mainLevel}
+                  onChange={e => setMainLevel(Math.max(1, Math.min(100, Number(e.target.value) || 1)))}
+                  className="bg-stone-800 border-stone-600 w-20 text-center font-mono font-black text-amber-300"
+                />
+                <input
+                  type="range" min={1} max={100} value={account.mainLevel}
+                  onChange={e => setMainLevel(Number(e.target.value))}
+                  className="flex-1 accent-amber-400"
+                />
+              </div>
+              <p className="text-[10px] text-slate-500 mt-2">
+                Subiu de nível? Arraste e os talentos desbloqueiam pela escada: 普攻 lv.{TALENT_LADDER.normal.join('/')} · 追打 lv.{TALENT_LADDER.chase.join('/')} · 奥义 lv.{TALENT_LADDER.mystic.join('/')}
+              </p>
+            </div>
+            {/* Talentos desbloqueados */}
+            <div className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
+              <p className="text-xs font-bold text-slate-200 mb-2">Talentos disponíveis para o engine</p>
+              <div className="grid grid-cols-3 gap-2">
+                {(['normal', 'chase', 'mystic'] as const).map(kind => (
+                  <div key={kind}>
+                    <p className="text-[9px] uppercase tracking-wider text-slate-500 mb-1">
+                      {kind === 'normal' ? '普攻 Normal' : kind === 'chase' ? '追打 Chase' : '奥义 Mística'}
+                    </p>
+                    <div className="space-y-1">
+                      {account.unlocked[kind].map((on, i) => (
+                        <button
+                          key={i}
+                          onClick={() => setAccount({ ...account, unlocked: { ...account.unlocked, [kind]: account.unlocked[kind].map((v, j) => j === i ? !v : v) } })}
+                          className={`w-full text-[10px] px-1.5 py-1 rounded border font-mono ${on
+                            ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300'
+                            : 'border-stone-700 bg-stone-900/50 text-slate-600 line-through'}`}
+                        >
+                          slot {i + 1} {on ? '✓' : '✗'}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <button
+                onClick={() => setAccount({ ...account, unlocked: unlockedAtLevel(account.mainLevel) })}
+                className="text-[10px] text-cyan-400 hover:text-cyan-300 mt-2 font-mono"
+              >
+                ↻ recalcular pelo nível {account.mainLevel}
+              </button>
+            </div>
+            {/* Invocação */}
+            <div className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
+              <p className="text-xs font-bold text-slate-200 mb-2">Kuchiyose (通灵)</p>
+              <Select value={account.petId} onValueChange={v => setAccount({ ...account, petId: v })}>
+                <SelectTrigger className="bg-stone-800 border-stone-600 text-xs"><SelectValue /></SelectTrigger>
+                <SelectContent className="bg-stone-900 border-stone-700">
+                  <SelectItem value="auto">🤖 AUTO — engine escolhe a melhor</SelectItem>
+                  <SelectItem value="none">✗ Sem invocação</SelectItem>
+                  {PETS.map(p => (
+                    <SelectItem key={p.id} value={p.id}>
+                      {p.namePt || p.name} ({p.grade}) — {p.des}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="text-[10px] text-slate-500 mt-2">
+                Cada invocação tem 3 variantes de chase (2 destravam com treino). No AUTO o engine testa todas e anexa a que estende sua cadeia — veja 🐾 no ranking.
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       <Card className="bg-stone-900/70 border-stone-700/60">
         <CardContent className="p-4">
-          <SectionTitle icon="📦" title="Meus Ninjas" sub="Marque os ninjas da sua conta — o Recomendador usa este pool para montar as melhores formações" />
+          <SectionTitle icon="📦" title="Meus Ninjas" sub="Marque os ninjas da sua conta — o DOMINUS usa este pool para montar as melhores formações" />
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-3">
             <StatBox label="Total" value={stats.total} />
             <StatBox label="SS" value={stats.SS} />

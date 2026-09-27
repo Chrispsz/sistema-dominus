@@ -18,6 +18,54 @@
   },
   "events": [
     {
+      "day": "Seg/Ter/Qui/Sex",
+      "name": "斗祭战场 (Campo de Batalha de Oferta) — NOVO HORÁRIO",
+      "cn": "18:00–23:00",
+      "br": "07:00–12:00",
+      "conf": "oficial",
+      "tip": "HORÁRIO MUDOU na atualização de 10/09 (era 20h). Challenge não usados acumulam até 10/semana — agora o F2P nunca perde tentativa por falta de tempo."
+    },
+    {
+      "day": "Diário (até 01/10 CN)",
+      "name": "双生试炼 — Provação Gêmea 2v2",
+      "cn": "10:00–24:00",
+      "br": "23:00–13:00 (véspera)",
+      "conf": "oficial",
+      "tip": "Duo ou match solo, 2v2, nível 50+. Recompensas boas para quem está subindo — jogue com um parceiro fixo da organização."
+    },
+    {
+      "day": "Até 02/10 CN",
+      "name": "月满金秋 — Festival do Outono (Meio-Autuno)",
+      "cn": "05:00 abre cada etapa",
+      "br": "18:00 (véspera)",
+      "conf": "oficial",
+      "tip": "豚豚奔月 (corrida do Tonton) e 佳人有约 (roleta diária — chance de Shizune [Fada]) até 02/10; 秋日助力: +2 duelos ranqueados, +1 recuperação de sobrevivência, bônus de moeda/exp até 09/10."
+    },
+    {
+      "day": "01/10 CN",
+      "name": "Banner: Hanabi Hyuga [Fada] (S) + 轻松减负",
+      "cn": "00:00 de 01/10",
+      "br": "13:00 de 30/09",
+      "conf": "oficial",
+      "tip": "Recrutamento limitado de outubro (até 30/11). Tarefas de cultivo 01–13/10 trocam acessórios por fragmentos DELA + fragmentos S aleatórios. 轻松减负: sign-in completa TODAS as diárias automaticamente 01–08/10."
+    },
+    {
+      "day": "Temporada S25",
+      "name": "忍界远征 — Expedição Ninja (SS Teuchi no passe)",
+      "cn": "11/09 → 17/12",
+      "br": "10/09 → 16/12",
+      "conf": "oficial",
+      "tip": "Nível 60+. O SS 手打 (Teuchi) vem do 令状 (passe da expedição). Fases de 粮草: 300 até 25/09, 250 até 05/10, 200 até 23/10, 150 até 13/11, 100 até 17/12 — CADA DIA QUE PASSA VALE MENOS, avance cedo."
+    },
+    {
+      "day": "Temporada",
+      "name": "时空间 — Novo Cross-Server (BO3)",
+      "cn": "iniciou 14/09",
+      "br": "13/09",
+      "conf": "oficial",
+      "tip": "Nível 60+ e 3 mains desbloqueados. Seletivas de 2 semanas em pontos; top 128 vai ao 巅峰之战. Precisa de TRÊS esquadrões fortes — o modo AUTO do DOMINUS prepara os três."
+    },
+    {
       "day": "Diário",
       "name": "Reset diário do servidor",
       "cn": "05:00",
@@ -26,28 +74,20 @@
       "tip": "Faça as missões diárias ANTES do reset: 18h de Brasília fecha o dia do servidor chinês."
     },
     {
-      "day": "Diário",
-      "name": "Boss Mundial / chefes de mundo",
-      "cn": "~12:30 e ~19:30",
-      "br": "~01:30 e ~08:30",
-      "conf": "padrão",
-      "tip": "Janelas típicas de boss mundial em servidores Tencent. Confirme o horário exato no anúncio do seu servidor."
+      "day": "Qui (quando há update grande)",
+      "name": "Manutenção com queda + NOVO 口令码",
+      "cn": "01:00–08:00",
+      "br": "14:00–21:00 (quarta)",
+      "conf": "oficial",
+      "tip": "Após a queda, ~12:00 CN (01:00 BR), o WeChat 公众号 publica o 口令码 do lote. É AÍ que nascem os códigos — veja o painel de CDKeys."
     },
     {
-      "day": "Quinta",
-      "name": "Manutenção semanal + atualização",
-      "cn": "07:00–10:00",
-      "br": "20:00–23:00 (quarta)",
-      "conf": "padrão",
-      "tip": "É quando saem novidades, banners e NOVOS CÓDIGOS. O site oficial posta o anúncio no canal de notícias (gicp/news)."
-    },
-    {
-      "day": "Ter/Qui",
-      "name": "Guerra de Organização (组织战)",
-      "cn": "~21:00",
-      "br": "~10:00 (quarta/sexta)",
-      "conf": "padrão",
-      "tip": "Evento de guilda. Fale com o líder da sua organização para confirmar o dia exato — varia por servidor."
+      "day": "Qui",
+      "name": "组织护送 (Escolta da Organização) — 2ª corrida ampliada",
+      "cn": "2ª: 18:00–19:30",
+      "br": "07:00–08:30",
+      "conf": "oficial",
+      "tip": "Ampliada em +30min na atualização de 10/09. Confirme com o líder da organização."
     },
     {
       "day": "Sáb/Dom",
@@ -59,60 +99,172 @@
     }
   ],
   "cdkeys": {
+    "model": [
+      "COMO OS CÓDIGOS NASCEM DE VERDADE (verificado no anúncio oficial de 10/09/2026):",
+      "1. Toda manutenção COM QUEDA de servidor (1h–8h CN) gera um lote de 口令码 (código de voz).",
+      "2. O código é publicado SÓ no WeChat 公众号 [火影忍者忍者新世代], ~12:00 CN (01:00 BR) do mesmo dia — não fica indexado na web aberta.",
+      "3. Validade típica: até o fim do mês do lote (o lote de 10/09 vale até 30/09 23:59 CN = 12:59 BR).",
+      "4. 1 resgate por conta — escolha o servidor CERTO antes de confirmar (não reenviam)."
+    ],
+    "activeWindows": [
+      {
+        "label": "口令码 — lote da manutenção 10/09",
+        "reward": "Pacote de energia/moedas/material (o valor exato sai junto do código no WeChat)",
+        "validUntilCn": "30/09 23:59",
+        "validUntilBr": "30/09 12:59",
+        "status": "JANELA ATIVA — pegue no WeChat ANTES do prazo",
+        "where": "公众号 火影忍者忍者新世代 → post de 10/09 após 12:00 CN"
+      },
+      {
+        "label": "Próximo lote — próxima manutenção com queda",
+        "reward": "Novo 口令码 + às vezes CDK de CDK兑换码 no site",
+        "validUntilCn": "anunciado junto",
+        "validUntilBr": "—",
+        "status": "AGUARDANDO — vigie os anúncios (lista de notícias no painel de fontes)",
+        "where": "公众号 + canal gicp/news do site oficial"
+      }
+    ],
     "howTo": [
       "DENTRO DO JOGO: Menu 福利 (Benefícios) → 兑换中心 (Central de Trocas) → cole o código.",
-      "FORA DO JOGO: Site oficial (hyrzol.qq.com) ou conta oficial no WeChat → menu CDK兑换码 → escolha servidor + personagem → cole o código.",
-      "Códigos têm validade e limite de resgates por servidor — resgate no dia em que aparecer no canal oficial."
-    ],
-    "codes": [
-      { "code": "HY6666", "reward": "100 de energia + 100.000 moedas de cobre", "status": "verificar", "source": "Lista pública set/2025" },
-      { "code": "HN8888", "reward": "10 fragmentos de ninja rank A (à escolha)", "status": "verificar", "source": "Lista pública set/2025" },
-      { "code": "GM2025", "reward": "1 pacote de equipamento SSR à escolha", "status": "verificar", "source": "Lista pública set/2025" },
-      { "code": "HY9999", "reward": "10 Jade Ninja (忍玉) — material de evolução", "status": "verificar", "source": "Lista pública set/2025" }
-    ],
-    "officialChannels": [
-      { "name": "Notícia oficial de CDK (jan/2026)", "url": "https://hyrzol.qq.com/gicp/news/262/18721916.html", "desc": "Página oficial explicando os dois canais de resgate (in-game e site/WeChat)." },
-      { "name": "Notícia oficial de códigos de voz (口令码)", "url": "https://hyrzol.qq.com/gicp/news/262/18693436.html", "desc": "Códigos de voz postados após manutenções via WeChat — válidos por tempo limitado." }
+      "FORA DO JOGO: Site oficial (hyrzol.qq.com/cp/a20180807cdk/) ou WeChat → menu CDK兑换码 → servidor + personagem → cole o código.",
+      "Códigos antigos de listas públicas (HY6666/HN8888/GM2025/HY9999 etc.) estão todos EXPIRADOS — não perca tempo.",
+      "Códigos de terceiros vendidos em taobao/app são roubo de conta — só use o canal oficial."
     ],
     "wechatRoutine": [
-      "Siga a conta oficial 火影忍者OL no WeChat (busque o nome no campo de pesquisa do WeChat).",
-      "Toda manutenção (5ª feira) a conta oficial publica 口令码 (código de voz) e pacotes no menu de benefícios.",
-      "Mini-programas do WeChat do jogo têm check-in diário e trocas de pontos por recursos — dá para fazer pelo WeChat sem abrir o jogo.",
-      "Guarde seus códigos resgatados num note — o jogo mostra o histórico, mas ele some após alguns dias."
+      "Siga o 公众号 [火影忍者忍者新世代] no WeChat — é o único canal que publica 口令码 após cada queda.",
+      "Mini-programas do WeChat do jogo: check-in diário e trocas de pontos por recursos sem abrir o jogo.",
+      "Todo 5ª feira pós-manutenção: veja o post do WeChat ANTES de logar — os lotes têm prazo curto.",
+      "Guarde seus códigos resgatados num note — o histórico do jogo some após alguns dias."
+    ],
+    "officialChannels": [
+      { "name": "Notícia oficial: regras do 口令码 (set/2026)", "url": "https://hyrzol.qq.com/web201811/list-news-info.html?newsid=18853636", "desc": "Anúncio de 10/09 com a janela de validade até 30/09 e os dois canais de resgate." },
+      { "name": "Página oficial de CDK (resgate externo)", "url": "https://hyrzol.qq.com/cp/a20180807cdk/index.html", "desc": "Portal oficial de resgate por servidor — cole aqui o código pego no WeChat." },
+      { "name": "Lista de notícias oficiais", "url": "https://hyrzol.qq.com/web201811/list-news.html", "desc": "Todas as atualizações/anúncios — cheque toda 5ª feira." }
+    ]
+  },
+  "releaseCalendar": {
+    "title": "Calendário oficial de lançamentos 2026 (fonte: estação oficial do jogo)",
+    "note": "Datas CN; subtraia 11h para Brasília. hqfs = método de obtenção.",
+    "entries": [
+      { "date": "01/10/2026", "pt": "Hanabi Hyuga [Fada]", "cn": "日向花火[仙子]", "grade": "S", "how": "Recrutamento Limitado (banner de outubro)", "status": "PRÓXIMO" },
+      { "date": "11/09/2026", "pt": "Teuchi (Ichiraku)", "cn": "手打", "grade": "SS", "how": "Expedição Ninja S25 — passe 令状", "status": "AO VIVO — F2P OBRIGATÓRIO" },
+      { "date": "01/09/2026", "pt": "Hinata [Caminho do Ninja]", "cn": "雏田[忍者之路]", "grade": "S", "how": "Recrutamento de Evento", "status": "AO VIVO" },
+      { "date": "14/08/2026", "pt": "Homem Mascarado [Caminho do Ninja]", "cn": "神秘面具男[忍者之路]", "grade": "SS", "how": "Recrutamento do Selo (50 frags + ciclo)", "status": "encerrado" },
+      { "date": "01/08/2026", "pt": "Sasuke [Caminho do Ninja]", "cn": "佐助[忍者之路]", "grade": "S", "how": "Recrutamento Limitado", "status": "encerrado" },
+      { "date": "24/07/2026", "pt": "Karin [Traje de Banho]", "cn": "香燐[泳装]", "grade": "A", "how": "Pacote Especial", "status": "encerrado" },
+      { "date": "17/07/2026", "pt": "Jiraiya [Saga do Herói]", "cn": "自来也[侠客列传]", "grade": "SS", "how": "强忍降临 (banner de força)", "status": "encerrado" },
+      { "date": "01/07/2026", "pt": "Aburame Ryoma", "cn": "油女龙马", "grade": "S", "how": "Recrutamento de Evento", "status": "encerrado" },
+      { "date": "12/06/2026", "pt": "Minato [Traje de Verão]", "cn": "波风水门[夏装]", "grade": "SS", "how": "Expedição Ninja — passe", "status": "encerrado" },
+      { "date": "15/05/2026", "pt": "Obito [Lança do Pântano]", "cn": "宇智波带土[沼之矛]", "grade": "SS", "how": "Chegada Lendária — baú de pontos", "status": "encerrado" },
+      { "date": "15/05/2026", "pt": "Mū [2º Tsuchikage]", "cn": "无[二代土影]", "grade": "SS", "how": "Recrutamento do Selo", "status": "encerrado" },
+      { "date": "10/04/2026", "pt": "A [3º Raikage]", "cn": "艾[三代雷影]", "grade": "SS", "how": "强忍降临 (banner de força)", "status": "encerrado" },
+      { "date": "13/02/2026", "pt": "Gengetsu Hōzuki [2º Mizukage]", "cn": "鬼灯幻月[二代水影]", "grade": "SS", "how": "Recrutamento do Selo", "status": "encerrado" },
+      { "date": "16/01/2026", "pt": "Tsunade [Guerra Ninja]", "cn": "纲手[忍界大战]", "grade": "SS", "how": "强忍降临 (banner de força)", "status": "encerrado" }
+    ],
+    "pattern": [
+      "PADRÃO CONFIRMADO DO CALENDÁRIO: 1 banner limitado no dia 1º de cada mês (dia 1 = 00:00 CN).",
+      "SS grande a cada ~1–2 meses alternando: 强忍降临 (pago/foco) ↔ 封印招募 (o caminho F2P dos 50 fragmentos + ciclo de apoio).",
+      "SS via Expedição Ninja chega TODO ano no passe (junho e setembro recentes) — se você é F2P, a expedição é seu gerador de SS.",
+      "Os 3 do bond 忍者之路 (Homem Mascarado + Sasuke RTN + Hinata RTN juntos) formam vínculo de time — economize para fechar o trio."
+    ]
+  },
+  "newServers": {
+    "title": "Novos servidores de setembro/2026 (fonte oficial 31/08)",
+    "note": "Horários 10:00 CN = 23:00 BR do dia anterior. Bônus de abertura: ninja A à escolha no login acumulado, Gaara [Shippuden] S GRÁTIS, Boruto no login, caixa do selo 3x e KAKASHI S garantido nas primeiras 20 recrutadas.",
+    "entries": [
+      { "date": "29/09 10:00 CN", "br": "28/09 23:00 BR", "zone": "QQ510区", "name": "潜影多蛇手", "status": "PRÓXIMO" },
+      { "date": "24/09 10:00 CN", "br": "23/09 23:00 BR", "zone": "微信524区", "name": "八岐大蛇 (Yamata)", "status": "MAIS NOVO WECHAT — RECOMENDADO PARA COMEÇAR" },
+      { "date": "22/09 10:00 CN", "br": "21/09 23:00 BR", "zone": "QQ509区", "name": "音之密谋", "status": "aberto" },
+      { "date": "17/09 10:00 CN", "br": "16/09 23:00 BR", "zone": "微信523区", "name": "神之使徒", "status": "aberto" },
+      { "date": "15/09 10:00 CN", "br": "14/09 23:00 BR", "zone": "QQ508区", "name": "镜面袭击", "status": "aberto" },
+      { "date": "10/09 10:00 CN", "br": "09/09 23:00 BR", "zone": "微信522区", "name": "归来四人众", "status": "aberto" },
+      { "date": "08/09 10:00 CN", "br": "07/09 23:00 BR", "zone": "QQ507区", "name": "螺旋丸弹射", "status": "aberto" },
+      { "date": "03/09 10:00 CN", "br": "02/09 23:00 BR", "zone": "微信521区", "name": "雷遁", "status": "aberto" },
+      { "date": "01/09 10:00 CN", "br": "31/08 23:00 BR", "zone": "QQ506区", "name": "秋道秘传", "status": "aberto" }
+    ],
+    "advice": [
+      "Regra de ouro F2P: comece no servidor aberto HÁ POUCOS DIAS (ideal: até 1 semana). Você entra no mesmo ritmo de rank dos chineses e os bônus de abertura pagam seu primeiro S de graça.",
+      "WeChat 524 (八岐大蛇) abriu 24/09: ainda está na janela perfeita — colchetes de rank organizam cedo e os eventos de lançamento estão todos ativos.",
+      "Servidores QQ concentram whales; rank mais duro. WeChat tem população mais F2P e guildas receptivas.",
+      "合服 (fusões) acontecem periodicamente (a última em 21/09) — servidores novos NUNCA são fundidos cedo, outra vantagem de começar fresco."
+    ]
+  },
+  "summonsNews": {
+    "title": "Sistema de Invocações (通灵) — o que mudou em setembro",
+    "items": [
+      {
+        "name": "幼年矶抚 (Isobu Filhote — Bijuu de 3 caudas)",
+        "type": "NOVO — invocação de bijuu",
+        "detail": "Aumenta o DANO das perseguições (追打) e dá ao Main ganho de defesa+resistência quando persegue. Obtida na LOJA DE INVOCações (通灵商店) — moeda de troca F2P.",
+        "why": "É a invocação de ENDGAME para times de chase: multiplica o ciclo de perseguições inteiro."
+      },
+      {
+        "name": "猿魔 (Enma, o Rei Macaco) — invocação de ORGANIZAÇÃO",
+        "type": "NOVO — 组织通灵兽",
+        "detail": "Desbloqueia ao levar o 三足鸟 (pássaro de 3 pernas) ao nível 120. Em campo: REDUZ taijutsu/ninjutsu inimigo e BUFFA os aliados.",
+        "why": "Debuff de stat em toda a luta = o que separa arena de ponta. Combine com a organização ativa."
+      },
+      {
+        "name": "Rate-up rotativo de invocações (evento 04–09/09)",
+        "type": "padrão recorrente",
+        "detail": "Ordem das janelas: 猿魔&蛤蟆吉 → 镰鼬&乌鸦 → 怒鬼&小蛞蝓 → 鲛鲨&蓝蛇 → 蜘蛛&忍犬. Volta nos eventos — cada dia um par com chance alta.",
+        "why": "Guarde 通灵丸/卷轴 para as janelas do par que completa SUA cadeia quebrada (ex.: falta 倒地? espere 小蛞蝓/怒鬼)."
+      },
+      {
+        "name": "Regra de ouro das invocações",
+        "type": "mechanics",
+        "detail": "Cada invocação tem 3 variantes de 追打 (a 1ª vem de graça; as outras 2 destravam com treinamento). A invocação persegue exatamente como um ninja: [gatilho] → [estado].",
+        "why": "No simulador você escolhe a invocação + variante e a cadeia recalcula — teste qual variante fecha o seu loop infinito."
+      }
+    ]
+  },
+  "patchNotes": {
+    "title": "Mudanças de mecânica que afetam seu jogo (10/09 e 17/09/2026)",
+    "items": [
+      "斗祭战场: horário 18:00–23:00 CN (era 20:00); tentativas acumulam até 10/semana em vez de sumir no fim do dia.",
+      "Novos adornos da Expedição: 玄猫 (+10% taijutsu/ninjutsu APÓS CADA perseguição — escala com times de chase infinito) e 幽冥 (controle sofrido vira escudo de 30%, 2x por luta).",
+      "时空间: fase 1 agora pontua pelos seus ninjas VIVOS — sobrevivência vale mais que burst.",
+      "Vínculo novo no dicionário: 忍者之路 (Homem Mascarado + Sasuke RTN + Hinata RTN).",
+      "HarmonyOS: cliente nativo em teste restrito ainda em setembro com cross-play Android—HarmonyOS (iOS fora).",
+      "Loja de ninjas (janelas de fragmentos): 小南[泳装] 690 元宝, 樱[泳装] 790 元宝, 井野[泳装] 980 点券, 佐井[泳装] 980 点券, 不动 3 忍界卷轴 — troque 元宝 só em fragmentos que completam time."
     ]
   },
   "servers": {
     "zones": [
-      { "name": "Servidores QQ", "desc": "Login por conta QQ. Maior concentração de jogadores veteranos e whale (pagantes pesados). Rank mais difícil, economia mais inflacionada.", "verdict": "Recomendado só se você já tem QQ ativo." },
-      { "name": "Servidores WeChat (微信专区)", "desc": "Login por WeChat. População maior de jogadores casuais/F2P, guildas mais receptivas, mini-programas integrados ao ecossistema.", "verdict": "Melhor escolha para F2P brasileiro: mais eventos sociais fáceis de completar." }
+      { "name": "Servidores QQ (手Q)", "desc": "Login por QQ. Concentração de veteranos e whales. Rank mais difícil, economia inflacionada. Setembro abriu QQ506–510.", "verdict": "Recomendado só se você já tem QQ ativo." },
+      { "name": "Servidores WeChat (微信专区)", "desc": "Login por WeChat. População maior de casuais/F2P, guildas receptivas, mini-programas integrados (check-in/códigos sem abrir o jogo). Setembro abriu 微信521–524.", "verdict": "Melhor escolha para F2P brasileiro: 微信524区 八岐大蛇 abriu 24/09 e está na janela perfeita." }
     ],
     "loginTips": [
       "Você precisa de conta QQ ou WeChat chinesa — WeChat aceita número internacional no cadastro.",
-      "Servidores novos (新区) dão recompensas de lançamento muito maiores: comece num servidor que abriu há poucos dias.",
-      "Selecione o servidor NO PRIMEIRO LOGIN — depois não dá para trocar o personagem de servidor."
+      "Servidores novos (新区) dão as maiores recompensas: Gaara S grátis, Boruto, A à escolha, Kakashi S garantido nas 20 primeiras recrutadas.",
+      "Selecione o servidor NO PRIMEIRO LOGIN — depois não dá para trocar o personagem de servidor.",
+      "Fusões (合服) são anunciadas ~2 semanas antes (última: 21/09) — acompanhe a lista de notícias."
     ]
   },
   "sources": [
-    { "name": "Site oficial 火影忍者OL", "url": "https://hyrzol.qq.com/", "desc": "Portal oficial da Tencent: notícias, anúncios de manutenção, códigos e eventos. Cheque toda quinta após a manutenção.", "tag": "OFICIAL" },
-    { "name": "Notícias oficiais (canal gicp/news)", "url": "https://hyrzol.qq.com/gicp/news/262/18721916.html", "desc": "Canal de artigos onde saem CDKeys, 口令码 e anúncios — o link abre a notícia mais recente sobre códigos.", "tag": "OFICIAL" },
-    { "name": "Simulador oficial de formações", "url": "https://hyrzol.qq.com/cp/a20181229mnqm/", "desc": "Simulador oficial da Tencent — a fonte dos dados que este sistema replica e estende.", "tag": "OFICIAL" },
-    { "name": "API oficial de ninjas (JSON)", "url": "https://hyrzol.qq.com/zlkdatasys/ninja_form_list_jp/list.json", "desc": "JSON bruto com todos os ninjas. Detalhe por ID: /zlkdatasys/ninja_detail_v2_jp/{id}.json — a mina de ouro para atualizar o banco.", "tag": "DADOS" },
-    { "name": "Conta oficial no WeChat", "url": "https://weixin.qq.com/", "desc": "Busque 火影忍者OL dentro do WeChat. Publica códigos de voz (口令码) após cada manutenção.", "tag": "WECHAT" },
-    { "name": "Tieba Baidu — fórum 火影忍者OL吧", "url": "https://tieba.baidu.com/f?kw=%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85ol&ie=utf-8", "desc": "O maior fórum do jogo: meta diária, builds e vazamentos. Use tradutor automático.", "tag": "COMUNIDADE" },
-    { "name": "TapTap — página do jogo", "url": "https://www.taptap.cn/", "desc": "Reviews, guias e devs respondendo. Busque 火影忍者OL e siga para novidades.", "tag": "COMUNIDADE" },
-    { "name": "Bilibili — vídeos de meta", "url": "https://search.bilibili.com/all?keyword=%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85OL%20%E9%98%B5%E5%AE%B9", "desc": "Gameplay real das formações do meta. Palavra-chave: 火影忍者OL 阵容 (formações).", "tag": "COMUNIDADE" },
-    { "name": "Gamersky — hub de guias", "url": "https://www.gamersky.com/", "desc": "Guias longos de eventos e personagens. Busque 火影忍者OL 攻略.", "tag": "GUIAS" },
-    { "name": "9game / 4399 — guias em texto", "url": "https://www.9game.cn/", "desc": "Guias em texto fáceis de traduzir, cobrindo desde iniciante até endgame.", "tag": "GUIAS" },
-    { "name": "Simulador da comunidade (yxhhdl)", "url": "https://www.yxhhdl.com/hyrzol/naruto/moniqi.php", "desc": "O simulador clássico da comunidade — referência que espelhamos com dados oficiais.", "tag": "FERRAMENTA" }
+    { "name": "Notícias oficiais — feed gicp (JSON direto)", "url": "https://hyrzol.qq.com/web201811/list-news.html", "desc": "Todas as atualizações. API bruta: apps.game.qq.com/wmp/v3.1/?p0=102&p1=searchNewsKeywordsList&p2=5684 — a fonte dos anúncios de códigos.", "tag": "OFICIAL" },
+    { "name": "Calendário oficial de lançamentos (JSON)", "url": "https://hyrzol.qq.com/act/a20241212hyol_admin_json/ninja-data/ninja_list.json", "desc": "Data exata de estreia + grau + método de obtenção de cada ninja. O radar de banner mais preciso que existe.", "tag": "DADOS" },
+    { "name": "Site oficial 火影忍者OL", "url": "https://hyrzol.qq.com/", "desc": "Portal da Tencent. Cheque toda 5ª feira pós-manutenção.", "tag": "OFICIAL" },
+    { "name": "Simulador oficial de formações", "url": "https://hyrzol.qq.com/cp/a20181229mnqm/", "desc": "Simulador oficial — a fonte dos dados que este sistema replica e estende.", "tag": "OFICIAL" },
+    { "name": "API oficial de ninjas (JSON)", "url": "https://hyrzol.qq.com/zlkdatasys/ninja_form_list_jp/list.json", "desc": "255 ninjas com skills completos. Detalhe: /zlkdatasys/ninja_detail_v2_jp/{id}.json. Verificado em 27/09: banco local = API oficial (sem novo ninja além do calendário).", "tag": "DADOS" },
+    { "name": "公众号 WeChat [火影忍者忍者新世代]", "url": "https://weixin.qq.com/", "desc": "ÚNICO canal que publica os 口令码 após cada queda de servidor. Siga antes de tudo.", "tag": "WECHAT" },
+    { "name": "Tieba Baidu — fórum 火影忍者OL吧", "url": "https://tieba.baidu.com/f?kw=%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85ol&ie=utf-8", "desc": "Meta diária, builds e comentários de whales. Tradutor automático.", "tag": "COMUNIDADE" },
+    { "name": "TapTap — página do jogo", "url": "https://www.taptap.cn/", "desc": "Reviews e guias — os ciclos de 封印招募 (50+30 fragmentos) e meta de arena estão mapeados nas reviews recentes.", "tag": "COMUNIDADE" },
+    { "name": "Bilibili — vídeos de meta", "url": "https://search.bilibili.com/all?keyword=%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85OL%20%E9%98%B5%E5%AE%B9", "desc": "Gameplay real das formações. Palavra-chave: 火影忍者OL 阵容.", "tag": "COMUNIDADE" },
+    { "name": "Gamersky — hub de guias", "url": "https://www.gamersky.com/", "desc": "Guias longos de eventos. Busque 火影忍者OL 攻略.", "tag": "GUIAS" },
+    { "name": "9game / 4399 — guias em texto", "url": "https://www.9game.cn/", "desc": "Guias em texto fáceis de traduzir, iniciante ao endgame.", "tag": "GUIAS" },
+    { "name": "Simulador da comunidade (yxhhdl)", "url": "https://www.yxhhdl.com/hyrzol/naruto/moniqi.php", "desc": "O simulador clássico — referência que espelhamos com dados oficiais.", "tag": "FERRAMENTA" }
   ],
   "searchKeywords": [
-    { "cn": "火影忍者OL 阵容推荐", "pt": "Recomendações de formação" },
-    { "cn": "追打 连击", "pt": "Chases / combos (perseguições)" },
+    { "cn": "火影忍者OL 阵容推荐 2026", "pt": "Recomendações de formação 2026" },
+    { "cn": "追打 连击 循环", "pt": "Chases / loop de combos" },
     { "cn": "平民 阵容 / 零氪", "pt": "Formação F2P / zero-cash" },
+    { "cn": "口令码 公众号", "pt": "Código de voz (nasce no WeChat!)" },
     { "cn": "新忍者 强度", "pt": "Novo ninja + análise de força" },
-    { "cn": "礼包码 / 兑换码 / 口令码", "pt": "CDKey / código de troca / código de voz" },
-    { "cn": "忍界大战 阵容", "pt": "Formação para a Grande Guerra Ninja" },
-    { "cn": "竞技场 天梯", "pt": "Arena / ranqueada" }
+    { "cn": "通灵兽 培养 排名", "pt": "Invocações: treino e ranking" },
+    { "cn": "忍界远征 令状", "pt": "Expedição Ninja — passe/令状" },
+    { "cn": "时空间 阵容", "pt": "Cross-server 时空间 — formações" },
+    { "cn": "新区 开服", "pt": "Servidor novo / abertura" }
   ],
   "mains": [
     {
@@ -122,7 +274,7 @@
       "overall": 4.2,
       "f2p": 5.0,
       "role": "Tanque / Controlador",
-      "why": "Escudo no início do turno, controle sólido e a formação de Exame Ninja mais barata do jogo (Terra + Iruka + Naruto + Asuma). Carrega conta nova em todo conteúdo PvE.",
+      "why": "Escudo no início do turno, controle sólido e a formação de Exame Ninja mais barata do jogo (Terra + Iruka + Naruto + Asuma). Carrega conta nova em todo conteúdo PvE — e o servidor novo dá os ninjas desse time de graça.",
       "signature": "岩拳术·坠 — Derrubado → Flutuação Baixa"
     },
     {
@@ -132,7 +284,7 @@
       "overall": 4.8,
       "f2p": 3.4,
       "role": "Assassino / Burst",
-      "why": "O maior dano do jogo: loop de perseguições ×2 por rodada (雷光奈落剑 + 一闪) executa times inteiros. É o main do meta competitivo, mas pede investimento em ninja de qualidade para brilhar.",
+      "why": "O maior dano do jogo: loop de perseguições ×2 por rodada (雷光奈落剑 + 一闪) executa times inteiros. É o main do meta competitivo — com o adorno 玄猫 (bônus por chase) e a bijuu Isobu Filhote, virou o estandarte do endgame de arena.",
       "signature": "一闪 — Derrubado direto; 雷光奈落剑 persegue 2×"
     },
     {
@@ -142,7 +294,7 @@
       "overall": 4.0,
       "f2p": 4.4,
       "role": "Curandeiro / Veneno",
-      "why": "Cura em área + veneno empilhado: domina Prova de Sobrevivência e lutas longas. Combinado com Tsunade/Karin fica quase imortal.",
+      "why": "Cura em área + veneno empilhado: domina Prova de Sobrevivência e lutas longas. O novo 时空间 pontua por ninjas vivos — Água subiu de valor na temporada.",
       "signature": "治活再生术 — cura em área do esquadrão"
     },
     {
@@ -167,14 +319,14 @@
     }
   ],
   "metaReport": {
-    "title": "Estado do Meta — Naruto OL China (2026)",
+    "title": "Estado do Meta — Naruto OL China (setembro/2026)",
     "summary": [
-      "O jogo segue ativo e recebendo manutenções semanais em 2026, com a Tencent publicando códigos, eventos e rebalanceamentos pelo site oficial e pela conta do WeChat. O simulador de formações oficial continua sendo a referência de dados, e a API pública (zlkdatasys) ainda serve os 255 ninjas com skills completos — é essa fonte que alimenta este sistema.",
-      "O pilar do meta continua sendo o LOOP DE PERSEGUIÇÕES (追打循环): times que fecham ciclos de Flutuação↔Repulsão↔Derrubado golpeiam dezenas de vezes por rodada sem gastar chakra extra. Os melhores times do meta são construídos ao redor de um iniciador barato (normal attack ou místico de 20 chakra) e 2-3 perseguidores com usos múltiplos (times: 2 por rodada).",
-      "O CONTROLE (CC) é o segundo pilar: Selo de Chakra (封穴) trava óTIMAs, Imobilização (定身) trava ações e Confusão (混乱) converte o time inimigo contra si. Em PvP, um CC bem colocado vale mais que 30% de dano extra — times de controle seguem dominando arenas em todos os níveis.",
-      "Para F2P, a rota comprovada em 2026: comece com o Mestre da Terra (melhor relação custo/benefício), forme o núcleo de Exame Ninja (Iruka/Naruto/Asuma), use o Time 7 para todas as cadeias iniciais e guarde os selos de recrutamento para os banners de 5ª feira. Nunca gaste selos fora de banner com desconto de fragmentos.",
-      "A economia do WeChat é vantagem estrutural: check-in diário, mini-jogos e códigos de voz (口令码) entregam energia, moedas e fragmentos grátis toda semana. Um jogador que resgata tudo sai na frente de quem só abre o jogo — é o 'salário' semanal do F2P chinês.",
-      "Este sistema cruza esses dados com o SEU pool de ninjas: o otimizador testou todas as triplas × posições × talentos e ranqueou pelo mesmo critério que define o meta CN — cadeia máxima, controle e custo. Confie nos números, ajuste o posicionamento sugerido e o resto é execução."
+      "SETEMBRO 2026 — O jogo segue em manutenções semanais e aquecido: a atualização grande de 10/09 entregou a temporada 25 da Expedição Ninja com o primeiro SS F2P da era atual (Teuchi, o dono do Ichiraku, no passe 令状), a temporada nova do cross-server 时空间 e duas mecânicas que REDIBENHARAM O META de chase: o adorno 玄猫 (cada perseguição consecutiva concede +10% de taijutsu/ninjutsu acumulável) e a bijuu invocável 幼年矶抚 (amplifica o dano de TODAS as perseguições). Times de loop infinito de 追打 estão mais fortes do que nunca — o que valida exatamente o motor de cadeias que este sistema usa.",
+      "O CALENDÁRIO DE SS ESTÁ MAPEADO E CONFIRMADO (fonte: estação oficial de dados): cada SS grande alterna entre 强忍降临 (pago), 封印招募 (rota F2P dos 50 fragmentos + ciclo de apoio que dá +30 por período) e o passe da Expedição. F2P que planeja: junte selo para o próximo 封印招募 (o padrão SS+SS da janela 五月 — Mū e Obito — deve repetir) e NUNCA gaste fora de banner com desconto.",
+      "A ROTA F2P DE 2026 EM SERVIDOR NOVO ficou ainda melhor com os pacotes de abertura de setembro: Gaara [Shippuden] S grátis na 新忍之路, Boruto no login, ninja A à escolha e Kakashi S GARANTIDO nas primeiras 20 recrutadas. Com o WeChat 524 aberto em 24/09, a janela de começar do zero em pé de igualdade está ABERTA AGORA — depois que o rank do servidor amadurece, os bônus somem.",
+      "O CONTROLE (CC) segue sendo o segundo pilar: Selo de Chakra trava óTIMAs, Imobilização trava ações e Confusão converte o time inimigo. A mudança do 时空间 (pontos por sobreviventes) e o adorno 幽冥 (escudo anti-controle) mostram a Tencent mexendo o pêndulo entre burst e controle — mantenha 1–2 fontes de CC em qualquer time de arena.",
+      "A economia do WeChat é vantagem estrutural: check-in diário, mini-programas e o 口令码 pós-manutenção (lote de 10/09 válido até 30/09!) entregam recursos grátis toda semana. O código NÃO circula na web aberta — nasce no 公众号 e morre no prazo; por isso o painel de CDKeys aqui funciona por JANELA DE TEMPO, não por lista congelada.",
+      "Este sistema cruza tudo com o SEU pool: o otimizador testa triplas × posições × talentos do Main (respeitando os talentos desbloqueados no SEU nível) × as 12 invocações e ranqueia pelos mesmos critérios do meta CN — cadeia máxima, controle, custo e viabilidade F2P. Confie nos números, ajuste o posicionamento e o resto é execução."
     ]
   }
 }
