@@ -30,7 +30,7 @@ export function ElementChip({ element }: { element: string }) {
 }
 
 const KIND_STYLE: Record<string, string> = {
-  move: 'bg-orange-500/15 text-orange-300 border-orange-500/40',
+  move: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
   control: 'bg-purple-500/15 text-purple-300 border-purple-500/40',
   dot: 'bg-red-500/15 text-red-300 border-red-500/40',
   debuff: 'bg-slate-500/15 text-slate-300 border-slate-500/40',
@@ -53,7 +53,7 @@ export function StateFlow({ from, to }: { from: string; to: string }) {
   return (
     <span className="inline-flex items-center gap-1">
       <StateChip id={from} />
-      <span className="text-orange-400 text-xs">→</span>
+      <span className="text-emerald-400 text-xs">→</span>
       {to ? <StateChip id={to} /> : <span className="text-[10px] text-slate-500">fim</span>}
     </span>
   )
@@ -93,7 +93,7 @@ export function LeaderFace({ leader, size = 56, onClick, selected }: { leader: L
   return (
     <button
       onClick={onClick}
-      className={`relative rounded-lg overflow-hidden border-2 transition-all hover:scale-105 ${selected ? 'border-orange-400 shadow-lg shadow-orange-500/30' : 'border-white/10'}`}
+      className={`relative rounded-lg overflow-hidden border-2 transition-all hover:scale-105 ${selected ? 'border-emerald-400 shadow-lg shadow-emerald-500/30' : 'border-white/10'}`}
       style={{ width: size, height: size }}
       title={leader.namePt}
     >

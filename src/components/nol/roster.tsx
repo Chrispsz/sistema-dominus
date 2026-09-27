@@ -60,7 +60,7 @@ export default function Roster({ ownedIds, setOwned }: Props) {
             <StatBox label="Com 追打" value={stats.withChase} />
           </div>
           <div className="flex gap-2 flex-wrap">
-            <Button size="sm" className="bg-orange-500 hover:bg-orange-600 text-white"
+            <Button size="sm" className="bg-emerald-500 hover:bg-emerald-600 text-white"
               onClick={() => setOwned(STARTER_PACK)}>
               🍥 Marcar pacote de iniciante F2P
             </Button>
@@ -99,7 +99,7 @@ export default function Roster({ ownedIds, setOwned }: Props) {
               </SelectContent>
             </Select>
             <Button size="sm" variant={onlyChase ? 'default' : 'outline'}
-              className={onlyChase ? 'bg-orange-500' : 'border-stone-700'}
+              className={onlyChase ? 'bg-emerald-500' : 'border-stone-700'}
               onClick={() => setOnlyChase(!onlyChase)}>
               Só com perseguição
             </Button>
@@ -112,7 +112,7 @@ export default function Roster({ ownedIds, setOwned }: Props) {
                   <button
                     key={n.id}
                     onClick={() => toggle(n.id)}
-                    className={`flex items-center gap-2 p-2 rounded-lg border text-left transition-colors ${owned ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-stone-700 bg-stone-800/50 hover:border-orange-400/50'}`}
+                    className={`flex items-center gap-2 p-2 rounded-lg border text-left transition-colors ${owned ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-stone-700 bg-stone-800/50 hover:border-emerald-400/50'}`}
                   >
                     <NinjaFace ninja={n} size={44} owned={owned} />
                     <div className="min-w-0 flex-1">
@@ -121,7 +121,7 @@ export default function Roster({ ownedIds, setOwned }: Props) {
                       <div className="flex gap-1 items-center mt-0.5">
                         <ElementChip element={n.element} />
                         {n.chases.length > 0 && (
-                          <Badge variant="outline" className="text-[8px] px-1 py-0 border-orange-500/40 text-orange-300">追打</Badge>
+                          <Badge variant="outline" className="text-[8px] px-1 py-0 border-emerald-500/40 text-emerald-300">追打</Badge>
                         )}
                       </div>
                     </div>

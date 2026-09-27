@@ -14,13 +14,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Naruto OL — Central do Ninja | Simulador de Combos & Formações",
+  title: "SISTEMA DOMINUS — Naruto OL CN | Chase Engine & Intel",
   description:
-    "Simulador de combos e recomendador de formações para Naruto OL (火影忍者：忍者新世代) com dados oficiais de 255 ninjas: perseguições, estados, meta, guias e o time perfeito para cada cenário.",
-  keywords: ["Naruto OL", "simulador de combos", "火影忍者OL", "忍者新世代", "formações", "追打", "guia"],
+    "Sistema de domínio do Naruto OL chinês (火影忍者OL): engine de permutações de combos (追打), otimizador de formações por cenário, central de inteligência com horários CN→Brasília, CDKeys, WeChat e meta 2026 — com dados oficiais de 255 ninjas.",
+  keywords: ["Naruto OL", "Sistema Dominus", "simulador de combos", "火影忍者OL", "忍者新世代", "formações", "追打", "meta CN", "F2P", "cdkey"],
   openGraph: {
-    title: "Naruto OL — Central do Ninja",
-    description: "Simulador de combos & formador de formações com dados oficiais do jogo.",
+    title: "SISTEMA DOMINUS — Naruto OL CN",
+    description: "Chase engine + central de inteligência para dominar o Naruto OL chinês sendo F2P.",
     type: "website",
   },
 };

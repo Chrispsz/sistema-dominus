@@ -72,7 +72,7 @@ export default function NinjaDatabase() {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-2">
               {filtered.map(n => (
                 <button key={n.id} onClick={() => setDetail(n)}
-                  className="flex flex-col items-center p-2 rounded-lg border border-stone-700 bg-stone-800/50 hover:border-orange-400/60 text-center">
+                  className="flex flex-col items-center p-2 rounded-lg border border-stone-700 bg-stone-800/50 hover:border-emerald-400/60 text-center">
                   <NinjaFace ninja={n} size={64} />
                   <p className="text-[11px] font-semibold text-slate-200 mt-1 leading-tight line-clamp-2">{n.namePt}</p>
                   <div className="flex gap-1 items-center mt-1">
@@ -123,16 +123,16 @@ export default function NinjaDatabase() {
               <SkillBlock title="Ataque Normal" skill={detail.normal} />
               {detail.chases.length > 0 && (
                 <div>
-                  <p className="text-sm font-bold text-orange-300 mb-1">Perseguições (追打)</p>
+                  <p className="text-sm font-bold text-emerald-300 mb-1">Perseguições (追打)</p>
                   {detail.chases.map((c, i) => (
-                    <div key={i} className="rounded-lg border border-orange-500/30 bg-orange-500/5 p-2 mb-1.5">
+                    <div key={i} className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2 mb-1.5">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-xs font-bold text-slate-100">{c.name.replace(/[【】]/g, '')}</span>
                         <span className="text-[10px] text-slate-400">dispara <b>{c.times}×</b>/rodada</span>
                         <div className="ml-auto flex gap-1 items-center">
                           <span className="text-[9px] text-slate-500">gatilho:</span>
                           {c.triggers.map(t => <StateChip key={t} id={t} />)}
-                          <span className="text-orange-400">→</span>
+                          <span className="text-emerald-400">→</span>
                           {c.effects.length ? c.effects.map(e => <StateChip key={e} id={e} />) : <span className="text-[10px] text-slate-500">sem estado</span>}
                         </div>
                       </div>

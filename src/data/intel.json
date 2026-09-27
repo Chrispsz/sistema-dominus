@@ -1,0 +1,180 @@
+{
+  "updated": "2026-09-27",
+  "timezone": {
+    "cnOffset": "UTC+8",
+    "brOffset": "UTC-3",
+    "rule": "Horário de Brasília = horário da China − 11 horas",
+    "note": "O Brasil não usa mais horário de verão (abolido em 2019), então a diferença é fixa: −11h o ano todo."
+  },
+  "dailyReset": {
+    "cn": "05:00",
+    "br": "18:00 do dia anterior",
+    "desc": "Reset de energias, missões diárias, lojas diárias e recompensas de login do servidor CN."
+  },
+  "weeklyReset": {
+    "cn": "Segunda 05:00",
+    "br": "Domingo 18:00",
+    "desc": "Reset de recompensas semanais, rank de atividades e lojas com limite semanal."
+  },
+  "events": [
+    {
+      "day": "Diário",
+      "name": "Reset diário do servidor",
+      "cn": "05:00",
+      "br": "18:00 (véspera)",
+      "conf": "oficial",
+      "tip": "Faça as missões diárias ANTES do reset: 18h de Brasília fecha o dia do servidor chinês."
+    },
+    {
+      "day": "Diário",
+      "name": "Boss Mundial / chefes de mundo",
+      "cn": "~12:30 e ~19:30",
+      "br": "~01:30 e ~08:30",
+      "conf": "padrão",
+      "tip": "Janelas típicas de boss mundial em servidores Tencent. Confirme o horário exato no anúncio do seu servidor."
+    },
+    {
+      "day": "Quinta",
+      "name": "Manutenção semanal + atualização",
+      "cn": "07:00–10:00",
+      "br": "20:00–23:00 (quarta)",
+      "conf": "padrão",
+      "tip": "É quando saem novidades, banners e NOVOS CÓDIGOS. O site oficial posta o anúncio no canal de notícias (gicp/news)."
+    },
+    {
+      "day": "Ter/Qui",
+      "name": "Guerra de Organização (组织战)",
+      "cn": "~21:00",
+      "br": "~10:00 (quarta/sexta)",
+      "conf": "padrão",
+      "tip": "Evento de guilda. Fale com o líder da sua organização para confirmar o dia exato — varia por servidor."
+    },
+    {
+      "day": "Sáb/Dom",
+      "name": "Grandes eventos de guilda / cross-server",
+      "cn": "~20:00–22:00",
+      "br": "~09:00–11:00",
+      "conf": "padrão",
+      "tip": "Fim de semana é o pico de eventos. Reserve a manhã de sábado/domingo no Brasil."
+    }
+  ],
+  "cdkeys": {
+    "howTo": [
+      "DENTRO DO JOGO: Menu 福利 (Benefícios) → 兑换中心 (Central de Trocas) → cole o código.",
+      "FORA DO JOGO: Site oficial (hyrzol.qq.com) ou conta oficial no WeChat → menu CDK兑换码 → escolha servidor + personagem → cole o código.",
+      "Códigos têm validade e limite de resgates por servidor — resgate no dia em que aparecer no canal oficial."
+    ],
+    "codes": [
+      { "code": "HY6666", "reward": "100 de energia + 100.000 moedas de cobre", "status": "verificar", "source": "Lista pública set/2025" },
+      { "code": "HN8888", "reward": "10 fragmentos de ninja rank A (à escolha)", "status": "verificar", "source": "Lista pública set/2025" },
+      { "code": "GM2025", "reward": "1 pacote de equipamento SSR à escolha", "status": "verificar", "source": "Lista pública set/2025" },
+      { "code": "HY9999", "reward": "10 Jade Ninja (忍玉) — material de evolução", "status": "verificar", "source": "Lista pública set/2025" }
+    ],
+    "officialChannels": [
+      { "name": "Notícia oficial de CDK (jan/2026)", "url": "https://hyrzol.qq.com/gicp/news/262/18721916.html", "desc": "Página oficial explicando os dois canais de resgate (in-game e site/WeChat)." },
+      { "name": "Notícia oficial de códigos de voz (口令码)", "url": "https://hyrzol.qq.com/gicp/news/262/18693436.html", "desc": "Códigos de voz postados após manutenções via WeChat — válidos por tempo limitado." }
+    ],
+    "wechatRoutine": [
+      "Siga a conta oficial 火影忍者OL no WeChat (busque o nome no campo de pesquisa do WeChat).",
+      "Toda manutenção (5ª feira) a conta oficial publica 口令码 (código de voz) e pacotes no menu de benefícios.",
+      "Mini-programas do WeChat do jogo têm check-in diário e trocas de pontos por recursos — dá para fazer pelo WeChat sem abrir o jogo.",
+      "Guarde seus códigos resgatados num note — o jogo mostra o histórico, mas ele some após alguns dias."
+    ]
+  },
+  "servers": {
+    "zones": [
+      { "name": "Servidores QQ", "desc": "Login por conta QQ. Maior concentração de jogadores veteranos e whale (pagantes pesados). Rank mais difícil, economia mais inflacionada.", "verdict": "Recomendado só se você já tem QQ ativo." },
+      { "name": "Servidores WeChat (微信专区)", "desc": "Login por WeChat. População maior de jogadores casuais/F2P, guildas mais receptivas, mini-programas integrados ao ecossistema.", "verdict": "Melhor escolha para F2P brasileiro: mais eventos sociais fáceis de completar." }
+    ],
+    "loginTips": [
+      "Você precisa de conta QQ ou WeChat chinesa — WeChat aceita número internacional no cadastro.",
+      "Servidores novos (新区) dão recompensas de lançamento muito maiores: comece num servidor que abriu há poucos dias.",
+      "Selecione o servidor NO PRIMEIRO LOGIN — depois não dá para trocar o personagem de servidor."
+    ]
+  },
+  "sources": [
+    { "name": "Site oficial 火影忍者OL", "url": "https://hyrzol.qq.com/", "desc": "Portal oficial da Tencent: notícias, anúncios de manutenção, códigos e eventos. Cheque toda quinta após a manutenção.", "tag": "OFICIAL" },
+    { "name": "Notícias oficiais (canal gicp/news)", "url": "https://hyrzol.qq.com/gicp/news/262/18721916.html", "desc": "Canal de artigos onde saem CDKeys, 口令码 e anúncios — o link abre a notícia mais recente sobre códigos.", "tag": "OFICIAL" },
+    { "name": "Simulador oficial de formações", "url": "https://hyrzol.qq.com/cp/a20181229mnqm/", "desc": "Simulador oficial da Tencent — a fonte dos dados que este sistema replica e estende.", "tag": "OFICIAL" },
+    { "name": "API oficial de ninjas (JSON)", "url": "https://hyrzol.qq.com/zlkdatasys/ninja_form_list_jp/list.json", "desc": "JSON bruto com todos os ninjas. Detalhe por ID: /zlkdatasys/ninja_detail_v2_jp/{id}.json — a mina de ouro para atualizar o banco.", "tag": "DADOS" },
+    { "name": "Conta oficial no WeChat", "url": "https://weixin.qq.com/", "desc": "Busque 火影忍者OL dentro do WeChat. Publica códigos de voz (口令码) após cada manutenção.", "tag": "WECHAT" },
+    { "name": "Tieba Baidu — fórum 火影忍者OL吧", "url": "https://tieba.baidu.com/f?kw=%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85ol&ie=utf-8", "desc": "O maior fórum do jogo: meta diária, builds e vazamentos. Use tradutor automático.", "tag": "COMUNIDADE" },
+    { "name": "TapTap — página do jogo", "url": "https://www.taptap.cn/", "desc": "Reviews, guias e devs respondendo. Busque 火影忍者OL e siga para novidades.", "tag": "COMUNIDADE" },
+    { "name": "Bilibili — vídeos de meta", "url": "https://search.bilibili.com/all?keyword=%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85OL%20%E9%98%B5%E5%AE%B9", "desc": "Gameplay real das formações do meta. Palavra-chave: 火影忍者OL 阵容 (formações).", "tag": "COMUNIDADE" },
+    { "name": "Gamersky — hub de guias", "url": "https://www.gamersky.com/", "desc": "Guias longos de eventos e personagens. Busque 火影忍者OL 攻略.", "tag": "GUIAS" },
+    { "name": "9game / 4399 — guias em texto", "url": "https://www.9game.cn/", "desc": "Guias em texto fáceis de traduzir, cobrindo desde iniciante até endgame.", "tag": "GUIAS" },
+    { "name": "Simulador da comunidade (yxhhdl)", "url": "https://www.yxhhdl.com/hyrzol/naruto/moniqi.php", "desc": "O simulador clássico da comunidade — referência que espelhamos com dados oficiais.", "tag": "FERRAMENTA" }
+  ],
+  "searchKeywords": [
+    { "cn": "火影忍者OL 阵容推荐", "pt": "Recomendações de formação" },
+    { "cn": "追打 连击", "pt": "Chases / combos (perseguições)" },
+    { "cn": "平民 阵容 / 零氪", "pt": "Formação F2P / zero-cash" },
+    { "cn": "新忍者 强度", "pt": "Novo ninja + análise de força" },
+    { "cn": "礼包码 / 兑换码 / 口令码", "pt": "CDKey / código de troca / código de voz" },
+    { "cn": "忍界大战 阵容", "pt": "Formação para a Grande Guerra Ninja" },
+    { "cn": "竞技场 天梯", "pt": "Arena / ranqueada" }
+  ],
+  "mains": [
+    {
+      "id": "66",
+      "namePt": "Mestre da Terra (赤色岩拳)",
+      "verdict": "MELHOR MAIN PARA INICIAR F2P",
+      "overall": 4.2,
+      "f2p": 5.0,
+      "role": "Tanque / Controlador",
+      "why": "Escudo no início do turno, controle sólido e a formação de Exame Ninja mais barata do jogo (Terra + Iruka + Naruto + Asuma). Carrega conta nova em todo conteúdo PvE.",
+      "signature": "岩拳术·坠 — Derrubado → Flutuação Baixa"
+    },
+    {
+      "id": "63",
+      "namePt": "Mestre do Raio (黑夜之刃)",
+      "verdict": "MELHOR MAIN OVERALL / OVERKILL",
+      "overall": 4.8,
+      "f2p": 3.4,
+      "role": "Assassino / Burst",
+      "why": "O maior dano do jogo: loop de perseguições ×2 por rodada (雷光奈落剑 + 一闪) executa times inteiros. É o main do meta competitivo, mas pede investimento em ninja de qualidade para brilhar.",
+      "signature": "一闪 — Derrubado direto; 雷光奈落剑 persegue 2×"
+    },
+    {
+      "id": "64",
+      "namePt": "Mestre da Água (碧蓝之牙)",
+      "verdict": "MELHOR MAIN PARA SOBREVIVÊNCIA",
+      "overall": 4.0,
+      "f2p": 4.4,
+      "role": "Curandeiro / Veneno",
+      "why": "Cura em área + veneno empilhado: domina Prova de Sobrevivência e lutas longas. Combinado com Tsunade/Karin fica quase imortal.",
+      "signature": "治活再生术 — cura em área do esquadrão"
+    },
+    {
+      "id": "62",
+      "namePt": "Mestre do Vento (疾风舞者)",
+      "verdict": "MELHOR MAIN PARA FARM",
+      "overall": 4.1,
+      "f2p": 4.5,
+      "role": "Área / Varredura",
+      "why": "Cadeias que varrem ondas inteiras com os iniciais (Tenten, Lee, Neji). Ideal para campanha, elites diários e eventos de horda.",
+      "signature": "Normal que inicia em Flutuação Baixa — abre cadeia todo turno"
+    },
+    {
+      "id": "65",
+      "namePt": "Mestre do Fogo (红莲之瞳)",
+      "verdict": "MAIN DE CONTROLE TÁTICO",
+      "overall": 3.8,
+      "f2p": 3.6,
+      "role": "Área / Ignição",
+      "why": "ÓTIMAs em área com ignição e seleção de alvo. Situacional: forte em PvE de horda e times de marionete (Chiyo/Sasori).",
+      "signature": "ÓTIMA em área com Ignição — pressiona formações agrupadas"
+    }
+  ],
+  "metaReport": {
+    "title": "Estado do Meta — Naruto OL China (2026)",
+    "summary": [
+      "O jogo segue ativo e recebendo manutenções semanais em 2026, com a Tencent publicando códigos, eventos e rebalanceamentos pelo site oficial e pela conta do WeChat. O simulador de formações oficial continua sendo a referência de dados, e a API pública (zlkdatasys) ainda serve os 255 ninjas com skills completos — é essa fonte que alimenta este sistema.",
+      "O pilar do meta continua sendo o LOOP DE PERSEGUIÇÕES (追打循环): times que fecham ciclos de Flutuação↔Repulsão↔Derrubado golpeiam dezenas de vezes por rodada sem gastar chakra extra. Os melhores times do meta são construídos ao redor de um iniciador barato (normal attack ou místico de 20 chakra) e 2-3 perseguidores com usos múltiplos (times: 2 por rodada).",
+      "O CONTROLE (CC) é o segundo pilar: Selo de Chakra (封穴) trava óTIMAs, Imobilização (定身) trava ações e Confusão (混乱) converte o time inimigo contra si. Em PvP, um CC bem colocado vale mais que 30% de dano extra — times de controle seguem dominando arenas em todos os níveis.",
+      "Para F2P, a rota comprovada em 2026: comece com o Mestre da Terra (melhor relação custo/benefício), forme o núcleo de Exame Ninja (Iruka/Naruto/Asuma), use o Time 7 para todas as cadeias iniciais e guarde os selos de recrutamento para os banners de 5ª feira. Nunca gaste selos fora de banner com desconto de fragmentos.",
+      "A economia do WeChat é vantagem estrutural: check-in diário, mini-jogos e códigos de voz (口令码) entregam energia, moedas e fragmentos grátis toda semana. Um jogador que resgata tudo sai na frente de quem só abre o jogo — é o 'salário' semanal do F2P chinês.",
+      "Este sistema cruza esses dados com o SEU pool de ninjas: o otimizador testou todas as triplas × posições × talentos e ranqueou pelo mesmo critério que define o meta CN — cadeia máxima, controle e custo. Confie nos números, ajuste o posicionamento sugerido e o resto é execução."
+    ]
+  }
+}

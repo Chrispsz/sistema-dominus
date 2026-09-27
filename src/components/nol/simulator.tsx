@@ -71,7 +71,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
               ))}
             </div>
             <div className="mt-2 flex items-center gap-2 flex-wrap">
-              <Badge className="bg-orange-500/20 text-orange-300 border-orange-500/40">{team.leader.elementIcon} {team.leader.namePt}</Badge>
+              <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/40">{team.leader.elementIcon} {team.leader.namePt}</Badge>
               <span className="text-xs text-slate-400">{team.leader.intro?.slice(0, 110)}...</span>
             </div>
           </CardContent>
@@ -106,7 +106,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
                 <div className="flex gap-1">
                   {team.pet.variants.map((_, i) => (
                     <Button key={i} size="sm" variant={team.petVariant === i ? 'default' : 'outline'}
-                      className={`h-7 text-xs ${team.petVariant === i ? 'bg-orange-500' : 'border-stone-700'}`}
+                      className={`h-7 text-xs ${team.petVariant === i ? 'bg-emerald-500' : 'border-stone-700'}`}
                       onClick={() => setTeam({ ...team, petVariant: i })}>
                       Nv.{i + 1}
                     </Button>
@@ -124,9 +124,9 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
               {Array.from({ length: 9 }).map((_, i) => {
                 if (i === 4) {
                   return (
-                    <div key={i} className="aspect-square rounded-lg border-2 border-orange-400/70 bg-orange-500/10 flex flex-col items-center justify-center overflow-hidden">
+                    <div key={i} className="aspect-square rounded-lg border-2 border-emerald-400/70 bg-emerald-500/10 flex flex-col items-center justify-center overflow-hidden">
                       <img src={team.leader.img.avatar} alt={team.leader.namePt} className="w-10 h-10 rounded object-cover" />
-                      <span className="text-[9px] text-orange-300 text-center px-1 leading-tight mt-0.5">{team.leader.namePt}</span>
+                      <span className="text-[9px] text-emerald-300 text-center px-1 leading-tight mt-0.5">{team.leader.namePt}</span>
                     </div>
                   )
                 }
@@ -143,7 +143,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
                   <button
                     key={i}
                     onClick={() => setPicking(slot)}
-                    className={`aspect-square rounded-lg border flex flex-col items-center justify-center overflow-hidden transition-colors ${member ? 'border-emerald-500/40 bg-stone-800' : 'border-dashed border-stone-600 bg-stone-800/40 hover:border-orange-400/60'}`}
+                    className={`aspect-square rounded-lg border flex flex-col items-center justify-center overflow-hidden transition-colors ${member ? 'border-emerald-500/40 bg-stone-800' : 'border-dashed border-stone-600 bg-stone-800/40 hover:border-emerald-400/60'}`}
                     title={SLOT_TITLE[i]}
                   >
                     {member ? (
@@ -221,7 +221,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
                 {['Água', 'Fogo', 'Vento', 'Raio', 'Terra'].map(e => <SelectItem key={e} value={e}>{e}</SelectItem>)}
               </SelectContent>
             </Select>
-            <Button size="sm" variant={onlyOwned ? 'default' : 'outline'} className={onlyOwned ? 'bg-orange-500' : 'border-stone-700'}
+            <Button size="sm" variant={onlyOwned ? 'default' : 'outline'} className={onlyOwned ? 'bg-emerald-500' : 'border-stone-700'}
               onClick={() => setOnlyOwned(!onlyOwned)}>
               {onlyOwned ? '✓ Só os meus' : 'Todos os ninjas'}
             </Button>
@@ -232,7 +232,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
                 <button
                   key={n.id}
                   onClick={() => { if (picking !== null) setMember(picking, n.id); setPicking(null) }}
-                  className="flex items-center gap-2 p-2 rounded-lg border border-stone-700 bg-stone-800/60 hover:border-orange-400/60 text-left"
+                  className="flex items-center gap-2 p-2 rounded-lg border border-stone-700 bg-stone-800/60 hover:border-emerald-400/60 text-left"
                 >
                   <NinjaFace ninja={n} size={40} />
                   <div className="min-w-0">
@@ -241,7 +241,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
                       <GradeBadge grade={n.grade} />
                       <ElementChip element={n.element} />
                       {n.chases.length > 0 && (
-                        <span className="text-[9px] text-orange-300">{n.chases.length}×追打</span>
+                        <span className="text-[9px] text-emerald-300">{n.chases.length}×追打</span>
                       )}
                     </div>
                   </div>
@@ -257,8 +257,8 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
 
 function Stat({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
-    <div className={`rounded-lg border p-2 text-center ${highlight ? 'border-orange-500/40 bg-orange-500/10' : 'border-stone-700 bg-stone-800/50'}`}>
-      <p className={`text-lg font-black ${highlight ? 'text-orange-300' : 'text-slate-200'}`}>{value}</p>
+    <div className={`rounded-lg border p-2 text-center ${highlight ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-stone-700 bg-stone-800/50'}`}>
+      <p className={`text-lg font-black ${highlight ? 'text-emerald-300' : 'text-slate-200'}`}>{value}</p>
       <p className="text-[10px] text-slate-500">{label}</p>
     </div>
   )
@@ -301,13 +301,13 @@ function ChainView({ chain, team }: { chain: Chain; team: Team }) {
         <Badge variant="outline" className="text-[9px] border-stone-600 text-slate-400">
           {chain.kind === 'mystic' ? 'ÓTIMA' : 'NORMAL'} {cleanName(chain.skillName)}
         </Badge>
-        <Badge className="bg-orange-500/20 text-orange-300 border-orange-500/40 text-[10px]">{chain.length} golpes</Badge>
+        <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/40 text-[10px]">{chain.length} golpes</Badge>
         <span className="ml-auto"><StateChip id={chain.startState} /></span>
       </div>
       <div className="space-y-1.5">
         {chain.steps.map((s, i) => (
           <div key={i} className="flex items-center gap-2 text-xs">
-            <span className="text-orange-400 font-bold w-4 text-center">{i + 1}.</span>
+            <span className="text-emerald-400 font-bold w-4 text-center">{i + 1}.</span>
             <img src={memberImg(s.memberIdx)} alt="" className="w-5 h-5 rounded object-cover" />
             <span className="text-slate-300 font-medium min-w-0 truncate max-w-[130px]">{cleanName(memberName(s.memberIdx))}</span>
             <span className="text-slate-400 truncate">{cleanName(s.chase.name)}</span>

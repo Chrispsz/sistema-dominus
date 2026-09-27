@@ -42,3 +42,23 @@ Stage Summary:
 - App web completo e verificado rodando em / (Next.js 16 + TS + Tailwind 4)
 - Dados 100% oficiais do jogo (mesma fonte do simulador da comunidade hyrzol.qq.com), traduzidos e estendidos com otimizador próprio de formações por cenário
 - Artefatos: src/lib/nol.ts, src/components/nol/*, src/data/*.json, scripts/*.py (reproduzíveis)
+
+---
+Task ID: 3
+Agent: main (Super Z)
+Task: Evoluir o app para "SISTEMA DOMINUS" (Módulo A: engine de permutações + Módulo B: central de inteligência) com rebrand cyberpunk
+
+Work Log:
+- Nova rodada de mineração: meta 2026, CDKeys (HY6666/HN8888/GM2025/HY9999 + canais oficiais de resgate jan/2026), servidores WeChat vs QQ, builds F2P e guerra ninja (arquivos em research/)
+- Módulo A criado: src/lib/dominus.ts — otimizador de permutações (triplas do pool × 6 distribuições FRENTE/MEIO/FUNDO × 27 builds de talento × 5 mains), score = chases + CC + F2P + fit de posição; solvePositions() posiciona tanque na frente e alcance no fundo; bestMainVerdicts() coroa o melhor main por cenário
+- Módulo B criado: src/data/intel.json + src/components/nol/intel.tsx — relógios CN↔Brasília ao vivo (−11h fixo), painel de eventos semanais com confiança oficial/padrão, painel de CDKeys com copiar, rotina WeChat, QQ vs WeChat, diretório de 11 fontes de dados, cheat-sheet de busca CN→PT e relatório do meta 2026
+- Rebrand: page.tsx (SISTEMA DOMINUS, tabs Dominus/Simulador/Minha Conta/Intel/Ninjas/Guia), layout.tsx (metadata), globals.css (efeitos glow/scanline/pulse), reskin laranja→esmeralda em simulator/roster/database/guide/ui-bits
+- Formações clássicas comprovadas integradas ao tab DOMINUS; recommender.tsx obsoleto removido
+- Correções: bug de referência na cadeia do DominusCard, comentários inválidos no CSS
+- Incidente: cache do Turbopack corrompido com CSS antigo (500 persistente) → resolvido limpando .next e relançando .zscripts/dev.sh
+- Verificação agent-browser: DOMINUS com pool 248 (Score 269, combo de 9 golpes Terra+Mitsuki+Hayate+Temari), grid 3×3 com rótulos FRENTE/MEIO/FUNDO, "Simulador →" carrega a formação, Intel com relógios ao vivo corretos, CDKey copiável, mobile 390px responsivo, console sem erros, lint limpo
+
+Stage Summary:
+- SISTEMA DOMINUS v2.0 completo e verificado: 6 abas, engine de permutações + central de inteligência PT-BR
+- README.md com instruções de deploy Vercel (100% client-side, sem banco)
+- Artefatos novos: src/lib/dominus.ts, src/data/intel.json, src/components/nol/{dominus,intel}.tsx, README.md
