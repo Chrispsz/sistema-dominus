@@ -259,3 +259,27 @@ Stage Summary:
 - 14.875 batalhas simuladas por busca (antes: 140) — 100× mais cobertura real
 - Arquivos: src/lib/{dominus,power,scenarios,kitcache}.ts, src/data/meta_tiers.json, src/components/nol/{dominus,simulator,intel}.tsx, src/app/page.tsx
 - Scripts de auditoria persistentes: scripts/audit_repro.mjs, audit_v3_full.mjs, audit_edge.mjs, calib_boss.mjs, profile_stages.mjs, bench_sim.mjs
+
+---
+Task ID: 12
+Agent: main (Super Z)
+Task: v7.0 — MEGA QUEBRA-CABEÇA: busca expandida (442k triplas × mains, 20k+ batalhas/busca), Talentos por composição, Melhor Main inicial, limpeza UI/UX da Automação, longtasks rodados
+
+Work Log:
+- MOTOR v7 (dominus.ts): pool expandido 68→88 ninjas (POOL_CAP 50 + AMPLIFICADORES 20 + SUPORTES 8 + RELÉS 10), SIM_CAP 9.000→24.000, SURVIVOR_CAP 800→1.000/main, FINALIST_CAP 80→120 → 442.800 triplas×mains · 135.000 configs de talento · 20.291 batalhas simuladas por busca (arena ~40k), ~6s
+- ENGINE ASYNC com yields (MessageChannel ~0,1ms): optimizeDominus/bestMainVerdicts/starterMainVerdicts agora async com onProgress por estágio (throttle 90ms) — UI pinta entre chunks, barra de progresso REAL (estágios: triplas → talentos → simulação → finalistas), sem worker (Turbopack 16.1.3 do sandbox quebra o worker loader — abordagem universal testada e aprovada)
+- FUKURU reescalado (scenarios.ts): curva 2.3×dano + 4×pets + 0.35×pico — antes 58% e 72% do Gato viravam a mesma nota 200 e o 汉[五尾] caía no empate por poder; agora Han volta ao top-8 com 4 comps (五山跳×6 · 追打+1 · pico 60 combos)
+- BUG de colisão de células corrigido: repairCells() garante 4 células distintas (líder+membros) no Estágio 3 e no refinamento — ordem de ação mov1→mov4 sempre completa (invariante que pegou dup Nº5 na fukuru)
+- TALENTOS NA COMPOSIÇÃO (pedido explícito): TalentStrip em cada card — ⚔️ Mística / 🗡️ Normal / ⛓️ Chase com slots s1-s3 (escolhido verde) + nome do talento escolhido + 📜 Passivas; slots respeitam desbloqueio por nível (invariante novo no teste)
+- MELHOR MAIN PARA COMEÇAR: starterMainVerdicts (conta nova lv20, cenário Conta Nova) com notas kit data-driven — resultado: 🥇 Mestre do Raio (score 200, cadeia 9): 打断 na mística 1 · cadeia própria de 5 golpes · 追打 2×/rodada · 3 CC; alternativas Vento 197 / Água 195; fonte: cada 5 níveis libera o próximo Main (guia CN 2025)
+- CACHE de engine em módulo + debounce 60ms: voltar p/ cenário já calculado = instantâneo; trocas rápidas não disparam buscas duplicadas
+- UI: banner 🧩 MEGA QUEBRA-CABEÇA v7 com contadores ao vivo; ícones de elemento na linha de composição; intros de TODAS as abas encurtadas p/ 1 linha (menos poluição); footer v7
+- AUTOMAÇÃO ENXUTA (automation.tsx reescrito): seção "DUAS APIS" REMOVIDA, inbox reduzido a 1 linha, tabela de crons → chips compactos, agent cards curtos (1 desc + 1 linha de status), QA compacto — tela legível em 1 tela
+- LONGTASKS RODADOS (pedido "ativa e roda todos"): POST /api/cron/run?job=feed e ?job=polish → 6/6 agentes ok · 11/11 QA checks · nomes 100% / releases 100% / kits 99% · admin 343 · zlk 255 · checklist 99/143; scheduler in-process vivo com o dev server
+- QA: tsc src 0 erros · eslint 0 · test_engine v7 100% verde (8 invariantes + 3 novos: mega-busca ≥20k, talentos desbloqueados, main inicial) · determinismo confirmado · agent-browser: engine roda no browser (5,2s arena), TalentStrip/StarterPanel renderizando, todas as 7 abas sem erro, mobile 390px SEM overflow, sessão fresca 0 erros · commit e459ffb
+
+Stage Summary:
+- O quebra-cabeça agora é MEGA de verdade: 442.800 triplas×mains avaliadas, 135.000 configs de talento varridas, 20-40 mil batalhas simuladas por busca — todas as combinações relevantes × todos os talentos × todas as posições × invocações, decidido por simulação determinística
+- Cada composição diz EXATAMENTE quais talentos usar (slot de Mística/Normal/Chase + passivas) e o painel "Melhor Main para Começar" resolve a fase de 1 Main só (até a troca liberar a cada 5 níveis)
+- Automação simplificada: só o que o usuário usa (status, RODAR AGORA, agentes, horários, cobertura, QA)
+- Próximo: quando o GIT_PUSH_KEY chegar, git_sync.sh empurra para a Vercel; meta-study diário (20:30 BRT) continua calibrando pesos com governança
