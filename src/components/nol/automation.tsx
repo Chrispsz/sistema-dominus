@@ -64,7 +64,7 @@ export default function Automation() {
               SISTEMA AUTÔNOMO · VIDA PRÓPRIA
             </h2>
             <p className="text-xs text-slate-400 mt-1 font-mono">
-              6 agentes · 4 crons diários/semanais · retry até concluir · ledger persistido {state.updatedAtBrt ? `· última varredura ${state.updatedAtBrt}` : ''}
+              6 agentes · 5 longtasks/dia no cron nativo do sandbox (2 alimentação + 2 polimento + 1 varredura semanal) · retry até concluir · ledger persistido {state.updatedAtBrt ? `· última varredura ${state.updatedAtBrt}` : ''}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -107,14 +107,14 @@ export default function Automation() {
 
       {/* Divisão dos crons */}
       <section>
-        <SectionTitle icon="⏰" title="DIVISÃO DOS CRONS" sub="horários de Brasília · rodando via GitHub Actions (principal) + Vercel Cron + scheduler local" />
+        <SectionTitle icon="⏰" title="DIVISÃO DOS LONGTASKS" sub="cron nativo do sandbox (sem GitHub Actions) · fuso de Brasília · retry até concluir · commit automático quando a key chegar" />
         <div className="border border-stone-700/70 rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-[11px] font-mono">
               <thead className="bg-stone-800/80 text-slate-300">
                 <tr>
                   <th className="text-left p-2">JOB</th><th className="text-left p-2">HORÁRIO BRT</th>
-                  <th className="text-left p-2 hidden sm:table-cell">CRON (UTC)</th><th className="text-left p-2">AGENTES</th><th className="text-left p-2 hidden md:table-cell">POR QUÊ</th>
+                  <th className="text-left p-2 hidden sm:table-cell">CRON (BRT)</th><th className="text-left p-2">AGENTES</th><th className="text-left p-2 hidden md:table-cell">POR QUÊ</th>
                 </tr>
               </thead>
               <tbody>
@@ -122,7 +122,7 @@ export default function Automation() {
                   <tr key={j.job} className="border-t border-stone-800">
                     <td className="p-2 text-emerald-300 font-bold">{j.job}</td>
                     <td className="p-2 text-slate-200">{j.timesBrt.join(' · ')}</td>
-                    <td className="p-2 text-slate-500 hidden sm:table-cell">{j.cronUtc.join(' · ')}</td>
+                    <td className="p-2 text-slate-500 hidden sm:table-cell">{j.cronBrt.join(' · ')}</td>
                     <td className="p-2 text-cyan-300">{j.agents.join(', ')}</td>
                     <td className="p-2 text-slate-400 hidden md:table-cell">{j.why}</td>
                   </tr>

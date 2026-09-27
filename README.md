@@ -47,19 +47,20 @@ O banco se mantém sozinho. Pipeline em `scripts/pipeline/` com 6 agentes idempo
 
 **Divisão dos crons** (horário de Brasília):
 
-| Job | Quando | Agentes |
+| Longtask | Quando (BRT) | Agentes |
 |---|---|---|
-| `feed` | 06:30 e 18:30 | sync-official, sync-news, sync-codes |
-| `polish` | 07:10 | qa-tests, translate-audit |
-| `watchdog` | 12:30 | re-executa falhas |
-| `completeness` | dom 10:00 | completeness-scan |
+| `feed-manha` | diário 06:30 | sync-official, sync-news, sync-codes |
+| `polish-manha` | diário 07:30 | watchdog + qa-tests, translate-audit |
+| `feed-noite` | diário 18:30 | sync-official, sync-news, sync-codes |
+| `polish-noite` | diário 19:30 | watchdog + qa-browser, qa-tests, translate-audit |
+| `varredura` | domingo 10:00 | completeness-scan (caça de ausentes anti-fake) |
 
-Como roda:
+Como roda (tudo dentro do sandbox, sem GitHub Actions / Vercel Cron):
 
-- **GitHub Actions (principal)**: `.github/workflows/dominus-cron.yml` — executa os horários acima e commita dados novos → a Vercel re-deploya sozinha.
-- **Vercel Cron (fallback)**: `vercel.json` chama `/api/cron/run` (report-only em serverless; defina `CRON_SECRET` para proteger).
-- **Local**: `bun run scheduler` (loop contínuo) ou `bun run pipeline` (uma rodada) / `bun run pipeline:watchdog`.
-- **UI**: aba 🤖 Automação mostra status dos agentes, cobertura, inbox de notícias/códigos e tem botão RODAR AGORA.
+- **Cron nativo do sandbox (motor principal)**: 5 longtasks autônomos acordam o agent nos horários acima (fuso America/Sao_Paulo), com retry até concluir e handoff via `worklog.md`.
+- **UI**: aba 🤖 Automação mostra status dos agentes, cobertura, inbox de notícias/códigos e tem botão RODAR AGORA (`/api/cron/run`).
+- **Local**: `bun run pipeline` (uma rodada) / `bun run pipeline:watchdog` (só falhas).
+- **Auto-commit**: `scripts/git_sync.sh` roda ao fim de cada rodada; commita local sempre e faz push quando `GIT_PUSH_KEY` + `GIT_REPO` existirem no `.env` (Vercel re-deploya sozinha).
 
 ## Fontes de dados (as duas APIs)
 

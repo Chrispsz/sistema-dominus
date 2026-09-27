@@ -92,7 +92,7 @@ export default function Home() {
                 SISTEMA <span className="text-emerald-400 dominus-glow">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v2.3
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v2.4
               </p>
             </div>
           </div>

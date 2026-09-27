@@ -128,3 +128,25 @@ Stage Summary:
 - SISTEMA DOMINUS v2.3: site com vida própria — 6 agentes (2 alimentações/dia com retry+watchdog, QA diário, varredura semanal da obra), rodando via GitHub Actions (persistente) + Vercel Cron + scheduler local + botão na UI
 - Banco 346 ninjas (dup real corrigido), 343 lançamentos, estados completos; pipeline provou idempotência e já corrigiu 6 bugs de dados sozinho
 - API admin explicada e documentada na UI + README (CMS oficial vs simulador congelado); recon de 17 endpoints salvos
+
+---
+Task ID: 7
+Agent: main (Super Z)
+Task: v2.4 — Migração do agendamento para 100% dentro do sandbox (fim do GitHub Actions/Vercel Cron) + motor in-process + resposta de arquitetura de tradução
+
+Work Log:
+- Usuário vetou GitHub Actions: tudo deve rodar do próprio sandbox; key de git push virá depois. Removidos .github/workflows/dominus-cron.yml e crons do vercel.json (endpoint /api/cron/run mantido para o botão RODAR AGORA)
+- NOVA DIVISÃO DE LONGTASKS (fonte única: scripts/pipeline/run.mjs SCHEDULE + scripts/pipeline/job_prompts.json): feed-manha 06:30, polish-manha 07:30, feed-noite 18:30, polish-noite 19:30 (polimento 2x/dia como pedido, watchdog EMBUTIDO em cada polish — job separado eliminado), varredura dom 10:00. Tudo em BRT (America/Sao_Paulo)
+- BUG CRÍTICO corrigido: run.mjs executava main() ao ser IMPORTADO (scheduler disparava pipeline completo no boot) → guarda INVOKED_DIRECTLY via argv[1]
+- BUG corrigido: API /api/cron/run tinha objeto com propriedade `mode` duplicada (TS1117) → spread primeiro, override depois; tsc em src/ agora 0 erros
+- Descoberta de ambiente: processos desanexados (nohup+setsid) MORREM entre chamadas Bash neste sandbox (limpeza de cgroup) → solução definitiva: scheduler IN-PROCESS dentro do dev server supervisionado via src/instrumentation.ts (register() no boot; renasce a cada restart; globalThis guarda contra reload)
+- scheduler_core.mjs extraído (dueNow com padrão 'dom HH:MM', fire() com lock `busy` anti-concorrência, stdout do run.mjs redirecionado ao scheduler.log); scheduler.mjs virou CLI fino; hook no dev.sh removido (mecanismo único = instrumentation)
+- scripts/git_sync.sh criado: commit local automático ao fim de cada rodada; push só quando GIT_PUSH_KEY + GIT_REPO existirem no .env (placeholders já adicionados); integrado ao run.mjs via spawnSync best-effort
+- autonomous/LONGTASKS_ATIVAR.md: 5 prompts prontos para colar no agendador de longtasks da plataforma (formato do Job ID 416224 do usuário), com tabela de custo/divisão e instruções da key
+- UI: aba Automação atualizada (DIVISÃO DOS LONGTASKS, cron nativo do sandbox, coluna CRON BRT), header v2.4; README com nova tabela de jobs
+- QA agent-browser: 0 erros de console/página, 7 abas renderizadas, mobile 390px sem overflow, POST /api/cron/run?job=feed executou pipeline completo (6/6 agentes ok, 346 ninjas), caracteres CN na UI auditados = todos bilíngues intencionais (glossário)
+- Rodadas completas do pipeline: 2× (idempotência mantida, 6/6 ok, git_sync commitou local)
+
+Stage Summary:
+- Agendamento agora é 100% sandbox: camada local in-process JÁ VIVA (alimenta/audita nos horários BRT, zero LLM) + 5 longtasks prontos para o usuário ativar no painel da plataforma (camada inteligente: QA de UI, correções, tradução fina, caça anti-fake, git push quando a key chegar)
+- Arquitetura de tradução definida e documentada: conversão PT-BR embutida (baked-in) com glossário >> tradução de página em runtime; banco atualizável com segurança (validação dupla + autopreenchimento conservador + ledger + QA)

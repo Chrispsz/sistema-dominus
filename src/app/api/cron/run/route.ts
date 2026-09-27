@@ -70,13 +70,13 @@ async function handle(req: Request) {
   const local = await runPipelineLocal(args)
   if (local.ok && local.report) {
     const report = local.report as Record<string, unknown>
-    return NextResponse.json({ mode: 'persistente', job, pipelineMode: report.mode, ...report, mode: 'persistente' })
+    return NextResponse.json({ ...report, job, mode: 'persistente', pipelineMode: report.mode })
   }
   // fallback: report-only (Vercel)
   const checks = await upstreamCheck()
   return NextResponse.json({
     mode: 'report-only', job,
-    note: 'Host sem disco gravável: persistência oficial = GitHub Actions (dominus-cron). Checagem ao vivo abaixo.',
+    note: 'Host sem disco gravável: persistência oficial = scheduler in-process do sandbox + longtasks da plataforma. Checagem ao vivo abaixo.',
     checks,
     pipelineOutput: local.output ? local.output.slice(-1200) : undefined,
   })
