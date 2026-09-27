@@ -52,6 +52,8 @@ export default function Intel() {
     searchKeywords: { cn: string; pt: string }[]
     mains: MainEntry[]
     metaReport: { title: string; summary: string[] }
+    newNinjas: { title: string; note: string; ninjas: { id: string; pt: string; cn: string; grade: string; element: string; how: string; release: string; verdict: string; kit: { slot: string; name: string; des: string }[] }[] }
+    f2pEconomy: { title: string; note: string; rules: { name: string; detail: string; priority: string }[]; weeklyChecklist: string[] }
   }
 
   return (
@@ -165,6 +167,42 @@ export default function Intel() {
         </CardContent>
       </Card>
 
+      {/* WAVE NOVA — kits mapeados */}
+      <Card className="bg-stone-900/70 border-rose-500/25">
+        <CardContent className="p-4">
+          <h3 className="font-black text-rose-300 tracking-widest text-sm mb-1">🔥 {meta.newNinjas.title}</h3>
+          <p className="text-[11px] text-slate-500 mb-3">{meta.newNinjas.note}</p>
+          <div className="space-y-2">
+            {meta.newNinjas.ninjas.map((n) => (
+              <details key={n.id} className="group rounded-lg border border-stone-700 bg-stone-800/40 open:border-rose-500/40">
+                <summary className="cursor-pointer list-none px-3 py-2.5 flex items-center gap-2 flex-wrap">
+                  <GradeDot grade={n.grade} />
+                  <span className="text-sm font-black text-slate-100">{n.pt}</span>
+                  <span className="text-[10px] text-slate-500">{n.cn}</span>
+                  <Badge variant="outline" className="text-[9px] border-rose-500/40 text-rose-300">{n.element}</Badge>
+                  <Badge variant="outline" className="text-[9px] border-stone-600 text-slate-400">{n.release}</Badge>
+                  <span className="ml-auto text-[9px] font-mono text-rose-300/70 group-open:hidden">abrir kit ▾</span>
+                </summary>
+                <div className="px-3 pb-3">
+                  <p className="text-[11px] text-slate-400 font-mono mb-2">📍 {n.how}</p>
+                  <p className="text-xs text-rose-200/90 bg-rose-500/5 border border-rose-500/20 rounded p-2 mb-2">{n.verdict}</p>
+                  <div className="space-y-1">
+                    {n.kit.map((k, j) => (
+                      <div key={j} className="rounded border border-stone-800 bg-stone-900/60 px-2.5 py-1.5">
+                        <p className="text-xs font-bold text-slate-200">
+                          <Badge variant="outline" className="mr-1.5 text-[8px] border-stone-600 text-slate-400">{k.slot}</Badge>{k.name}
+                        </p>
+                        <p className="text-[11px] text-slate-400 mt-0.5">{k.des}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </details>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Calendário de lançamentos */}
       <Card className="bg-stone-900/70 border-fuchsia-500/20">
         <CardContent className="p-4">
@@ -187,6 +225,33 @@ export default function Intel() {
               <li key={i} className="text-[11px] text-slate-400 flex gap-1.5"><span className="text-fuchsia-400">▸</span>{p}</li>
             ))}
           </ul>
+        </CardContent>
+      </Card>
+
+      {/* Economia F2P */}
+      <Card className="bg-stone-900/70 border-emerald-500/25">
+        <CardContent className="p-4">
+          <h3 className="font-black text-emerald-300 tracking-widest text-sm mb-1">💰 {meta.f2pEconomy.title}</h3>
+          <p className="text-[11px] text-slate-500 mb-3">{meta.f2pEconomy.note}</p>
+          <div className="grid md:grid-cols-2 gap-2">
+            {meta.f2pEconomy.rules.map((r, i) => (
+              <div key={i} className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <p className="text-xs font-bold text-slate-100">{r.name}</p>
+                  <Badge className={`text-[8px] border ${r.priority === 'crítica' ? 'bg-rose-500/15 text-rose-300 border-rose-500/40' : r.priority === 'alta' ? 'bg-amber-500/15 text-amber-300 border-amber-500/40' : 'bg-slate-500/15 text-slate-300 border-slate-500/40'}`}>{r.priority}</Badge>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-1">{r.detail}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3">
+            <p className="text-xs font-bold text-emerald-200 mb-2">Rotina semanal do dominador</p>
+            <ul className="space-y-1">
+              {meta.f2pEconomy.weeklyChecklist.map((c, i) => (
+                <li key={i} className="text-[11px] text-slate-300 flex gap-1.5"><span className="text-emerald-400">▸</span>{c}</li>
+              ))}
+            </ul>
+          </div>
         </CardContent>
       </Card>
 

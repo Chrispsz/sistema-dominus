@@ -1,0 +1,17 @@
+{
+ "ok": 96,
+ "fail": [
+  {
+   "id": "11100201",
+   "err": "fetch failed"
+  },
+  {
+   "id": "11028201",
+   "err": "fetch failed"
+  },
+  {
+   "id": "11023601",
+   "err": "fetch failed"
+  }
+ ]
+}

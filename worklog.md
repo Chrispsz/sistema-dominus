@@ -85,3 +85,25 @@ Stage Summary:
 - Dados substituídos por versão 27/09/2026 com fontes primárias oficiais (feed gicp + estação de lançamentos + APIs zlkdatasys)
 - Modo AUTO entregue: composições respeitam nível do Main, talentos desbloqueados e escolhem a invocação ótima automaticamente
 - SISTEMA DOMINUS v2.1 operacional
+
+---
+Task ID: 5
+Agent: main (Super Z)
+Task: Wave nova mapeada 100% (Teuchi/Hinata RTN/Hanabi/Masked/Sasuke RTN) + 99 ninjas novos no banco + economia F2P (refresh 28/09/2026)
+
+Work Log:
+- Confirmada a decodificação do usuário no feed oficial gicp + estação a20241212: Teuchi SS 11/09 via 忍界远征 S25 (令状), Hinata RTN S 01/09 via 活动招募, Hanabi 仙子 S 01/10 banner limitado até 30/11
+- DESCOBERTA-CHAVE: estação oficial ninja-data/{ingame_id}.json (JSONP getNinjaData, esquema árvore) — kits completos de TODOS os 343 ninjas do calendário, inclusive os ausentes da API do simulador (zlkdatasys 255 continua sem os novos)
+- Download 343/343 JSONPs (scripts/fetch_delta_ninjas.mjs + fetch_delta_retry.mjs) → parser recursivo (scripts/parse_station.py)
+- Mappings derivados por cross-check com o app: rzsx 1=Água/2=Fogo/3=Vento/4=Raio/5=Terra; stats smpf/tspf/fypf/rspf/kxpf; tags via tagList.json (GBK); ay1=奥义, jn1=普攻, jn2+=追打/passivas
+- scripts/build_addendum_0928.py: +99 ninjas no ninjas.json (248→347) com namePt, triggers/effects de chase parseados do texto CN (incl. convenção combo10 p/ 连击), idempotente (ids AD####); gera src/data/releases.json (343 lançamentos com howPt + flag F2P, 28 F2P-friendly)
+- Bugs corrigidos durante build: regex de triggers com separadores (追打[倒地]和[击退]), combo-trigger engolido por alternativa greedy, filtro idempotente que colidia com ids numéricos antigos, over-escaping de regex
+- scripts/update_intel_0928.py: intel.json → 2026-09-28 com seções novas newNinjas (5 kits completos PT-BR + vereditos) e f2pEconomy (8 regras de gestão + rotina semanal), eventos de outubro (recarga 01-09/10, previsão de preview de servidores ~29-30/09), janela CDKey 10/09 marcada EXPIRANDO 30/09 e próximo lote ~08/10
+- intel.tsx: 2 cards novos (🔥 WAVE NOVA com kits expansíveis, 💰 GESTÃO DE RECURSOS F2P com prioridades crítica/alta/info)
+- Verificação: tsc limpo (erros só em examples/skills pré-existentes), eslint limpo, agent-browser: Intel renderiza seções novas, banco mostra Teuchi com kit completo (stats 110/110/110/80/90), otimizador DOMINUS roda com pool 347 (cadeia 8 golpes + 猿魔), console sem erros
+
+Stage Summary:
+- BANCO: 347 ninjas + 343 lançamentos com método de obtenção — os 5 da wave RTN/Hanabi/Teuchi com kits 100% oficiais traduzidos
+- INTEL: veredito F2P por ninja (Teuchi = prize obrigatório da Expedição; Hanabi = pulável; Masked Man = alvo do 封印招募), economia de 12 meses e checklist semanal
+- CÓDIGOS: modelo de janela confirmado — lote 10/09 morre 30/09 23:59 CN (12:59 BR); próximo ~08/10 pós-manutenção no 公众号
+- SISTEMA DOMINUS v2.2 operacional (server dev rodando; pronto para deploy Vercel)
