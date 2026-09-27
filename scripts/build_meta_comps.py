@@ -54,6 +54,9 @@ MODES = [
       {"name": "Loop do Gato (打猫)", "leader": "Mestre do Vento", "members": ["Deidara [Gênese Akatsuki]"],
        "why": "Refresh da mística do carry de alto dano a cada rodada = teto de dano nas 5 rodadas; 晓创生迪达拉 é o carry citado na comunidade",
        "src": "9game/douyin 丰饶之间打猫", "confidence": "padrão validado"},
+      {"name": "Vapor do Han (五尾汉)", "leader": "Mestre do Fogo", "members": ["Han [Jinchūriki 5 Caudas]", "Deidara [Gênese Akatsuki]"],
+       "why": "汉[五尾人柱力] é '丰饶之间必备忍者' (guia v3.74 + Bilibili 零氪党): a mística 沸遁 dá 追打次数+1 e 连击率+20% ao time TODO round (Main Fogo 红莲绽放 alimenta 40 de chakra), a passiva 五山跳 libera 200% em TODO o campo por rodada limpando escudos — o volume de cadeia é o que converte em dinheiro",
+       "src": "9game v3.74 + Bilibili BV1cX4y1G7qs + 激战九尾 2024-04", "confidence": "multi-fonte"},
     ],
   },
   {

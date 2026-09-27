@@ -103,7 +103,9 @@ export function leaderChases(team: Team): ChaseSkill[] {
   return base
 }
 
-export function buildChains(team: Team): Chain[] {
+export function buildChains(team: Team, extraChaseBudget = 0): Chain[] {
+  // extraChaseBudget: 追打次数+1 do esquadrão (汉[五尾] etc.) — cada perseguição
+  // do time dispara 1× a mais por rodada enquanto o buff estiver ativo.
   // Perseguições disponíveis por membro
   const memberChases: CombatChase[][] = []
   leaderChases(team).forEach((c, k) =>
@@ -138,7 +140,7 @@ export function buildChains(team: Team): Chain[] {
         for (const ch of all) {
           if (!ch.triggers.includes(cur)) continue
           const u = used[ch.key] || 0
-          if (u >= (ch.times || 1)) continue
+          if (u >= (ch.times || 1) + extraChaseBudget) continue
           used[ch.key] = u + 1
           const caused = ch.effects.find(e => MOVE_SET.has(e)) || ''
           steps.push({ memberIdx: ch.memberIdx, chase: ch, trigger: cur, caused })

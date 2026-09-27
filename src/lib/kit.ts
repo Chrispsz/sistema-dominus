@@ -1,10 +1,16 @@
 // ============================================================
-// SISTEMA DOMINUS — PARSER DE KIT (matemática absoluta)
+// SISTEMA DOMINUS — PARSER DE KIT v3 (matemática absoluta)
 // Extrai das descrições OFICIAIS (CN) os números reais:
 //   multiplicadores de dano [X%], nº de alvos, cura, escudo,
 //   crescimento (成长), DoT, CC, e flags mecânicas de era
-//   (打断 打断 / 免疫 imunidade / 复活 revive / 必中 / 驱散 /
-//    刷新 refresh / 消耗生命 custo-de-vida / 追加普攻 extra-normal).
+//   (打断 / 免疫 / 复活 / 必中 / 驱散 / 刷新 / 消耗生命 / 追加普攻).
+// NOVO v3 — AMPLIFICADORES (o coração das comps de volume):
+//   追打次数+N   → chases do esquadrão disparam N vezes a mais
+//   连击率 +N%   → janelas extras de cadeia (normal adicional)
+//   普攻次数+N   → normais extras (self ou esquadrão)
+//   五山跳/阵营  → dano total X% em TODO o campo inimigo, carregado
+//                  pela própria cadeia de perseguições (汉[五尾])
+//   PASSIVAS AGORA SÃO PARSEADAS (antes: invisíveis ao motor).
 // Regra: TODO número vem do dado oficial. O que não existe na
 // descrição usa fallback calibrado e documentado (jamais chute
 // silencioso). Sem RNG: expectativa determinística.
@@ -35,6 +41,40 @@ export interface KitSkill {
   cooldown: number
   entryCd: number
   ninjutsuBased: boolean // dano escala com ninjutsu (não com ataque)
+  // ---- amplificadores (v3) ----
+  chaseBonusTeam?: number   // 追打次数+N para TODO o esquadrão enquanto ativo
+  chaseBonusSelf?: number   // próprias chases +N (上限/每回合开始时)
+  normalBonusTeam?: number  // 普攻次数+N do esquadrão
+  normalBonusSelf?: number  // 普攻次数+N próprio
+  comboRateTeam?: number    // 连击率 +N% do esquadrão
+  comboRateSelf?: number    // 连击率 +N% próprio
+  immuneScope?: 'self' | 'team' // 免疫 aplica só ao dono ou ao time
+}
+
+export interface UnitAura {
+  chaseBonus: number     // aura passiva permanente de 追打次数 (time)
+  chaseBonusSelf: number // aura própria de 追打次数
+  comboRate: number      // aura permanente de 连击率 % (time)
+  normalBonus: number    // aura permanente de 普攻次数 (time)
+  teamNinPct: number     // 忍术 +N% para o time (ex.: 忍术支援 do Fogo)
+}
+
+/** 五山跳 e similares: dano total em TODO o campo, carregado pela cadeia própria. */
+export interface CampDmg {
+  total: number      // % total do ATK distribuído entre vivos
+  threshold: number  // cargas de chase própria para liberar (汉: 2 = "最快1回合一次")
+  capPerRound: number
+  igniteDouble?: boolean // 老紫[四尾]: dano dobra contra alvos com 点燃
+}
+
+/** Passiva escolhida do Main (efeitos que o simulador executa de verdade). */
+export interface LeaderPassive {
+  chakraPerRound: number            // 红莲绽放: +20 查克拉/rodada
+  teamNinPct: number                // 忍术支援: +15% 忍术 do time
+  extraNormals: number              // 鬼人: 2 普攻/rodada
+  round3HealPct: number             // 治愈之舞: cura 40% nin na rodada 3
+  round3Cleanse: boolean            // 治愈之舞: limpa CC na rodada 3
+  name: string
 }
 
 export interface UnitKit {
@@ -48,6 +88,11 @@ export interface UnitKit {
   growthRounds: number   // nº de fontes de 成长
   extraNormals: number
   reviveCharges: number
+  // ---- amplificadores (v3) ----
+  aura: UnitAura
+  campDmg: CampDmg | null          // 五山跳 (汉[五尾人柱力] e similares)
+  onEnemyMysticChaseBonus: number  // 九面兽·南北三 (Mascarado): +1 após 奥义 inimiga
+  leaderPassive: LeaderPassive | null // só para o Main
 }
 
 // ---------------- regexes sobre texto oficial ----------------
@@ -59,6 +104,22 @@ const R_GROWTH = /成长\[(\d+)%\]/
 const R_DOT_PCT = /附加\[(\d+)%\]生命|造成\[(\d+)%\]生命伤害/
 const R_TIMES = /至多触发\[(\d+)\]次/
 const R_PET_THRESHOLD = /追打\[(\d+)连击\]/
+
+// ---- amplificadores: padrões OFICIAIS verificados no banco ----
+// 汉: "小队忍者[追打次数][+1]，[连击率]提升[20%]"
+const R_CHASE_TEAM_A = /\[追打次数\]\[\+(\d+)\]/
+const R_CHASE_TEAM_B = /小队忍者获得\[(\d+)\]次额外追打次数/
+const R_CHASE_TEAM_C = /小队[^。，；]{0,10}追打次数\[\+(\d+)\]/
+const R_CHASE_SELF_A = /追打次数上限增加\[(\d+)\]次/
+const R_CHASE_SELF_B = /每回合开始时追打次数\[\+(\d+)\]/
+const R_CHASE_SELF_C = /自身[^。，；]{0,8}追打次数\[\+(\d+)\]/
+const R_NORMAL_TEAM = /小队(?!内\[?非忍者)[^。，；]{0,10}普攻次数\[\+(\d+)\]/
+const R_NORMAL_SELF = /(此忍者|自身)[^。，；]{0,10}普攻次数\[\+(\d+)\]|\[必杀时额外普攻次数\+(\d+)\]/
+const R_COMBO_UP = /连击率\]?(?:提升|增益)?\[?(\d+)%?/
+const R_COMBO_UP2 = /提升\[(\d+)%\]的?连击率|获得\[(\d+)%\]的?连击率/
+const R_CAMP_TOTAL = /对敌(?:方|阵营|小队)[^。]{0,8}造成总计\[?(\d+)%\]?伤害/
+const R_CAMP_IGNITE = /对\[点燃\]的敌人\[?翻倍\]?/
+const R_IMMUNE_TEAM = /(小队|己方|全体|己方小队)[^。]{0,8}免疫|免疫[^。]{0,6}(增益)?[^。]{0,4}施加给(小队|己方)/
 
 const CC_TEXT: [RegExp, string][] = [
   [/封穴/, '40000203'], [/定身/, '40000205'], [/混乱/, '40000206'],
@@ -98,6 +159,58 @@ function collectFlags(text: string): KitFlag[] {
   return out
 }
 
+/** Segmento de cláusula CN: divide por pontuação forte para escopo time/self. */
+function clauseFor(des: string, idx: number): string {
+  const parts = des.split(/[。；]/)
+  let acc = 0
+  for (const p of parts) {
+    const next = acc + p.length + 1
+    if (idx < next) return p
+    acc = next
+  }
+  return des
+}
+
+/** Extrai amplificadores de uma descrição (mística OU passiva). */
+function parseAmplifiers(des: string): Partial<KitSkill> & { campTotal?: number } {
+  const out: Partial<KitSkill> & { campTotal?: number } = {}
+  const teamCtx = /小队|己方|全小队|阵营/.test(des)
+
+  const a = des.match(R_CHASE_TEAM_A) || des.match(R_CHASE_TEAM_B) || des.match(R_CHASE_TEAM_C)
+  if (a) out.chaseBonusTeam = +a[1]
+  const sA = des.match(R_CHASE_SELF_A) || des.match(R_CHASE_SELF_B) || des.match(R_CHASE_SELF_C)
+  if (sA) out.chaseBonusSelf = +sA[1]
+  const nT = des.match(R_NORMAL_TEAM)
+  if (nT) out.normalBonusTeam = +nT[1]
+  const nS = des.match(R_NORMAL_SELF)
+  if (nS) out.normalBonusSelf = +(nS[2] || nS[3] || 1)
+
+  // 连击率: escopo por cláusula (uma passiva pode ter self e team)
+  const comboRe = /连击率/
+  let idx = des.search(comboRe)
+  while (idx >= 0) {
+    const cl = clauseFor(des, idx)
+    const m1 = cl.match(R_COMBO_UP)
+    const m2 = cl.match(R_COMBO_UP2)
+    const pct = m1 ? +m1[1] : m2 ? +(m2[1] || m2[2]) : 0
+    if (pct > 0) {
+      const isTeam = /小队|己方|全小队|阵营|存活时为全/.test(cl)
+      if (isTeam) out.comboRateTeam = (out.comboRateTeam || 0) + pct
+      else out.comboRateSelf = (out.comboRateSelf || 0) + pct
+    }
+    const rest = des.slice(idx + 3)
+    const next = rest.search(comboRe)
+    if (next < 0) break
+    idx = idx + 3 + next
+  }
+
+  const camp = des.match(R_CAMP_TOTAL)
+  if (camp) out.campTotal = +camp[1]
+
+  if (/免疫/.test(des)) out.immuneScope = R_IMMUNE_TEAM.test(des) ? 'team' : 'self'
+  return out
+}
+
 function baseSkill(slot: KitSkill['slot'], name: string): KitSkill {
   return {
     slot, name, triggers: [], dmg: 0, targets: 1, aoe: false, heal: 0, growth: 0, dot: 0,
@@ -109,25 +222,39 @@ function baseSkill(slot: KitSkill['slot'], name: string): KitSkill {
 /** Mystics: fallback chakra 40 / cd 2 / entry 1 (padrão observado na API oficial). */
 function parseMysticSkill(s: SkillInfo): KitSkill {
   const k = baseSkill('mystic', s.name || 'ÓTIMA')
-  k.dmg = parseDamage(s.des || '')
-  k.targets = parseTargets(s.des || '')
+  const des = s.des || ''
+  k.dmg = parseDamage(des)
+  k.targets = parseTargets(des)
   k.aoe = k.targets > 2
-  const h = (s.des || '').match(R_HEAL)
-  if (h) { k.heal = +h[1]; k.targets = Math.max(k.targets, /小队|全体/.test(s.des) ? 999 : 1) }
-  const g = (s.des || '').match(R_GROWTH)
+  const h = des.match(R_HEAL)
+  if (h) { k.heal = +h[1]; k.targets = Math.max(k.targets, /小队|全体/.test(des) ? 999 : 1) }
+  const g = des.match(R_GROWTH)
   if (g) k.growth = +g[1]
-  const d = (s.des || '').match(R_DOT_PCT)
-  const hasDot = (s.effects || []).some(e => DOT_IDS.has(e)) || /点燃|中毒|灼烧/.test(s.des)
+  const d = des.match(R_DOT_PCT)
+  const hasDot = (s.effects || []).some(e => DOT_IDS.has(e)) || /点燃|中毒|灼烧/.test(des)
   if (hasDot) k.dot = d ? +(d[1] || d[2]) : 5
   k.cc = (s.effects || []).filter(e => CTRL_IDS.has(e))
-  for (const [re, id] of CC_TEXT) if (re.test(s.des) && !k.cc.includes(id)) k.cc.push(id)
+  for (const [re, id] of CC_TEXT) if (re.test(des) && !k.cc.includes(id)) k.cc.push(id)
   k.moveStates = (s.effects || []).filter(e => MOVE_SET.has(e))
-  k.flags = collectFlags(s.des || '')
+  k.flags = collectFlags(des)
   k.chakra = s.chakra ?? 40
   k.cooldown = s.cooldown ?? 2
   k.entryCd = s.entryCooldown ?? 1
-  k.ninjutsuBased = !/体术|攻击伤害/.test(s.des || '') || /忍术/.test(s.des || '')
-  if (k.dmg === 0 && k.heal === 0 && k.cc.length === 0 && k.moveStates.length === 0 && !k.flags.length) {
+  k.ninjutsuBased = !/体术|攻击伤害/.test(des) || /忍术/.test(des)
+
+  // ---- amplificadores (v3): místicas de buff puro agora são REAIS ----
+  const amp = parseAmplifiers(des)
+  k.chaseBonusTeam = amp.chaseBonusTeam
+  k.chaseBonusSelf = amp.chaseBonusSelf
+  k.normalBonusTeam = amp.normalBonusTeam
+  k.normalBonusSelf = amp.normalBonusSelf
+  k.comboRateTeam = amp.comboRateTeam
+  k.comboRateSelf = amp.comboRateSelf
+  k.immuneScope = amp.immuneScope
+
+  const hasBuff = (k.chaseBonusTeam || 0) + (k.chaseBonusSelf || 0) + (k.normalBonusTeam || 0) +
+    (k.normalBonusSelf || 0) + (k.comboRateTeam || 0) + (k.comboRateSelf || 0) > 0
+  if (k.dmg === 0 && k.heal === 0 && k.cc.length === 0 && k.moveStates.length === 0 && !k.flags.length && !hasBuff) {
     k.dmg = 100 // mística utilitária sem números explícitos: dano base oficial calibrado
   }
   return k
@@ -179,12 +306,66 @@ export function petChaseKit(petName: string, des: string, triggers: string[], ef
 
 const emptyKit = (): KitSkill => ({ ...baseSkill('mystic', '—'), dmg: 0 })
 
-/** Kit completo de um ninja (mística + normal + perseguições). */
+/** Passivas (v3 — antes eram completamente invisíveis ao motor). */
+function parsePassiveLayer(
+  passives: { name: string; des: string }[],
+): {
+  aura: UnitAura; campDmg: CampDmg | null; onEnemyMysticChaseBonus: number
+  flags: KitFlag[]; extraNormals: number; reviveCharges: number
+} {
+  const aura: UnitAura = { chaseBonus: 0, chaseBonusSelf: 0, comboRate: 0, normalBonus: 0, teamNinPct: 0 }
+  let campDmg: CampDmg | null = null
+  let onEnemyMysticChaseBonus = 0
+  const flags: KitFlag[] = []
+  let extraNormals = 0
+  let reviveCharges = 0
+
+  for (const p of passives) {
+    const des = p.des || ''
+    if (!des) continue
+    for (const f of collectFlags(des)) if (!flags.includes(f)) flags.push(f)
+    if (/复活/.test(des)) reviveCharges += 1
+    if (/追加.{0,3}普攻|额外普攻|进行[2-9]次普攻/.test(des)) extraNormals += 1
+
+    // 九面兽·南北三 (Mascarado): CONDICIONAL — só após 奥义 inimiga.
+    // NÃO vai para a aura (contra o Gato, que nunca lança 奥义, NÃO dispara).
+    const om = des.match(/获得\[(\d+)\]次额外追打次数/)
+    if (om && /敌方[^。]{0,20}奥义/.test(des)) {
+      onEnemyMysticChaseBonus += +om[1]
+      continue // passiva condicional: pula o parsing de aura genérico
+    }
+
+    const amp = parseAmplifiers(des)
+    // aura só recebe bônus INCONDICIONAIS (condicionais a evento ficam de fora)
+    const conditional = /敌方[^。]{0,20}奥义|触发时| após /.test(des)
+    if (!conditional) {
+      aura.chaseBonus += amp.chaseBonusTeam || 0
+      aura.comboRate += amp.comboRateTeam || 0
+      aura.normalBonus += amp.normalBonusTeam || 0
+    }
+    aura.chaseBonusSelf += amp.chaseBonusSelf || 0
+
+    if (amp.campTotal && amp.campTotal > 0) {
+      // 汉[五尾]/老紫[四尾]: cargas = própria chase (2×/rodada) → "最快1回合一次"
+      campDmg = {
+        total: amp.campTotal, threshold: 2, capPerRound: 1,
+        igniteDouble: R_CAMP_IGNITE.test(des),
+      }
+    }
+    // aura de 忍术 do time (ex.: passivas de apoio)
+    const tn = des.match(/小队忍者获得\[(\d+)%\]的忍术吸血和\[(\d+)%\]的忍术/)
+    if (tn) aura.teamNinPct += +tn[2]
+  }
+  return { aura, campDmg, onEnemyMysticChaseBonus, flags, extraNormals, reviveCharges }
+}
+
+/** Kit completo de um ninja (mística + normal + perseguições + PASSIVAS). */
 export function parseNinjaKit(n: Ninja): UnitKit {
   const mystic = n.mystic ? parseMysticSkill(n.mystic) : emptyKit()
   const normal = n.normal ? parseNormalSkill(n.normal) : emptyKit()
   const chases = (n.chases || []).map(c => parseChaseSkill(c))
-  const flags = [mystic, normal, ...chases].flatMap(s => s.flags)
+  const pas = parsePassiveLayer(n.passives || [])
+  const flags = [mystic, normal, ...chases].flatMap(s => s.flags).concat(pas.flags)
   return {
     mystic, normal, chases,
     hasInterrupt: flags.includes('interrupt'),
@@ -192,16 +373,52 @@ export function parseNinjaKit(n: Ninja): UnitKit {
     hasCleanse: flags.includes('cleanse'),
     hasRefresh: flags.includes('refresh'),
     growthRounds: [mystic.growth, ...chases.map(c => c.growth)].filter(g => g > 0).length,
-    extraNormals: flags.filter(f => f === 'extraNormal').length,
-    reviveCharges: flags.filter(f => f === 'revive').length,
+    extraNormals: flags.filter(f => f === 'extraNormal').length + pas.extraNormals,
+    reviveCharges: flags.filter(f => f === 'revive').length + pas.reviveCharges,
+    aura: pas.aura,
+    campDmg: pas.campDmg,
+    onEnemyMysticChaseBonus: pas.onEnemyMysticChaseBonus,
+    leaderPassive: null,
   }
 }
 
-/** Kit do Main conforme talentos escolhidos. */
-export function parseLeaderKit(l: Leader, cfg: { mystic: number; normal: number; chase: number }): UnitKit {
+/** Passiva do Main: efeitos executáveis pelo simulador. */
+function parseLeaderPassive(p: { name: string; des: string } | undefined): LeaderPassive | null {
+  if (!p) return null
+  const des = p.des || ''
+  const lp: LeaderPassive = {
+    chakraPerRound: 0, teamNinPct: 0, extraNormals: 0,
+    round3HealPct: 0, round3Cleanse: false, name: p.name || '',
+  }
+  const ch = des.match(/恢复\[(\d+)\]查克拉/)
+  if (ch && /每回合/.test(des)) lp.chakraPerRound = +ch[1]
+  const tn = des.match(/小队忍者获得\[(\d+)%\]的忍术吸血和\[(\d+)%\]的忍术/)
+  if (tn) lp.teamNinPct = +tn[2]
+  if (/每回合进行\[(\d+)\]次普攻/.test(des)) lp.extraNormals = 1
+  const h3 = des.match(/第\[3\]回合开始时，为己方小队\[\d+\]体忍者施加\[(\d+)%\]忍术的治疗/)
+  if (h3) { lp.round3HealPct = +h3[1]; lp.round3Cleanse = /驱散/.test(des) }
+  const hasAny = lp.chakraPerRound > 0 || lp.teamNinPct > 0 || lp.extraNormals > 0 || lp.round3HealPct > 0
+  return hasAny ? lp : null
+}
+
+/** Kit do Main conforme talentos escolhidos (agora inclui passivas A/B). */
+export function parseLeaderKit(l: Leader, cfg: { mystic: number; normal: number; chase: number; passA: number; passB: number }): UnitKit {
   const mystic = parseMysticSkill(l.mystics[cfg.mystic] || l.mystics[0])
   const normal = parseNormalSkill(l.normals[cfg.normal] || l.normals[0])
   const chases = [parseChaseSkill(l.chases[cfg.chase] || l.chases[0])]
+  const pA = parseLeaderPassive(l.passivesA?.[cfg.passA])
+  const pB = parseLeaderPassive(l.passivesB?.[cfg.passB])
+  const chosen = [pA, pB].filter(Boolean) as LeaderPassive[]
+  const leaderPassive: LeaderPassive | null = chosen.length
+    ? {
+        chakraPerRound: chosen.reduce((a, p) => a + p.chakraPerRound, 0),
+        teamNinPct: chosen.reduce((a, p) => a + p.teamNinPct, 0),
+        extraNormals: chosen.reduce((a, p) => a + p.extraNormals, 0),
+        round3HealPct: chosen.reduce((a, p) => a + p.round3HealPct, 0),
+        round3Cleanse: chosen.some(p => p.round3Cleanse),
+        name: chosen.map(p => p.name.replace(/[【】]/g, '')).join('+'),
+      }
+    : null
   const flags = [mystic, normal, ...chases].flatMap(s => s.flags)
   return {
     mystic, normal, chases,
@@ -210,8 +427,12 @@ export function parseLeaderKit(l: Leader, cfg: { mystic: number; normal: number;
     hasCleanse: flags.includes('cleanse'),
     hasRefresh: flags.includes('refresh'),
     growthRounds: [mystic.growth].filter(g => g > 0).length,
-    extraNormals: flags.filter(f => f === 'extraNormal').length,
+    extraNormals: flags.filter(f => f === 'extraNormal').length + (leaderPassive?.extraNormals || 0),
     reviveCharges: flags.filter(f => f === 'revive').length,
+    aura: { chaseBonus: 0, chaseBonusSelf: 0, comboRate: 0, normalBonus: 0, teamNinPct: leaderPassive?.teamNinPct || 0 },
+    campDmg: null,
+    onEnemyMysticChaseBonus: 0,
+    leaderPassive,
   }
 }
 

@@ -92,7 +92,7 @@ export default function Home() {
                 SISTEMA <span className="text-emerald-400 dominus-glow">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v2.5
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v2.8
               </p>
             </div>
           </div>
@@ -127,7 +127,7 @@ export default function Home() {
 
           <TabsContent value="dominus">
             <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; ENGINE DE PERMUTAÇÕES v5 (MATEMÁTICA ABSOLUTA): estágio 1 varre TODAS as triplas × posições 3×3 ×
+              &gt; ENGINE DE PERMUTAÇÕES v6 (MATEMÁTICA ABSOLUTA): estágio 1 varre TODAS as triplas × posições 3×3 ×
               talentos do Main (nível {account.mainLevel}) × invocações; estágio 2 varre os talentos; estágio 3 SIMULA a
               batalha real (determinística, zero RNG) contra o adversário de referência de cada modo — multiplicadores
               oficiais das descrições, autômato de estados 追打, contador de combo, gatilhos de invocação, CC, cura e

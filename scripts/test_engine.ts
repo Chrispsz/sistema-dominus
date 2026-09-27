@@ -1,4 +1,4 @@
-// Teste de fumaça do motor DOMINUS v5 — matemática absoluta
+// Teste de fumaça do motor DOMINUS v6 — matemática absoluta + amplificadores
 // Uso: bun scripts/test_engine.ts
 import { NINJAS, SCENARIOS } from '../src/lib/nol'
 import { optimizeDominus, DEFAULT_ACCOUNT, unlockedAtLevel } from '../src/lib/dominus'
@@ -19,16 +19,20 @@ for (const sc of SCENARIOS) {
   console.log(`\n=== ${sc.icon} ${sc.name} · ${ms}ms · pool ${all.length} · ${res.length} resultados ===`)
   assert(res.length > 0, `${sc.name}: retornou resultados`)
   assert(res.every(r => r.sim), `${sc.name}: todos os resultados têm simulação`)
+  assert(res.every(r => r.plan.length === 3 && r.leaderCell >= 1 && r.leaderCell <= 9), `${sc.name}: formação com células oficiais 1-9`)
+  assert(res.every(r => r.order.length === 4 && r.order.map(o => o.mov).join() === '1,2,3,4'), `${sc.name}: ordem de ação mov1→mov4 completa`)
   for (const r of res.slice(0, 5)) {
     const grades = r.memberIds.map(id => {
       const n = NINJAS.find(x => x.id === id)!
       return `${n.namePt.split(' (')[0]}[${n.grade}]`
     })
+    const movs = r.order.map(o => `mov${o.mov}:${o.name.split(' (')[0]}#N${o.cell}`).join(' → ')
     console.log(
       `S${String(r.score).padStart(3)} SIM${String(r.simScore ?? 0).padStart(3)} 🔥${String(r.powerAvg).padStart(3)} ⛓️${r.metrics.maxChain}` +
       ` | ${r.leaderId} + ${grades.join(' + ')}${r.petName ? ' 🐾' + r.petName : ''}` +
       (r.carries.length ? ` ⭐${r.carries.length}` : ''),
     )
+    console.log(`   🧭 ${movs}`)
   }
   console.log(`   ${res[0]?.reasons[0] ?? ''}`)
 }
@@ -41,17 +45,31 @@ const keyA = a.map(r => `${r.leaderId}|${[...r.memberIds].sort().join('+')}|${r.
 const keyB = b.map(r => `${r.leaderId}|${[...r.memberIds].sort().join('+')}|${r.score}`).join(';')
 assert(keyA === keyB, 'DETERMINISMO: mesma entrada → mesmo ranking (resultado único e definitivo)')
 
-// Invariante Fukurukumaro: o topo do modo gato tem dano real medido e cadeia forte
+// Invariante FUKURU×HAN: o amplificador de cadeia 汉[五尾人柱力] DEVE aparecer
+// nas melhores composições do Gato (guia CN: "丰饶之间必备忍者" + Bilibili
+// "招募丰饶必备五尾汉" — sem isto o motor está cego ao arquétipo de volume).
 const fk = SCENARIOS.find(s => s.id === 'fukuru')!
-const fkRes = optimizeDominus(all, fk, 5, 'auto', account)
+const fkRes = optimizeDominus(all, fk, 8, 'auto', account)
+const fkNinja = (id: string) => NINJAS.find(x => x.id === id)!
+console.log('\n=== FUKURU detalhado ===')
+for (const r of fkRes.slice(0, 8)) {
+  console.log(`S${r.score} | ${r.leaderId} + ${r.memberIds.map(id => `${fkNinja(id).namePt}[${fkNinja(id).grade}]`).join(' + ')} · ${r.reasons[0]}`)
+}
+const hanTop = fkRes.slice(0, 8).filter(r => r.memberIds.includes('136'))
+assert(hanTop.length > 0, `FUKURU×HAN: 汉[五尾人柱力] presente no top-8 do Gato (${hanTop.length} comps)`)
+const withAmplifier = fkRes.slice(0, 8).filter(r => r.reasons.some(x => x.includes('追打') || x.includes('五山跳')))
+assert(withAmplifier.length > 0, 'FUKURU: arquétipo amplificador (追打次数+/五山跳) reconhecido nos reasons')
 assert(fkRes[0].sim!.comboPeak >= 4, `FUKURU: pico de combo medido (${fkRes[0].sim!.comboPeak} hits)`)
 assert(fkRes[0].sim!.enemyHpLostPct > 10, `FUKURU: dano real no gato (${fkRes[0].sim!.enemyHpLostPct.toFixed(1)}% do HP)`)
-console.log(`\n=== FUKURU topo: ${fkRes[0].reasons[0]}`)
 
 // Invariante de individualidade: carries T1 nunca expulsos quando o pool é cheio
 const allTop = optimizeDominus(all, SCENARIOS[0], 10, 'auto', account)
 const temCarry = allTop.some(r => r.carries.length > 0)
 assert(temCarry, 'INDIVIDUALIDADE: carries do meta presentes no topo da arena')
+
+// Invariante arena×Mascarado: 九面兽 (chase+1 pós-奥义 inimiga) não pode sumir do topo
+const maskedTop = allTop.slice(0, 8).some(r => r.memberIds.includes('AD0006'))
+assert(maskedTop, 'ARENA: Homem Mascarado (九面兽) segue no topo do PvP')
 
 console.log(failures === 0 ? '\n🏁 TODOS OS INVARIANTES OK' : `\n💥 ${failures} invariantes violados`)
 process.exit(failures === 0 ? 0 : 1)

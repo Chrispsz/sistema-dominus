@@ -1,25 +1,31 @@
 // ============================================================
-// SISTEMA DOMINUS — SIMULADOR DE BATALHA v5 (matemática absoluta)
+// SISTEMA DOMINUS — SIMULADOR DE BATALHA v6 (matemática absoluta)
 // Motor determinístico de expectativa (ZERO RNG): reproduz a
 // máquina de estados real do jogo —
-//   rodadas → iniciativa por fileira → chakra (20 inicial,
-//   +20/rodada, teto 100) → mística (custo/cooldown/entrada) →
-//   normal (frente primeiro) → RESOLUÇÃO DE PERSEGUIÇÕES
-//   (autômato: cada estado aplica uma chase, que gera o estado
-//   seguinte, com limite `times`/rodada) → contador de COMBO →
-//   pets de limiar (忍犬 5/10/20 · 蜘蛛/山椒鱼 10/20/30) →
+//   rodadas → ORDEM POR CÉLULA OFICIAL (1-9: 123 frente, 456
+//   meio, 789 fundo — a célula É o slot de ação "mov") → chakra
+//   (20 inicial, +20/rodada, teto 100, +passivas do Main) →
+//   mística (custo/cooldown/entrada, INCLUINDO místicas de buff
+//   puro como a 沸遁·怪力无双 do 汉) → normal (frente primeiro) →
+//   RESOLUÇÃO DE PERSEGUIÇÕES (autômato: estado→chase→estado,
+//   com ORÇAMENTO DINÂMICO: 追打次数+1 dobra o orçamento do
+//   esquadrão na rodada) → COMBO → 连击率 (janelas extras de
+//   normal, expectativa determinística fracionária) → pets de
+//   limiar (忍犬 5/10/20 · 蜘蛛/山椒鱼 10/20/30) → 五山跳 (dano
+//   total em TODO o campo carregado pela cadeia própria) →
 //   DoT no fim da rodada.
-// Mecânicas de era: 打断 (ritmo determinístico), 免疫, 复活
-// (1 carga, 30% HP), 必中, 驱散 implícito via imunidade,
-// 刷新 de cooldown, 成长 (acúmulo %), 消耗生命, 追加普攻.
-// Escalas são CALIBRADAS e documentadas — afetam o valor
-// absoluto, não a ORDENAÇÃO (todos os times passam pela mesma
-// função). O ranking é invariante a elas.
+// Mecânicas de era: 打断 (ritmo determinístico), 免疫 (self/team),
+//   复活 (1 carga, 30% HP), 必中, 刷新 de cooldown, 成长,
+//   消耗生命, 追加普攻, auras passivas (连击率/忍术 do time),
+//   九面兽 (chase extra após 奥义 inimiga), 治愈之舞 (rodada 3).
+// Escalas CALIBRADAS e documentadas — afetam o valor absoluto,
+// não a ORDENAÇÃO (todos os times passam pela mesma função).
 // ============================================================
 import { KitSkill, UnitKit, relayChases } from './kit'
 
 export interface SimUnit {
   id: string; name: string; row: 0 | 1 | 2 // 0=FRENTE 1=MEIO 2=FUNDO
+  cell: number              // célula oficial 1-9 (1-3 frente, 4-6 meio, 7-9 fundo) = slot de ação
   hpMax: number; atk: number; nin: number; def: number; res: number
   isLeader: boolean
   kit: UnitKit
@@ -52,6 +58,8 @@ export interface SimReport {
   comboPeak: number
   chainHits: number
   petTriggers: number
+  campReleases: number     // 五山跳 / dano de campo liberado
+  chaseBonusRounds: number // rodadas com 追打次数+1 ativo
   ourCcRounds: number
   enemyCcRounds: number
   mysticsCast: number
@@ -93,31 +101,44 @@ interface LiveState {
   revived: boolean
   mysticCd: number
   refreshUsed: boolean
+  campCharge: number      // cargas de 五山跳 (própria chase)
+  campReleased: number    // liberações na rodada atual
+  comboFrac: number       // acumulador fracionário de 连击率 (determinístico)
 }
 
 interface PendingState { target: number; state: string }
 
 interface Tally {
   dmg: number; combo: number; chainHits: number; petTriggers: number
+  campReleases: number; chaseBonusRounds: number
   dmgByRound: number[]
+}
+
+/** Mods do lado na rodada corrente (aura + místicas de buff + condicionais). */
+interface RoundMods {
+  chaseBonus: number    // 追打次数+N do esquadrão NESTA rodada
+  comboRate: number     // 连击率 +N% do esquadrão NESTA rodada
+  normalBonus: number   // 普攻次数+N do esquadrão NESTA rodada
+  enemyMysticSeen: boolean // inimigo JÁ lançou 奥义 na batalha (九面兽, sticky)
 }
 
 const newLive = (u: SimUnit): LiveState => ({
   hp: u.hpMax, growth: 0, cc: new Map(), dots: [], immune: 0,
   revived: false, mysticCd: u.kit.mystic.entryCd || 0, refreshUsed: false,
+  campCharge: 0, campReleased: 0, comboFrac: 0,
 })
 
 const blocksAction = (cc: Map<string, number>) =>
   ['40000204', '40000205', '40000202'].some(id => (cc.get(id) || 0) > 0)
 
 function actionOrder(units: SimUnit[]): number[] {
+  // ORDEM OFICIAL: número da célula = slot de ação (1 age primeiro)
   return units
     .map((u, i) => ({ i, u }))
     .filter(x => x.u.hpMax > 0)
     .sort((a, b) =>
-      a.u.row - b.u.row ||
-      (a.u.isLeader ? 0 : 1) - (b.u.isLeader ? 0 : 1) ||
-      b.u.atk - a.u.atk)
+      a.u.cell - b.u.cell ||
+      (a.u.isLeader ? 0 : 1) - (b.u.isLeader ? 0 : 1))
     .map(x => x.i)
 }
 
@@ -163,6 +184,15 @@ function applyLethalChecks(units: SimUnit[], live: LiveState[]): void {
   })
 }
 
+/** Mística tem efeito executável (inclui buffs puros — v3). */
+function mysticHasEffect(m: KitSkill): boolean {
+  return m.dmg + m.heal > 0 ||
+    (m.chaseBonusTeam || 0) > 0 || (m.chaseBonusSelf || 0) > 0 ||
+    (m.normalBonusTeam || 0) > 0 || (m.normalBonusSelf || 0) > 0 ||
+    (m.comboRateTeam || 0) > 0 || (m.comboRateSelf || 0) > 0 ||
+    m.growth > 0 || m.flags.includes('refresh') || m.flags.includes('immune')
+}
+
 export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
   const mkRelay = (units: SimUnit[]): RelChase[] =>
     units.flatMap((u, oi) => relayChases([u.kit]).map(c => ({ ...c, _used: 0, _owner: oi })))
@@ -171,11 +201,28 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
   const ourLive = ours.units.map(newLive)
   const enemyLive = enemy.units.map(newLive)
 
-  const ourTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, dmgByRound: [] }
-  const enemyTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, dmgByRound: [] }
+  // auras passivas de 连击率/忍术 do time (enquanto o dono está vivo)
+  const auraCombo = (units: SimUnit[], live: LiveState[]) =>
+    units.reduce((a, u, i) => a + (live[i].hp > 0 ? u.kit.aura.comboRate : 0), 0)
+  const auraNin = (units: SimUnit[], live: LiveState[]) =>
+    units.reduce((a, u, i) => a + (live[i].hp > 0 ? u.kit.aura.teamNinPct : 0), 0)
+  const auraChase = (units: SimUnit[], live: LiveState[]) =>
+    units.reduce((a, u, i) => a + (live[i].hp > 0 ? u.kit.aura.chaseBonus : 0), 0)
+  // 九面兽: bônus condicionado a 奥义 inimiga na rodada anterior
+  const condChase = (units: SimUnit[], live: LiveState[]) =>
+    units.some((u, i) => live[i].hp > 0 && u.kit.onEnemyMysticChaseBonus > 0)
+      ? Math.max(...units.map(u => u.kit.onEnemyMysticChaseBonus || 0))
+      : 0
+
+  const ourTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, dmgByRound: [] }
+  const enemyTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, dmgByRound: [] }
   let ourCcRounds = 0
   let enemyCcRounds = 0
   let mysticsCast = 0
+
+  // mods da rodada (mutáveis — místicas de buff alteram NO meio da rodada)
+  const ourMods: RoundMods = { chaseBonus: 0, comboRate: 0, normalBonus: 0, enemyMysticSeen: false }
+  const enemyMods: RoundMods = { chaseBonus: 0, comboRate: 0, normalBonus: 0, enemyMysticSeen: false }
 
   // ritmos de 打断 determinísticos: 2+ fontes → a cada 2 rodadas, 1 → a cada 3
   const rhythmOf = (units: SimUnit[]) => {
@@ -196,8 +243,6 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       if (comboBefore >= pet.threshold) {
         pet._used++
         tally.petTriggers++
-        const owner = foeUnits // dano no alvo atual
-        void owner
         const u = ourChases === relay ? ours.units[pet._owner] : enemy.units[pet._owner]
         void u
         const unitsSelf = ourChases === relay ? ours.units : enemy.units
@@ -215,14 +260,39 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     }
   }
 
-  // resolução do autômato de perseguições
+  // 五山跳: dano total em TODO o campo, carregado pela própria cadeia
+  const tryCampRelease = (
+    selfUnits: SimUnit[], selfLive: LiveState[], owner: number,
+    foeUnits: SimUnit[], foeLive: LiveState[], tally: Tally,
+  ): void => {
+    const u = selfUnits[owner]
+    const st = selfLive[owner]
+    const cd = u.kit.campDmg
+    if (!cd || st.hp <= 0) return
+    if (st.campReleased >= cd.capPerRound) return
+    if (st.campCharge < cd.threshold) return
+    st.campCharge = 0
+    st.campReleased++
+    tally.campReleases++
+    const pow = u.atk * (1 + st.growth / 100)
+    const victims = aliveIdxs(foeUnits, foeLive)
+    if (!victims.length) return
+    // "总计200%": total dividido entre os vivos (contra o Gato = hit único de 200%)
+    // 老紫[四尾]: dobra contra alvos com 点燃 (DoT ativo)
+    const per = victims.map(v => ((cd.total / 100) * pow * mit(foeUnits[v].def)) *
+      (cd.igniteDouble && foeLive[v].dots.length > 0 ? 2 : 1))
+      .reduce((a, b) => a + b, 0) / victims.length
+    for (const v of victims) applyDamage(foeLive[v], per, tally)
+  }
+
+  // resolução do autômato de perseguições (com orçamento dinâmico)
   const resolveChases = (
     selfUnits: SimUnit[], selfLive: LiveState[], selfRelay: RelChase[],
     foeUnits: SimUnit[], foeLive: LiveState[], pending: PendingState[],
-    tally: Tally, ccImmuneFoe: boolean,
+    tally: Tally, ccImmuneFoe: boolean, mods: RoundMods, foeTally: Tally,
   ): void => {
     let guard = 0
-    while (pending.length && guard++ < 48) {
+    while (pending.length && guard++ < 64) {
       const p = pending.shift()!
       if (foeLive[p.target].hp <= 0) continue
       const comboBefore = tally.combo
@@ -230,12 +300,18 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       for (const ch of selfRelay) {
         if (!ch.triggers.includes(p.state)) continue
         if (ch.flags.includes('comboCount')) continue
-        if (ch._used >= ch.times) continue
+        // orçamento dinâmico: 追打次数+1 (esquadrão) + auras próprias do dono
+        const owner = selfUnits[ch._owner]
+        const ownerLive = selfLive[ch._owner]
+        const selfBonus = ownerLive.hp > 0 ? (owner.kit.aura.chaseBonusSelf || 0) : 0
+        const effTimes = ch.times + selfBonus + mods.chaseBonus
+        if (ch._used >= effTimes) continue
         ch._used++
         fired = true
         const u = selfUnits[ch._owner]
         const st = selfLive[ch._owner]
-        const pow = (ch.ninjutsuBased ? u.nin : u.atk) * (1 + st.growth / 100)
+        const ninAura = ch.ninjutsuBased ? (1 + auraNin(selfUnits, selfLive) / 100) : 1
+        const pow = (ch.ninjutsuBased ? u.nin : u.atk) * ninAura * (1 + st.growth / 100)
         const defPow = ch.ninjutsuBased ? foeUnits[p.target].res : foeUnits[p.target].def
         applyDamage(foeLive[p.target], (ch.dmg / 100) * pow * mit(defPow), tally)
         tally.combo++
@@ -245,6 +321,9 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         }
         if (ch.dot > 0) foeLive[p.target].dots.push({ pct: ch.dot, rounds: 2 })
         for (const s of ch.moveStates) pending.push({ target: p.target, state: s })
+        // 五山跳: cada chase PRÓPRIA carrega a transformação (汉: 2 cargas → 1 liberação/rodada)
+        if (selfUnits[ch._owner].kit.campDmg) selfLive[ch._owner].campCharge++
+        tryCampRelease(selfUnits, selfLive, ch._owner, foeUnits, foeLive, tally)
         fireThresholds(selfRelay, comboBefore, tally, foeUnits, foeLive, p.target, ccImmuneFoe)
         break // um estado → uma chase por vez
       }
@@ -252,6 +331,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         fireThresholds(selfRelay, comboBefore, tally, foeUnits, foeLive, p.target, ccImmuneFoe)
       }
     }
+    void foeTally
   }
 
   const execUnit = (
@@ -259,31 +339,42 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     foeUnits: SimUnit[], foeLive: LiveState[], foeRelay: RelChase[],
     tally: Tally, foeTally: Tally, i: number,
     mysticBlocked: boolean, ccImmuneFoe: boolean,
+    mods: RoundMods, foeMods: RoundMods,
   ): void => {
     const u = selfUnits[i]
     const st = selfLive[i]
     if (u.hpMax <= 0 || st.hp <= 0) return
     if (blocksAction(st.cc)) return
 
-    // ---- mística ----
+    // ---- mística (agora INCLUSIVE buffs puros: 沸遁·怪力无双 etc.) ----
     const m = u.kit.mystic
     const payByHp = m.flags.includes('hpCost')
     const canPay = selfChakraBox.v >= m.chakra || (payByHp && st.hp > u.hpMax * HP_COST_PCT)
-    if (!mysticBlocked && st.mysticCd <= 0 && !st.cc.has('40000203') && (m.dmg + m.heal > 0) && canPay) {
+    if (!mysticBlocked && st.mysticCd <= 0 && !st.cc.has('40000203') && mysticHasEffect(m) && canPay) {
       if (selfChakraBox.v >= m.chakra) selfChakraBox.v -= m.chakra
       else st.hp -= u.hpMax * HP_COST_PCT
       st.mysticCd = m.cooldown
       if (selfUnits === ours.units) mysticsCast++
+      else foeMods.enemyMysticSeen = true // 九面兽: alimenta o bônus condicional do lado oposto (sticky)
       if (m.flags.includes('refresh') && !st.refreshUsed) {
         st.refreshUsed = true
         selfLive.forEach(ls => { ls.mysticCd = 0 })
       }
-      if (m.flags.includes('immune')) selfLive.forEach(ls => { ls.immune = 1 })
+      if (m.flags.includes('immune')) {
+        const team = m.immuneScope === 'team'
+        selfLive.forEach((ls, k) => {
+          if (team || k === i) ls.immune = 1
+        })
+      }
       if (m.growth > 0) {
         const teamWide = m.targets >= 999 || m.heal > 0
         if (teamWide) selfLive.forEach(ls => { if (ls.hp > 0) ls.growth += m.growth })
         else st.growth += m.growth
       }
+      // ---- AMPLIFICADORES (v3): entram em vigor IMEDIATAMENTE ----
+      if (m.chaseBonusTeam) mods.chaseBonus += m.chaseBonusTeam
+      if (m.comboRateTeam) mods.comboRate += m.comboRateTeam
+      if (m.normalBonusTeam) mods.normalBonus += m.normalBonusTeam
       if (m.heal > 0) {
         const healVal = (m.heal / 100) * u.nin
         const wounded = selfLive.map((ls, k) => ({ ls, k }))
@@ -293,7 +384,8 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         wounded.slice(0, n).forEach(x => { x.ls.hp = Math.min(selfUnits[x.k].hpMax, x.ls.hp + healVal) })
       }
       if (m.dmg > 0) {
-        const pow = (m.ninjutsuBased ? u.nin : u.atk) * (1 + st.growth / 100)
+        const pow = (m.ninjutsuBased ? u.nin : u.atk) * (1 + st.growth / 100) *
+          (m.ninjutsuBased ? (1 + auraNin(selfUnits, selfLive) / 100) : 1)
         const victims = aliveIdxs(foeUnits, foeLive).slice(0, Math.max(1, Math.min(m.targets, 4)))
         for (const v of victims) {
           const defPow = m.ninjutsuBased ? foeUnits[v].res : foeUnits[v].def
@@ -303,14 +395,14 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
           }
           if (m.dot > 0) foeLive[v].dots.push({ pct: m.dot, rounds: 2 })
           const pend = m.moveStates.map(s => ({ target: v, state: s }))
-          resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe)
+          resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
         }
       }
     }
     if (st.hp <= 0) return
 
-    // ---- normal (1 + extras) ----
-    const normals = 1 + u.kit.extraNormals
+    // ---- normal (1 + extras + bônus de 连击率 fracionário) ----
+    const normals = 1 + u.kit.extraNormals + mods.normalBonus
     for (let n = 0; n < normals; n++) {
       if (st.cc.get('40000201')) break // 目盲: normal erra
       if (st.cc.get('40000206')) { // 混乱: ataca aliado
@@ -318,7 +410,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         if (ally !== undefined) {
           applyDamage(selfLive[ally], (u.kit.normal.dmg / 100) * u.atk * mit(selfUnits[ally].def), foeTally)
           const pend = u.kit.normal.moveStates.map(s => ({ target: ally, state: s }))
-          resolveChases(selfUnits, selfLive, selfRelay, selfUnits, selfLive, pend, foeTally, false)
+          resolveChases(selfUnits, selfLive, selfRelay, selfUnits, selfLive, pend, foeTally, false, mods, foeTally)
         }
         break
       }
@@ -326,7 +418,20 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       if (v < 0) return
       applyDamage(foeLive[v], (u.kit.normal.dmg / 100) * u.atk * (1 + st.growth / 100) * mit(foeUnits[v].def), tally)
       const pend = u.kit.normal.moveStates.map(s => ({ target: v, state: s }))
-      resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe)
+      resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
+    }
+    // 连击率 → janela extra de normal (expectativa determinística fracionária)
+    const rate = (u.kit.aura.comboRate + mods.comboRate) / 100
+    if (rate > 0 && st.hp > 0 && !st.cc.get('40000201') && !st.cc.get('40000206')) {
+      st.comboFrac += rate
+      while (st.comboFrac >= 1) {
+        st.comboFrac -= 1
+        const v = frontMostIdx(foeUnits, foeLive)
+        if (v < 0) break
+        applyDamage(foeLive[v], (u.kit.normal.dmg / 100) * u.atk * (1 + st.growth / 100) * mit(foeUnits[v].def), tally)
+        const pend = u.kit.normal.moveStates.map(s => ({ target: v, state: s }))
+        resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
+      }
     }
   }
 
@@ -336,16 +441,43 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
 
   while (round < enemy.maxRounds) {
     round++
-    const ourChakra = { v: Math.min(CHAKRA_CAP, CHAKRA_START + round * CHAKRA_REGEN) }
-    const enemyChakra = { v: Math.min(CHAKRA_CAP, CHAKRA_START + round * CHAKRA_REGEN) }
+    // ---- início de rodada: chakra (base + passivas do Main), resets ----
+    const leaderUs = ours.units.find(u => u.isLeader && u.hpMax > 0)
+    const leaderFoe = enemy.units.find(u => u.isLeader && u.hpMax > 0)
+    const ourChakra = { v: Math.min(CHAKRA_CAP, CHAKRA_START + round * CHAKRA_REGEN + (leaderUs?.kit.leaderPassive?.chakraPerRound || 0) * 1) }
+    const enemyChakra = { v: Math.min(CHAKRA_CAP, CHAKRA_START + round * CHAKRA_REGEN + (leaderFoe?.kit.leaderPassive?.chakraPerRound || 0) * 1) }
     ourChases.forEach(c => { c._used = 0 })
     enemyChases.forEach(c => { c._used = 0 })
+    ourLive.forEach(ls => { ls.campReleased = 0 })
+    enemyLive.forEach(ls => { ls.campReleased = 0 })
     const dmgBefore = ourTally.dmg
+
+    // mods de rodada: auras + condicional 九面兽 (sticky desde a 1ª 奥义 inimiga)
+    ourMods.chaseBonus = auraChase(ours.units, ourLive) + (ourMods.enemyMysticSeen ? condChase(ours.units, ourLive) : 0)
+    enemyMods.chaseBonus = auraChase(enemy.units, enemyLive) + (enemyMods.enemyMysticSeen ? condChase(enemy.units, enemyLive) : 0)
+    ourMods.comboRate = auraCombo(ours.units, ourLive)
+    enemyMods.comboRate = auraCombo(enemy.units, enemyLive)
+    ourMods.normalBonus = 0
+    enemyMods.normalBonus = 0
+
+    // 治愈之舞 (Main Vento): rodada 3 — cura em área + limpa CC
+    for (const [side, live, units] of [[ours, ourLive, ours.units], [enemy, enemyLive, enemy.units]] as [SimSide, LiveState[], SimUnit[]][]) {
+      if (round !== 3) continue
+      const lp = units.find(u => u.isLeader)?.kit.leaderPassive
+      if (!lp || !lp.round3HealPct) continue
+      const ln = units.find(u => u.isLeader)!.nin
+      live.forEach((ls, k) => {
+        if (ls.hp <= 0 || units[k].hpMax <= 0) return
+        ls.hp = Math.min(units[k].hpMax, ls.hp + (lp.round3HealPct / 100) * ln)
+        if (lp.round3Cleanse) ls.cc.clear()
+      })
+    }
 
     const actUs = () => {
       for (const i of actionOrder(ours.units)) {
         execUnit(ours.units, ourLive, ourChases, ourChakra, enemy.units, enemyLive, enemyChases,
-          ourTally, enemyTally, i, enemyRhythm > 0 && round % enemyRhythm === 0, enemy.ccImmune)
+          ourTally, enemyTally, i, enemyRhythm > 0 && round % enemyRhythm === 0, enemy.ccImmune,
+          ourMods, enemyMods)
         applyLethalChecks(enemy.units, enemyLive)
         checkDeaths(enemy.units, enemyLive)
       }
@@ -353,12 +485,17 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     const actEnemy = () => {
       for (const i of actionOrder(enemy.units)) {
         execUnit(enemy.units, enemyLive, enemyChases, enemyChakra, ours.units, ourLive, ourChases,
-          enemyTally, ourTally, i, ourRhythm > 0 && round % ourRhythm === 0, false)
+          enemyTally, ourTally, i, ourRhythm > 0 && round % ourRhythm === 0, false,
+          enemyMods, ourMods)
         applyLethalChecks(ours.units, ourLive)
         checkDeaths(ours.units, ourLive)
       }
     }
     if (!enemy.weFirst) { actUs(); actEnemy() } else { actEnemy(); actUs() }
+
+    // tally do amplificador: valor da rodada DEPOIS das ações (místicas de buff entram no meio)
+    if (ourMods.chaseBonus > 0) ourTally.chaseBonusRounds++
+    if (enemyMods.chaseBonus > 0) enemyTally.chaseBonusRounds++
 
     // fim de rodada: DoT, durações, cooldowns
     for (const [live, units] of [[ourLive, ours.units], [enemyLive, enemy.units]] as [LiveState[], SimUnit[]][]) {
@@ -407,6 +544,8 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     comboPeak: ourTally.combo,
     chainHits: ourTally.chainHits,
     petTriggers: ourTally.petTriggers,
+    campReleases: ourTally.campReleases,
+    chaseBonusRounds: ourTally.chaseBonusRounds,
     ourCcRounds,
     enemyCcRounds,
     mysticsCast,

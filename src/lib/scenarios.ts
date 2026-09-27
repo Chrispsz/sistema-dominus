@@ -36,6 +36,8 @@ function kitOf(mystic: Partial<UnitKit['mystic']>, chases: UnitKit['chases']): U
     chases,
     hasInterrupt: false, hasImmune: false, hasCleanse: false, hasRefresh: false,
     growthRounds: 0, extraNormals: 0, reviveCharges: 0,
+    aura: { chaseBonus: 0, chaseBonusSelf: 0, comboRate: 0, normalBonus: 0, teamNinPct: 0 },
+    campDmg: null, onEnemyMysticChaseBonus: 0, leaderPassive: null,
   }
 }
 
@@ -50,13 +52,19 @@ export interface BuildArgs {
   leader: Leader
   cfg: LeaderCfg
   members: (Ninja | null)[]
-  rows: Row[]               // fileira de cada membro
+  cells: number[]           // célula OFICIAL 1-9 de cada membro (1-3 frente, 4-6 meio, 7-9 fundo)
+  leaderCell: number        // célula oficial do Main (padrão 5 = centro)
   mainLevel: number
   pet: Pet | null
   petVariant: number
 }
 
-/** Monta NOSSO lado (líder linha do meio + 3 membros posicionados). */
+/** Célula oficial pela profundidade (0=FRENTE 1=MEIO 2=FUNDO) e ordem na fileira. */
+export function cellOf(row: Row, slot: number): number {
+  return row * 3 + 1 + Math.max(0, Math.min(2, slot)) // frente 1-3 · meio 4-6 · fundo 7-9
+}
+
+/** Monta NOSSO lado (Main + 3 membros em células oficiais 1-9). */
 export function buildOurs(a: BuildArgs): SimSide {
   const lvF = 0.75 + a.mainLevel / 240
   const units: SimUnit[] = []
@@ -66,18 +74,20 @@ export function buildOurs(a: BuildArgs): SimSide {
     if (pc) lk.chases.push(pc)
   }
   const ls = scaleStats(a.leader.stats, lvF)
-  units.push({ id: `L${a.leader.id}`, name: a.leader.namePt, row: 1, ...ls, isLeader: true, kit: lk })
+  units.push({ id: `L${a.leader.id}`, name: a.leader.namePt, row: 1, cell: a.leaderCell || 5, ...ls, isLeader: true, kit: lk })
   a.members.forEach((m, i) => {
     if (!m) return
     const kit = parseNinjaKit(m)
-    units.push({ id: m.id, name: m.namePt, row: a.rows[i] ?? 1, ...scaleStats(m.stats), isLeader: false, kit })
+    const cell = a.cells[i] || 5
+    const row: Row = cell <= 3 ? 0 : cell <= 6 ? 1 : 2
+    units.push({ id: m.id, name: m.namePt, row, cell, ...scaleStats(m.stats), isLeader: false, kit })
   })
   return { units, chakra: 0 }
 }
 
 // ---------------- Adversários ----------------
-function enemyUnit(id: string, row: Row, stats: typeof STAT0, f: number, kit: UnitKit, isLeader = false): SimUnit {
-  return { id, name: id, row, ...scaleStats(stats, f), isLeader, kit }
+function enemyUnit(id: string, row: Row, slot: number, stats: typeof STAT0, f: number, kit: UnitKit, isLeader = false): SimUnit {
+  return { id, name: id, row, cell: cellOf(row, slot), ...scaleStats(stats, f), isLeader, kit }
 }
 
 const enemyChase = (triggers: string[], caused: string): UnitKit['chases'] => [{
@@ -90,10 +100,10 @@ const enemyChase = (triggers: string[], caused: string): UnitKit['chases'] => [{
 export function buildMirror(avg: typeof STAT0, weFirst: boolean, maxRounds = 6): EnemySpec {
   const kit = kitOf({ dmg: 90, targets: 2, cc: ['40000205'], flags: ['interrupt'] }, enemyChase(['30000054'], '30000053'))
   const units = [
-    enemyUnit('meta-front', 0, avg, 1.0, { ...kit, chases: enemyChase(['30000054'], '30000053') }),
-    enemyUnit('meta-mid', 1, avg, 1.0, kit, true),
-    enemyUnit('mid2', 1, avg, 1.0, kit),
-    enemyUnit('meta-back', 2, avg, 1.0, kit),
+    enemyUnit('meta-front', 0, 1, avg, 1.0, { ...kit, chases: enemyChase(['30000054'], '30000053') }),
+    enemyUnit('meta-mid', 1, 1, avg, 1.0, kit, true),
+    enemyUnit('mid2', 1, 2, avg, 1.0, kit),
+    enemyUnit('meta-back', 2, 1, avg, 1.0, kit),
   ]
   return { name: 'Espelho do Meta', units, ccImmune: false, weFirst, maxRounds, mode: 'kill', interruptRhythm: 0 }
 }
@@ -101,7 +111,7 @@ export function buildMirror(avg: typeof STAT0, weFirst: boolean, maxRounds = 6):
 /** Chefe de Exame: HP×8, def×1.2, imune a CC, mística em área. */
 export function buildBoss(avg: typeof STAT0): EnemySpec {
   const bossKit = kitOf({ dmg: 70, targets: 4, cooldown: 2 }, [])
-  const boss = enemyUnit('BOSS', 0, avg, 1.0, bossKit, true)
+  const boss = enemyUnit('BOSS', 0, 1, avg, 1.0, bossKit, true)
   boss.hpMax *= 8
   boss.def *= 1.2
   boss.res *= 1.2
@@ -114,10 +124,10 @@ export function buildWave(avg: typeof STAT0): EnemySpec {
   return {
     name: 'Onda', ccImmune: false, weFirst: true, maxRounds: 6, mode: 'kill', interruptRhythm: 0,
     units: [
-      enemyUnit('w1', 0, avg, 0.75, kit),
-      enemyUnit('w2', 0, avg, 0.75, kit),
-      enemyUnit('w3', 1, avg, 0.75, kit, true),
-      enemyUnit('w4', 2, avg, 0.75, kit),
+      enemyUnit('w1', 0, 0, avg, 0.75, kit),
+      enemyUnit('w2', 0, 2, avg, 0.75, kit),
+      enemyUnit('w3', 1, 1, avg, 0.75, kit, true),
+      enemyUnit('w4', 2, 1, avg, 0.75, kit),
     ],
   }
 }
@@ -128,10 +138,10 @@ export function buildAttrition(avg: typeof STAT0): EnemySpec {
   return {
     name: 'Desgaste', ccImmune: false, weFirst: true, maxRounds: 6, mode: 'survive', interruptRhythm: 0,
     units: [
-      enemyUnit('a1', 0, avg, 0.9, kit),
-      enemyUnit('a2', 1, avg, 0.9, kit, true),
-      enemyUnit('a3', 1, avg, 0.9, kit),
-      enemyUnit('a4', 2, avg, 0.9, kit),
+      enemyUnit('a1', 0, 1, avg, 0.9, kit),
+      enemyUnit('a2', 1, 1, avg, 0.9, kit, true),
+      enemyUnit('a3', 1, 2, avg, 0.9, kit),
+      enemyUnit('a4', 2, 1, avg, 0.9, kit),
     ],
   }
 }
@@ -140,7 +150,7 @@ export function buildAttrition(avg: typeof STAT0): EnemySpec {
  *  quase não revida. Vence quem maximiza dano/rodada + combo. */
 export function buildMoneyCat(avg: typeof STAT0): EnemySpec {
   const catKit = kitOf({ dmg: 0, heal: 0, targets: 1, cooldown: 9, chakra: 999 }, [])
-  const cat = enemyUnit('福禄丸', 0, avg, 1.0, catKit, true)
+  const cat = enemyUnit('福禄丸', 0, 1, avg, 1.0, catKit, true)
   cat.hpMax *= 15
   cat.def *= 1.35
   cat.res *= 1.35

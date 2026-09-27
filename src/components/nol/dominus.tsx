@@ -237,7 +237,7 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
             ))}
           </ul>
           <p className="text-[10px] text-slate-500 mt-2">
-            O Main fica sempre no centro (célula 4) e age primeiro (手位1). Despertares/estrelas afetam status, não combos — o engine de cadeias já é fiel ao jogo.
+            Regra OFICIAL (guia CN de 布阵): 1-2-3 = frente · 4-5-6 = meio · 7-8-9 = fundo — o NÚMERO da célula é o slot de ação da rodada (mov1 age primeiro). Tanque no Nº2, abridor de 打断 no Nº1, cura no Nº9. Chakra: 20 inicial + 20/rodada (teto 100); Mains com passiva de chakra estendem as 奥义.
           </p>
         </CardContent>
       </Card>
@@ -347,6 +347,9 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
         {r.petName && (
           <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40">🐾 {r.petName}</Badge>
         )}
+        {r.reasons.some(x => x.includes('追打次数') || x.includes('五山跳')) && (
+          <Badge className="bg-orange-500/15 text-orange-300 border-orange-500/40" title="Amplificador de cadeia: 追打次数+1 / 五山跳 (dano de campo)">⚡ AMPLIFICADOR</Badge>
+        )}
         {r.metrics.controlCount > 0 && (
           <Badge className="bg-purple-500/15 text-purple-300 border-purple-500/40">CC {r.metrics.controlCount}</Badge>
         )}
@@ -372,15 +375,15 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
       </div>
 
       <div className="flex gap-4 flex-wrap">
-        {/* Grid 3×3 com posições */}
+        {/* Grid OFICIAL 3×3: células 1-3 frente · 4-6 meio · 7-9 fundo (número = slot de ação) */}
         <div>
           <div className="grid grid-cols-3 gap-1 w-fit p-1.5 rounded-lg bg-stone-900/80 border border-stone-700">
-            {Array.from({ length: 9 }).map((_, cell) => {
-              if (cell === 4) {
+            {[7, 4, 1, 8, 5, 2, 9, 6, 3].map(cell => {
+              if (cell === r.leaderCell) {
                 return (
-                  <div key={cell} className="relative w-14 h-14 rounded-md border-2 border-emerald-400/70 overflow-hidden" title={leader?.namePt}>
+                  <div key={cell} className="relative w-14 h-14 rounded-md border-2 border-emerald-400/70 overflow-hidden" title={`${leader?.namePt} — Nº${cell} · mov${r.leaderMov} (Main)`}>
                     <img src={leaderAvatarUrl(r.leaderId)} alt={leader?.namePt} className="w-full h-full object-cover" />
-                    <span className="absolute bottom-0 inset-x-0 bg-emerald-500/85 text-black text-[8px] font-black text-center leading-3">MAIN</span>
+                    <span className="absolute bottom-0 inset-x-0 bg-emerald-500/85 text-black text-[8px] font-black text-center leading-3">Nº{cell}·mov{r.leaderMov}</span>
                   </div>
                 )
               }
@@ -390,14 +393,28 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
                 return <div key={cell} className="w-14 h-14 rounded-md border border-dashed border-stone-700/60" />
               }
               return (
-                <div key={cell} className="relative w-14 h-14 rounded-md border border-stone-600 overflow-hidden" title={`${ninja.namePt} — ${m!.role}: ${m!.fitNote}`}>
+                <div key={cell} className="relative w-14 h-14 rounded-md border border-stone-600 overflow-hidden" title={`${ninja.namePt} — Nº${cell} · mov${m!.mov}: ${m!.fitNote}`}>
                   <NinjaFace ninja={ninja} size={56} className="!border-0" />
-                  <span className="absolute bottom-0 inset-x-0 bg-black/75 text-emerald-300 text-[7px] font-black text-center leading-3">{m!.role}</span>
+                  <span className="absolute bottom-0 inset-x-0 bg-black/75 text-emerald-300 text-[7px] font-black text-center leading-3">Nº{cell}·mov{m!.mov}</span>
                 </div>
               )
             })}
           </div>
-          <p className="text-[9px] text-slate-500 text-center mt-1 font-mono">◀ FUNDO | INIMIGOS ▶ FRENTE</p>
+          <p className="text-[9px] text-slate-500 text-center mt-1 font-mono">◀ FUNDO (7-8-9) · INIMIGOS à direita · FRENTE (1-2-3) ▶</p>
+          {/* Ordem de ação oficial (número da célula = slot de ação) */}
+          <div className="mt-1.5 rounded-lg bg-stone-900/60 border border-stone-700/70 p-1.5">
+            <p className="text-[9px] uppercase text-slate-500 font-bold mb-1">⚡ Ordem de ação (mov) — célula 1 age primeiro</p>
+            <div className="flex items-center gap-1 flex-wrap">
+              {r.order.map(o => (
+                <span key={o.mov} className="inline-flex items-center gap-0.5 text-[9px] font-mono">
+                  <span className="bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 rounded px-1 font-black">mov{o.mov}</span>
+                  <span className="text-slate-300">{o.name.split(' (')[0]}</span>
+                  <span className="text-slate-600">Nº{o.cell}</span>
+                  {o.mov < 4 && <span className="text-slate-600">→</span>}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Composição + cadeias */}
