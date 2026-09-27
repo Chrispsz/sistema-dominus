@@ -8,6 +8,7 @@ import Dominus from '@/components/nol/dominus'
 import Intel from '@/components/nol/intel'
 import NinjaDatabase from '@/components/nol/database'
 import Guide from '@/components/nol/guide'
+import Automation from '@/components/nol/automation'
 import { Team, LEADERS, DEFAULT_LEADER_CFG, NINJA_BY_ID, NINJAS, PETS } from '@/lib/nol'
 import { DominusAccount, DEFAULT_ACCOUNT, unlockedAtLevel } from '@/lib/dominus'
 
@@ -91,7 +92,7 @@ export default function Home() {
                 SISTEMA <span className="text-emerald-400 dominus-glow">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v2.0
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v2.3
               </p>
             </div>
           </div>
@@ -114,13 +115,14 @@ export default function Home() {
       {/* Conteúdo */}
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 py-4">
         <Tabs value={tab} onValueChange={setTab}>
-          <TabsList className="bg-stone-900 border border-stone-700/80 mb-4 flex-wrap h-auto gap-1 p-1">
+          <TabsList className="bg-stone-900 border border-stone-700/80 mb-4 flex-wrap h-auto gap-1 p-1 max-w-full overflow-x-auto">
             <TabBtn value="dominus">⚡ DOMINUS</TabBtn>
             <TabBtn value="sim">🔗 Simulador</TabBtn>
             <TabBtn value="roster">📦 Minha Conta</TabBtn>
             <TabBtn value="intel">🛰️ Intel</TabBtn>
             <TabBtn value="db">📖 Ninjas</TabBtn>
             <TabBtn value="guide">🎓 Guia</TabBtn>
+            <TabBtn value="auto">🤖 Automação</TabBtn>
           </TabsList>
 
           <TabsContent value="dominus">
@@ -159,6 +161,14 @@ export default function Home() {
           <TabsContent value="guide">
             <Guide />
           </TabsContent>
+
+          <TabsContent value="auto">
+            <p className="text-xs text-slate-400 mb-3 font-mono">
+              &gt; VIDA PRÓPRIA: agents alimentam o banco 2×/dia, QA poline diariamente, watchdog re-executa falhas até
+              concluir e a varredura semanal compara a obra inteira com o banco — tudo convertido CN→PT-BR.
+            </p>
+            <Automation />
+          </TabsContent>
         </Tabs>
       </main>
 
@@ -166,7 +176,7 @@ export default function Home() {
       <footer className="mt-auto border-t border-stone-700/60 bg-stone-950/90">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 justify-between text-[11px] text-slate-500">
           <p className="font-mono">
-            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com/zlkdatasys · {NINJAS.length} ninjas + 5 mains + 12 invocações
+            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas + 5 mains + 12 invocações · pipeline autônomo 6 agentes
           </p>
           <p className="font-mono">FEITO PARA DOMINAR · INFORMAÇÃO É PODER 🍥</p>
         </div>

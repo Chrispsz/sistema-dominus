@@ -1,0 +1,1254 @@
+{
+ "version": 2,
+ "updatedAt": "2026-09-27T17:50:26.472Z",
+ "runs": {
+  "sync-official": {
+   "at": "2026-09-27T17:50:24.772Z",
+   "atBrt": "2026-09-27 14:50 BRT",
+   "status": "ok",
+   "attempts": 1,
+   "ms": 243,
+   "changes": [
+    "calendário admin: nenhum ninja novo"
+   ],
+   "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
+   "error": "",
+   "consecutiveFails": 0,
+   "history": [
+    {
+     "at": "2026-09-27T17:50:24.772Z",
+     "atBrt": "2026-09-27 14:50 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 243,
+     "changes": [
+      "calendário admin: nenhum ninja novo"
+     ],
+     "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:48:08.199Z",
+     "atBrt": "2026-09-27 14:48 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 221,
+     "changes": [
+      "calendário admin: nenhum ninja novo"
+     ],
+     "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:50.033Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 157,
+     "changes": [
+      "calendário admin: nenhum ninja novo"
+     ],
+     "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:44.101Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 206,
+     "changes": [
+      "calendário admin: nenhum ninja novo"
+     ],
+     "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:42.175Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 140,
+     "changes": [
+      "calendário admin: nenhum ninja novo"
+     ],
+     "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:20.544Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 348,
+     "changes": [
+      "calendário admin: nenhum ninja novo",
+      "3 campo(s) atualizado(s) do calendário: 11049301.how, 11049401.how, 11004501.how"
+     ],
+     "summary": "calendário admin 343 · releases 343 · zlk 0 · pets 12",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:20.134Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 184,
+     "changes": [
+      "calendário admin: nenhum ninja novo",
+      "257 campo(s) atualizado(s) do calendário: 11001301.how, 11002201.how, 11003201.how, 11007101.how, 11008101.how…"
+     ],
+     "summary": "calendário admin 343 · releases 343 · zlk 0 · pets 12",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:44:21.880Z",
+     "atBrt": "2026-09-27 14:44 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 239,
+     "changes": [
+      "calendário admin: nenhum ninja novo",
+      "269 campo(s) alterado(s) no calendário: 11106201.how, 11001101.how, 11002101.how, 11004101.how, 11005101.how…"
+     ],
+     "summary": "calendário admin 343 · releases 343 · zlk 0 · pets 12",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:41:38.259Z",
+     "atBrt": "2026-09-27 14:41 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 658,
+     "changes": [
+      "calendário admin: nenhum ninja novo",
+      "281 campo(s) alterado(s) no calendário: 11006301.how, 11005201.how, 11019201.how, 11019301.how, 11020201.how…",
+      "ATENÇÃO: API antiga do simulador mudou (1571 ids) — revisar merge"
+     ],
+     "summary": "calendário admin 343 · releases 343 · zlk 1571 · pets 12",
+     "error": ""
+    }
+   ]
+  },
+  "sync-news": {
+   "at": "2026-09-27T17:50:26.439Z",
+   "atBrt": "2026-09-27 14:50 BRT",
+   "status": "ok",
+   "attempts": 1,
+   "ms": 1666,
+   "changes": [
+    "canal 5687: status -2",
+    "canal 5688: status -2",
+    "canal 18703: status -2",
+    "canal 18705: status -2",
+    "nenhuma notícia nova"
+   ],
+   "summary": "0 nova(s) notícia(s) em 9 canais",
+   "error": "",
+   "consecutiveFails": 0,
+   "history": [
+    {
+     "at": "2026-09-27T17:50:26.439Z",
+     "atBrt": "2026-09-27 14:50 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1666,
+     "changes": [
+      "canal 5687: status -2",
+      "canal 5688: status -2",
+      "canal 18703: status -2",
+      "canal 18705: status -2",
+      "nenhuma notícia nova"
+     ],
+     "summary": "0 nova(s) notícia(s) em 9 canais",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:48:09.797Z",
+     "atBrt": "2026-09-27 14:48 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1598,
+     "changes": [
+      "canal 5687: status -2",
+      "canal 5688: status -2",
+      "canal 18703: status -2",
+      "canal 18705: status -2",
+      "nenhuma notícia nova"
+     ],
+     "summary": "0 nova(s) notícia(s) em 9 canais",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:45.604Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1502,
+     "changes": [
+      "canal 5687: status -2",
+      "canal 5688: status -2",
+      "canal 18703: status -2",
+      "canal 18705: status -2",
+      "nenhuma notícia nova"
+     ],
+     "summary": "0 nova(s) notícia(s) em 9 canais",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:43.815Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1639,
+     "changes": [
+      "canal 5687: status -2",
+      "canal 5688: status -2",
+      "canal 18703: status -2",
+      "canal 18705: status -2",
+      "nenhuma notícia nova"
+     ],
+     "summary": "0 nova(s) notícia(s) em 9 canais",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:44:23.507Z",
+     "atBrt": "2026-09-27 14:44 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1627,
+     "changes": [
+      "canal 5687: status -2",
+      "canal 5688: status -2",
+      "canal 18703: status -2",
+      "canal 18705: status -2",
+      "nenhuma notícia nova"
+     ],
+     "summary": "0 nova(s) notícia(s) em 9 canais",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:41:39.863Z",
+     "atBrt": "2026-09-27 14:41 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1604,
+     "changes": [
+      "canal 5687: status -2",
+      "canal 5688: status -2",
+      "canal 18703: status -2",
+      "canal 18705: status -2",
+      "+49 notícia(s) nova(s): 9月24日更新公告 | 9月17日更新公告 | 9月10日停机更新公告…"
+     ],
+     "summary": "49 nova(s) notícia(s) em 9 canais",
+     "error": ""
+    }
+   ]
+  },
+  "sync-codes": {
+   "at": "2026-09-27T17:50:26.441Z",
+   "atBrt": "2026-09-27 14:50 BRT",
+   "status": "ok",
+   "attempts": 1,
+   "ms": 1,
+   "changes": [
+    "nenhum sinal de código novo no feed"
+   ],
+   "summary": "0 sinal(is), 0 com códigos",
+   "error": "",
+   "consecutiveFails": 0,
+   "history": [
+    {
+     "at": "2026-09-27T17:50:26.441Z",
+     "atBrt": "2026-09-27 14:50 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1,
+     "changes": [
+      "nenhum sinal de código novo no feed"
+     ],
+     "summary": "0 sinal(is), 0 com códigos",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:48:09.798Z",
+     "atBrt": "2026-09-27 14:48 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1,
+     "changes": [
+      "nenhum sinal de código novo no feed"
+     ],
+     "summary": "0 sinal(is), 0 com códigos",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:45.606Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1,
+     "changes": [
+      "nenhum sinal de código novo no feed"
+     ],
+     "summary": "0 sinal(is), 0 com códigos",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:43.817Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 2,
+     "changes": [
+      "nenhum sinal de código novo no feed"
+     ],
+     "summary": "0 sinal(is), 0 com códigos",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:44:23.508Z",
+     "atBrt": "2026-09-27 14:44 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1,
+     "changes": [
+      "nenhum sinal de código novo no feed"
+     ],
+     "summary": "0 sinal(is), 0 com códigos",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:41:53.871Z",
+     "atBrt": "2026-09-27 14:41 BRT",
+     "status": "falha",
+     "attempts": 3,
+     "ms": 0,
+     "changes": [],
+     "summary": "",
+     "error": "cdkeys.flatMap is not a function"
+    }
+   ]
+  },
+  "qa-tests": {
+   "at": "2026-09-27T17:50:26.450Z",
+   "atBrt": "2026-09-27 14:50 BRT",
+   "status": "ok",
+   "attempts": 1,
+   "ms": 8,
+   "changes": [
+    "todos os checks passaram"
+   ],
+   "summary": "11 checks · 0 problema(s)",
+   "error": "",
+   "consecutiveFails": 0,
+   "history": [
+    {
+     "at": "2026-09-27T17:50:26.450Z",
+     "atBrt": "2026-09-27 14:50 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 8,
+     "changes": [
+      "todos os checks passaram"
+     ],
+     "summary": "11 checks · 0 problema(s)",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:48:09.808Z",
+     "atBrt": "2026-09-27 14:48 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 9,
+     "changes": [
+      "todos os checks passaram"
+     ],
+     "summary": "11 checks · 0 problema(s)",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:45.615Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 8,
+     "changes": [
+      "todos os checks passaram"
+     ],
+     "summary": "11 checks · 0 problema(s)",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:43.826Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 9,
+     "changes": [
+      "todos os checks passaram"
+     ],
+     "summary": "11 checks · 0 problema(s)",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:44:23.518Z",
+     "atBrt": "2026-09-27 14:44 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 9,
+     "changes": [
+      "todos os checks passaram"
+     ],
+     "summary": "11 checks · 0 problema(s)",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:41:53.882Z",
+     "atBrt": "2026-09-27 14:41 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 10,
+     "changes": [
+      "⚠ IDs únicos (ingameId): duplicados: 11052101",
+      "⚠ Grafo de chases íntegro: 346 chases · 79 referência(s) inválida(s) 11031301:combo10 11006301:combo10 11013301:combo10"
+     ],
+     "summary": "11 checks · 2 problema(s)",
+     "error": ""
+    }
+   ]
+  },
+  "translate-audit": {
+   "at": "2026-09-27T17:50:26.460Z",
+   "atBrt": "2026-09-27 14:50 BRT",
+   "status": "ok",
+   "attempts": 1,
+   "ms": 9,
+   "changes": [
+    "cobertura de tradução estável"
+   ],
+   "summary": "nomes 100% · releases 100% · kits 99%",
+   "error": "",
+   "consecutiveFails": 0,
+   "history": [
+    {
+     "at": "2026-09-27T17:50:26.460Z",
+     "atBrt": "2026-09-27 14:50 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 9,
+     "changes": [
+      "cobertura de tradução estável"
+     ],
+     "summary": "nomes 100% · releases 100% · kits 99%",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:48:09.817Z",
+     "atBrt": "2026-09-27 14:48 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 9,
+     "changes": [
+      "cobertura de tradução estável"
+     ],
+     "summary": "nomes 100% · releases 100% · kits 99%",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:45.626Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 11,
+     "changes": [
+      "cobertura de tradução estável"
+     ],
+     "summary": "nomes 100% · releases 100% · kits 99%",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:43.836Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 10,
+     "changes": [
+      "cobertura de tradução estável"
+     ],
+     "summary": "nomes 100% · releases 100% · kits 99%",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:44:23.527Z",
+     "atBrt": "2026-09-27 14:44 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 8,
+     "changes": [
+      "cobertura de tradução estável"
+     ],
+     "summary": "nomes 100% · releases 100% · kits 99%",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:41:53.891Z",
+     "atBrt": "2026-09-27 14:41 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 9,
+     "changes": [
+      "cobertura de tradução estável"
+     ],
+     "summary": "nomes 100% · releases 100% · kits 99%",
+     "error": ""
+    }
+   ]
+  },
+  "completeness-scan": {
+   "at": "2026-09-27T17:50:26.471Z",
+   "atBrt": "2026-09-27 14:50 BRT",
+   "status": "ok",
+   "attempts": 1,
+   "ms": 11,
+   "changes": [
+    "checklist da obra: 99/143 presentes no jogo CN"
+   ],
+   "summary": "em jogo: 99 · fora: 44 · maior cobertura: 377 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
+   "error": "",
+   "consecutiveFails": 0,
+   "history": [
+    {
+     "at": "2026-09-27T17:50:26.471Z",
+     "atBrt": "2026-09-27 14:50 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 11,
+     "changes": [
+      "checklist da obra: 99/143 presentes no jogo CN"
+     ],
+     "summary": "em jogo: 99 · fora: 44 · maior cobertura: 377 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:48:09.828Z",
+     "atBrt": "2026-09-27 14:48 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 11,
+     "changes": [
+      "checklist da obra: 99/143 presentes no jogo CN"
+     ],
+     "summary": "em jogo: 99 · fora: 44 · maior cobertura: 377 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:45.637Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 11,
+     "changes": [
+      "checklist da obra: 99/143 presentes no jogo CN"
+     ],
+     "summary": "em jogo: 99 · fora: 44 · maior cobertura: 377 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:45:43.848Z",
+     "atBrt": "2026-09-27 14:45 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 12,
+     "changes": [
+      "checklist da obra: 99/143 presentes no jogo CN"
+     ],
+     "summary": "em jogo: 99 · fora: 44 · maior cobertura: 377 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:44:23.539Z",
+     "atBrt": "2026-09-27 14:44 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 11,
+     "changes": [
+      "checklist da obra: 99/143 presentes no jogo CN"
+     ],
+     "summary": "em jogo: 99 · fora: 44 · maior cobertura: 377 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
+     "error": ""
+    },
+    {
+     "at": "2026-09-27T17:41:53.910Z",
+     "atBrt": "2026-09-27 14:41 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 18,
+     "changes": [
+      "checklist da obra: 99/143 presentes no jogo CN"
+     ],
+     "summary": "em jogo: 99 · fora: 44 · maior cobertura: 378 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
+     "error": ""
+    }
+   ]
+  }
+ },
+ "inbox": {
+  "news": [
+   {
+    "id": "18878876",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "9月24日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-09-23 16:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18878876",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18863381",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "9月17日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-09-16 16:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18863381",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18853636",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "9月10日停机更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-09-09 16:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18853636",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18852354",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "《火影忍者：忍者新世代》9月21日合服公告",
+    "hint": "",
+    "date": "2026-09-07 13:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18852354",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18849822",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-09-02 16:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18849822",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18848782",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "《火影忍者：忍者新世代》2026年9月新服开启预告",
+    "hint": "Novo servidor",
+    "date": "2026-08-31 11:51:02",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18848782",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18846024",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "8月27日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-08-26 16:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18846024",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18837886",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "8月20日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-08-19 16:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18837886",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18834361",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "8月13日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-08-12 16:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18834361",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18832760",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "《火影忍者：忍者新世代》8月24日二合公告",
+    "hint": "",
+    "date": "2026-08-10 14:00:00",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18832760",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18830089",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "8月6日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-08-05 16:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18830089",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18825239",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "《火影忍者：忍者新世代》2026年8月新服开启预告",
+    "hint": "Novo servidor",
+    "date": "2026-07-30 11:00:00",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18825239",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18826110",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "7月30日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-07-29 16:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18826110",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18822416",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "7月23日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-07-22 17:05:52",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18822416",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18816749",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "7月16日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-07-15 16:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18816749",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18812955",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "7月9日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-07-08 16:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18812955",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18808924",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "7月2日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-07-01 16:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18808924",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18806093",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "《火影忍者：忍者新世代》2026年7月新服开启预告",
+    "hint": "Novo servidor",
+    "date": "2026-06-30 11:00:00",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18806093",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18805041",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "6月25日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-06-24 16:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18805041",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18802319",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "6月18日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2026-06-17 17:12:13",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18802319",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18784647",
+    "channel": "18704",
+    "channelPt": "Atividades / campanhas",
+    "title": "《新手攻略》天才与努力，但我属于勤奋的努力型！",
+    "hint": "",
+    "date": "2026-05-13 11:18:46",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18784647",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18451155",
+    "channel": "5685",
+    "channelPt": "Notícias / eventos",
+    "title": "6月27日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2024-06-26 17:00:47",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18451155",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18447840",
+    "channel": "5685",
+    "channelPt": "Notícias / eventos",
+    "title": "6月20日更新公告",
+    "hint": "Nota de atualização",
+    "date": "2024-06-19 17:00:02",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18447840",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18212569",
+    "channel": "5685",
+    "channelPt": "Notícias / eventos",
+    "title": "更新前瞻 | 全新通灵兽来袭，一起享受宅居美好生活！",
+    "hint": "",
+    "date": "2023-03-07 18:30:37",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18212569",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18146207",
+    "channel": "5685",
+    "channelPt": "Notícias / eventos",
+    "title": "周年集结，面具之谜持续揭秘！",
+    "hint": "Aniversário",
+    "date": "2022-11-11 14:32:35",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18146207",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18139718",
+    "channel": "5685",
+    "channelPt": "Notícias / eventos",
+    "title": "更新前瞻 | 集结行动、神秘召集令开启，幻境探险、巅峰对决等你来战！",
+    "hint": "",
+    "date": "2022-11-01 17:37:35",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18139718",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18134957",
+    "channel": "5685",
+    "channelPt": "Notícias / eventos",
+    "title": "更新前瞻 | 羽高[秽土转生]登场，奇妙夜来袭，周年预告开启！",
+    "hint": "Aniversário",
+    "date": "2022-10-25 18:17:43",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18134957",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18130394",
+    "channel": "5685",
+    "channelPt": "Notícias / eventos",
+    "title": "更新前瞻 | 羁绊对决开启，忍者部屋再添新家具",
+    "hint": "",
+    "date": "2022-10-18 15:59:59",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18130394",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "18125679",
+    "channel": "5685",
+    "channelPt": "Notícias / eventos",
+    "title": "更新前瞻 | 强忍降临，三代雷影即将强势登场！",
+    "hint": "",
+    "date": "2022-10-11 16:43:08",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18125679",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   },
+   {
+    "id": "15054054",
+    "channel": "5685",
+    "channelPt": "Notícias / eventos",
+    "title": "《火影忍者：忍者新世代》新服开启预告",
+    "hint": "Novo servidor",
+    "date": "2021-10-08 10:00:00",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=15054054",
+    "detectedAt": "2026-09-27 14:41 BRT"
+   }
+  ],
+  "codes": [],
+  "newNinjas": []
+ },
+ "coverage": {
+  "releases": 343,
+  "ninjas": 346,
+  "pets": 12,
+  "zlkFrozenAt": 255,
+  "calendarAdmin": 343,
+  "ninjaNamePtPct": 100,
+  "releasesPtPct": 100,
+  "kitSummaryPct": 99,
+  "autofixedThisRun": 0
+ },
+ "qa": {
+  "ranAt": "2026-09-27 14:50 BRT",
+  "total": 11,
+  "issues": 0,
+  "checks": [
+   {
+    "name": "IDs únicos (ingameId)",
+    "pass": true,
+    "details": "346 ninjas"
+   },
+   {
+    "name": "Nome PT-BR",
+    "pass": true,
+    "details": "0 sem tradução"
+   },
+   {
+    "name": "Grau válido",
+    "pass": true,
+    "details": ""
+   },
+   {
+    "name": "Elemento válido",
+    "pass": true,
+    "details": ""
+   },
+   {
+    "name": "Grafo de chases íntegro",
+    "pass": true,
+    "details": "345 chases · 0 referência(s) inválida(s) "
+   },
+   {
+    "name": "Invocações íntegras",
+    "pass": true,
+    "details": "12 invocações · 0 ref. inválida(s)"
+   },
+   {
+    "name": "Datas ISO no calendário",
+    "pass": true,
+    "details": "343 lançamentos"
+   },
+   {
+    "name": "Consistência releases↔banco",
+    "pass": true,
+    "details": "0 no calendário sem kit completo ainda "
+   },
+   {
+    "name": "intel.json parseável e completo",
+    "pass": true,
+    "details": "17 seções"
+   },
+   {
+    "name": "leaders.json (5 mains)",
+    "pass": true,
+    "details": "5 líderes"
+   },
+   {
+    "name": "states.json (estados)",
+    "pass": true,
+    "details": "18 estados"
+   }
+  ],
+  "topIssues": []
+ },
+ "completeness": {
+  "ranAt": "2026-09-27 14:50 BRT",
+  "checklistSize": 143,
+  "inGame": 99,
+  "missing": 44,
+  "missingList": [
+   {
+    "pt": "Hiashi Hyūga",
+    "cn": "日足",
+    "inCalendar": false
+   },
+   {
+    "pt": "Kaguya Ōtsutsuki",
+    "cn": "辉夜",
+    "inCalendar": false
+   },
+   {
+    "pt": "Hagoromo",
+    "cn": "羽衣",
+    "inCalendar": false
+   },
+   {
+    "pt": "Hamura",
+    "cn": "羽村",
+    "inCalendar": false
+   },
+   {
+    "pt": "Sound Four",
+    "cn": "音忍四人众",
+    "inCalendar": false
+   },
+   {
+    "pt": "Dosu",
+    "cn": "斗须",
+    "inCalendar": false
+   },
+   {
+    "pt": "Zaku",
+    "cn": "萨克",
+    "inCalendar": false
+   },
+   {
+    "pt": "Raidō",
+    "cn": "雷同",
+    "inCalendar": false
+   },
+   {
+    "pt": "Ayame",
+    "cn": "阿菖",
+    "inCalendar": false
+   },
+   {
+    "pt": "Fukasaku",
+    "cn": "深作",
+    "inCalendar": false
+   },
+   {
+    "pt": "Shima",
+    "cn": "志麻",
+    "inCalendar": false
+   },
+   {
+    "pt": "Gamabunta",
+    "cn": "蛤蟆文太",
+    "inCalendar": false
+   },
+   {
+    "pt": "Gamakichi",
+    "cn": "蛤蟆吉",
+    "inCalendar": false
+   },
+   {
+    "pt": "Manda",
+    "cn": "万蛇",
+    "inCalendar": false
+   },
+   {
+    "pt": "Katsuyu",
+    "cn": "蛞蝓",
+    "inCalendar": false
+   },
+   {
+    "pt": "Aoda",
+    "cn": "青蛇",
+    "inCalendar": false
+   },
+   {
+    "pt": "Shukaku",
+    "cn": "守鹤",
+    "inCalendar": false
+   },
+   {
+    "pt": "Matatabi",
+    "cn": "又旅",
+    "inCalendar": false
+   },
+   {
+    "pt": "Isobu",
+    "cn": "矶抚",
+    "inCalendar": false
+   },
+   {
+    "pt": "Son Gokū",
+    "cn": "孙悟空",
+    "inCalendar": false
+   },
+   {
+    "pt": "Kokuō",
+    "cn": "穆王",
+    "inCalendar": false
+   },
+   {
+    "pt": "Saiken",
+    "cn": "犀犬",
+    "inCalendar": false
+   },
+   {
+    "pt": "Chōmei",
+    "cn": "重明",
+    "inCalendar": false
+   },
+   {
+    "pt": "Gyūki",
+    "cn": "牛鬼",
+    "inCalendar": false
+   },
+   {
+    "pt": "A (3º Raikage)",
+    "cn": "三代目雷影",
+    "inCalendar": false
+   },
+   {
+    "pt": "Ginkaku/Kinkaku",
+    "cn": "金角银角",
+    "inCalendar": false
+   },
+   {
+    "pt": "Chen",
+    "cn": "陈",
+    "inCalendar": false
+   },
+   {
+    "pt": "Ebizō",
+    "cn": "海老藏",
+    "inCalendar": false
+   },
+   {
+    "pt": "Ino-Shika-Chō (trio)",
+    "cn": "猪鹿蝶",
+    "inCalendar": false
+   },
+   {
+    "pt": "Torune",
+    "cn": "托尔内",
+    "inCalendar": false
+   },
+   {
+    "pt": "Ashura",
+    "cn": "阿修罗",
+    "inCalendar": false
+   },
+   {
+    "pt": "Indra",
+    "cn": "因陀罗",
+    "inCalendar": false
+   },
+   {
+    "pt": "Kaguya (protetor)",
+    "cn": "辉夜",
+    "inCalendar": false
+   },
+   {
+    "pt": "Toneri",
+    "cn": "舍人",
+    "inCalendar": false
+   },
+   {
+    "pt": "Urashiki",
+    "cn": "浦式",
+    "inCalendar": false
+   },
+   {
+    "pt": "Momoshiki",
+    "cn": "桃式",
+    "inCalendar": false
+   },
+   {
+    "pt": "Kinshiki",
+    "cn": "金式",
+    "inCalendar": false
+   },
+   {
+    "pt": "Kawaki",
+    "cn": "川木",
+    "inCalendar": false
+   },
+   {
+    "pt": "Himawari",
+    "cn": "向日葵",
+    "inCalendar": false
+   },
+   {
+    "pt": "Shinki",
+    "cn": "新木",
+    "inCalendar": false
+   }
+  ],
+  "variantsSum": 377
+ },
+ "jobs": [
+  {
+   "job": "feed",
+   "agents": [
+    "sync-official",
+    "sync-news",
+    "sync-codes"
+   ],
+   "role": "ALIMENTAÇÃO",
+   "timesBrt": [
+    "06:30",
+    "18:30"
+   ],
+   "cronUtc": [
+    "30 9 * * *",
+    "30 21 * * *"
+   ],
+   "why": "Manutenção CN termina ~12:00 CN (01:00 BRT); códigos caem após. Janela da noite pega eventos de 20h CN."
+  },
+  {
+   "job": "polish",
+   "agents": [
+    "qa-tests",
+    "translate-audit"
+   ],
+   "role": "POLIMENTO",
+   "timesBrt": [
+    "07:10"
+   ],
+   "cronUtc": [
+    "10 10 * * *"
+   ],
+   "why": "QA de dados + tradução roda logo após a alimentação da manhã, com dados frescos."
+  },
+  {
+   "job": "watchdog",
+   "agents": [
+    "*falhados*"
+   ],
+   "role": "RESGATE",
+   "timesBrt": [
+    "12:30"
+   ],
+   "cronUtc": [
+    "30 15 * * *"
+   ],
+   "why": "Re-executa QUALQUER agente que tenha falhado no ciclo — garante conclusão até o fim do dia."
+  },
+  {
+   "job": "completeness",
+   "agents": [
+    "completeness-scan"
+   ],
+   "role": "VARREDURA SEMANAL",
+   "timesBrt": [
+    "dom 10:00"
+   ],
+   "cronUtc": [
+    "0 13 * * 0"
+   ],
+   "why": "Domingo = comunidade CN mais ativa; varre personagens da obra vs banco e metas da semana."
+  }
+ ],
+ "heartbeat": {
+  "at": "2026-09-27T17:50:24.527Z",
+  "atBrt": "2026-09-27 14:50 BRT",
+  "host": "local"
+ },
+ "updatedAtBrt": "2026-09-27 14:50 BRT"
+}

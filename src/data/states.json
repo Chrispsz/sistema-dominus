@@ -1,1 +1,110 @@
-{"30000053": {"cn": "倒地", "pt": "Derrubado", "short": "KD", "kind": "move"}, "30000054": {"cn": "小浮空", "pt": "Flut. Baixa", "short": "LF", "kind": "move"}, "30000055": {"cn": "大浮空", "pt": "Flut. Alta", "short": "HF", "kind": "move"}, "30000056": {"cn": "击退", "pt": "Repulsão", "short": "RP", "kind": "move"}, "40000101": {"cn": "点燃", "pt": "Ignição", "short": "IG", "kind": "dot"}, "40000102": {"cn": "中毒", "pt": "Veneno", "short": "PS", "kind": "dot"}, "40000201": {"cn": "目盲", "pt": "Cegueira", "short": "BL", "kind": "debuff"}, "40000202": {"cn": "麻痹", "pt": "Paralisia", "short": "PA", "kind": "debuff"}, "40000203": {"cn": "封穴", "pt": "Selo de Chakra", "short": "SC", "kind": "control"}, "40000204": {"cn": "睡眠", "pt": "Sono", "short": "SL", "kind": "control"}, "40000205": {"cn": "定身", "pt": "Imobilizado", "short": "IM", "kind": "control"}, "40000206": {"cn": "混乱", "pt": "Confusão", "short": "CF", "kind": "control"}, "40000301": {"cn": "标记", "pt": "Marcado", "short": "MK", "kind": "debuff"}, "40000302": {"cn": "虚弱", "pt": "Fraqueza", "short": "WK", "kind": "debuff"}, "40000303": {"cn": "减速", "pt": "Lentidão", "short": "SD", "kind": "debuff"}, "combo10": {"cn": "10连击", "pt": "Combo 10 hits", "short": "C10", "kind": "combo"}}
+{
+ "30000053": {
+  "cn": "倒地",
+  "pt": "Derrubado",
+  "short": "KD",
+  "kind": "move"
+ },
+ "30000054": {
+  "cn": "小浮空",
+  "pt": "Flut. Baixa",
+  "short": "LF",
+  "kind": "move"
+ },
+ "30000055": {
+  "cn": "大浮空",
+  "pt": "Flut. Alta",
+  "short": "HF",
+  "kind": "move"
+ },
+ "30000056": {
+  "cn": "击退",
+  "pt": "Repulsão",
+  "short": "RP",
+  "kind": "move"
+ },
+ "40000101": {
+  "cn": "点燃",
+  "pt": "Ignição",
+  "short": "IG",
+  "kind": "dot"
+ },
+ "40000102": {
+  "cn": "中毒",
+  "pt": "Veneno",
+  "short": "PS",
+  "kind": "dot"
+ },
+ "40000201": {
+  "cn": "目盲",
+  "pt": "Cegueira",
+  "short": "BL",
+  "kind": "debuff"
+ },
+ "40000202": {
+  "cn": "麻痹",
+  "pt": "Paralisia",
+  "short": "PA",
+  "kind": "debuff"
+ },
+ "40000203": {
+  "cn": "封穴",
+  "pt": "Selo de Chakra",
+  "short": "SC",
+  "kind": "control"
+ },
+ "40000204": {
+  "cn": "睡眠",
+  "pt": "Sono",
+  "short": "SL",
+  "kind": "control"
+ },
+ "40000205": {
+  "cn": "定身",
+  "pt": "Imobilizado",
+  "short": "IM",
+  "kind": "control"
+ },
+ "40000206": {
+  "cn": "混乱",
+  "pt": "Confusão",
+  "short": "CF",
+  "kind": "control"
+ },
+ "40000301": {
+  "cn": "标记",
+  "pt": "Marcado",
+  "short": "MK",
+  "kind": "debuff"
+ },
+ "40000302": {
+  "cn": "虚弱",
+  "pt": "Fraqueza",
+  "short": "WK",
+  "kind": "debuff"
+ },
+ "40000303": {
+  "cn": "减速",
+  "pt": "Lentidão",
+  "short": "SD",
+  "kind": "debuff"
+ },
+ "combo10": {
+  "cn": "10连击",
+  "pt": "Combo de 10 golpes",
+  "short": "C10",
+  "kind": "especial"
+ },
+ "combo20": {
+  "cn": "20连击",
+  "pt": "Combo de 20 golpes",
+  "short": "C20",
+  "kind": "especial"
+ },
+ "combo25": {
+  "cn": "25连击",
+  "pt": "Combo de 25 golpes",
+  "short": "C25",
+  "kind": "especial"
+ }
+}

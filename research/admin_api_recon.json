@@ -1,0 +1,133 @@
+{
+ "geradoEm": "2026-09-27T17:32:21.402Z",
+ "totalSondado": 125,
+ "totalAtivos": 17,
+ "endpoints": {
+  "https://hyrzol.qq.com/act/a20241212hyol_admin_json/ninja-data/ninja_list.json": {
+   "status": 200,
+   "size": 113520,
+   "kind": "descoberto-no-html",
+   "jsonp": true,
+   "sample": "getNinjaList({\"list\":[{\"rzwyID\":11160201,\"rzsx\":4,\"rzsxxh\":\"\",\"rzsxsj\":\"2026-10-01 00:00:00\",\"rzmc\":\"\\u65e5\\u5411\\u82b1\\"
+  },
+  "https://hyrzol.qq.com/zlkdatasys/common_cfg.json": {
+   "status": 200,
+   "size": 1004,
+   "kind": "descoberto-no-html",
+   "jsonp": true,
+   "sample": "getCommonCfg({\"sykvspvid_35\":\"f08175uhh94\",\"pcsymdt_f9\":[\"\\/\\/game.gtimg.cn\\/images\\/hyrzol\\/zlkdatasys\\/images\\/image\\/"
+  },
+  "https://game.gtimg.cn/images/hyrzol/web201811/img": {
+   "status": 404,
+   "size": 563,
+   "kind": "referenciado-morto",
+   "jsonp": false,
+   "sample": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>Welcome "
+  },
+  "https://hyrzol.qq.com/act/a20241212hyol_admin_json/home_kv_img/kv_image.json": {
+   "status": 200,
+   "size": 225,
+   "kind": "descoberto-no-html",
+   "jsonp": true,
+   "sample": "getList([{\"sKvImageHoriz\":\"https:\\/\\/game.gtimg.cn\\/images\\/hyrzol\\/a20241218hyrzolStation\\/KV_Toutu\\/202605152.jpg\",\"sK"
+  },
+  "https://hyrzol.qq.com/act/a20241212hyol_admin_json/home_video/home_video.json": {
+   "status": 200,
+   "size": 781,
+   "kind": "descoberto-no-html",
+   "jsonp": true,
+   "sample": "getList([{\"sVideoVid\":\"b3251jo1wcv\",\"sVideoCover\":\"\",\"sVideoDesc\":\"\\u3010\\u4f20\\u8bf4CG\\u3011\\u4e00\\u8d77\\u524d\\u5f80\\u6"
+  },
+  "https://hyrzol.qq.com/act/a20241212hyol_admin_json/ninja-data/tagList.json": {
+   "status": 200,
+   "size": 828,
+   "kind": "descoberto-no-html",
+   "jsonp": true,
+   "sample": "bqList({\r\n    \"rzbq\": {\r\n        \"1\": \"木叶\",\r\n        \"2\": \"秘传技\",\r\n        \"3\": \"咒印\",\r\n        \"5\": \"带刀\",\r\n        \"6\": \""
+  },
+  "https://hyrzol.qq.com/act/a20241212hyol_admin_json/home_header_img/header_image.json": {
+   "status": 200,
+   "size": 818,
+   "kind": "descoberto-no-html",
+   "jsonp": true,
+   "sample": "getList([{\"sHeaderImageHoriz\":\"\\/\\/game.gtimg.cn\\/images\\/hyrzol\\/web201811\\/list-bg1.jpg\",\"sHeaderImageVert\":\"https:\\/\\"
+  },
+  "https://hyrzol.qq.com/zlkdatasys/ninja_form_list_jp/list.json": {
+   "status": 200,
+   "size": 1247044,
+   "kind": "probing-hit",
+   "jsonp": true,
+   "sample": "getFormList([{\"id\":\"160\",\"name1\":\"\\u9e23\\u4eba\\u3010\\u897f\\u88c5\\u3011\",\"name\":\"\\u9e23\\u4eba\\u3010\\u897f\\u88c5\\u3011\",\"C"
+  },
+  "https://hyrzol.qq.com/zlkdatasys/tls_list/list.json": {
+   "status": 200,
+   "size": 16790,
+   "kind": "probing-hit",
+   "jsonp": true,
+   "sample": "getTlsList([{\"id\":\"1\",\"name\":\"\\u5fcd\\u732b\",\"game_grade\":\"B\",\"skill_1_name\":\"\\u901a\\u7075\\u672f\\u00b7\\u5fcd\\u732b\",\"skil"
+  },
+  "https://apps.game.qq.com/wmp/v3.1/?p0=102&p1=searchNewsKeywordsList&p2=5684&page=1&pagesize=5": {
+   "status": 200,
+   "size": 4819,
+   "kind": "feed-noticias",
+   "jsonp": false,
+   "sample": "{\"data\":\"\",\"from\":\"go\",\"status\":0,\"msg\":{\"total\":240,\"pagesize\":5,\"totalpage\":48,\"page\":1,\"result\":[{\"sIdxTime\":\"2026-09"
+  },
+  "https://apps.game.qq.com/wmp/v3.1/?p0=102&p1=searchNewsKeywordsList&p2=5685&page=1&pagesize=5": {
+   "status": 200,
+   "size": 4819,
+   "kind": "feed-noticias",
+   "jsonp": false,
+   "sample": "{\"msg\":{\"page\":1,\"result\":[{\"sCoverList\":[{\"size\":\"675*360\",\"url\":\"//static.gametalk.qq.com/image/102/1790146222_ed4e0c4"
+  },
+  "https://apps.game.qq.com/wmp/v3.1/?p0=102&p1=searchNewsKeywordsList&p2=5686&page=1&pagesize=5": {
+   "status": 200,
+   "size": 4819,
+   "kind": "feed-noticias",
+   "jsonp": false,
+   "sample": "{\"status\":0,\"msg\":{\"result\":[{\"sGameVersion\":\"\",\"sExt2\":\"\",\"sCreated\":\"2026-09-23 16:59:59\",\"iBiz\":\"102\",\"sDesc\":\"\",\"iMa"
+  },
+  "https://apps.game.qq.com/wmp/v3.1/?p0=102&p1=searchNewsKeywordsList&p2=18704&page=1&pagesize=5": {
+   "status": 200,
+   "size": 4819,
+   "kind": "feed-noticias",
+   "jsonp": false,
+   "sample": "{\"data\":\"\",\"from\":\"go\",\"status\":0,\"msg\":{\"result\":[{\"iImgType\":0,\"iDocID\":\"6444508938136860915\",\"sExt1\":\"\",\"sRedirectURL"
+  },
+  "https://apps.game.qq.com/wmp/v3.1/?p0=102&p1=searchNewsKeywordsList&p2=5687&page=1&pagesize=5": {
+   "status": 200,
+   "size": 4819,
+   "kind": "feed-noticias",
+   "jsonp": false,
+   "sample": "{\"status\":0,\"msg\":{\"result\":[{\"sTagIds\":\"5684,5686,7617\",\"sCoverMap\":\"{\\\"One\\\":{\\\"W\\\":0,\\\"H\\\":0,\\\"S\\\":504793,\\\"Url\\\":\\\"/"
+  },
+  "https://apps.game.qq.com/wmp/v3.1/?p0=102&p1=searchNewsKeywordsList&p2=5688&page=1&pagesize=5": {
+   "status": 200,
+   "size": 4819,
+   "kind": "feed-noticias",
+   "jsonp": false,
+   "sample": "{\"from\":\"go\",\"status\":0,\"msg\":{\"page\":1,\"result\":[{\"sTitle\":\"9月24日更新公告\",\"sAuthor\":\"火影忍者：忍者新世代\",\"guid\":\"0\",\"iIsRedirect\":"
+  },
+  "https://apps.game.qq.com/wmp/v3.1/?p0=102&p1=searchNewsKeywordsList&p2=5683&page=1&pagesize=5": {
+   "status": 200,
+   "size": 4819,
+   "kind": "feed-noticias",
+   "jsonp": false,
+   "sample": "{\"data\":\"\",\"from\":\"go\",\"status\":0,\"msg\":{\"pagesize\":5,\"totalpage\":48,\"page\":1,\"result\":[{\"iTotalPlay\":\"387\",\"iSubType\":\""
+  },
+  "https://apps.game.qq.com/wmp/v3.1/?p0=102&p1=searchNewsKeywordsList&p2=18703&page=1&pagesize=5": {
+   "status": 200,
+   "size": 4819,
+   "kind": "feed-noticias",
+   "jsonp": false,
+   "sample": "{\"status\":0,\"msg\":{\"page\":1,\"result\":[{\"sUrl\":\"\",\"sIdxTime\":\"2026-09-23 16:59:59\",\"iMark\":\"0\",\"iTotalPlay\":\"387\",\"sGameV"
+  },
+  "https://apps.game.qq.com/wmp/v3.1/?p0=102&p1=searchNewsKeywordsList&p2=18705&page=1&pagesize=5": {
+   "status": 200,
+   "size": 4819,
+   "kind": "feed-noticias",
+   "jsonp": false,
+   "sample": "{\"status\":0,\"msg\":{\"total\":240,\"pagesize\":5,\"totalpage\":48,\"page\":1,\"result\":[{\"sExt2\":\"\",\"guid\":\"0\",\"iNewsId\":\"18878876"
+  }
+ }
+}

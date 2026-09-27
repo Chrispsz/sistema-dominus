@@ -1,0 +1,51 @@
+# ============================================================
+# DOMINUS — CRONS AUTÔNOMOS (GitHub Actions)
+# É o agendador principal: roda mesmo sem ninguém logado,
+# commitando dados novos → Vercel re-deploya automaticamente.
+# Divisão (horários BRT; GitHub usa UTC = BRT+3):
+#   09:30 e 21:30 UTC → feed        (alimentação 2x/dia)
+#   10:10 UTC          → polish      (QA + tradução 1x/dia)
+#   15:30 UTC          → watchdog    (re-executa falhas 1x/dia)
+#   13:00 UTC dom.     → completeness (varredura semanal)
+# ============================================================
+name: dominus-cron
+
+on:
+  schedule:
+    - cron: '30 9 * * *'    # 06:30 BRT — feed da manhã (pós-manutenção CN)
+    - cron: '30 21 * * *'   # 18:30 BRT — feed da noite
+    - cron: '10 10 * * *'   # 07:10 BRT — polimento (QA + tradução)
+    - cron: '30 15 * * *'   # 12:30 BRT — watchdog (retry até concluir)
+    - cron: '0 13 * * 0'    # dom 10:00 BRT — varredura de completude
+  workflow_dispatch: {}      # execução manual pelo botão da UI
+
+concurrency:
+  group: dominus-pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rodar agentes DOMINUS (retry embutido)
+        run: node scripts/pipeline/run.mjs
+        env:
+          DOMINUS_HOST: github-actions
+      - name: Persistir ledger + dados novos (se houver)
+        run: |
+          git config user.name "dominus-agent"
+          git config user.email "agent@dominus.local"
+          git add -A src/data research/pipeline research/admin_api_recon.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "NADA A COMMITAR — dados já atualizados"
+          else
+            git commit -m "🔄 pipeline automático: dados/QA/tradução atualizados [skip ci]"
+            git push
+          fi

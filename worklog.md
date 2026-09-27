@@ -107,3 +107,24 @@ Stage Summary:
 - INTEL: veredito F2P por ninja (Teuchi = prize obrigatório da Expedição; Hanabi = pulável; Masked Man = alvo do 封印招募), economia de 12 meses e checklist semanal
 - CÓDIGOS: modelo de janela confirmado — lote 10/09 morre 30/09 23:59 CN (12:59 BR); próximo ~08/10 pós-manutenção no 公众号
 - SISTEMA DOMINUS v2.2 operacional (server dev rodando; pronto para deploy Vercel)
+
+---
+Task ID: 6
+Agent: main (Super Z)
+Task: SISTEMA DOMINUS v2.3 — limpeza, UI/UX, crons/agents auto-sustentáveis (retry até concluir), recon da API admin e varredura de completude da obra
+
+Work Log:
+- RECON DA API ADMIN (scripts/pipeline/recon_admin_api.mjs): crawl do site oficial + dicionário de probing → research/admin_api_recon.json com 125 URLs sondadas e 17 endpoints vivos. Descobertas novas: módulos admin home_kv_img/kv_image.json, home_video/home_video.json, home_header_img/header_image.json, zlkdatasys/common_cfg.json e 5 canais de notícias extras (5683, 5687, 5688, 18703, 18705 — 4 deles retornam status -2, documentados). Diagnóstico: a20241212hyol_admin_json = CMS/backoffice do site oficial (343 ninjas, datas rzsxsj, método hqfs); zlkdatasys = simulador de 2018 congelado em 255 (canário/sensor)
+- PIPELINE AUTÔNOMO (scripts/pipeline/): lib.mjs (fetch GBK/JSONP, ledger, diffById), agents_data.mjs (sync-official, sync-news, sync-codes), agents_qa.mjs (qa-tests 11 checks, translate-audit com autopreenchimento conservador, completeness-scan com checklist de 143 personagens da obra), run.mjs (orquestrador com 3 tentativas/backoff por agente + SCHEDULE fonte única de verdade), scheduler.mjs (loop local 60s dispara jobs por relógio BRT)
+- BUGS PEGOS PELO PRÓPRIO PIPELINE e corrigidos: dup 11052101 (ninja id 239 era Suigetsu base com nome do variant — removido, 347→346), pseudo-estados combo10/20/25 ausentes do states.json (adicionados), cdkeys do intel.json era objeto e não array (syncCodes reescrito), contagem zlk via regex pega 1571 falsos ids (parse JSONP correto: array de 255), changed.slice(0,12) limitava correção do diff (agora aplica tudo), parseJsonp não suportava payload-array (getFormList([...])) e watchdog não escrevia last_report.json quando limpo
+- IDEMPOTÊNCIA COMPROVADA: duas rodadas consecutivas completas → 6/6 agentes ok, segunda rodada sem nenhuma mudança
+- CRONS: .github/workflows/dominus-cron.yml (5 triggers: feed 09:30/21:30 UTC, polish 10:10 UTC, watchdog 15:30 UTC, completeness dom 13:00 UTC + workflow_dispatch; commita dados novos → Vercel re-deploya), vercel.json (2 crons Hobby → /api/cron/run feed + watchdog), /api/cron/run/route.ts (roda run.mjs local com CRON_SECRET opcional; fallback report-only na Vercel), package.json scripts (pipeline, pipeline:watchdog, scheduler)
+- UI/UX: aba 🤖 Automação nova (src/components/nol/automation.tsx) — status dos 6 agentes com ledger, tabela da divisão dos crons BRT/UTC, gauges de cobertura (nomes 100%, releases 100%, kits 99%, obra 69%), QA checks, inbox de notícias (30 itens com rótulos PT) e sinais de códigos, painel "AS DUAS APIS" (responde por que a admin está à frente), botão RODAR AGORA (POST /api/cron/run + reload). Tabs com overflow-x-auto no mobile, header v2.3, footer atualizado (346 ninjas, estação admin, pipeline 6 agentes)
+- LIMPEZA: new_ninjas.json (cache de busca obsoleto na raiz) → research/pipeline/
+- VARREDURA DE COMPLETUDEN: checklist de 143 personagens canônicos → 99 em jogo (377 variantes), 44 nunca lançados no CN (Hiashi, Kaguya, Hagoromo, Hamura, Sound Four, Dosu…); buscas na comunidade (TapTap/moegirl/9game) confirmam que kits frescos (Teuchi) não são indexados na web aberta — estação admin + feeds oficiais são as fontes mais rápidas possíveis, exatamente o que o pipeline minera 2x/dia
+- VERIFICAÇÃO: lint 0 erros, tsc limpo, browser (desktop+390px): aba Automação renderizada, RODAR AGORA executou pipeline ao vivo e recarregou com 346 NINJAS, console sem erros novos
+
+Stage Summary:
+- SISTEMA DOMINUS v2.3: site com vida própria — 6 agentes (2 alimentações/dia com retry+watchdog, QA diário, varredura semanal da obra), rodando via GitHub Actions (persistente) + Vercel Cron + scheduler local + botão na UI
+- Banco 346 ninjas (dup real corrigido), 343 lançamentos, estados completos; pipeline provou idempotência e já corrigiu 6 bugs de dados sozinho
+- API admin explicada e documentada na UI + README (CMS oficial vs simulador congelado); recon de 17 endpoints salvos
