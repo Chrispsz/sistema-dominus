@@ -283,3 +283,20 @@ Stage Summary:
 - Cada composição diz EXATAMENTE quais talentos usar (slot de Mística/Normal/Chase + passivas) e o painel "Melhor Main para Começar" resolve a fase de 1 Main só (até a troca liberar a cada 5 níveis)
 - Automação simplificada: só o que o usuário usa (status, RODAR AGORA, agentes, horários, cobertura, QA)
 - Próximo: quando o GIT_PUSH_KEY chegar, git_sync.sh empurra para a Vercel; meta-study diário (20:30 BRT) continua calibrando pesos com governança
+
+---
+Task ID: 13
+Agent: main (Super Z)
+Task: v7.1 — Limpeza tool-first: Automação removida do site, Guia virou cheat-sheet, Intel enxuta, Doutrina colapsada (usuário: "o direcionamento é ser uma ferramenta, ninguém lê paredão de texto")
+
+Work Log:
+- ABA AUTOMAÇÃO REMOVIDA: import/TabBtn/TabsContent fora do page.tsx, src/components/nol/automation.tsx deletado. Agentes/scheduler IN-PROCESS inalterados (instrumentation.ts continua alimentando 2×/dia + QA; /api/cron/run mantido para longtasks). Em prod a aba não fazia sentido — a operação é do sandbox.
+- GUIA REESCRITO (guide.tsx 140→90 linhas): de 6 accordions com ensaios para 1 card cheat-sheet — ⚔️ Batalha em 30s (3 bullets: células 1-9, chakra 20+20, 3 tipos de skill) · 🌀 Cadeia estado→chase com chips (4 movimento + 5 controle + regra de ouro em 1 parágrafo) · 🏆 5 Regras de Ouro (banner dia 1º, 口令码, expedição SS, servidor novo, cadeia>raridade) · 🈶 Glossário CN→PT compacto (18 termos em 3 colunas).
+- INTEL ENXUTA (intel.tsx 434→~300 linhas, 10 cards → 8 blocos): mantidos Relógio+reset, Eventos, CDKeys (janelas ativas + 1 linha de modelo + resgate + botões), Calendário 2026 (patterns slice 3), Wave Nova (já colapsada), Ranking de Mains (drop coluna F2P), Rotina Semanal (novo bloco compacto puxado do f2pEconomy), Fontes oficiais (11 cards viraram botões-badge). CORTADOS: gestão F2P em 8 regras, servidores novos, invocações, patch notes, QQ vs WeChat, cheat-sheet de busca, relatório de meta (5 parágrafos de ensaio).
+- DOUTRINA COLAPSADA (doutrina.tsx): Card virou <details> fechado — a aba DOMINUS agora abre no VEREDITO/RANKING, teoria (win-cons, corrida armamentista, eras, fukuru, anatomia) fica 1 clique longe, zero poluição na ferramenta.
+- Versionamento: header v7.1-FERRAMENTA, footer engine v7.1.
+- QA: tsc src 0 erros (restantes são pré-existentes em scripts/skills), eslint src limpo, agent-browser: 6 abas (Automação sumiu do tablist), Guia renderiza cheat-sheet, Intel 8 headings, Doutrina disclosure expanded=false→true ao clicar, pool de teste injetado (52 ninjas lv30) → VEREDITO/RANKING normais, 0 overflow horizontal 390px nas 5 abas navegadas, 0 erros de console. Commit be69d1a.
+
+Stage Summary:
+- Site agora é FERRAMENTA pura: Dominus abre no ranking, Guia é um cheat-sheet de 2 minutos, Intel só tem blocos acionáveis, Automação sumiu da UI (opera em segundo plano no sandbox como sempre).
+- Nada de dados/agents foi perdido: o que foi cortado da UI continua em intel.json/meta_doctrine.json e nos longtasks.
