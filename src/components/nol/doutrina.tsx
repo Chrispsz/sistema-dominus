@@ -4,7 +4,7 @@
 // Renderiza src/data/meta_doctrine.json (eras, win-conditions
 // formais, corrida armamentista de keywords, doutrina 福禄丸).
 // ============================================================
-import { Card, CardContent } from '@/components/ui/card'
+import { CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import doctrineJson from '@/data/meta_doctrine.json'
 
@@ -31,16 +31,15 @@ const WINCON_COLORS: Record<string, string> = {
 
 export default function Doutrina() {
   return (
-    <Card className="bg-stone-900/70 border-amber-500/25">
-      <CardContent className="p-4">
-        <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
-          <h3 className="font-black text-amber-300 tracking-widest text-sm">📜 DOUTRINA DOMINUS — A MATEMÁTICA DOS METAS</h3>
-          <Badge variant="outline" className="text-[10px] border-amber-500/30 text-amber-300/80 font-mono">
-            v{D.version} · {D.atualizado}
-          </Badge>
-        </div>
+    <details className="group rounded-xl border border-amber-500/25 bg-stone-900/70">
+      <summary className="cursor-pointer list-none px-4 py-3 flex items-center gap-2 flex-wrap">
+        <span className="font-black text-amber-300 tracking-widest text-sm">📜 DOUTRINA DOS METAS — teoria</span>
+        <Badge variant="outline" className="text-[10px] border-amber-500/30 text-amber-300/80 font-mono">v{D.version}</Badge>
+        <span className="ml-auto text-[10px] font-mono text-amber-300/70 group-open:hidden">abrir ▸ win-cons · eras · keywords</span>
+      </summary>
+      <CardContent className="p-4 pt-0">
         <p className="text-[11px] text-slate-300 bg-stone-800/60 border border-stone-700 rounded-lg p-2.5 mb-3">
-          <b className="text-amber-300">Princípio absoluto:</b> {D.principio}
+          <b className="text-amber-300">Princípio:</b> {D.principio}
         </p>
 
         {/* 5 condições de vitória */}
@@ -106,6 +105,6 @@ export default function Doutrina() {
           ))}
         </ul>
       </CardContent>
-    </Card>
+    </details>
   )
 }

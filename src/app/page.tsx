@@ -8,7 +8,6 @@ import Dominus from '@/components/nol/dominus'
 import Intel from '@/components/nol/intel'
 import NinjaDatabase from '@/components/nol/database'
 import Guide from '@/components/nol/guide'
-import Automation from '@/components/nol/automation'
 import { Team, LEADERS, DEFAULT_LEADER_CFG, NINJA_BY_ID, NINJAS, PETS } from '@/lib/nol'
 import { DominusAccount, DEFAULT_ACCOUNT, unlockedAtLevel } from '@/lib/dominus'
 
@@ -92,7 +91,7 @@ export default function Home() {
                 SISTEMA <span className="text-emerald-400 dominus-glow">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.0-MEGA-QUEBRA-CABEÇA
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.1-FERRAMENTA
               </p>
             </div>
           </div>
@@ -122,7 +121,6 @@ export default function Home() {
             <TabBtn value="intel">🛰️ Intel</TabBtn>
             <TabBtn value="db">📖 Ninjas</TabBtn>
             <TabBtn value="guide">🎓 Guia</TabBtn>
-            <TabBtn value="auto">🤖 Automação</TabBtn>
           </TabsList>
 
           <TabsContent value="dominus">
@@ -157,13 +155,6 @@ export default function Home() {
           <TabsContent value="guide">
             <Guide />
           </TabsContent>
-
-          <TabsContent value="auto">
-            <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; Agents alimentam o banco 2×/dia e o QA corrige sozinho — retry até concluir.
-            </p>
-            <Automation />
-          </TabsContent>
         </Tabs>
       </main>
 
@@ -171,7 +162,7 @@ export default function Home() {
       <footer className="mt-auto border-t border-stone-700/60 bg-stone-950/90">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 justify-between text-[11px] text-slate-500">
           <p className="font-mono">
-            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7 MEGA QUEBRA-CABEÇA
+            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.1
           </p>
           <p className="font-mono">FEITO PARA DOMINAR · INFORMAÇÃO É PODER 🍥</p>
         </div>
