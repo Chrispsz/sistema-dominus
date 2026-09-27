@@ -1,0 +1,51 @@
+{
+ "updatedAt": "2026-09-28",
+ "fonte": "meta_doctrine.json (reis de era) + meta_comps.json (comps mineradas CN) + vereditos intel.json. A task meta-study diária pode anexar novas entradas com prova.",
+ "regra": "T1 = carry do meta ATUAL confirmado (multi-fonte ou era Dominus). T2 = elite validada de eras recentes / padrão multi-fonte. T3 = situacional forte em modo específico. Todo id precisa de 'porque' citável.",
+ "tiers": {
+  "T1": [
+   { "id": "11020001", "nome": "Teuchi", "porque": "Era Dominus: 成长30% + imunidade + 打断 — escala sozinho; prêmio da Expedição S25 (intel)" },
+   { "id": "11081101", "nome": "Homem Mascarado (Caminho do Ninja)", "porque": "Rei da era Otsutsuki/RTN; alvo do 封印招募; 九面兽 (chase extra pós-奥义 inimiga)" },
+   { "id": "11050201", "nome": "Chiyo (10 Marionetes Chikamatsu)", "porque": "Auto-alimenta a própria cadeia de perseguições — rei do loop (doutrina imortais→dominus)" },
+   { "id": "11044301", "nome": "Minato [Modo Chakra Kurama]", "porque": "Rei da era Edo/Six-Paths; burst definitivo (doutrina)" },
+   { "id": "11044101", "nome": "Minato (4º Hokage)", "porque": "Burst definitivo da era Edo (doutrina)" },
+   { "id": "11109301", "nome": "Madara [Máscara Branca]", "porque": "Rei da era Edo/Six-Paths (doutrina)" },
+   { "id": "11129101", "nome": "Madara [Fundação de Konoha]", "porque": "Rei da era Dominus (doutrina)" },
+   { "id": "11012801", "nome": "Hinata (Caminho do Ninja)", "porque": "Wave 01/09/2026; carry RTN da era Otsutsuki (doutrina + releases)" },
+   { "id": "11160201", "nome": "Hanabi Hyūga (Fada)", "porque": "Banner limitado 01/10/2026; kit de nova geração (releases + doutrina Dominus)" },
+   { "id": "11002111", "nome": "Sasuke (Caminho do Ninja)", "porque": "Rei da era Otsutsuki/RTN (doutrina)" }
+  ],
+  "T2": [
+   { "id": "11085101", "nome": "Itachi [Susanoo]", "porque": "Elite SS consistente; presente nas comps de topo do motor e do CN" },
+   { "id": "11031401", "nome": "Itachi [Edo Tensei]", "porque": "Rei da era Edo (doutrina)" },
+   { "id": "11021301", "nome": "Orochimaru [Akatsuki]", "porque": "Rei da era Edo (doutrina)" },
+   { "id": "11031101", "nome": "Itachi", "porque": "Elite SS clássica ainda competitiva" },
+   { "id": "11021101", "nome": "Orochimaru", "porque": "Elite SS clássica ainda competitiva" },
+   { "id": "11103101", "nome": "Mitsuki", "porque": "Cadeia forte em grau A — valor de relay fora da curva (doutrina mains)" },
+   { "id": "11075201", "nome": "Killer Bee [Samehada]", "porque": "Comp 'Tubarão Anti-Madara' — dano puro que supera Madara com despertar (meta_comps fenji)" },
+   { "id": "11121101", "nome": "Han [Jinchūriki 5 Caudas]", "porque": "丰饶之间必备 (guia v3.74 + Bilibili): 追打次数+1 + 连击率+20% + 五山跳 (meta_comps fengrao)" },
+   { "id": "11049401", "nome": "Deidara [Gênese Akatsuki]", "porque": "Carry citado do 打猫/丰饶之间 com refresh do Vento (meta_comps fengrao)" },
+   { "id": "11023401", "nome": "Sakura/Tsunade [Byakugō]", "porque": "Elite SS de sustain/burst; recorrente nas composições vencedoras do motor" },
+   { "id": "11023801", "nome": "Tsunade (Guerra Ninja)", "porque": "Elite SS de sustain; recorrente nas composições vencedoras" },
+   { "id": "11131201", "nome": "Kinkaku [Edo Tensei]", "porque": "Elite SS de volume; recorrente nas composições vencedoras" },
+   { "id": "11044201", "nome": "Minato Namikaze [Jovem Adulto]", "porque": "Wave SS recente; kit de nova geração" },
+   { "id": "11075301", "nome": "Killer Bee (尾兽化)", "porque": "Elite SS de bijuu; burst em área" },
+   { "id": "11048201", "nome": "Sasori (100 Marionetes)", "porque": "Loop de marionetes — elite de perseguições (doutrina imortais)" },
+   { "id": "11065101", "nome": "Pain [Caminho Deva]", "porque": "Repulsão em área — elite da era Akatsuki (doutrina imortais)" },
+   { "id": "11034301", "nome": "千手扉间 (Edo Tensei)", "porque": "Elite SS de espaço-tempo; burst focado" },
+   { "id": "11034401", "nome": "千手扉间 (Dança da Lâmina)", "porque": "Elite SS recente de multi-hit" },
+   { "id": "11034101", "nome": "Tobirama (2º Hokage)", "porque": "Elite SS clássica de água" },
+   { "id": "11068101", "nome": "Hanzō", "porque": "Elite SS de veneno/área" },
+   { "id": "11068201", "nome": "Hanzō [Edo Tensei]", "porque": "Elite SS de veneno/área (era Edo)" },
+   { "id": "11075101", "nome": "Killer Bee", "porque": "Elite SS de volume de golpes" },
+   { "id": "11023101", "nome": "Tsunade", "porque": "Elite SS de sustain clássica" },
+   { "id": "11023201", "nome": "Tsunade (5º Hokage)", "porque": "Elite SS de sustain" },
+   { "id": "11023601", "nome": "Tsunade (Traje de Verão)", "porque": "Elite SS limitada de sustain/burst" }
+  ],
+  "T3": [
+   { "id": "11017101", "nome": "Zabuza", "porque": "Núcleo da 'Névoa Sangrenta do Exame' — loop Repulsão↔Flutuação p/ chefe (meta_comps renkao)" },
+   { "id": "11018501", "nome": "Haku [Edo Tensei]", "porque": "Par da Névoa Sangrenta em loops de exame/farm" },
+   { "id": "11120101", "nome": "Rōshi [Jinchūriki 4 Caudas]", "porque": "Par de volume do fukuru com 点燃 (meta_comps fengrao)" }
+  ]
+ }
+}
