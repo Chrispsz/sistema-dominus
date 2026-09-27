@@ -1,7 +1,7 @@
 // Teste de fumaça do motor DOMINUS v6 — matemática absoluta + amplificadores
 // Uso: bun scripts/test_engine.ts
 import { NINJAS, SCENARIOS } from '../src/lib/nol'
-import { optimizeDominus, DEFAULT_ACCOUNT, unlockedAtLevel } from '../src/lib/dominus'
+import { optimizeDominus, DEFAULT_ACCOUNT, unlockedAtLevel, starterMainVerdicts, RUN_STATS } from '../src/lib/dominus'
 
 const all = NINJAS.map(n => n.id)
 const account = { ...DEFAULT_ACCOUNT, mainLevel: 60, unlocked: unlockedAtLevel(60), petId: 'auto', petVariant: -1 }
@@ -14,7 +14,7 @@ const assert = (cond: boolean, msg: string) => {
 
 for (const sc of SCENARIOS) {
   const t0 = Date.now()
-  const res = optimizeDominus(all, sc, 8, 'auto', account)
+  const res = await optimizeDominus(all, sc, 8, "auto", account)
   const ms = Date.now() - t0
   console.log(`\n=== ${sc.icon} ${sc.name} · ${ms}ms · pool ${all.length} · ${res.length} resultados ===`)
   assert(res.length > 0, `${sc.name}: retornou resultados`)
@@ -39,8 +39,8 @@ for (const sc of SCENARIOS) {
 
 // Determinismo: 2 rodadas idênticas → ranking idêntico
 const sc = SCENARIOS[0]
-const a = optimizeDominus(all, sc, 6, 'auto', account)
-const b = optimizeDominus(all, sc, 6, 'auto', account)
+const a = await optimizeDominus(all, sc, 6, "auto", account)
+const b = await optimizeDominus(all, sc, 6, "auto", account)
 const keyA = a.map(r => `${r.leaderId}|${[...r.memberIds].sort().join('+')}|${r.score}`).join(';')
 const keyB = b.map(r => `${r.leaderId}|${[...r.memberIds].sort().join('+')}|${r.score}`).join(';')
 assert(keyA === keyB, 'DETERMINISMO: mesma entrada → mesmo ranking (resultado único e definitivo)')
@@ -49,7 +49,7 @@ assert(keyA === keyB, 'DETERMINISMO: mesma entrada → mesmo ranking (resultado 
 // nas melhores composições do Gato (guia CN: "丰饶之间必备忍者" + Bilibili
 // "招募丰饶必备五尾汉" — sem isto o motor está cego ao arquétipo de volume).
 const fk = SCENARIOS.find(s => s.id === 'fukuru')!
-const fkRes = optimizeDominus(all, fk, 8, 'auto', account)
+const fkRes = await optimizeDominus(all, fk, 8, "auto", account)
 const fkNinja = (id: string) => NINJAS.find(x => x.id === id)!
 console.log('\n=== FUKURU detalhado ===')
 for (const r of fkRes.slice(0, 8)) {
@@ -63,13 +63,29 @@ assert(fkRes[0].sim!.comboPeak >= 4, `FUKURU: pico de combo medido (${fkRes[0].s
 assert(fkRes[0].sim!.enemyHpLostPct > 10, `FUKURU: dano real no gato (${fkRes[0].sim!.enemyHpLostPct.toFixed(1)}% do HP)`)
 
 // Invariante de individualidade: carries T1 nunca expulsos quando o pool é cheio
-const allTop = optimizeDominus(all, SCENARIOS[0], 10, 'auto', account)
+const allTop = await optimizeDominus(all, SCENARIOS[0], 10, "auto", account)
 const temCarry = allTop.some(r => r.carries.length > 0)
 assert(temCarry, 'INDIVIDUALIDADE: carries do meta presentes no topo da arena')
 
 // Invariante arena×Mascarado: 九面兽 (chase+1 pós-奥义 inimiga) não pode sumir do topo
 const maskedTop = allTop.slice(0, 8).some(r => r.memberIds.includes('AD0006'))
 assert(maskedTop, 'ARENA: Homem Mascarado (九面兽) segue no topo do PvP')
+
+// v7: volume da busca (milhares e milhares de batalhas) reportado
+console.log(`📊 BUSCA v7 — triplas×mains: ${RUN_STATS.triosTested.toLocaleString('pt-BR')} · sobreviventes: ${RUN_STATS.survivors.toLocaleString('pt-BR')} · configs de talento: ${RUN_STATS.configsSwept.toLocaleString('pt-BR')} · BATALHAS SIMULADAS: ${RUN_STATS.simsRun.toLocaleString('pt-BR')} · ${RUN_STATS.msElapsed}ms`)
+assert(RUN_STATS.simsRun >= 20000, `MEGA BUSCA: ≥20 mil batalhas por busca (${RUN_STATS.simsRun.toLocaleString('pt-BR')})`)
+
+// v7: talentos escolhidos respeitam os slots desbloqueados da conta
+const acc60 = { ...DEFAULT_ACCOUNT, mainLevel: 60, unlocked: unlockedAtLevel(60), petId: 'auto', petVariant: -1 }
+const arenaRes = await optimizeDominus(all, SCENARIOS[0], 8, "auto", acc60)
+assert(arenaRes.length > 0 && arenaRes.every(r =>
+  acc60.unlocked.mystic[r.cfg.mystic] && acc60.unlocked.normal[r.cfg.normal] && acc60.unlocked.chase[r.cfg.chase]),
+  'TALENTOS: slots escolhidos estão desbloqueados no nível da conta')
+
+// v7: veredito de MAIN INICIAL (conta nova) com notas kit data-driven
+const starter = await starterMainVerdicts(all)
+assert(starter.length >= 3 && starter[0].score > 0 && starter[0].notes.length > 0,
+  `MAIN INICIAL: veredito kit (${starter[0]?.leaderId} · ${starter[0]?.notes.length} notas · score ${starter[0]?.score})`)
 
 console.log(failures === 0 ? '\n🏁 TODOS OS INVARIANTES OK' : `\n💥 ${failures} invariantes violados`)
 process.exit(failures === 0 ? 0 : 1)

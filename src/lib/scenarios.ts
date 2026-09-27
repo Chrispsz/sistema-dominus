@@ -193,8 +193,11 @@ export function scenarioScore(sc: string, r: SimReport): number {
       return clamp200(s)
     }
     case 'fukuru': {
-      // dano relativo ao HP do gato + gatilhos de invocação + pico de combo
-      return clamp200(240 * (r.enemyHpLostPct / 100) + 8 * r.petTriggers + 1.5 * Math.min(r.comboPeak, 40))
+      // dano relativo ao HP do gato + gatilhos de invocação + pico de combo.
+      // v7: curva reescalada p/ NÃO saturar na faixa real (40-80% de dano) —
+      // antes 58% e 72% viravam a mesma nota 200 e a corrida de dano perdia
+      // resolução (o amplificador 汉[五尾] caía no empate por PODER).
+      return clamp200(2.3 * r.enemyHpLostPct + 4 * Math.min(r.petTriggers, 4) + 0.35 * Math.min(r.comboPeak, 60))
     }
     default:
       return clamp200(100 + 0.9 * (r.enemyHpLostPct - r.ourHpLostPct))

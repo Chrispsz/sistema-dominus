@@ -92,7 +92,7 @@ export default function Home() {
                 SISTEMA <span className="text-emerald-400 dominus-glow">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v3.0-BUSCA-EXAUSTIVA
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.0-MEGA-QUEBRA-CABEÇA
               </p>
             </div>
           </div>
@@ -127,21 +127,14 @@ export default function Home() {
 
           <TabsContent value="dominus">
             <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; ENGINE DE BUSCA EXAUSTIVA v3 (MATEMÁTICA ABSOLUTA): estágio 1 testa TODAS as triplas do pool × 5 mains
-              com poda honesta por arquétipo (amplificadores, suportes e relés de cadeia nunca são excluídos); estágio 2
-              varre TODOS os talentos do Main (nível {account.mainLevel}); estágio 3 SIMULA batalha real (determinística,
-              zero RNG) de TODO sobrevivente contra o adversário de referência de cada modo — multiplicadores oficiais
-              das descrições, autômato de estados 追打, combo, invocações, CC, cura e 打断; estágio 4 refina os finalistas
-              testando por simulação: permutações de posição, TODAS as invocações e pares de passivas. Poder = raridade ×
-              qualidade × meta validada. A simulação domina a nota. Zero viés, resultado único e reproduzível.
+              &gt; O engine testa TODAS as triplas × posições × talentos × invocações e SIMULA cada batalha — a simulação domina a nota.
             </p>
             <Dominus ownedIds={ownedIds} account={account} onLoadTeam={loadTeam} goToRoster={() => setTab('roster')} />
           </TabsContent>
 
           <TabsContent value="sim">
             <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; MONTE E SIMULE: a simulação usa a lógica oficial de perseguições (追打) do jogo — cada ação que
-              causa um estado dispara automaticamente as perseguições dos aliados, fio a fio como no servidor.
+              &gt; Monte o time e veja as cadeias de perseguição (追打) — fio a fio como no servidor.
             </p>
             <Simulator team={team} setTeam={setTeam} ownedIds={ownedIds} />
           </TabsContent>
@@ -152,8 +145,7 @@ export default function Home() {
 
           <TabsContent value="intel">
             <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; CENTRAL DE INTELIGÊNCIA: horários CN→Brasília em tempo real, CDKeys, rotina WeChat, servidores,
-              diretório de fontes e o estado do meta 2026 — tudo traduzido e adaptado para o fuso do Brasil.
+              &gt; Lançamentos, CDKeys e rotina CN → horário de Brasília, sempre atualizado pelos agents.
             </p>
             <Intel />
           </TabsContent>
@@ -168,8 +160,7 @@ export default function Home() {
 
           <TabsContent value="auto">
             <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; VIDA PRÓPRIA: agents alimentam o banco 2×/dia, QA poline diariamente, watchdog re-executa falhas até
-              concluir e a varredura semanal compara a obra inteira com o banco — tudo convertido CN→PT-BR.
+              &gt; Agents alimentam o banco 2×/dia e o QA corrige sozinho — retry até concluir.
             </p>
             <Automation />
           </TabsContent>
@@ -180,7 +171,7 @@ export default function Home() {
       <footer className="mt-auto border-t border-stone-700/60 bg-stone-950/90">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 justify-between text-[11px] text-slate-500">
           <p className="font-mono">
-            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas + 5 mains + 12 invocações · pipeline autônomo 6 agentes
+            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7 MEGA QUEBRA-CABEÇA
           </p>
           <p className="font-mono">FEITO PARA DOMINAR · INFORMAÇÃO É PODER 🍥</p>
         </div>

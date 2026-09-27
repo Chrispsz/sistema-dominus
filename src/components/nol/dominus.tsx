@@ -1,14 +1,15 @@
 'use client'
-import { useMemo, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
   SCENARIOS, ScenarioId, NINJA_BY_ID, LEADER_BY_ID, leaderAvatarUrl, SCENARIOS as SCN, PETS,
+  LeaderCfg,
 } from '@/lib/nol'
 import {
-  optimizeDominus, bestMainVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit, DominusAccount,
-  RUN_STATS,
+  optimizeDominus, bestMainVerdicts, starterMainVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit, DominusAccount,
+  RUN_STATS, EngineProgress, StarterVerdict,
 } from '@/lib/dominus'
 import { CURATED_FORMATIONS } from '@/lib/nol'
 import { GradeBadge, StateFlow, NinjaFace, LeaderFace } from './ui-bits'
@@ -33,28 +34,72 @@ interface Props {
   goToRoster: () => void
 }
 
+interface EngineStats {
+  poolReceived: number; poolKept: number; triosTested: number
+  survivors: number; configsSwept: number; simsRun: number; msElapsed: number
+}
+interface EngineData {
+  results: DominusResult[]
+  verdicts: MainVerdict[]
+  starter: StarterVerdict[]
+  stats: EngineStats
+  ms: number
+}
+
+// Cache em nível de módulo: voltar p/ cenário/aba já calculada = instantâneo
+const ENGINE_CACHE = new Map<string, EngineData>()
+const cacheKey = (owned: string[], scenarioId: string, account: DominusAccount, leaderFilter: string, limit: number) =>
+  `${scenarioId}|${leaderFilter}|${limit}|${account.mainLevel}|${account.petId}|${account.petVariant}|${JSON.stringify(account.unlocked)}|${owned.slice().sort().join(',')}`
+
 export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: Props) {
   const [scenario, setScenario] = useState<ScenarioId>('arena')
   const [leaderFilter, setLeaderFilter] = useState<string>('auto')
+  const [progress, setProgress] = useState<EngineProgress | null>(null)
+  const [data, setData] = useState<EngineData | null>(null)
+  const [err, setErr] = useState('')
 
   const sc = SCENARIOS.find(s => s.id === scenario)!
+  const limit = leaderFilter === 'auto' ? 30 : 8
+  const runIdRef = useRef(0)
 
-  // Busca ÚNICA em modo auto (evita rodar o motor 2x); filtro de main usa busca própria
-  const full = useMemo(() => {
-    if (ownedIds.length < 4) return [] as DominusResult[]
-    try { return optimizeDominus(ownedIds, sc, 30, 'auto', account) } catch { return [] as DominusResult[] }
-  }, [ownedIds, sc, account])
+  // Engine async com yields: UI fluida, progresso REAL por estágio, cache instantâneo
+  useEffect(() => {
+    if (ownedIds.length < 4) return
+    let cancelled = false
+    const t = setTimeout(() => {
+      const key = cacheKey(ownedIds, scenario, account, leaderFilter, limit)
+      const hit = ENGINE_CACHE.get(key)
+      if (hit) { setData(hit); setProgress(null); setErr(''); return }
+      let myRun = ++runIdRef.current
+      setProgress(null); setData(null); setErr('')
+      const alive = () => !cancelled && myRun === runIdRef.current
+      const run = async () => {
+        try {
+          const results = await optimizeDominus(ownedIds, sc, limit, leaderFilter, account, p => {
+            if (alive()) setProgress(p)
+          })
+          if (!alive()) return
+          const stats: EngineStats = { ...RUN_STATS }
+          const verdicts = leaderFilter === 'auto' && results.length > 0
+            ? await bestMainVerdicts(ownedIds, sc, account, results)
+            : []
+          // Main inicial por último (reseta RUN_STATS) — stats já capturados
+          const starter = leaderFilter === 'auto' ? await starterMainVerdicts(ownedIds) : []
+          if (!alive()) return
+          const ed: EngineData = { results, verdicts, starter, stats, ms: stats.msElapsed }
+          ENGINE_CACHE.set(key, ed)
+          setData(ed); setProgress(null)
+        } catch {
+          if (alive()) { setErr('engine falhou neste dispositivo'); setProgress(null) }
+        }
+      }
+      run()
+    }, 60)
+    return () => { cancelled = true; clearTimeout(t) }
+  }, [ownedIds, scenario, account, leaderFilter, limit, sc])
 
-  const results = useMemo(() => {
-    if (ownedIds.length < 4) return [] as DominusResult[]
-    if (leaderFilter === 'auto') return full.slice(0, 8)
-    try { return optimizeDominus(ownedIds, sc, 8, leaderFilter, account) } catch { return [] as DominusResult[] }
-  }, [full, leaderFilter, ownedIds, sc, account])
-
-  const verdicts = useMemo(() => {
-    if (ownedIds.length < 4 || leaderFilter !== 'auto' || !full.length) return [] as MainVerdict[]
-    try { return bestMainVerdicts(ownedIds, sc, account, full).slice(0, 3) } catch { return [] as MainVerdict[] }
-  }, [full, leaderFilter, ownedIds, sc, account])
+  const results = (data?.results || []).slice(0, 8)
+  const verdicts = leaderFilter === 'auto' ? (data?.verdicts || []) : []
 
   if (ownedIds.length < 4) {
     return (
@@ -80,13 +125,13 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
       <Card className="bg-stone-900/70 border-emerald-500/20">
         <CardContent className="p-4">
           <div className="flex items-center gap-2 mb-3 flex-wrap">
-            <span className="text-xl">⚡</span>
+            <span className="text-xl">🧩</span>
             <div>
-              <h3 className="font-black text-emerald-300 tracking-widest text-sm">MÓDULO DOMINUS · CHASE ENGINE</h3>
+              <h3 className="font-black text-emerald-300 tracking-widest text-sm">MÓDULO DOMINUS · MEGA QUEBRA-CABEÇA v7</h3>
               <p className="text-xs text-slate-400">
                 {ownedIds.length} ninjas no pool · Main lv.{account.mainLevel} ({talentCount(account)} talentos) ·
                 {account.petId === 'auto' ? ' invocação AUTO' : account.petId === 'none' ? ' sem invocação' : ' invocação fixa'} ·
-                triplas × posições 3×3 × 5 mains
+                TODAS as triplas × posições 3×3 × 5 mains × talentos, tudo simulado
               </p>
             </div>
             <Button size="sm" variant="outline" className="ml-auto border-amber-500/40 text-amber-300 text-[11px]" onClick={goToRoster}>
@@ -172,14 +217,32 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
               score = ⚔️ SIMULAÇÃO (domina) + poder + cadeia + CC + utilidade
             </Badge>
           </div>
-          {RUN_STATS.triosTested > 0 && (
+          {/* Progresso ao vivo (worker) ou estatística da última busca */}
+          {progress && (
+            <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/5 px-3 py-2 mb-3">
+              <div className="flex items-center gap-2 text-[11px] font-mono text-cyan-200 flex-wrap">
+                <span className="animate-pulse">🧩</span>
+                <span className="font-bold">{progress.label}</span>
+                <span className="ml-auto text-cyan-300/90 whitespace-nowrap">
+                  {progress.triosTested.toLocaleString('pt-BR')} triplas · {progress.simsRun.toLocaleString('pt-BR')} batalhas · {(progress.ms / 1000).toFixed(1)}s
+                </span>
+              </div>
+              <div className="h-1.5 bg-stone-800 rounded-full mt-1.5 overflow-hidden">
+                <div className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-200" style={{ width: `${Math.max(3, Math.min(100, progress.pct))}%` }} />
+              </div>
+            </div>
+          )}
+          {!progress && data && data.stats.triosTested > 0 && (
             <p className="text-[10px] font-mono text-cyan-300/80 bg-cyan-500/5 border border-cyan-500/20 rounded-lg px-2 py-1.5 mb-3 leading-relaxed">
-              🔬 BUSCA EXAUSTIVA v3 — {RUN_STATS.triosTested.toLocaleString('pt-BR')} triplas × mains avaliadas · {RUN_STATS.survivors.toLocaleString('pt-BR')} sobreviventes · {RUN_STATS.simsRun.toLocaleString('pt-BR')} batalhas simuladas (posições × invocações × passivas refinadas por simulação real) · {RUN_STATS.msElapsed}ms
+              🧩 MEGA QUEBRA-CABEÇA v7 — {data.stats.triosTested.toLocaleString('pt-BR')} triplas × mains avaliadas · {data.stats.survivors.toLocaleString('pt-BR')} sobreviventes · <b>{data.stats.simsRun.toLocaleString('pt-BR')} batalhas simuladas</b> (posições × invocações × passivas × talentos refinados por simulação real) · {(data.ms / 1000).toFixed(1)}s
             </p>
+          )}
+          {err && (
+            <p className="text-[11px] font-mono text-red-300 bg-red-500/5 border border-red-500/30 rounded-lg px-2 py-1.5 mb-3">⚠️ {err}</p>
           )}
           {results.length === 0 ? (
             <p className="text-sm text-slate-500 py-4 text-center">
-              Nenhuma sinergia de perseguição encontrada no pool para este filtro. Tente outro Main ou marque mais ninjas.
+              {progress ? '🧩 montando o quebra-cabeça…' : 'Nenhuma sinergia de perseguição encontrada no pool para este filtro. Tente outro Main ou marque mais ninjas.'}
             </p>
           ) : (
             <div className="space-y-3">
@@ -190,6 +253,11 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
           )}
         </CardContent>
       </Card>
+
+      {/* Melhor Main para COMEÇAR (conta nova — até liberar a troca de main) */}
+      {leaderFilter === 'auto' && data && data.starter.length > 0 && (
+        <StarterPanel starter={data.starter} />
+      )}
 
       {/* META DA COMUNIDADE por modo real do jogo */}
       <MetaSection ownedIds={ownedIds} onLoadTeam={onLoadTeam} />
@@ -423,10 +491,10 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
           </div>
         </div>
 
-        {/* Composição + cadeias */}
+        {/* Composição + talentos + cadeias */}
         <div className="flex-1 min-w-[240px]">
           <p className="text-xs text-slate-300 mb-2">
-            <b className="text-emerald-300">{leader?.namePt}</b>
+            <b className="text-emerald-300">{leader?.elementIcon} {leader?.namePt}</b>
             <span className="text-slate-500"> + </span>
             {r.memberIds.map(id => {
               const n = NINJA_BY_ID[id]
@@ -435,7 +503,7 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
               const gradeColor = n.grade === 'SS' ? 'text-amber-300' : n.grade === 'S' ? 'text-orange-300' : n.grade === 'A' ? 'text-slate-400' : 'text-stone-500'
               return (
                 <span key={id}>
-                  <span className={isCarry ? 'text-amber-300 font-bold' : ''}>{n.namePt}</span>
+                  <span className={isCarry ? 'text-amber-300 font-bold' : ''}>{n.elementIcon} {n.namePt}</span>
                   {isCarry && <span title="Carry validado do meta atual (meta_tiers T1 ou solo-carry medido)">⭐</span>}
                   <span className={`font-mono text-[9px] ${gradeColor}`}> [{n.grade}]</span>
                   <span className="text-slate-500">, </span>
@@ -443,6 +511,9 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
               )
             })}
           </p>
+
+          {/* TALENTOS DO MAIN — qual slot usar nesta composição */}
+          <TalentStrip leaderId={r.leaderId} cfg={r.cfg} />
           {r.bestChain && (
             <div className="rounded-lg bg-stone-900/60 border border-stone-700 p-2 mb-2">
               <p className="text-[10px] uppercase text-slate-500 mb-1">Melhor cadeia ({r.bestChain.length} golpes)</p>
@@ -492,6 +563,91 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
         </div>
       </div>
     </div>
+  )
+}
+
+/** TALENTOS DO MAIN: qual slot de 奥义/普攻/追打 + passivas usar nesta composição. */
+function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
+  const l = LEADER_BY_ID[leaderId]
+  if (!l) return null
+  const clean = (s?: string) => (s || '').replace(/[【】]/g, '')
+  const slotRow = (icon: string, label: string, list: { name: string; des?: string }[], chosen: number) => (
+    <div className="flex items-center gap-1.5 flex-wrap min-w-0">
+      <span className="text-[10px] font-bold text-slate-400 w-[92px] shrink-0">{icon} {label}</span>
+      <span className="flex gap-0.5 shrink-0">
+        {list.map((_, i) => (
+          <span key={i} className={`w-[26px] text-center text-[8px] font-mono rounded px-0.5 py-0.5 border ${i === chosen
+            ? 'bg-emerald-500 text-black border-emerald-400 font-black'
+            : 'border-stone-700 text-slate-600'}`}>
+            s{i + 1}
+          </span>
+        ))}
+      </span>
+      <span className="text-[10px] text-emerald-300 font-semibold truncate max-w-[240px]" title={clean(list[chosen]?.des)}>
+        {clean(list[chosen]?.name) || '—'}
+      </span>
+    </div>
+  )
+  return (
+    <div className="rounded-lg bg-stone-900/60 border border-amber-500/25 p-2 mb-2 space-y-1">
+      <p className="text-[9px] uppercase tracking-wider text-amber-300/80 font-bold">🎛️ Talentos do Main — use exatamente estes slots</p>
+      {slotRow('⚔️', 'Mística', l.mystics, cfg.mystic)}
+      {slotRow('🗡️', 'Normal', l.normals, cfg.normal)}
+      {slotRow('⛓️', 'Chase', l.chases, cfg.chase)}
+      <div className="flex items-center gap-1.5 flex-wrap min-w-0">
+        <span className="text-[10px] font-bold text-slate-400 w-[92px] shrink-0">📜 Passivas</span>
+        <span className="text-[10px] text-emerald-300 font-semibold truncate" title={`${clean(l.passivesA[cfg.passA]?.des)}\n${clean(l.passivesB[cfg.passB]?.des)}`}>
+          {clean(l.passivesA[cfg.passA]?.name) || '—'} + {clean(l.passivesB[cfg.passB]?.name) || '—'}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+/** MELHOR MAIN PARA COMEÇAR: conta nova (lv 20, talento slot 1) — o caminho até liberar a troca de main. */
+function StarterPanel({ starter }: { starter: StarterVerdict[] }) {
+  if (!starter.length) return null
+  const top = starter[0]
+  const l = LEADER_BY_ID[top.leaderId]
+  if (!l) return null
+  return (
+    <Card className="bg-stone-900/70 border-lime-500/25">
+      <CardContent className="p-4">
+        <h3 className="font-black text-lime-300 tracking-widest text-sm mb-1">🌱 MELHOR MAIN PARA COMEÇAR</h3>
+        <p className="text-[10px] text-slate-500 mb-3">
+          Simulado com conta nova (lv 20, só os primeiros talentos) · cada 5 níveis libera o próximo Main (guia oficial CN) —
+          este é o caminho até poder trocar de Main.
+        </p>
+        <div className="flex items-start gap-3 flex-wrap">
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-2xl">🥇</span>
+            <LeaderFace leader={l} size={52} />
+            <div>
+              <p className="text-sm font-black text-lime-300">{l.elementIcon} {l.namePt.split(' (')[0]}</p>
+              <p className="text-[10px] text-slate-500 font-mono">score {top.score} · cadeia {top.maxChain} golpes</p>
+            </div>
+          </div>
+          <div className="flex gap-1.5 flex-wrap min-w-[200px] flex-1">
+            {top.notes.map((n, i) => (
+              <Badge key={i} variant="outline" className="text-[10px] border-lime-500/40 text-lime-200/90 whitespace-normal h-auto py-0.5">✦ {n}</Badge>
+            ))}
+          </div>
+        </div>
+        {top.bestTrioNames.length > 0 && (
+          <p className="text-[10px] text-slate-500 mt-2 font-mono">
+            melhor trio simulado: {top.bestTrioNames.join(' + ')}
+          </p>
+        )}
+        {starter.length > 1 && (
+          <p className="text-[10px] text-slate-500 mt-1 font-mono">
+            alternativas: {starter.slice(1, 3).map((s, i) => {
+              const alt = LEADER_BY_ID[s.leaderId]
+              return `${i + 2}º ${alt?.elementIcon || ''} ${alt?.namePt.split(' (')[0] || '?'} (score ${s.score})`
+            }).join(' · ')}
+          </p>
+        )}
+      </CardContent>
+    </Card>
   )
 }
 
