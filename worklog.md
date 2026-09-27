@@ -331,3 +331,18 @@ Work Log:
 Stage Summary:
 - Cada card do DOMINUS agora EXPLICA a própria posição com números reais da simulação — o usuário vê por que a Nº1 vence e por que a Nº2 ficou atrás, sem sair da ferramenta.
 - Confiança documentada na UI: garantido = seleção (busca exaustiva + sim determinística); variável = ordem dentro de 1-3 pontos (RNG real). A "melhor comp" é a melhor PARA A CONTA (pool+nível+invocação).
+
+---
+Task ID: sala-abundancia-intel
+Agent: main (Super Z)
+Task: Cobrir Sala da Abundância (丰饶之间) + 福禄丸 + eventos Boruto na Intel; responder alocação de recursos (SS × ninja do combo infinito)
+
+Work Log:
+- Pesquisa web (web-search): 福禄丸 volta em JANELAS de evento (ex.: 拜年 = 2 tentativas grátis/dia, lv20+, recompensa por DANO/marcos); 丰饶之间 diária = 经验+铜币+声望 (声望 treina 通灵术); fases rotativas de evento (ex.: 新世代再来/Boruto) soltam item de troca para loja de evento. Fontes ruidosas → dados calibrados com meta_comps.json (fengrao: 汉[五尾] = 丰饶之间必备, 追打次数+1 + 五山跳) e meta_doctrine. Usuário enviará prints depois p/ calibração fina.
+- scripts/add_abundance.py: intel.json ganhou key "abundance" (4 modos + gata com 4 regras + doutrina + veredito) e weeklyChecklist +1 item (gata antes das dailies quando a janela abre).
+- intel.tsx: novo card 💰 SALA DA ABUNDÂNCIA entre Ranking de Mains e Rotina Semanal (compacto, tool-first; veredito em destaque: renda antes de prestígio).
+- QA: tsc src limpo, eslint limpo, browser: card renderiza (9 headings na aba), item da rotina presente, 0 erros de console. Commit.
+
+Stage Summary:
+- A dúvida do usuário (SS vs ninja do gato) virou DOUTRINA na ferramenta: ativo gerador de renda (loop do gato, ninja S barato) antes de SS premium; SS fica p/ 封印招募/expedição planejada; ninjas de evento adiam. Tool: cenário 🐱 Fukurukumaro do DOMINUS aponta quem do pool fecha o loop infinito.
+- Pendência: calibrar com prints do jogo do usuário (janelas atuais, marcos de dano, loja de troca).
