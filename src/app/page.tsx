@@ -92,7 +92,7 @@ export default function Home() {
                 SISTEMA <span className="text-emerald-400 dominus-glow">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v2.8
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v3.0-BUSCA-EXAUSTIVA
               </p>
             </div>
           </div>
@@ -127,12 +127,13 @@ export default function Home() {
 
           <TabsContent value="dominus">
             <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; ENGINE DE PERMUTAÇÕES v6 (MATEMÁTICA ABSOLUTA): estágio 1 varre TODAS as triplas × posições 3×3 ×
-              talentos do Main (nível {account.mainLevel}) × invocações; estágio 2 varre os talentos; estágio 3 SIMULA a
-              batalha real (determinística, zero RNG) contra o adversário de referência de cada modo — multiplicadores
-              oficiais das descrições, autômato de estados 追打, contador de combo, gatilhos de invocação, CC, cura e
-              打断. A simulação domina a nota. Decisão 100% por dados reais da sua conta, zero viés, resultado único e
-              reproduzível.
+              &gt; ENGINE DE BUSCA EXAUSTIVA v3 (MATEMÁTICA ABSOLUTA): estágio 1 testa TODAS as triplas do pool × 5 mains
+              com poda honesta por arquétipo (amplificadores, suportes e relés de cadeia nunca são excluídos); estágio 2
+              varre TODOS os talentos do Main (nível {account.mainLevel}); estágio 3 SIMULA batalha real (determinística,
+              zero RNG) de TODO sobrevivente contra o adversário de referência de cada modo — multiplicadores oficiais
+              das descrições, autômato de estados 追打, combo, invocações, CC, cura e 打断; estágio 4 refina os finalistas
+              testando por simulação: permutações de posição, TODAS as invocações e pares de passivas. Poder = raridade ×
+              qualidade × meta validada. A simulação domina a nota. Zero viés, resultado único e reproduzível.
             </p>
             <Dominus ownedIds={ownedIds} account={account} onLoadTeam={loadTeam} goToRoster={() => setTab('roster')} />
           </TabsContent>

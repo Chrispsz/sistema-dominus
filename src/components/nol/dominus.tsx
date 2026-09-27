@@ -8,6 +8,7 @@ import {
 } from '@/lib/nol'
 import {
   optimizeDominus, bestMainVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit, DominusAccount,
+  RUN_STATS,
 } from '@/lib/dominus'
 import { CURATED_FORMATIONS } from '@/lib/nol'
 import { GradeBadge, StateFlow, NinjaFace, LeaderFace } from './ui-bits'
@@ -171,6 +172,11 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
               score = ⚔️ SIMULAÇÃO (domina) + poder + cadeia + CC + utilidade
             </Badge>
           </div>
+          {RUN_STATS.triosTested > 0 && (
+            <p className="text-[10px] font-mono text-cyan-300/80 bg-cyan-500/5 border border-cyan-500/20 rounded-lg px-2 py-1.5 mb-3 leading-relaxed">
+              🔬 BUSCA EXAUSTIVA v3 — {RUN_STATS.triosTested.toLocaleString('pt-BR')} triplas × mains avaliadas · {RUN_STATS.survivors.toLocaleString('pt-BR')} sobreviventes · {RUN_STATS.simsRun.toLocaleString('pt-BR')} batalhas simuladas (posições × invocações × passivas refinadas por simulação real) · {RUN_STATS.msElapsed}ms
+            </p>
+          )}
           {results.length === 0 ? (
             <p className="text-sm text-slate-500 py-4 text-center">
               Nenhuma sinergia de perseguição encontrada no pool para este filtro. Tente outro Main ou marque mais ninjas.
@@ -426,10 +432,12 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
               const n = NINJA_BY_ID[id]
               if (!n) return null
               const isCarry = r.carries.includes(n.namePt)
+              const gradeColor = n.grade === 'SS' ? 'text-amber-300' : n.grade === 'S' ? 'text-orange-300' : n.grade === 'A' ? 'text-slate-400' : 'text-stone-500'
               return (
                 <span key={id}>
                   <span className={isCarry ? 'text-amber-300 font-bold' : ''}>{n.namePt}</span>
-                  {isCarry && <span title="Carry validado do meta atual">⭐</span>}
+                  {isCarry && <span title="Carry validado do meta atual (meta_tiers T1 ou solo-carry medido)">⭐</span>}
+                  <span className={`font-mono text-[9px] ${gradeColor}`}> [{n.grade}]</span>
                   <span className="text-slate-500">, </span>
                 </span>
               )

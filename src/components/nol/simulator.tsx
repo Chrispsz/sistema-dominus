@@ -61,8 +61,8 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
   return (
     <div className="grid lg:grid-cols-2 gap-4">
       {/* ============ Coluna Esquerda: Formação ============ */}
-      <div className="space-y-4">
-        <Card className="bg-stone-900/70 border-stone-700/60">
+      <div className="space-y-4 min-w-0 max-w-full">
+        <Card className="bg-stone-900/70 border-stone-700/60 overflow-hidden">
           <CardContent className="p-4">
             <SectionTitle icon="🧭" title="Escolha seu Líder (Mestre)" sub="O líder ocupa o centro da formação e carrega os talentos" />
             <div className="flex gap-2 flex-wrap">
@@ -70,9 +70,9 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
                 <LeaderFace key={l.id} leader={l} selected={team.leader.id === l.id} onClick={() => setLeader(l.id)} size={60} />
               ))}
             </div>
-            <div className="mt-2 flex items-center gap-2 flex-wrap">
+            <div className="mt-2 flex items-center gap-2 flex-wrap min-w-0">
               <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/40">{team.leader.elementIcon} {team.leader.namePt}</Badge>
-              <span className="text-xs text-slate-400">{team.leader.intro?.slice(0, 110)}...</span>
+              <span className="text-xs text-slate-400 min-w-0 break-words">{team.leader.intro?.slice(0, 110)}...</span>
             </div>
           </CardContent>
         </Card>
@@ -80,7 +80,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
         <Card className="bg-stone-900/70 border-stone-700/60">
           <CardContent className="p-4">
             <SectionTitle icon="🎛️" title="Talentos do Líder" sub="1 místico + 1 normal + 1 perseguição + 2 passivas" />
-            <div className="grid sm:grid-cols-2 gap-2">
+            <div className="grid sm:grid-cols-2 gap-2 min-w-0 max-w-full">
               <TalentSelect label="ÓTIMA (Místico)" options={team.leader.mystics} value={team.cfg.mystic} onChange={v => setCfg('mystic', v)} />
               <TalentSelect label="Ataque Normal" options={team.leader.normals} value={team.cfg.normal} onChange={v => setCfg('normal', v)} />
               <TalentSelect label="Perseguição (追打)" options={team.leader.chases} value={team.cfg.chase} onChange={v => setCfg('chase', v)} />
@@ -92,7 +92,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
                   value={team.pet?.id || 'none'}
                   onValueChange={v => setTeam({ ...team, pet: PETS.find(p => p.id === v) || null, petVariant: 0 })}
                 >
-                  <SelectTrigger className="bg-stone-800 border-stone-700 h-9 text-xs"><SelectValue /></SelectTrigger>
+                  <SelectTrigger className="bg-stone-800 border-stone-700 h-9 text-xs w-full min-w-0 max-w-full [&>span]:truncate [&>span]:block"><SelectValue /></SelectTrigger>
                   <SelectContent className="bg-stone-900 border-stone-700">
                     <SelectItem value="none">Sem invocação</SelectItem>
                     {PETS.map(p => <SelectItem key={p.id} value={p.id}>{p.name} ({p.grade})</SelectItem>)}
@@ -172,7 +172,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
       </div>
 
       {/* ============ Coluna Direita: Análise ============ */}
-      <div className="space-y-4">
+      <div className="space-y-4 min-w-0 max-w-full">
         <Card className="bg-stone-900/70 border-stone-700/60">
           <CardContent className="p-4">
             <SectionTitle icon="📊" title="Resumo da Formação" />
@@ -268,13 +268,15 @@ function TalentSelect({ label, options, value, onChange }: {
   label: string; options: { name: string; des?: string }[]; value: number; onChange: (v: number) => void
 }) {
   return (
-    <div>
+    <div className="min-w-0 max-w-full">
       <p className="text-[10px] uppercase tracking-wide text-slate-500 mb-1">{label}</p>
       <Select value={String(value)} onValueChange={v => onChange(Number(v))}>
-        <SelectTrigger className="bg-stone-800 border-stone-700 h-9 text-xs"><SelectValue /></SelectTrigger>
-        <SelectContent className="bg-stone-900 border-stone-700">
+        <SelectTrigger className="bg-stone-800 border-stone-700 h-9 text-xs w-full min-w-0 max-w-full [&>span]:truncate [&>span]:block">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent className="bg-stone-900 border-stone-700 max-w-[320px]">
           {options.map((o, i) => (
-            <SelectItem key={i} value={String(i)} className="text-xs">
+            <SelectItem key={i} value={String(i)} className="text-xs whitespace-normal">
               <span className="font-semibold">{cleanName(o.name)}</span>
               {o.des ? ` — ${shortDes(o.des)}` : ''}
             </SelectItem>

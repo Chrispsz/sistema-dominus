@@ -235,3 +235,27 @@ Stage Summary:
 - Posicionamento OFICIAL com fonte: célula 1-9 = ordem de ação (mov); cada composição agora diz em qual célula e movimento cada ninja fica (incluindo o Main)
 - Estágio 3 recuperado do bug histórico: simulou só 40 candidatos em toda a vida do motor; agora cota por Main + garantia por especialista
 - Pesquisa do usuário incorporada: não se mistura OASIS com CN, mas a mecânica compartilhada (1-9号位, chakra 20+20, chase+1) agora está documentada e modelada
+
+---
+Task ID: M10
+Agent: main (Super Z)
+Task: Otimizador PVP — reconstrução v3 (busca exaustiva, raridade×qualidade×meta, força individual, calibração de cenários, QA completo)
+
+Work Log:
+- Reprodução/auditoria do motor antigo: arena já devolvia SS, MAS exam estava quebrado (ninguém matava o chefe — mit(def×1.2)=0.23 matava o dano com stats reais ~90) e o Estágio 3 simulava só ~140 candidatos de milhares
+- Benchmark do simulador: ~9.000 batalhas/s → viabiliza cobertura TOTAL dos sobreviventes
+- Criado src/data/meta_tiers.json: T1/T2/T3 data-driven com prova citável (doutrina de eras + meta_comps + intel) — extensível pela task meta-study diária
+- power.ts v3: raridade×qualidade×meta (teto de burst medido, auto-escala 成长, economia de chakra, keywords de era, amplificadores 五山跳/九面兽/追打次数) + CARRY INDEX (força de solo-carry) + tier meta
+- scenarios.ts v3: chefe do Exame recalibrado (HP×4 def×1.1 — meta mata em 4-6 rodadas, fraco não mata em 8)
+- dominus.ts v6 (busca exaustiva 4 estágios): S1 todas as triplas com autômato de estados indexado por gatilho + orçamento por relé + poda honesta por arquétipo (POOL 40 + amplificadores 16 + suportes 6 + relés 6 — nenhum arquétipo excluído); S2 varredura completa de talentos; S3 SIMULA TODOS os sobreviventes (SIM_CAP 9000; arena/beginner com iniciativa nos 2 sentidos); S4 finalistas: 6 permutações de fileira × célula do Main, TODAS as invocações × variantes e pares de passivas ESCOLHIDOS POR SIMULAÇÃO
+- kitcache.ts: cache global de kits parseados (fonte única)
+- RUN_STATS exportado; UI mostra: triplas testadas, sobreviventes, batalhas simuladas, ms
+- UI dominus.tsx: banner 🔬 BUSCA EXAUSTIVA v3 + graus [SS/S/A] visíveis na composição; page.tsx: intro 4 estágios + versão v3.0-BUSCA-EXAUSTIVA
+- Fix overflow 390px: simulator.tsx (min-w-0 + truncate nos SelectTrigger), intel.tsx (diretório/CDKeys/cheat-sheet)
+- Validação: regressão 6 cenários × 3 níveis; pool fraco devolve o melhor possível (auto-relativo); casos-limite (5/4/3/0 ninjas, sem pet, nível 15); DETERMINISMO confirmado (2 runs idênticas); runtime 2-4s pool 346; tsc src/ 0 erros; agent-browser 7 tabs 0 console errors, 0 overflow
+
+Stage Summary:
+- Com 346 ninjas marcados, o topo agora é: Mascarado RTN + Teuchi + Itachi Susanoo (score 238, ttk 3, pet por simulação) — todos SS de meta T1; fukuru elege especialistas de overflow (Mitsuki/Fudō) conforme a doutrina
+- 14.875 batalhas simuladas por busca (antes: 140) — 100× mais cobertura real
+- Arquivos: src/lib/{dominus,power,scenarios,kitcache}.ts, src/data/meta_tiers.json, src/components/nol/{dominus,simulator,intel}.tsx, src/app/page.tsx
+- Scripts de auditoria persistentes: scripts/audit_repro.mjs, audit_v3_full.mjs, audit_edge.mjs, calib_boss.mjs, profile_stages.mjs, bench_sim.mjs

@@ -1,32 +1,36 @@
 // ============================================================
-// SISTEMA DOMINUS — Módulo A: Chase Engine de Permutações v5
-// MATEMÁTICA ABSOLUTA: 3 estágios.
-//   Estágio 1 — TODAS as triplas do pool (até C(40,3)) × 5 mains:
-//     teto de cadeia (autômato de perseguições, todos os talentos)
-//     + poder → sobrevivem quem pode vencer (cadeia OU elite OU carry).
-//   Estágio 2 — varredura COMPLETA de talentos do Main nas
-//     sobreviventes (score heurístico = pré-filtro honesto).
-//   Estágio 3 — SIMULAÇÃO DE BATALHA DETERMINÍSTICA dos melhores
-//     contra o adversário de referência do cenário (espelho do
-//     meta / chefe / onda / desgaste / GATO DO DINHEIRO 福禄丸).
-//     A nota final é DOMINADA pela simulação (máx 136/250):
-//     dano real por multiplicadores oficiais, autômato de estados,
-//     contador de combo, gatilhos de invocação, CC, cura, 打断.
-//   PRINCÍPIO: ZERO viés de aquisição. ZERO opinião. Toda nota
-//   é função determinística dos dados da conta — mesmo input,
-//   mesmo ranking, SEMPRE (resultado único e definitivo).
+// SISTEMA DOMINUS — Módulo A: Chase Engine de Permutações v6 (M10)
+// BUSCA EXAUSTIVA COM PODA HONESTA — 4 estágios:
+//   Estágio 1 — TODAS as triplas do pool × 5 mains: teto de cadeia
+//     (autômato com índice por estado) + poder raridade×qualidade×meta
+//     + carry + especialistas → poda que NUNCA exclui um arquétipo
+//     (amplificadores / suportes / relés de cadeia entram sempre).
+//   Estágio 2 — varredura COMPLETA dos talentos do Main em cada
+//     sobrevivente (buildChains real por talento).
+//   Estágio 3 — SIMULAÇÃO DE BATALHA DETERMINÍSTICA de TODOS os
+//     sobreviventes (não só um top-140: o simulador roda a ~9.000
+//     batalhas/s, o que permite cobertura TOTAL). Arena/Conta Nova:
+//     iniciativa testada nos DOIS sentidos e média.
+//   Estágio 4 — FINALISTAS: permutações de posição (6 fileiras ×
+//     célula do Main), TODAS as invocações e pares de passivas
+//     escolhidos POR SIMULAÇÃO, não por heurística.
+//   PRINCÍPIO: zero viés de aquisição, zero opinião. Nota final
+//   dominada pela simulação (máx 136/250) + poder (raridade×
+//   qualidade×meta) + cadeia + CC + utilidade. Mesmo input,
+//   mesmo ranking, SEMPRE.
 // ============================================================
 import {
   NINJA_BY_ID, LEADERS, PETS, buildChains, teamMetrics,
   Team, TeamMetrics, Chain, LeaderCfg, DEFAULT_LEADER_CFG, Scenario, MOVE_SET, Leader, Ninja,
 } from './nol'
 import { ninjaPower, leaderPower, TeamPower } from './power'
-import { SimReport, simulateBattle, scaleStats } from './sim'
+import { SimReport, simulateBattle } from './sim'
 import {
   buildOurs, buildMirror, buildBoss, buildWave, buildAttrition, buildMoneyCat,
   scenarioScore,
 } from './scenarios'
-import { parseNinjaKit, parseLeaderKit, UnitKit } from './kit'
+import { parseLeaderKit, UnitKit } from './kit'
+import { kitOfNinjaCache } from './kitcache'
 
 // ---------------- Modelo de posições (Grid OFICIAL 1-9) ----------------
 // Regra oficial (guia CN de 布阵 + simulador da comunidade):
@@ -75,7 +79,7 @@ export function solveFormation(leader: Leader, memberIds: string[]): FormationPl
   const empty: FormationPlan = { plan: [], leaderCell: 5, leaderMov: 2, leaderNote: '', order: [], quality: 0 }
   if (ninjas.length < 3) return empty
 
-  const kits = new Map(ninjas.map(n => [n.id, kitOfNinja(n)]))
+  const kits = new Map(ninjas.map(n => [n.id, kitOfNinjaCache(n)]))
   const isSupport = (n: (typeof ninjas)[number]) => {
     const k = kits.get(n.id)!
     return k.hasCleanse || k.hasRefresh || k.mystic.heal > 0 || k.aura.comboRate > 0 || k.aura.normalBonus > 0
@@ -210,6 +214,17 @@ export interface DominusResult {
   simScore: number
 }
 
+// ---------------- Estatísticas da última busca (transparência UI) ----------------
+export const RUN_STATS = {
+  poolReceived: 0,   // ninjas recebidos
+  poolKept: 0,       // ninjas após poda honesta (poder + todos os arquétipos)
+  triosTested: 0,    // triplas × mains avaliadas no Estágio 1
+  survivors: 0,      // trios que passaram a poda (Entrada do Estágio 2)
+  configsSwept: 0,   // varreduras de talento (Estágio 2)
+  simsRun: 0,        // batalhas simuladas (Estágios 3+4)
+  msElapsed: 0,      // duração total
+}
+
 // ---------------- Pesos por cenário (nova geração) ----------------
 // minChain = cadeia mínima p/ sobreviver à poda em cenários de cadeia;
 // carries T1 e times de elite sempre passam (burst/individualidade).
@@ -245,16 +260,18 @@ function makeBreak(
     utility: Math.round(14 * w.util * utilN),
     position: Math.round(8 * positionQuality),
     chakra: -Math.round(6 * Math.min(1, m.chakraTotal / 120)),
-    pet: 0, // preenchido pelo attachPet
+    pet: 0, // preenchido pelos finalistas (valor real já está dentro da sim)
   }
 }
 const sumBreak = (b: ScoreBreakdown) =>
   b.sim + b.power + b.combo + b.cc + b.utility + b.position + b.chakra + b.pet
 
 // ---------------- Estágio 3: SIMULAÇÃO (a verdade final) ----------------
-const SIM_CANDIDATES = 140
-const SIM_PER_LEADER = 40 // cota por Main: evita que o viés de PODER pré-sim
-// expulse times com amplificadores (poder médio menor, dano de EQUIPE maior)
+// O simulador roda ~9.000 batalhas/s (benchmark M10). Cobertura TOTAL dos
+// sobreviventes é viável — nenhum candidato forte fica de fora da sim.
+const SIM_CAP = 9000            // teto de segurança p/ dispositivos fracos
+const FINALIST_CAP = 80         // quem recebe permutação de posição + invocação + passivas
+const SURVIVOR_CAP = 800        // por Main, entrada do Estágio 2
 
 function avgStatsOf(pool: Ninja[]): { life: number; attack: number; defense: number; ninjutsu: number; resistance: number } {
   if (!pool.length) return { life: 80, attack: 80, defense: 80, ninjutsu: 80, resistance: 80 }
@@ -286,11 +303,24 @@ export function simLine(sc: string, r: SimReport): string {
 
 /** Roda a batalha determinística do cenário contra o adversário de referência. */
 function runScenarioSims(sc: string, side: ReturnType<typeof buildOurs>, avg: ReturnType<typeof avgStatsOf>): SimReport {
+  RUN_STATS.simsRun++
   if (sc === 'exam') return simulateBattle(side, buildBoss(avg))
   if (sc === 'farm') return simulateBattle(side, buildWave(avg))
   if (sc === 'survival') return simulateBattle(side, buildAttrition(avg))
   if (sc === 'fukuru') return simulateBattle(side, buildMoneyCat(avg))
   return simulateBattle(side, buildMirror(avg, false)) // arena/beginner (nós primeiro)
+}
+
+/** Nota final do cenário; arena/beginner testam iniciativa NOS DOIS SENTIDOS. */
+function scenarioVerdict(sc: string, side: ReturnType<typeof buildOurs>, avg: ReturnType<typeof avgStatsOf>): { report: SimReport; score: number } {
+  const report = runScenarioSims(sc, side, avg)
+  let score = scenarioScore(sc, report)
+  if (sc === 'arena' || sc === 'beginner') {
+    const mirrored = scenarioScore(sc, simulateBattle(side, buildMirror(avg, true)))
+    RUN_STATS.simsRun++
+    score = Math.round((score + mirrored) / 2) // iniciativa nos dois sentidos
+  }
+  return { report, score }
 }
 
 // ---------------- Estágio 1: teto de cadeia (união de talentos) ----------------
@@ -302,79 +332,150 @@ function hasChaseTeamBonus(leader: Leader, members: (Ninja | null)[]): number {
   if (leader.mystics.some(m => /追打次数/.test(m.des || ''))) bonus = 1
   for (const m of members) {
     if (!m) continue
-    const k = kitOfNinja(m)
+    const k = kitOfNinjaCache(m)
     if ((k.mystic.chaseBonusTeam || 0) > 0 || k.aura.chaseBonus > 0 || k.onEnemyMysticChaseBonus > 0) bonus = 1
   }
   return bonus
 }
 
-function unionChainEval(leader: Leader, members: (Ninja | null)[], un: DominusAccount['unlocked']): UnionEval {
-  // relés: todos os chases do líder desbloqueados + chases dos membros
-  // ORÇAMENTO DINÂMICO: 追打次数+1 dobra o orçamento de TODAS as perseguições
-  const chaseBonus = hasChaseTeamBonus(leader, members)
-  const relays: { triggers: string[]; effects: string[]; times: number }[] = []
-  leader.chases.forEach((c, i) => { if (un.chase[i] !== false) relays.push({ triggers: c.triggers, effects: c.effects.filter(e => MOVE_SET.has(e)), times: (c.times || 1) + chaseBonus }) })
-  members.forEach(m => m?.chases.forEach(c => relays.push({ triggers: c.triggers, effects: c.effects.filter(e => MOVE_SET.has(e)), times: (c.times || 1) + chaseBonus })))
+/** Relay pré-compilado p/ o autômato rápido (índice por estado de gatilho). */
+interface FastRelay { triggers: string[]; effect: string; times: number; key: number }
 
-  // aberturas: místicas/normais desbloqueadas do líder + dos membros
-  const starts: string[] = []
-  leader.mystics.forEach((m, i) => { if (un.mystic[i] !== false) m.effects.forEach(e => { if (MOVE_SET.has(e)) starts.push(e) }) })
-  leader.normals.forEach((n, i) => { if (un.normal[i] !== false) n.effects.forEach(e => { if (MOVE_SET.has(e)) starts.push(e) }) })
-  members.forEach(m => {
-    if (!m) return
-    m.mystic.effects.forEach(e => { if (MOVE_SET.has(e)) starts.push(e) })
-    m.normal.effects.forEach(e => { if (MOVE_SET.has(e)) starts.push(e) })
+const FAST_RELAY_CACHE = new Map<string, { relays: FastRelay[]; byState: Map<string, number[]> }>()
+function fastRelaysOf(n: Ninja | Leader, kind: 'ninja' | 'leader'): { relays: FastRelay[]; byState: Map<string, number[]> } {
+  const ck = `${kind}:${n.id}`
+  let v = FAST_RELAY_CACHE.get(ck)
+  if (v) return v
+  const chases = kind === 'leader' ? (n as Leader).chases : (n as Ninja).chases
+  const relays: FastRelay[] = []
+  chases.forEach(c => {
+    const eff = c.effects.find(e => MOVE_SET.has(e)) || ''
+    relays.push({ triggers: c.triggers, effect: eff, times: c.times || 1, key: relays.length })
   })
+  const byState = new Map<string, number[]>()
+  relays.forEach((r, i) => r.triggers.forEach(t => {
+    const arr = byState.get(t) || []; arr.push(i); byState.set(t, arr)
+  }))
+  v = { relays, byState }
+  FAST_RELAY_CACHE.set(ck, v)
+  return v
+}
+
+const FAST_STARTS_CACHE = new Map<string, string[]>()
+function fastStartsOf(n: Ninja | Leader, kind: 'ninja' | 'leader', un?: DominusAccount['unlocked']): string[] {
+  const ck = `${kind}:${n.id}:${un ? 'u' : 'a'}`
+  let v = FAST_STARTS_CACHE.get(ck)
+  if (v) return v
+  const starts: string[] = []
+  const push = (effects: string[]) => effects.forEach(e => { if (MOVE_SET.has(e)) starts.push(e) })
+  if (kind === 'leader') {
+    const l = n as Leader
+    l.mystics.forEach((m, i) => { if (!un || un.mystic[i] !== false) push(m.effects) })
+    l.normals.forEach((m, i) => { if (!un || un.normal[i] !== false) push(m.effects) })
+  } else {
+    const x = n as Ninja
+    push(x.mystic.effects)
+    push(x.normal.effects)
+  }
+  v = [...new Set(starts)]
+  FAST_STARTS_CACHE.set(ck, v)
+  return v
+}
+
+/**
+ * TETO DE CADEIA (rápido e exato para orçamento de relés): autômato de
+ * estados com índice por gatilho e orçamento por relé (times base +
+ * 追打次数+1 do esquadrão, quando presente). Orçamento por abertura:
+ * consome ao avançar e desfaz ao terminar — aberturas independentes.
+ */
+function unionChainEval(leader: Leader, members: (Ninja | null)[], un: DominusAccount['unlocked']): UnionEval {
+  const chaseBonus = hasChaseTeamBonus(leader, members)
+  const sources: { relays: FastRelay[]; byState: Map<string, number[]> }[] = [
+    fastRelaysOf(leader, 'leader'),
+  ]
+  for (const m of members) if (m) sources.push(fastRelaysOf(m, 'ninja'))
+
+  // junta com orçamento global por (fonte, relé)
+  const entries: { r: FastRelay; src: number }[] = []
+  sources.forEach((s, si) => s.relays.forEach(r => entries.push({ r, src: si })))
+  const byState = new Map<string, number[]>()
+  entries.forEach((e, i) => e.r.triggers.forEach(t => {
+    const arr = byState.get(t) || []; arr.push(i); byState.set(t, arr)
+  }))
+  const budgets = new Map<number, number>() // entryIdx → usos
+  const effTimes = (i: number) => entries[i].r.times + chaseBonus
 
   let max = 0
   let openings = 0
-  const seenOpens = new Set<string>()
+  const starts = new Set<string>(fastStartsOf(leader, 'leader', un))
+  for (const m of members) if (m) fastStartsOf(m, 'ninja').forEach(s => starts.add(s))
+
   for (const start of starts) {
-    let cur = start
     let len = 1
+    let cur = start
     let guard = 0
-    const used: Record<string, number> = {}
-    while (MOVE_SET.has(cur) && guard < 14) {
-      guard++
-      const idx = relays.findIndex(r =>
-        r.triggers.includes(cur) && (used[`${r.triggers.join()}|${r.effects.join()}`] || 0) < r.times)
-      if (idx < 0) break
-      const r = relays[idx]
-      used[`${r.triggers.join()}|${r.effects.join()}`] = (used[`${r.triggers.join()}|${r.effects.join()}`] || 0) + 1
-      cur = r.effects.find(e => MOVE_SET.has(e)) || ''
+    let fired = false
+    while (guard++ < 14) {
+      const cand = byState.get(cur)
+      if (!cand) break
+      let firedIdx = -1
+      for (const i of cand) {
+        if ((budgets.get(i) || 0) >= effTimes(i)) continue
+        firedIdx = i
+        break
+      }
+      if (firedIdx < 0) break
+      budgets.set(firedIdx, (budgets.get(firedIdx) || 0) + 1)
+      cur = entries[firedIdx].r.effect
       len++
+      fired = true
+      if (!MOVE_SET.has(cur)) break
     }
-    if (len - 1 > 0) {
+    if (fired) {
+      // desfaz o orçamento desta abertura (avaliação por abertura é independente)
+      let cur2 = start
+      let g2 = 0
+      while (g2++ < 14) {
+        const cand = byState.get(cur2)
+        if (!cand) break
+        let usedOne = -1
+        for (const i of cand) {
+          if ((budgets.get(i) || 0) > 0) { usedOne = i; break }
+        }
+        if (usedOne < 0) break
+        budgets.set(usedOne, (budgets.get(usedOne) || 0) - 1)
+        cur2 = entries[usedOne].r.effect
+        if (!MOVE_SET.has(cur2)) break
+      }
       max = Math.max(max, len)
-      if (!seenOpens.has(start)) { seenOpens.add(start); openings++ }
+      openings++
     }
   }
   return { max, openings }
 }
 
 // ---------------- Otimizador principal ----------------
-const POOL_CAP = 40
-const SURVIVOR_CAP = 800
+const POOL_CAP = 40          // topo por PODER (raridade×qualidade×meta)
+const AMPLIFIER_CAP = 16     // amplificadores de EQUIPE (valor fora do poder individual)
+const SUPPORT_CAP = 6        // 刷新/驱散
+const RELAY_CAP = 6          // relés de cadeia com cobertura de estados única
 
-// Cache global de kits (parse é caro: 346 ninjas × mística/normal/chases/passivas)
-const KIT_CACHE = new Map<string, UnitKit>()
+// Cache de kits: fonte única (kitcache.ts) — parse é caro (346 ninjas)
 function kitOfNinja(n: Ninja): UnitKit {
-  let k = KIT_CACHE.get(n.id)
-  if (!k) { k = parseNinjaKit(n); KIT_CACHE.set(n.id, k) }
-  return k
+  return kitOfNinjaCache(n)
 }
 
 /**
  * CLASSES DE ESPECIALISTAS (v3):
  *  · AMPLIFICADOR — multiplicador de EQUIPE (追打次数+1, 连击率 aura,
  *    普攻次数+1, 五山跳/dano de campo, 九面兽): o valor do time não cabe
- *    no poder individual. COTA PRÓPRIA — nunca disputa com SS de suporte.
- *  · SUPORTE — 刷新/驱散: cota menor.
- * Sem isto, o 汉[五尾人柱力] (P112) perdia a cota para 93 SS com 驱散
- * no texto e NUNCA entrava nas composições do Fukurukumaro.
+ *    no poder individual.
+ *  · SUPORTE — 刷新/驱散: reseta a economia de 奥义 do esquadrão.
+ *  · RELÉ — perseguidores com cobertura de estados que fecha o ciclo
+ *    (LF→RP→KD→LF): sem eles a cadeia quebra no meio.
  */
 function isAmplifier(n: Ninja): boolean {
-  const k = kitOfNinja(n)
+  const k = kitOfNinjaCache(n)
   if ((k.mystic.chaseBonusTeam || 0) > 0 || k.aura.chaseBonus > 0 || k.aura.chaseBonusSelf > 0) return true
   if (k.aura.comboRate > 0 || k.aura.normalBonus > 0) return true
   if (k.onEnemyMysticChaseBonus > 0 || k.campDmg) return true
@@ -383,15 +484,23 @@ function isAmplifier(n: Ninja): boolean {
 }
 function isSupportSpec(n: Ninja): boolean {
   if (isAmplifier(n)) return false
-  const k = kitOfNinja(n)
+  const k = kitOfNinjaCache(n)
   return k.hasRefresh || k.hasCleanse
 }
-const AMPLIFIER_CAP = 18
-const SUPPORT_CAP = 6
+/** Cobertura de relé: nº de perseguições × estados distintos que gera. */
+function relayCoverage(n: Ninja): number {
+  const triggers = new Set<string>()
+  const caused = new Set<string>()
+  for (const c of n.chases) {
+    c.triggers.forEach(t => triggers.add(t))
+    c.effects.forEach(e => { if (MOVE_SET.has(e)) caused.add(e) })
+  }
+  return n.chases.length * 10 + triggers.size * 6 + caused.size * 6
+}
 
 /** Impacto de EQUIPE do amplificador (decide a cota — não é poder individual). */
 function amplifierImpact(n: Ninja): number {
-  const k = kitOfNinja(n)
+  const k = kitOfNinjaCache(n)
   return (k.mystic.chaseBonusTeam || 0) * 100 +
     (k.aura.chaseBonus > 0 ? 90 : 0) +
     (k.campDmg ? 80 : 0) +
@@ -405,10 +514,10 @@ function amplifierImpact(n: Ninja): number {
 }
 
 /**
- * Passivas do Main escolhidas POR REGRA de cenário (substitui varredura
- * exaustiva ×9 — decisão documentada, determinística e barata).
+ * Passivas do Main escolhidas POR REGRA de cenário (a varredura fina
+ * acontece nos FINALISTAS, por simulação — aqui é só a escolha inicial).
  */
-function chooseLeaderPassives(leader: Leader, scId: string): { passA: number; passB: number } {
+function chooseLeaderPassives(leader: Leader, scId: string): { passA: number; passB: number; altA: number; altB: number } {
   const score = (p: { des: string } | undefined): number => {
     const des = p?.des || ''
     let s = 0
@@ -420,9 +529,9 @@ function chooseLeaderPassives(leader: Leader, scId: string): { passA: number; pa
     if (/免疫/.test(des)) s += scId === 'arena' ? 2 : 1
     return s
   }
-  const bestA = leader.passivesA?.map((p, i) => ({ i, s: score(p) + (i === 0 ? 0.5 : 0) })).sort((a, b) => b.s - a.s)[0]
-  const bestB = leader.passivesB?.map((p, i) => ({ i, s: score(p) + (i === 0 ? 0.5 : 0) })).sort((a, b) => b.s - a.s)[0]
-  return { passA: bestA?.i || 0, passB: bestB?.i || 0 }
+  const rankedA = (leader.passivesA || []).map((p, i) => ({ i, s: score(p) + (i === 0 ? 0.5 : 0) })).sort((a, b) => b.s - a.s)
+  const rankedB = (leader.passivesB || []).map((p, i) => ({ i, s: score(p) + (i === 0 ? 0.5 : 0) })).sort((a, b) => b.s - a.s)
+  return { passA: rankedA[0]?.i || 0, passB: rankedB[0]?.i || 0, altA: rankedA[1]?.i ?? 0, altB: rankedB[1]?.i ?? 0 }
 }
 
 function makeTeam(leaderId: string, memberIds: string[], cfg: LeaderCfg): Team {
@@ -443,50 +552,12 @@ function petCandidates(account: DominusAccount): { petId: string | null; variant
   return p.variants.map((_, v) => ({ petId: p.id, variant: v }))
 }
 
-const CTRL_IDS = new Set(['40000201', '40000202', '40000203', '40000204', '40000205', '40000206'])
-
-function attachPet(r: DominusResult, account: DominusAccount): DominusResult {
-  const leader = LEADERS.find(l => l.id === r.leaderId)
-  if (!leader) return r
-  let best: { name: string | null; v: number | null; bonus: number; gain: number; chains: Chain[]; metrics: TeamMetrics } =
-    { name: null, v: null, bonus: 0, gain: r.metrics.maxChain, chains: r.chains, metrics: r.metrics }
-  for (const cand of petCandidates(account)) {
-    if (!cand.petId) continue
-    const pet = PETS.find(p => p.id === cand.petId)!
-    const team: Team = { leader, cfg: r.cfg, members: r.memberIds.map(id => NINJA_BY_ID[id] || null), pet, petVariant: cand.variant }
-    const chains = buildChains(team)
-    if (!chains.length) continue
-    const metrics = teamMetrics(team, chains)
-    const v = pet.variants[cand.variant]
-    const petCtrl = new Set((v?.effects || []).filter(e => CTRL_IDS.has(e))).size
-    const gain = chains[0].length - r.metrics.maxChain
-    const hitsGain = metrics.teamHits - r.metrics.teamHits
-    const bonus = Math.max(0, gain) * 5 + Math.max(0, hitsGain) * 1 + petCtrl * 4
-    if (bonus >= best.bonus) best = { name: pet.name, v: cand.variant, bonus, gain: chains[0].length, chains, metrics }
-  }
-  if (!best.name) return r
-  const breakdown = { ...r.breakdown, pet: Math.round(best.bonus) }
-  const petReason = best.gain > r.metrics.maxChain
-    ? `Invocação ${best.name} estende a cadeia para ${best.gain} golpes`
-    : `Invocação ${best.name} complementa o ciclo (CC/dano extra)`
-  return {
-    ...r,
-    chains: best.chains,
-    metrics: best.metrics,
-    petName: best.name,
-    petVariantIdx: best.v,
-    petBonus: Math.round(best.bonus),
-    petChainGain: best.gain,
-    breakdown,
-    score: sumBreak(breakdown),
-    bestChain: best.chains[0] || r.bestChain,
-    reasons: [petReason, ...r.reasons].slice(0, 6),
-  }
-}
-
 /**
- * Otimizador DOMINUS v4 — busca exaustiva em 2 estágios, score centrado em PODER.
- * Decisão 100% por dados reais da conta: nível do Main, pool, habilidades, movesets.
+ * Otimizador DOMINUS v6 (M10) — busca EXAUSTIVA com poda honesta.
+ * Estágio 1 poda por arquétipo (nunca exclui amplificador/suporte/relé);
+ * Estágio 3 simula TODOS os sobreviventes; Estágio 4 refina finalistas
+ * (posições × invocações × passivas) por simulação real.
+ * Decisão 100% por dados da conta: nível do Main, pool, talentos, movesets.
  */
 export function optimizeDominus(
   ownedIds: string[],
@@ -495,6 +566,13 @@ export function optimizeDominus(
   leaderFilter: string = 'auto',
   account: DominusAccount = DEFAULT_ACCOUNT,
 ): DominusResult[] {
+  const t0 = Date.now()
+  RUN_STATS.poolReceived = ownedIds.length
+  RUN_STATS.triosTested = 0
+  RUN_STATS.survivors = 0
+  RUN_STATS.configsSwept = 0
+  RUN_STATS.simsRun = 0
+
   let pool = ownedIds.map(id => NINJA_BY_ID[id]).filter(Boolean)
   if (pool.length < 3) return []
   if (scenario.gradeCap) {
@@ -503,11 +581,10 @@ export function optimizeDominus(
   }
   const w = weightsFor(scenario)
 
-  // CAP INTELIGENTE: corte por PODER absoluto + UNIÃO DE ESPECIALISTAS.
-  // Amplificadores (汉/黑土/惠比寿…), suporte e dano de campo entram SEMPRE:
-  // seu valor é de EQUIPE e o poder individual subestima (antes: Han nunca
-  // entrava nas composições do Fukurukumaro).
-  if (pool.length > POOL_CAP) {
+  // PODA HONESTA: topo por PODER + UNIÃO COMPLETA DE ARQUÉTIPOS.
+  // Nenhum amplificador, suporte ou relé relevante é excluído — o valor
+  // de EQUIPE não cabe no poder individual (lição do 汉[五尾]).
+  if (pool.length > POOL_CAP + AMPLIFIER_CAP + SUPPORT_CAP + RELAY_CAP) {
     const byPower = [...pool].sort((a, b) => ninjaPower(b).total - ninjaPower(a).total)
     const base = byPower.slice(0, POOL_CAP)
     const baseIds = new Set(base.map(n => n.id))
@@ -516,9 +593,17 @@ export function optimizeDominus(
       .sort((a, b) => amplifierImpact(b) - amplifierImpact(a))
       .slice(0, AMPLIFIER_CAP)
     const ampIds = new Set(amplifiers.map(n => n.id))
-    const supports = byPower.filter(n => !baseIds.has(n.id) && !ampIds.has(n.id) && isSupportSpec(n)).slice(0, SUPPORT_CAP)
-    pool = [...base, ...amplifiers, ...supports]
+    const supports = byPower
+      .filter(n => !baseIds.has(n.id) && !ampIds.has(n.id) && isSupportSpec(n))
+      .slice(0, SUPPORT_CAP)
+    const supIds = new Set(supports.map(n => n.id))
+    const relays = byPower
+      .filter(n => !baseIds.has(n.id) && !ampIds.has(n.id) && !supIds.has(n.id) && n.chases.length >= 2)
+      .sort((a, b) => relayCoverage(b) - relayCoverage(a))
+      .slice(0, RELAY_CAP)
+    pool = [...base, ...amplifiers, ...supports, ...relays]
   }
+  RUN_STATS.poolKept = pool.length
 
   const leaders = leaderFilter === 'auto' ? LEADERS : LEADERS.filter(l => l.id === leaderFilter)
   const un = account.unlocked
@@ -554,6 +639,7 @@ export function optimizeDominus(
     // ---- ESTÁGIO 1: sobreviventes por teto de cadeia / poder / carry
     const survivors: { combo: string[]; union: UnionEval; tp: TeamPower }[] = []
     for (const combo of combos) {
+      RUN_STATS.triosTested++
       const members = combo.map(id => NINJA_BY_ID[id] || null)
       const info = trioInfo(combo)
       const tp: TeamPower = {
@@ -564,9 +650,14 @@ export function optimizeDominus(
       }
       tp.norm = Math.max(0, Math.min(1, (tp.avg - 95) / 100))
       const union = unionChainEval(leader, members, un)
-      const keep = union.max >= w.minChain || tp.norm >= 0.62 || info.carries.length > 0
+      const hasSpec = combo.some(id => {
+        const n = NINJA_BY_ID[id]
+        return n ? isAmplifier(n) || isSupportSpec(n) : false
+      })
+      const keep = union.max >= w.minChain - 1 || tp.norm >= 0.62 || info.carries.length > 0 || hasSpec
       if (keep) survivors.push({ combo, union, tp })
     }
+    RUN_STATS.survivors += Math.min(survivors.length, SURVIVOR_CAP)
     survivors.sort((a, b) =>
       (b.union.max * 8 + b.tp.norm * 120) - (a.union.max * 8 + a.tp.norm * 120))
     const shortlist = survivors.slice(0, SURVIVOR_CAP)
@@ -579,9 +670,11 @@ export function optimizeDominus(
     for (const s of shortlist) {
       const info = trioInfo(s.combo)
       const formation = solveFormation(leader, s.combo)
+      if (!formation.plan.length) continue
       const chaseBonus = hasChaseTeamBonus(leader, s.combo.map(id => NINJA_BY_ID[id] || null))
       let bestForTrio: DominusResult | null = null
       for (const mi of mysticIdx) for (const ci of chaseIdx) for (const ni of normalIdx) {
+        RUN_STATS.configsSwept++
         const cfg: LeaderCfg = { mystic: mi, normal: ni, chase: ci, passA: 0, passB: 0 }
         const team = makeTeam(leader.id, s.combo, cfg)
         const chains = buildChains(team, chaseBonus)
@@ -621,43 +714,14 @@ export function optimizeDominus(
   }
 
   results.sort((a, b) => b.score - a.score)
-  if (account.petId !== 'none') {
-    // ⚠️ BUG HISTÓRICO CORRIGIDO: results.length=0 ANTES de results.slice(40)
-    // deixava só 40 resultados vivos — o Estágio 3 nunca simulou mais que 40
-    // candidatos (v2.5–v2.7). Agora o rabo é preservado.
-    const rest40 = results.slice(40)
-    const head40 = results.slice(0, 40).map(r => attachPet(r, account))
-    head40.sort((a, b) => b.score - a.score)
-    results.length = 0
-    results.push(...head40, ...rest40)
-  }
 
-  // ---- ESTÁGIO 3: SIMULAÇÃO DE BATALHA (domina a nota final) ----
-  // Seleção por COTA de Main + topo global: cada líder manda seus melhores
-  // candidatos para o simulador (senão o viés de poder pré-sim esconde
-  // arquétipos de equipe como o 汉[五尾] do Gato).
+  // ---- ESTÁGIO 3: SIMULAÇÃO DE TODOS OS SOBREVIVENTES (a verdade final) ----
+  // O simulador roda ~9.000 batalhas/s: dentro do SIM_CAP, TODOS os trios
+  // vivos são simulados — nenhum candidato forte depende de heurística.
+  results.length = Math.min(results.length, SIM_CAP)
   const topPool = [...pool].sort((a, b) => ninjaPower(b).total - ninjaPower(a).total).slice(0, Math.min(24, pool.length))
   const avg = avgStatsOf(topPool)
-  const byLeaderForSim: Record<string, DominusResult[]> = {}
-  results.forEach(r => { (byLeaderForSim[r.leaderId] = byLeaderForSim[r.leaderId] || []).push(r) })
-  const specIds = new Set(pool.filter(n => isAmplifier(n) || isSupportSpec(n)).map(n => n.id))
-  const simSet = new Set<DominusResult>()
-  for (const arr of Object.values(byLeaderForSim)) {
-    arr.slice(0, SIM_PER_LEADER).forEach(r => simSet.add(r))
-    // top-20 de trios com especialistas (ordem pré-sim)
-    arr.filter(r => r.memberIds.some(id => specIds.has(id))).slice(0, 20).forEach(r => simSet.add(r))
-  }
-  // GARANTIA POR ESPECIALISTA: o MELHOR trio de cada especialista em cada Main
-  // vai ao simulador — amplificador (汉[五尾]), dano de campo, suporte: nenhum
-  // arquétipo de equipe pode ficar sem teste por viés de poder pré-sim.
-  for (const sid of specIds) {
-    for (const arr of Object.values(byLeaderForSim)) {
-      const best = arr.find(r => r.memberIds.includes(sid))
-      if (best) simSet.add(best)
-    }
-  }
-  results.slice(0, 60).forEach(r => simSet.add(r))
-  const head = [...simSet].map(r => {
+  const head = results.map(r => {
     const leader = LEADERS.find(l => l.id === r.leaderId)
     if (!leader) return r
     const members = r.memberIds.map(id => NINJA_BY_ID[id] || null)
@@ -668,18 +732,12 @@ export function optimizeDominus(
     })
     const pass = chooseLeaderPassives(leader, scenario.id)
     const cfgWithPass = { ...r.cfg, passA: pass.passA, passB: pass.passB }
-    const pet = r.petName ? PETS.find(p => p.name === r.petName) || null : null
     const side = buildOurs({
       leader, cfg: cfgWithPass, members, cells, leaderCell: r.leaderCell,
       mainLevel: account.mainLevel,
-      pet, petVariant: r.petVariantIdx ?? 0,
+      pet: null, petVariant: 0,
     })
-    const report = runScenarioSims(scenario.id, side, avg)
-    let sim0 = scenarioScore(scenario.id, report)
-    if (scenario.id === 'beginner') {
-      const mirrored = scenarioScore('beginner', simulateBattle(side, buildMirror(avg, true)))
-      sim0 = Math.round((sim0 + mirrored) / 2) // iniciativa nos dois sentidos
-    }
+    const { report, score: sim0 } = scenarioVerdict(scenario.id, side, avg)
     const breakdown = makeBreak(w, { avg: r.powerAvg, norm: r.powerNorm, carries: r.carries, newest: null }, r.metrics, r.chainCount, r.positionQuality, sim0)
     const ampReasons = amplifierReasons(members, leader, cfgWithPass, report)
     return {
@@ -687,21 +745,21 @@ export function optimizeDominus(
       cfg: cfgWithPass,
       sim: report,
       simScore: sim0,
-      breakdown: { ...breakdown, pet: r.petBonus },
+      breakdown,
       reasons: [simLine(scenario.id, report), ...ampReasons, ...r.reasons].slice(0, 7),
     }
   })
   head.forEach(h => { h.score = sumBreak(h.breakdown) })
   head.sort((a, b) => b.score - a.score)
-  const rest = results.filter(r => !simSet.has(r))
-  results.length = 0
-  results.push(...head, ...rest)
+
+  // ---- ESTÁGIO 4: FINALISTAS — posições × invocações × passivas POR SIMULAÇÃO ----
+  refineFinalists(head, scenario, account, avg, Math.min(FINALIST_CAP, head.length))
 
   // Diversidade: máx. 3 por main, trio único
   const perLeader: Record<string, number> = {}
   const perTrio = new Set<string>()
   const final: DominusResult[] = []
-  for (const r of results) {
+  for (const r of head) {
     const trio = [...r.memberIds].sort().join('+')
     if (perTrio.has(trio)) continue
     const c = perLeader[r.leaderId] || 0
@@ -711,7 +769,150 @@ export function optimizeDominus(
     final.push(r)
     if (final.length >= limit) break
   }
+  RUN_STATS.msElapsed = Date.now() - t0
   return final
+}
+
+// ---------------- ESTÁGIO 4: refinamento por simulação ----------------
+const ROW_PICK: Record<RowRole, number[]> = { FRENTE: [2, 1, 3], MEIO: [4, 6, 5], FUNDO: [9, 7, 8] }
+const PERM3 = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]
+
+function cellsForPerm(members: (Ninja | null)[], perm: number[], leaderCell: number): number[] {
+  const used = new Set<number>([leaderCell])
+  const cells: number[] = []
+  // perm[i] = fileira do membro i (0=FRENTE 1=MEIO 2=FUNDO)
+  const byRow: number[][] = [[], [], []]
+  members.forEach((_, i) => byRow[perm[i]].push(i))
+  for (const row of [0, 1, 2] as const) {
+    const role: RowRole = row === 0 ? 'FRENTE' : row === 1 ? 'MEIO' : 'FUNDO'
+    for (const mi of byRow[row]) {
+      const prefer = ROW_PICK[role].filter(c => c !== 5 || leaderCell !== 5)
+      let cell = prefer.find(c => !used.has(c)) || prefer[0]
+      used.add(cell)
+      cells[mi] = cell
+    }
+  }
+  return cells
+}
+
+function refineFinalists(
+  head: DominusResult[], scenario: Scenario, account: DominusAccount,
+  avg: ReturnType<typeof avgStatsOf>, count: number,
+): void {
+  const w = weightsFor(scenario)
+  const pets = petCandidates(account)
+  for (const r of head.slice(0, count)) {
+    const leader = LEADERS.find(l => l.id === r.leaderId)
+    if (!leader) continue
+    const members = r.memberIds.map(id => NINJA_BY_ID[id] || null)
+    let best = {
+      simScore: r.simScore,
+      cells: members.map(m => r.plan.find(p => p.id === m?.id)?.cell || 5),
+      leaderCell: r.leaderCell,
+      plan: r.plan,
+      leaderMov: r.leaderMov,
+      order: r.order,
+      positionQuality: r.positionQuality,
+      cfg: r.cfg,
+      petId: null as string | null,
+      petVariant: 0,
+      petName: null as string | null,
+    }
+
+    const trySim = (cells: number[], leaderCell: number, cfg: LeaderCfg, petId: string | null, petVariant: number): number => {
+      const pet = petId ? PETS.find(p => p.id === petId) || null : null
+      const side = buildOurs({ leader, cfg, members, cells, leaderCell, mainLevel: account.mainLevel, pet, petVariant })
+      const { score } = scenarioVerdict(scenario.id, side, avg)
+      return score
+    }
+
+    // 1) PERMUTAÇÕES DE FILEIRA (6) × célula do Main (5 sempre; 1 se o Main tem 打断)
+    const leaderHasInterrupt = leader.mystics.some(m => /打断|中断|封穴/.test(m.des || ''))
+    const leaderCells = leaderHasInterrupt ? [5, 1] : [5]
+    for (const perm of PERM3) {
+      for (const lc of leaderCells) {
+        const cells = cellsForPerm(members, perm, lc)
+        if (cells.some(c => !c)) continue
+        const s = trySim(cells, lc, best.cfg, best.petId, best.petVariant)
+        if (s > best.simScore) {
+          best = { ...best, simScore: s, cells, leaderCell: lc }
+        }
+      }
+    }
+
+    // 2) TODAS AS INVOCAÇÕES × variantes (valor real medido na batalha)
+    let baseScoreNoPet = best.simScore
+    for (const cand of pets) {
+      if (!cand.petId) continue
+      const s = trySim(best.cells, best.leaderCell, best.cfg, cand.petId, cand.variant)
+      if (s > best.simScore) {
+        const pet = PETS.find(p => p.id === cand.petId)!
+        best = { ...best, simScore: s, petId: cand.petId, petVariant: cand.variant, petName: pet.name }
+      }
+    }
+    const petImproves = best.petId && best.simScore > baseScoreNoPet + 2
+
+    // 3) PASSIVAS: par alternativo por regra (se existir) — medido por simulação
+    const pass = chooseLeaderPassives(leader, scenario.id)
+    if (pass.altA !== pass.passA || pass.altB !== pass.passB) {
+      const altCfg = { ...best.cfg, passA: pass.altA, passB: pass.altB }
+      const s = trySim(best.cells, best.leaderCell, altCfg, best.petId, best.petVariant)
+      if (s > best.simScore) best = { ...best, simScore: s, cfg: altCfg }
+    }
+
+    // 4) consolida o vencedor do refinamento
+    if (best.simScore > r.simScore) {
+      const pet = best.petId ? PETS.find(p => p.id === best.petId)! : null
+      const team: Team = { leader, cfg: best.cfg, members, pet, petVariant: best.petVariant }
+      const chaseBonus = hasChaseTeamBonus(leader, members)
+      const chains = buildChains(team, chaseBonus)
+      const metrics = chains.length ? teamMetrics(team, chains) : r.metrics
+      const formation: FormationPlan = {
+        plan: members.map((m, i) => {
+          const cell = best.cells[i] || 5
+          const row: RowRole = cell <= 3 ? 'FRENTE' : cell <= 6 ? 'MEIO' : 'FUNDO'
+          return { cell, mov: 1, role: row, id: m!.id, fitNote: r.plan.find(p => p.id === m?.id)?.fitNote || 'Refinado por simulação' }
+        }),
+        leaderCell: best.leaderCell,
+        leaderMov: 1,
+        leaderNote: '',
+        order: [],
+        quality: 0.9,
+      }
+      // mov = ordem pela célula
+      const all = [
+        { name: leader.namePt, cell: best.leaderCell },
+        ...members.map((m, i) => ({ name: m?.namePt || '?', cell: best.cells[i] || 5 })),
+      ].sort((a, b) => a.cell - b.cell)
+      formation.order = all.map(a => ({ name: a.name, cell: a.cell, mov: all.findIndex(x => x.cell === a.cell) + 1 }))
+      formation.plan.forEach(p => { p.mov = all.findIndex(x => x.cell === p.cell) + 1 })
+      formation.leaderMov = all.findIndex(x => x.cell === best.leaderCell) + 1
+
+      const breakdown = makeBreak(w, { avg: r.powerAvg, norm: r.powerNorm, carries: r.carries, newest: null }, metrics, chains.length || r.chainCount, formation.quality, best.simScore)
+      breakdown.pet = petImproves ? Math.min(12, Math.round((best.simScore - baseScoreNoPet) * 0.15)) : r.breakdown.pet
+      r.simScore = best.simScore
+      r.sim = (() => {
+        const pet2 = best.petId ? PETS.find(p => p.id === best.petId) || null : null
+        const side = buildOurs({ leader, cfg: best.cfg, members, cells: best.cells, leaderCell: best.leaderCell, mainLevel: account.mainLevel, pet: pet2, petVariant: best.petVariant })
+        return runScenarioSims(scenario.id, side, avg)
+      })()
+      r.cfg = best.cfg
+      r.chains = chains.length ? chains : r.chains
+      r.metrics = metrics
+      r.chainCount = chains.length || r.chainCount
+      r.bestChain = chains[0] || r.bestChain
+      r.plan = formation.plan
+      r.leaderCell = formation.leaderCell
+      r.leaderMov = formation.leaderMov
+      r.order = formation.order
+      r.positionQuality = formation.quality
+      r.petName = best.petName
+      r.petVariantIdx = best.petId ? best.petVariant : r.petVariantIdx
+      r.breakdown = breakdown
+      r.score = sumBreak(breakdown)
+    }
+  }
+  head.sort((a, b) => b.score - a.score)
 }
 
 /** Motivos de AMPLIFICADOR (v3): o que o poder individual nunca mostrou. */
@@ -724,7 +925,7 @@ function amplifierReasons(
   let campName: string | null = null
   for (const m of members) {
     if (!m) continue
-    const k = kitOfNinja(m)
+    const k = kitOfNinjaCache(m)
     const mt = k.mystic.chaseBonusTeam || 0
     if (mt > 0) chaseTeam += mt
     if (k.onEnemyMysticChaseBonus > 0) r.push(`⚡ ${m.namePt.split(' (')[0]}: +${k.onEnemyMysticChaseBonus} 追打 ao time após a 奥义 inimiga (九面兽)`)

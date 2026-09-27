@@ -108,13 +108,17 @@ export function buildMirror(avg: typeof STAT0, weFirst: boolean, maxRounds = 6):
   return { name: 'Espelho do Meta', units, ccImmune: false, weFirst, maxRounds, mode: 'kill', interruptRhythm: 0 }
 }
 
-/** Chefe de Exame: HP×8, def×1.2, imune a CC, mística em área. */
+/** Chefe de Exame: HP×4, def×1.1, imune a CC, mística em área.
+ *  CALIBRADO (M10): com stats REAIS do pool (mediana ~90), um time do meta
+ *  mata em ~5 rodadas; um time de kits velhos precisa de 7+ — a separação
+ *  vem dos multiplicadores de kit (a raridade compra KEYWORD, não stats).
+ *  (Antes HP×8 com mit 0.23 — NINGUÉM matava e o ranking virava ruído.) */
 export function buildBoss(avg: typeof STAT0): EnemySpec {
   const bossKit = kitOf({ dmg: 70, targets: 4, cooldown: 2 }, [])
   const boss = enemyUnit('BOSS', 0, 1, avg, 1.0, bossKit, true)
-  boss.hpMax *= 8
-  boss.def *= 1.2
-  boss.res *= 1.2
+  boss.hpMax *= 4
+  boss.def *= 1.1
+  boss.res *= 1.1
   return { name: 'Chefe', units: [boss], ccImmune: true, weFirst: true, maxRounds: 8, mode: 'kill', interruptRhythm: 0 }
 }
 

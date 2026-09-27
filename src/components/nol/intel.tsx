@@ -116,9 +116,9 @@ export default function Intel() {
         <CardContent className="p-4">
           <h3 className="font-black text-amber-300 tracking-widest text-sm mb-1">🎁 CDKEYS & CÓDIGOS (modelo de janela · atualizado {meta.updated})</h3>
           <p className="text-[11px] text-slate-500 mb-3">Códigos NÃO circulam na web aberta: nascem no WeChat após cada manutenção com queda e morrem no prazo. Este painel rastreia a JANELA, não listas congeladas.</p>
-          <div className="grid md:grid-cols-2 gap-2 mb-3">
+          <div className="grid md:grid-cols-2 gap-2 mb-3 [&>*]:min-w-0">
             {meta.cdkeys.activeWindows.map((w, i) => (
-              <div key={i} className="rounded-lg border border-amber-500/25 bg-amber-500/5 p-3">
+              <div key={i} className="rounded-lg border border-amber-500/25 bg-amber-500/5 p-3 min-w-0 break-words">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-mono font-black text-amber-200 text-sm">{w.label}</span>
                   <Badge className={`text-[9px] border ${w.status.includes('ATIVA') ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-slate-500/15 text-slate-300 border-slate-500/40'}`}>{w.status}</Badge>
@@ -375,15 +375,15 @@ export default function Intel() {
         <CardContent className="p-4">
           <h3 className="font-black text-slate-100 text-sm mb-1">📡 Diretório de Inteligência — onde os dados nascem</h3>
           <p className="text-[11px] text-slate-500 mb-3">Canais oficiais e comunitários que dispersam dados atualizados. Rotina recomendada: 5ª feira pós-manutenção = novos códigos + banner.</p>
-          <div className="grid md:grid-cols-2 gap-2">
+          <div className="grid md:grid-cols-2 gap-2 [&>*]:min-w-0">
             {meta.sources.map((s, i) => (
               <a key={i} href={s.url} target="_blank" rel="noopener noreferrer"
-                className="rounded-lg border border-stone-700 bg-stone-800/40 p-3 hover:border-emerald-500/40 transition-colors block">
-                <div className="flex items-center gap-2">
-                  <Badge className={`text-[9px] font-black border ${TAG_STYLE[s.tag] || TAG_STYLE.GUIAS}`}>{s.tag}</Badge>
-                  <p className="text-xs font-bold text-slate-100 truncate">{s.name}</p>
+                className="rounded-lg border border-stone-700 bg-stone-800/40 p-3 hover:border-emerald-500/40 transition-colors block min-w-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Badge className={`text-[9px] font-black border shrink-0 ${TAG_STYLE[s.tag] || TAG_STYLE.GUIAS}`}>{s.tag}</Badge>
+                  <p className="text-xs font-bold text-slate-100 truncate min-w-0">{s.name}</p>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1">{s.desc}</p>
+                <p className="text-[11px] text-slate-500 mt-1 break-words">{s.desc}</p>
               </a>
             ))}
           </div>
@@ -394,12 +394,12 @@ export default function Intel() {
       <Card className="bg-stone-900/60 border-stone-700/60">
         <CardContent className="p-4">
           <h3 className="font-black text-slate-100 text-sm mb-3">🔍 Cheat-sheet de busca (CN → PT)</h3>
-          <div className="grid md:grid-cols-2 gap-1.5">
+          <div className="grid md:grid-cols-2 gap-1.5 [&>*]:min-w-0">
             {meta.searchKeywords.map((k, i) => (
-              <div key={i} className="flex items-center gap-2 text-[11px] rounded border border-stone-800 bg-stone-900/50 px-2 py-1.5">
-                <code className="font-mono text-cyan-300">{k.cn}</code>
-                <span className="text-slate-600">→</span>
-                <span className="text-slate-300">{k.pt}</span>
+              <div key={i} className="flex items-center gap-2 text-[11px] rounded border border-stone-800 bg-stone-900/50 px-2 py-1.5 min-w-0">
+                <code className="font-mono text-cyan-300 break-all shrink-0 max-w-[45%]">{k.cn}</code>
+                <span className="text-slate-600 shrink-0">→</span>
+                <span className="text-slate-300 break-words min-w-0">{k.pt}</span>
               </div>
             ))}
           </div>
