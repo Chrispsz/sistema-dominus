@@ -53,6 +53,12 @@ export default function Intel() {
     mains: MainEntry[]
     newNinjas: { title: string; note: string; ninjas: { id: string; pt: string; cn: string; grade: string; element: string; how: string; release: string; verdict: string; kit: { slot: string; name: string; des: string }[] }[] }
     f2pEconomy: { title: string; note: string; rules: { name: string; detail: string; priority: string }[]; weeklyChecklist: string[] }
+    abundance: {
+      title: string; note: string
+      modes: { name: string; cn: string; reward: string; tip: string }[]
+      cat: { name: string; rules: string[]; doctrine: string }
+      verdict: string
+    }
   }
 
   return (
@@ -232,6 +238,38 @@ export default function Intel() {
           </div>
           <p className="text-xs text-slate-300 mt-3 rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3">
             <b className="text-emerald-300">Resumo:</b> comece com <b>Terra</b> (PvE mais barato), migre para <b>Raio</b> quando tiver carries de burst — é o main do meta.
+          </p>
+        </CardContent>
+      </Card>
+
+      {/* SALA DA ABUNDÂNCIA — fábrica de renda F2P */}
+      <Card className="bg-stone-900/70 border-lime-500/25">
+        <CardContent className="p-4">
+          <h3 className="font-black text-lime-300 tracking-widest text-sm mb-1">💰 {meta.abundance.title}</h3>
+          <p className="text-[11px] text-slate-500 mb-3">{meta.abundance.note}</p>
+          <div className="space-y-1.5 mb-3">
+            {meta.abundance.modes.map((m, i) => (
+              <div key={i} className="rounded-lg border border-stone-700 bg-stone-800/40 p-2.5">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-xs font-bold text-slate-100">{m.name}</span>
+                  <span className="text-[10px] text-slate-500 font-mono">{m.cn}</span>
+                  <Badge variant="outline" className="ml-auto text-[9px] border-lime-500/40 text-lime-300">{m.reward}</Badge>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-1">{m.tip}</p>
+              </div>
+            ))}
+          </div>
+          <div className="rounded-lg border border-amber-500/25 bg-amber-500/5 p-3">
+            <p className="text-xs font-black text-amber-300 mb-2">🐱 {meta.abundance.cat.name}</p>
+            <ul className="space-y-1 mb-2">
+              {meta.abundance.cat.rules.map((r, i) => (
+                <li key={i} className="text-[11px] text-slate-300 flex gap-1.5"><span className="text-amber-400">▸</span>{r}</li>
+              ))}
+            </ul>
+            <p className="text-[11px] text-amber-200/90 font-semibold">{meta.abundance.cat.doctrine}</p>
+          </div>
+          <p className="text-xs text-slate-200 mt-3 rounded-lg border border-lime-500/30 bg-lime-500/5 p-3">
+            <b className="text-lime-300">🎯 Veredito:</b> {meta.abundance.verdict}
           </p>
         </CardContent>
       </Card>
