@@ -316,3 +316,18 @@ Work Log:
 Stage Summary:
 - DOMINUS agora é 100% tool-first: UMA fonte de verdade (engine v7 simulando cada modo real). Seção de opinião da comunidade eliminada da UI; mineração segue como pesquisa interna de calibração.
 - Estado: 346 ninjas · pool do usuário 52 · v7.1-FERRAMENTA · 6 abas (sem Automação, sem META DA COMUNIDADE).
+
+---
+Task ID: explain-why-layer
+Agent: main (Super Z)
+Task: Aplicar camada de explicação "por quê?" no DOMINUS + responder se as comps são confiáveis na prática
+
+Work Log:
+- Diagnóstico: usuário aprovou ("pode aplicar") explicar POR QUE cada comp está no ranking — até então o card mostrava o QUÊ (score/breakdown) mas não o PORQUÊ da posição.
+- src/lib/explain.ts (novo): rankGap(r, other, otherRank) — head-to-head determinístico componente a componente (abre com a maior perda quando atrás; total ≤2 → "empate técnico"); whyThisComp(r, scId) — história da batalha simulada do SimReport (varredura/sobrevivência/% dano na 1ª rodada/CC medido) + estrutura do autômato (cadeia cicla mesmos estados = não trava). Zero opinião: tudo derivado de números que o engine já produziu.
+- dominus.tsx: DominusCard ganhou <details> "🧠 por que é a Nº1? / por quê nesta posição?" (gap em destaque cyan + bullets); novo TrustPanel <details> "🛡️ POSSO USAR ESSAS COMPS NA PRÁTICA COM CERTEZA?" com GARANTIDO (busca exaustiva + sim determinística + talentos/células resolvidos) × VARIA NO REAL (RNG de 连击, iniciativa, level do inimigo; 1-3 pts = equivalentes) × REGRAS (copiar exato, recalcular ao mudar pool/nível, margem top 1-3).
+- QA: tsc src limpo · eslint limpo · scripts/test_explain.ts novo (6 cenários, explicações determinísticas, 2 rodadas idênticas) · test_engine v7 TODOS os invariantes OK (442.800 triplas, 20.291 batalhas, determinismo) · browser QA com pool lv13/sem invocação: card #1 PvE mostra varredura/sobrevivência/abertura/ciclo, #2 mostra "fica atrás da #1: ⛓️ cadeia -4 (12×16) · 🧭 +1 (7×6) (total -2) — empate técnico", TrustPanel renderiza, 0 erros de console. Screenshot: download/dominus-why-check.png. Commit.
+
+Stage Summary:
+- Cada card do DOMINUS agora EXPLICA a própria posição com números reais da simulação — o usuário vê por que a Nº1 vence e por que a Nº2 ficou atrás, sem sair da ferramenta.
+- Confiança documentada na UI: garantido = seleção (busca exaustiva + sim determinística); variável = ordem dentro de 1-3 pontos (RNG real). A "melhor comp" é a melhor PARA A CONTA (pool+nível+invocação).
