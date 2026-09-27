@@ -12,6 +12,7 @@ import {
   RUN_STATS, EngineProgress, StarterVerdict,
 } from '@/lib/dominus'
 import { CURATED_FORMATIONS } from '@/lib/nol'
+import { rankGap, whyThisComp } from '@/lib/explain'
 import { GradeBadge, StateFlow, NinjaFace, LeaderFace } from './ui-bits'
 import Doutrina from './doutrina'
 
@@ -235,12 +236,14 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
           ) : (
             <div className="space-y-3">
               {results.map((r, i) => (
-                <DominusCard key={i} rank={i + 1} r={r} onLoadTeam={onLoadTeam} />
+                <DominusCard key={i} rank={i + 1} r={r} above={i > 0 ? results[i - 1] : undefined} scId={scenario} onLoadTeam={onLoadTeam} />
               ))}
             </div>
           )}
         </CardContent>
       </Card>
+
+      <TrustPanel />
 
       {/* Melhor Main para COMEÇAR (conta nova — até liberar a troca de main) */}
       {leaderFilter === 'auto' && data && data.starter.length > 0 && (
@@ -304,11 +307,44 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
   )
 }
 
-function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; onLoadTeam: Props['onLoadTeam'] }) {
+/** POR QUÊ CONFIAR — o que o engine garante e onde o jogo real varia. */
+function TrustPanel() {
+  return (
+    <details className="rounded-xl border border-cyan-500/25 bg-stone-900/60">
+      <summary className="cursor-pointer select-none px-4 py-3 text-sm font-black text-cyan-300 tracking-widest">
+        🛡️ POSSO USAR ESSAS COMPS NA PRÁTICA COM CERTEZA?
+      </summary>
+      <div className="px-4 pb-4 space-y-2 text-[11px] leading-relaxed">
+        <p className="text-slate-300">
+          <b className="text-emerald-300">✅ O que é GARANTIDO:</b> a busca testou TODAS as triplas do seu pool × todos os mains ×
+          todas as posições do grid oficial × todos os talentos desbloqueados × invocações × pares de passivas — e cada finalista
+          passou por batalha SIMULADA determinística (zero RNG) com os dados oficiais do jogo. Mesma conta → mesmo ranking, SEMPRE.
+          Os talentos, células (Nº1-9) e a ordem de ação já vêm resolvidos: é copiar exatamente como está no card.
+        </p>
+        <p className="text-slate-300">
+          <b className="text-amber-300">⚠️ O que pode variar no jogo real:</b> 连击/acerto têm RNG (o simulador usa a expectativa
+          matemática exata), iniciativa em PvP oscila (o engine já mede os DOIS sentidos), e o level/equipamento do inimigo real
+          difere da referência. Efeito prático: comps separadas por 1–3 pontos são equivalentes NA PRÁTICA — a ORDEM do top 3 pode
+          oscilar numa luta específica, mas a SELEÇÃO (quem entra no top 8) não muda.
+        </p>
+        <p className="text-slate-300">
+          <b className="text-sky-300">📌 Regras de uso:</b> ① use EXATAMENTE os talentos e células indicados (o mov1 abre a cadeia);
+          ② trocou 1 ninja, invocação ou subiu de nível → recalcule (o botão ajustar Main/invocação re-roda tudo);
+          ③ a comp é a melhor PARA SUA CONTA (pool + nível + invocação), não um meta global de servidor;
+          ④ prefira a Nº1–Nº3 pela margem — as demais são sidegrades por estilo (ex.: Nº4 com 奥义 toda rodada é mais divertida).
+        </p>
+      </div>
+    </details>
+  )
+}
+
+function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: DominusResult; above?: DominusResult; scId: string; onLoadTeam: Props['onLoadTeam'] }) {
   const leader = LEADER_BY_ID[r.leaderId]
   const [showAll, setShowAll] = useState(false)
   const chains = showAll ? r.chains.slice(0, 4) : r.chains.slice(0, 1)
   const memberOf = (cell: number): MemberFit | undefined => r.plan.find(p => p.cell === cell)
+  const why = whyThisComp(r, scId)
+  const gap = above ? rankGap(r, above, rank - 1) : null
 
   return (
     <div className="rounded-xl border border-stone-700 bg-stone-800/40 p-4 hover:border-emerald-500/40 transition-colors">
@@ -442,6 +478,19 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
               <Badge key={i} variant="outline" className="text-[10px] border-emerald-500/30 text-emerald-300/90 whitespace-normal h-auto py-0.5 max-w-full">✦ {r2}</Badge>
             ))}
           </div>
+          {(why.length > 0 || gap) && (
+            <details className="mt-2">
+              <summary className="text-[11px] text-cyan-400 hover:text-cyan-300 cursor-pointer font-mono select-none">
+                🧠 {rank === 1 ? 'por que é a Nº1?' : 'por quê nesta posição?'}
+              </summary>
+              <div className="mt-1.5 space-y-1 rounded-lg bg-cyan-500/5 border border-cyan-500/20 p-2">
+                {gap && <p className="text-[11px] text-cyan-200 font-semibold leading-relaxed">{gap}</p>}
+                {why.map((w, i) => (
+                  <p key={i} className="text-[11px] text-slate-400 leading-relaxed">· {w}</p>
+                ))}
+              </div>
+            </details>
+          )}
           {r.chains.length > 1 && (
             <button onClick={() => setShowAll(v => !v)} className="text-[11px] text-emerald-400 hover:text-emerald-300 mt-2 font-mono">
               {showAll ? '▲ recolher cadeias' : `▼ ver +${r.chains.length - 1} cadeias`}
