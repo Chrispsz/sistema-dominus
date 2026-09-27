@@ -76,11 +76,36 @@ export function whyThisComp(r: DominusResult, scId: string): string[] {
       case 'fukuru':
         out.push(`${Math.round(s.enemyHpLostPct)}% do HP do Gato · ${s.petTriggers} gatilho(s) de invocação · pico ${s.comboPeak} combos`)
         break
+      case 'abExp':
+        out.push(s.enemyAlive === 0 && s.ourAlive === 4
+          ? `onda EXP varrida em ${s.ttk} rodadas com os 4 de pé — 3★ e 扫荡 (sweep) garantidos`
+          : s.enemyAlive === 0
+            ? `onda limpa, mas só ${s.ourAlive}/4 terminam de pé — SEM 3★, sem sweep: a renda diária morre`
+            : `onda EXP não termina: ${s.enemyAlive} inimigo(s) de pé (a simulação pune isso)`)
+        break
+      case 'abCoin':
+        out.push(s.enemyAlive === 0
+          ? `NPC do Bounty cai em ${s.ttk} rodadas — dentro do limite de tempo, cobre no teto`
+          : `NPC do Bounty sobrevive ao limite de tempo (${Math.round(s.enemyHpLostPct)}% de dano) — tentativa desperdiçada`)
+        break
+      case 'abRepute':
+        out.push(s.enemyAlive === 0
+          ? `chefe + 2 adds limpos em ${s.ttk} rodadas — 声望 no teto para treinar 通灵术`
+          : `chefe + adds não caem no limite (${Math.round(s.enemyHpLostPct)}% de dano) — 声望 parcial`)
+        break
+      case 'abWolves':
+        out.push(`${6 - s.enemyAlive}/6 lobos abatidos com ${s.ourAlive}/4 de pé — quem AGUENTA a matilha pontua no ranking`)
+        break
+      case 'abEra':
+        out.push(s.enemyAlive === 0
+          ? `esquadrão elite da época limpo em ${s.ttk} rodadas — item de troca do evento garantido`
+          : `${s.enemyAlive} inimigo(s) de elite sobrevivem — item parcial da fase`)
+        break
       default:
         out.push(`margem de ${Math.round(s.enemyHpLostPct - s.ourHpLostPct)}% contra o espelho do meta (iniciativa média ida e volta)`)
     }
     // 2) sobrevivência (o outro lado da moeda)
-    if (scId === 'farm' || scId === 'exam' || scId === 'fukuru') {
+    if (['farm', 'exam', 'fukuru', 'abRepute', 'abWolves', 'abEra'].includes(scId)) {
       if (s.ourAlive === 4 && s.ourHpLostPct < 40) {
         out.push(`os 4 terminam de pé com ${Math.round(100 - s.ourHpLostPct)}% de vida — margem para erros e lutas seguidas`)
       } else if (s.ourAlive < 4) {

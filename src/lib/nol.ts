@@ -209,7 +209,9 @@ export function teamMetrics(team: Team, chains: Chain[]): TeamMetrics {
 }
 
 // ---------------- Cenários ----------------
-export type ScenarioId = 'arena' | 'exam' | 'farm' | 'survival' | 'beginner' | 'fukuru'
+export type ScenarioId =
+  | 'arena' | 'exam' | 'farm' | 'survival' | 'beginner' | 'fukuru'
+  | 'abExp' | 'abCoin' | 'abRepute' | 'abWolves' | 'abEra'
 export interface Scenario {
   id: ScenarioId; name: string; icon: string; desc: string
   modes: string[]; tips: string[]
@@ -259,6 +261,41 @@ export const SCENARIOS: Scenario[] = [
     modes: ['讨伐福禄丸', '丰饶之间', '通灵兽追打试训', 'Boss de dano'],
     tips: ['Combo infinito = autômato fechado: LF→RP→KD→LF com relés sobrando', 'Pets de limiar (5/10/20/30连) convertem volume de hits em dano em área', '成长 (acúmulo) e 追加普攻 escalam cada rodada — CC é inútil aqui'],
     weights: { chain: 3.0, hits: 1.4, control: 0.5, dot: 5, aoe: 2, heal: 1, chakra: 0.2, power: 5 },
+  },
+  {
+    id: 'abExp', name: 'Treino de EXP (经验)', icon: '💠',
+    desc: '丰饶之间·经验修炼: onda de ninjas fracos para EXP da conta. 3★ = 4 de pé → libera 扫荡 (sweep) para sempre.',
+    modes: ['经验修炼', 'EXP diário', '扫荡 3★'],
+    tips: ['3★ NÃO é detalhe: sem os 4 de pé não há sweep — a renda diária depende disso', 'ÓTIMAs em área varrem a onda em 2-3 rodadas (Sasuke AOE é o guia CN)', 'Rápido = menos tempo por dia: o trial repete TODA semana'],
+    weights: { chain: 1.6, hits: 0.8, control: 2, dot: 2, aoe: 14, heal: 2, chakra: 0.3, power: 4 },
+  },
+  {
+    id: 'abCoin', name: 'Bounty de Cobre (铜币)', icon: '🪙',
+    desc: '丰饶之间·赏金试炼 (铜币): NPC ÚNICO que precisa cair DENTRO do limite de tempo. Níveis abrem lv19/32/44/56 (下忍→影).',
+    modes: ['赏金试炼', '铜币争夺', 'NPC único c/ tempo'],
+    tips: ['Não matar no tempo = falhou: dano/rodada manda, CC ajuda (o NPC é controlável)', 'Cadeia no alvo único (estilo Exame) — dano em área desperdiça o timer', 'Equipamento come mais cobre do que produz — nunca perca a tentativa'],
+    weights: { chain: 3.0, hits: 1.2, control: 3, dot: 5, aoe: -1, heal: 2, chakra: 0.15, power: 8 },
+  },
+  {
+    id: 'abRepute', name: 'Reputação (声望)', icon: '📜',
+    desc: '丰饶之间·声望试炼: chefe + aliados, recompensa 声望 que treina 通灵术 (invocações — o próprio combustível do loop de chase).',
+    modes: ['声望试炼', '通灵术', 'Chefe + adds'],
+    tips: ['声望 alimenta as invocações que alimentam a cadeia — renda composta', 'Sustentação vence luta mais longa: cura/escudo preservam os 4', 'Controle os adds para não tomar dano cruzado'],
+    weights: { chain: 1.8, hits: 0.8, control: 6, dot: 4, aoe: 4, heal: 12, chakra: 0.25, power: 5 },
+  },
+  {
+    id: 'abWolves', name: 'Lobos Infinitos (无限狼)', icon: '🐺',
+    desc: '丰饶无限·无限狼: MATILHA que ataca em grupo e não acaba — score/ranking por volume. Guia CN: clones absorvem, mística TODO round, AOE limpa o bando.',
+    modes: ['无限狼', '丰饶无限', 'Ranking de score'],
+    tips: ['6 lobos batendo juntos: quem aguenta o bando pontua, não quem mata 1 lobo rápido', 'Mística de baixo custo todo round = volume (chakra enxuto vira critério)', 'AOE atinge a matilha inteira; dano em alvo único desperdiça turns'],
+    weights: { chain: 1.8, hits: 1.0, control: 3, dot: 3, aoe: 12, heal: 8, chakra: 0.35, power: 4 },
+  },
+  {
+    id: 'abEra', name: 'Fase de Evento (Boruto)', icon: '🎆',
+    desc: '丰饶之间·fase rotativa de época (新世代再来/慕留人): esquadrão ELITE da era atual com perseguições — cair dá item de troca p/ loja de evento.',
+    modes: ['新世代再来', 'Fases 慕留人 (Boruto)', 'Loja de troca'],
+    tips: ['Elite com chase de verdade: Cadeia e interrupt dos dois lados', 'Limpar com 4 de pé mantém o item diário no teto', 'Jogue todo dia a janela aberta e decida a loja só no fim'],
+    weights: { chain: 2.0, hits: 0.8, control: 8, dot: 4, aoe: 6, heal: 6, chakra: 0.25, power: 6 },
   },
 ]
 

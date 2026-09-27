@@ -58,6 +58,7 @@ export default function Intel() {
       modes: { name: string; cn: string; reward: string; tip: string }[]
       cat: { name: string; rules: string[]; doctrine: string }
       verdict: string
+      scenarios: string[]
     }
   }
 
@@ -259,6 +260,9 @@ export default function Intel() {
               </div>
             ))}
           </div>
+          <p className="text-[11px] text-lime-200/90 rounded-lg border border-lime-500/25 bg-lime-500/5 p-2.5 mb-3">
+            <b className="text-lime-300">🧩 NO DOMINUS:</b> cada modo tem cenário próprio no motor — ele roda a busca exaustiva (triplas × mains × posições × talentos × invocações) contra o adversário de referência DO MODO e devolve a composição perfeita para aquele requisito. Aba DOMINUS → {meta.abundance.scenarios.join(' · ')}.
+          </p>
           <div className="rounded-lg border border-amber-500/25 bg-amber-500/5 p-3">
             <p className="text-xs font-black text-amber-300 mb-2">🐱 {meta.abundance.cat.name}</p>
             <ul className="space-y-1 mb-2">

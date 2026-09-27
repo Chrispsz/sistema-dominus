@@ -32,6 +32,7 @@ import { ninjaPower, leaderPower, TeamPower } from './power'
 import { SimReport, simulateBattle } from './sim'
 import {
   buildOurs, buildMirror, buildBoss, buildWave, buildAttrition, buildMoneyCat,
+  buildExpTrial, buildCoinBoss, buildReputeTrial, buildWolfPack, buildEraPhase,
   scenarioScore,
 } from './scenarios'
 import { parseLeaderKit, UnitKit } from './kit'
@@ -333,6 +334,18 @@ function avgStatsOf(pool: Ninja[]): { life: number; attack: number; defense: num
 }
 
 export function simLine(sc: string, r: SimReport): string {
+  if (sc === 'abExp')
+    return `⚔️ SIM: onda EXP limpa em ${r.ttk} rodadas · ${r.ourAlive === 4 ? '3★ — sweep liberado' : `SEM 3★ (${r.ourAlive}/4 de pé)`}`
+  if (sc === 'abCoin')
+    return r.enemyAlive > 0
+      ? `⚔️ SIM: NPC ainda de pé no limite de tempo (${Math.round(r.enemyHpLostPct)}% de dano) — falhou`
+      : `⚔️ SIM: NPC abatido em ${r.ttk} rodadas${r.enemyCcRounds > 0 ? ` · ${r.enemyCcRounds} rodada(s) de CC` : ''}`
+  if (sc === 'abRepute')
+    return `⚔️ SIM: chefe+adds ${r.enemyAlive === 0 ? `limpos em ${r.ttk} rodadas` : `a ${Math.round(100 - r.enemyHpLostPct)}% de vida`} · ${Math.round(100 - r.ourHpLostPct)}% da nossa vida`
+  if (sc === 'abWolves')
+    return `⚔️ SIM: ${6 - r.enemyAlive}/6 lobos abatidos · ${r.ourAlive}/4 de pé com ${Math.round(100 - r.ourHpLostPct)}% de vida`
+  if (sc === 'abEra')
+    return `⚔️ SIM: fase Boruto ${r.enemyAlive === 0 ? `limpa em ${r.ttk} rodadas` : `${r.enemyAlive} de pé`} · ${r.ourAlive === 4 ? '4/4' : `${r.ourAlive}/4`} · margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%`
   if (sc === 'fukuru')
     return `⚔️ SIM: ${Math.round(r.enemyHpLostPct)}% do Gato em ${r.rounds} rodadas · ${r.petTriggers} gatilhos de invocação · pico ${r.comboPeak} combos${r.campReleases > 0 ? ` · 五山跳 ×${r.campReleases}` : ''}${r.chaseBonusRounds > 0 ? ` · 追打+1 em ${r.chaseBonusRounds} rodadas` : ''}`
   if (sc === 'exam')
@@ -353,6 +366,11 @@ function runScenarioSims(sc: string, side: ReturnType<typeof buildOurs>, avg: Re
   if (sc === 'farm') return simulateBattle(side, buildWave(avg))
   if (sc === 'survival') return simulateBattle(side, buildAttrition(avg))
   if (sc === 'fukuru') return simulateBattle(side, buildMoneyCat(avg))
+  if (sc === 'abExp') return simulateBattle(side, buildExpTrial(avg))
+  if (sc === 'abCoin') return simulateBattle(side, buildCoinBoss(avg))
+  if (sc === 'abRepute') return simulateBattle(side, buildReputeTrial(avg))
+  if (sc === 'abWolves') return simulateBattle(side, buildWolfPack(avg))
+  if (sc === 'abEra') return simulateBattle(side, buildEraPhase(avg))
   return simulateBattle(side, buildMirror(avg, false)) // arena/beginner (nós primeiro)
 }
 
