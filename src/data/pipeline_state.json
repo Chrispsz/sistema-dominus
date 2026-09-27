@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-27T17:50:26.472Z",
+ "updatedAt": "2026-09-27T18:06:54.804Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-27T17:50:24.772Z",
@@ -331,11 +331,11 @@
    ]
   },
   "qa-tests": {
-   "at": "2026-09-27T17:50:26.450Z",
-   "atBrt": "2026-09-27 14:50 BRT",
+   "at": "2026-09-27T18:06:54.804Z",
+   "atBrt": "2026-09-27 15:06 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 8,
+   "ms": 11,
    "changes": [
     "todos os checks passaram"
    ],
@@ -343,6 +343,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T18:06:54.804Z",
+     "atBrt": "2026-09-27 15:06 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 11,
+     "changes": [
+      "todos os checks passaram"
+     ],
+     "summary": "11 checks · 0 problema(s)",
+     "error": ""
+    },
     {
      "at": "2026-09-27T17:50:26.450Z",
      "atBrt": "2026-09-27 14:50 BRT",
@@ -911,7 +923,7 @@
   "autofixedThisRun": 0
  },
  "qa": {
-  "ranAt": "2026-09-27 14:50 BRT",
+  "ranAt": "2026-09-27 15:06 BRT",
   "total": 11,
   "issues": 0,
   "checks": [
@@ -1184,7 +1196,7 @@
  },
  "jobs": [
   {
-   "job": "feed",
+   "job": "feed-manha",
    "agents": [
     "sync-official",
     "sync-news",
@@ -1192,46 +1204,68 @@
    ],
    "role": "ALIMENTAÇÃO",
    "timesBrt": [
-    "06:30",
-    "18:30"
+    "06:30"
    ],
-   "cronUtc": [
-    "30 9 * * *",
-    "30 21 * * *"
+   "cronBrt": [
+    "30 6 * * *"
    ],
-   "why": "Manutenção CN termina ~12:00 CN (01:00 BRT); códigos caem após. Janela da noite pega eventos de 20h CN."
+   "engine": "sandbox-longtask",
+   "why": "Manutenção CN termina ~12:00 CN (01:00 BRT); códigos e avisos caem logo após."
   },
   {
-   "job": "polish",
+   "job": "polish-manha",
    "agents": [
+    "watchdog*",
     "qa-tests",
     "translate-audit"
    ],
    "role": "POLIMENTO",
    "timesBrt": [
-    "07:10"
+    "07:30"
    ],
-   "cronUtc": [
-    "10 10 * * *"
+   "cronBrt": [
+    "30 7 * * *"
    ],
-   "why": "QA de dados + tradução roda logo após a alimentação da manhã, com dados frescos."
+   "engine": "sandbox-longtask",
+   "why": "Resgata falhas da manhã + QA de dados + auditoria de tradução com dados frescos + ajustes de UI."
   },
   {
-   "job": "watchdog",
+   "job": "feed-noite",
    "agents": [
-    "*falhados*"
+    "sync-official",
+    "sync-news",
+    "sync-codes"
    ],
-   "role": "RESGATE",
+   "role": "ALIMENTAÇÃO",
    "timesBrt": [
-    "12:30"
+    "18:30"
    ],
-   "cronUtc": [
-    "30 15 * * *"
+   "cronBrt": [
+    "30 18 * * *"
    ],
-   "why": "Re-executa QUALQUER agente que tenha falhado no ciclo — garante conclusão até o fim do dia."
+   "engine": "sandbox-longtask",
+   "why": "Pega eventos das 20h CN e anúncios da tarde no fuso chinês."
   },
   {
-   "job": "completeness",
+   "job": "polish-noite",
+   "agents": [
+    "watchdog*",
+    "qa-browser",
+    "qa-tests",
+    "translate-audit"
+   ],
+   "role": "POLIMENTO",
+   "timesBrt": [
+    "19:30"
+   ],
+   "cronBrt": [
+    "30 19 * * *"
+   ],
+   "engine": "sandbox-longtask",
+   "why": "Resgate noturno + QA de UI via agent-browser (desktop e 390px) + melhorias de UX quando estável."
+  },
+  {
+   "job": "varredura",
    "agents": [
     "completeness-scan"
    ],
@@ -1239,16 +1273,17 @@
    "timesBrt": [
     "dom 10:00"
    ],
-   "cronUtc": [
-    "0 13 * * 0"
+   "cronBrt": [
+    "0 10 * * 0"
    ],
-   "why": "Domingo = comunidade CN mais ativa; varre personagens da obra vs banco e metas da semana."
+   "engine": "sandbox-longtask",
+   "why": "Domingo = comunidade CN mais ativa; caça personagens ausentes da obra com validação dupla (anti-fake)."
   }
  ],
  "heartbeat": {
-  "at": "2026-09-27T17:50:24.527Z",
-  "atBrt": "2026-09-27 14:50 BRT",
+  "at": "2026-09-27T18:06:54.792Z",
+  "atBrt": "2026-09-27 15:06 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-27 14:50 BRT"
+ "updatedAtBrt": "2026-09-27 15:06 BRT"
 }

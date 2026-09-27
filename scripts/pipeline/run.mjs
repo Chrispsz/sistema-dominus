@@ -8,6 +8,7 @@
 // O ledger fica em src/data/pipeline_state.json (a UI lê ele).
 // ============================================================
 import fs from 'fs';
+import { spawnSync } from 'child_process';
 import { loadState, saveState, recordRun, brtNow, PIPE } from './lib.mjs';
 import { syncOfficial, syncNews, syncCodes } from './agents_data.mjs';
 import { qaTests, translateAudit, completenessScan } from './agents_qa.mjs';
@@ -21,27 +22,34 @@ export const AGENTS = {
   'completeness-scan': { fn: completenessScan, role: 'varredura', desc: 'Checklist da obra Naruto vs banco do jogo' },
 };
 
-// Divisão oficial dos crons (fuso BRT; UTC = BRT+3) — fonte única de verdade
+// Divisão oficial dos longtasks (fuso BRT, tz America/Sao_Paulo) — fonte única de verdade.
+// Motor: cron NATIVO do sandbox (longtasks autônomos que acordam o agent) + botão RODAR AGORA na UI.
+// Sem GitHub Actions / Vercel Cron. Cada polimento JÁ embute o watchdog (resgate de falhas).
 export const SCHEDULE = [
   {
-    job: 'feed', agents: ['sync-official', 'sync-news', 'sync-codes'], role: 'ALIMENTAÇÃO',
-    timesBrt: ['06:30', '18:30'], cronUtc: ['30 9 * * *', '30 21 * * *'],
-    why: 'Manutenção CN termina ~12:00 CN (01:00 BRT); códigos caem após. Janela da noite pega eventos de 20h CN.',
+    job: 'feed-manha', agents: ['sync-official', 'sync-news', 'sync-codes'], role: 'ALIMENTAÇÃO',
+    timesBrt: ['06:30'], cronBrt: ['30 6 * * *'], engine: 'sandbox-longtask',
+    why: 'Manutenção CN termina ~12:00 CN (01:00 BRT); códigos e avisos caem logo após.',
   },
   {
-    job: 'polish', agents: ['qa-tests', 'translate-audit'], role: 'POLIMENTO',
-    timesBrt: ['07:10'], cronUtc: ['10 10 * * *'],
-    why: 'QA de dados + tradução roda logo após a alimentação da manhã, com dados frescos.',
+    job: 'polish-manha', agents: ['watchdog*', 'qa-tests', 'translate-audit'], role: 'POLIMENTO',
+    timesBrt: ['07:30'], cronBrt: ['30 7 * * *'], engine: 'sandbox-longtask',
+    why: 'Resgata falhas da manhã + QA de dados + auditoria de tradução com dados frescos + ajustes de UI.',
   },
   {
-    job: 'watchdog', agents: ['*falhados*'], role: 'RESGATE',
-    timesBrt: ['12:30'], cronUtc: ['30 15 * * *'],
-    why: 'Re-executa QUALQUER agente que tenha falhado no ciclo — garante conclusão até o fim do dia.',
+    job: 'feed-noite', agents: ['sync-official', 'sync-news', 'sync-codes'], role: 'ALIMENTAÇÃO',
+    timesBrt: ['18:30'], cronBrt: ['30 18 * * *'], engine: 'sandbox-longtask',
+    why: 'Pega eventos das 20h CN e anúncios da tarde no fuso chinês.',
   },
   {
-    job: 'completeness', agents: ['completeness-scan'], role: 'VARREDURA SEMANAL',
-    timesBrt: ['dom 10:00'], cronUtc: ['0 13 * * 0'],
-    why: 'Domingo = comunidade CN mais ativa; varre personagens da obra vs banco e metas da semana.',
+    job: 'polish-noite', agents: ['watchdog*', 'qa-browser', 'qa-tests', 'translate-audit'], role: 'POLIMENTO',
+    timesBrt: ['19:30'], cronBrt: ['30 19 * * *'], engine: 'sandbox-longtask',
+    why: 'Resgate noturno + QA de UI via agent-browser (desktop e 390px) + melhorias de UX quando estável.',
+  },
+  {
+    job: 'varredura', agents: ['completeness-scan'], role: 'VARREDURA SEMANAL',
+    timesBrt: ['dom 10:00'], cronBrt: ['0 10 * * 0'], engine: 'sandbox-longtask',
+    why: 'Domingo = comunidade CN mais ativa; caça personagens ausentes da obra com validação dupla (anti-fake).',
   },
 ];
 
@@ -98,6 +106,15 @@ async function main() {
     const tag = r.ok ? '✓' : '✗';
     console.log(`[${tag}] ${id} (${r.attempts} tentativa(s)) — ${r.summary || r.error}`);
     for (const c of (r.changes || []).slice(0, 6)) console.log(`     · ${c}`);
+  }
+
+  // Auto-commit (inofensivo sem key): commita dados novos; faz push só se GIT_PUSH_KEY existir no .env
+  if (!WATCHDOG || results.length) {
+    try {
+      const g = spawnSync('bash', ['scripts/git_sync.sh'], { encoding: 'utf8', timeout: 60_000 });
+      const out = (g.stdout || g.stderr || '').trim().split('\n').pop();
+      if (out) console.log(`[git] ${out}`);
+    } catch { /* git é best-effort — nunca derruba o pipeline */ }
   }
 
   const failed = results.filter((r) => !r.ok);
