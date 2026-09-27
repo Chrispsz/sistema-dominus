@@ -207,7 +207,7 @@ export function teamMetrics(team: Team, chains: Chain[]): TeamMetrics {
 }
 
 // ---------------- Cenários ----------------
-export type ScenarioId = 'arena' | 'exam' | 'farm' | 'survival' | 'beginner'
+export type ScenarioId = 'arena' | 'exam' | 'farm' | 'survival' | 'beginner' | 'fukuru'
 export interface Scenario {
   id: ScenarioId; name: string; icon: string; desc: string
   modes: string[]; tips: string[]
@@ -250,6 +250,13 @@ export const SCENARIOS: Scenario[] = [
     tips: ['O engine escolhe o ABSOLUTO melhor dentro do que a conta possui', 'Time 7 (Naruto/Sasuke/Sakura) é a base perfeita de partida', 'Foque em 1 líder e evolua os talentos dele'],
     weights: { chain: 2.2, hits: 1.0, control: 6, dot: 3, aoe: 5, heal: 6, chakra: 0.3, power: 1 },
     gradeCap: ['B', 'A'],
+  },
+  {
+    id: 'fukuru', name: 'Fukurukumaro (Combo Infinito)', icon: '🐱',
+    desc: 'Chefe do dinheiro 福禄丸 e modos de dano em rodadas limitadas (丰饶/试训): HP gigante, imune a controle — só o OVERFLOW vence.',
+    modes: ['讨伐福禄丸', '丰饶之间', '通灵兽追打试训', 'Boss de dano'],
+    tips: ['Combo infinito = autômato fechado: LF→RP→KD→LF com relés sobrando', 'Pets de limiar (5/10/20/30连) convertem volume de hits em dano em área', '成长 (acúmulo) e 追加普攻 escalam cada rodada — CC é inútil aqui'],
+    weights: { chain: 3.0, hits: 1.4, control: 0.5, dot: 5, aoe: 2, heal: 1, chakra: 0.2, power: 5 },
   },
 ]
 

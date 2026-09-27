@@ -92,7 +92,7 @@ export default function Home() {
                 SISTEMA <span className="text-emerald-400 dominus-glow">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v2.4
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v2.5
               </p>
             </div>
           </div>
@@ -127,10 +127,12 @@ export default function Home() {
 
           <TabsContent value="dominus">
             <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; ENGINE DE PERMUTAÇÕES v4: varre seu pool inteiro (busca exaustiva em 2 estágios), testa todas as
-              triplas × posições do grid 3×3 × talentos desbloqueados do Main (nível {account.mainLevel}) × invocações e
-              ranqueia por PODER (raridade × recência × meta × kit), cadeia com retornos decrescentes, CC real e
-              utilidade — decisão 100% por dados reais da sua conta, zero viés de aquisição.
+              &gt; ENGINE DE PERMUTAÇÕES v5 (MATEMÁTICA ABSOLUTA): estágio 1 varre TODAS as triplas × posições 3×3 ×
+              talentos do Main (nível {account.mainLevel}) × invocações; estágio 2 varre os talentos; estágio 3 SIMULA a
+              batalha real (determinística, zero RNG) contra o adversário de referência de cada modo — multiplicadores
+              oficiais das descrições, autômato de estados 追打, contador de combo, gatilhos de invocação, CC, cura e
+              打断. A simulação domina a nota. Decisão 100% por dados reais da sua conta, zero viés, resultado único e
+              reproduzível.
             </p>
             <Dominus ownedIds={ownedIds} account={account} onLoadTeam={loadTeam} goToRoster={() => setTab('roster')} />
           </TabsContent>

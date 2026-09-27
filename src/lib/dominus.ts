@@ -1,25 +1,31 @@
 // ============================================================
-// SISTEMA DOMINUS — Módulo A: Chase Engine de Permutações v4
-// BUSCA EXAUSTIVA EM 2 ESTÁGIOS (precisão absoluta):
-//   Estágio 1 — TODAS as triplas do pool (até C(40,3)=9.880) × 5 mains:
-//     teto de cadeia (grafo de perseguições com TODOS os talentos
-//     desbloqueados) + poder da equipe → sobrevivem as triplas que
-//     podem vencer (cadeia forte OU poder de elite OU carry do meta).
-//   Estágio 2 — varredura COMPLETA de talentos do Main nas sobreviventes,
-//     com score centrado em PODER:
-//       PODER (raridade × recência × meta × kit) > cadeia (retornos
-//       decrescentes) > CC real > utilidade (área/cura/dot) > posição
-//       > invocação.
-//   PRINCÍPIO: ZERO viés de aquisição. A decisão usa APENAS dados
-//   reais da conta (nível do Main, pool marcado, habilidades, movesets).
-//   Rótulos como 'F2P' ficam restritos à intel de recursos (quando
-//   gastar), JAMAIS ao ranking de composições.
+// SISTEMA DOMINUS — Módulo A: Chase Engine de Permutações v5
+// MATEMÁTICA ABSOLUTA: 3 estágios.
+//   Estágio 1 — TODAS as triplas do pool (até C(40,3)) × 5 mains:
+//     teto de cadeia (autômato de perseguições, todos os talentos)
+//     + poder → sobrevivem quem pode vencer (cadeia OU elite OU carry).
+//   Estágio 2 — varredura COMPLETA de talentos do Main nas
+//     sobreviventes (score heurístico = pré-filtro honesto).
+//   Estágio 3 — SIMULAÇÃO DE BATALHA DETERMINÍSTICA dos melhores
+//     contra o adversário de referência do cenário (espelho do
+//     meta / chefe / onda / desgaste / GATO DO DINHEIRO 福禄丸).
+//     A nota final é DOMINADA pela simulação (máx 136/250):
+//     dano real por multiplicadores oficiais, autômato de estados,
+//     contador de combo, gatilhos de invocação, CC, cura, 打断.
+//   PRINCÍPIO: ZERO viés de aquisição. ZERO opinião. Toda nota
+//   é função determinística dos dados da conta — mesmo input,
+//   mesmo ranking, SEMPRE (resultado único e definitivo).
 // ============================================================
 import {
   NINJA_BY_ID, LEADERS, PETS, buildChains, teamMetrics,
   Team, TeamMetrics, Chain, LeaderCfg, DEFAULT_LEADER_CFG, Scenario, MOVE_SET, Leader, Ninja,
 } from './nol'
 import { ninjaPower, leaderPower, TeamPower } from './power'
+import { SimReport, simulateBattle, scaleStats } from './sim'
+import {
+  buildOurs, buildMirror, buildBoss, buildWave, buildAttrition, buildMoneyCat,
+  scenarioScore, Row,
+} from './scenarios'
 
 // ---------------- Modelo de posições (Grid 3×3) ----------------
 export type RowRole = 'FRENTE' | 'MEIO' | 'FUNDO'
@@ -109,7 +115,7 @@ export const DEFAULT_ACCOUNT: DominusAccount = {
 
 // ---------------- Resultado ----------------
 export interface ScoreBreakdown {
-  power: number; combo: number; cc: number; utility: number
+  sim: number; power: number; combo: number; cc: number; utility: number
   position: number; chakra: number; pet: number
 }
 
@@ -133,6 +139,8 @@ export interface DominusResult {
   petVariantIdx: number | null
   petBonus: number
   petChainGain: number
+  sim: SimReport | null
+  simScore: number
 }
 
 // ---------------- Pesos por cenário (nova geração) ----------------
@@ -144,13 +152,14 @@ const DOM_W: Record<string, { power: number; combo: number; cc: number; util: nu
   farm:     { power: 0.85, combo: 0.80, cc: 0.55, util: 1.60, minChain: 3 },
   survival: { power: 0.85, combo: 0.65, cc: 1.10, util: 1.90, minChain: 3 },
   beginner: { power: 1.00, combo: 0.90, cc: 0.80, util: 1.00, minChain: 3 },
+  fukuru:   { power: 0.90, combo: 1.45, cc: 0.30, util: 0.70, minChain: 5 },
 }
 
 const weightsFor = (sc: Scenario) => DOM_W[sc.id] || DOM_W.arena
 
 function makeBreak(
   w: ReturnType<typeof weightsFor>, tp: TeamPower, m: TeamMetrics,
-  chainCount: number, positionQuality: number,
+  chainCount: number, positionQuality: number, sim0: number,
 ): ScoreBreakdown {
   const comboN = Math.min(m.maxChain, 12) / 12
   const ccN = Math.min(m.controlCount, 6) / 6
@@ -159,17 +168,59 @@ function makeBreak(
   const utilN = Math.min(1, 0.45 * aoeN + 0.55 * sustainN)
   const varN = Math.min(chainCount, 10) / 10
   return {
-    power: Math.round(120 * w.power * tp.norm),
-    combo: Math.round(70 * w.combo * (0.85 * Math.pow(comboN, 0.75) + 0.15 * varN)),
-    cc: Math.round(30 * w.cc * ccN),
-    utility: Math.round(25 * w.util * utilN),
+    // A SIMULAÇÃO REGE (até 136/250): batalha determinística real
+    sim: Math.round(Math.min(200, sim0) * 0.68),
+    power: Math.round(60 * w.power * tp.norm),
+    combo: Math.round(30 * w.combo * (0.85 * Math.pow(comboN, 0.75) + 0.15 * varN)),
+    cc: Math.round(20 * w.cc * ccN),
+    utility: Math.round(14 * w.util * utilN),
     position: Math.round(8 * positionQuality),
-    chakra: -Math.round(8 * Math.min(1, m.chakraTotal / 120)),
+    chakra: -Math.round(6 * Math.min(1, m.chakraTotal / 120)),
     pet: 0, // preenchido pelo attachPet
   }
 }
 const sumBreak = (b: ScoreBreakdown) =>
-  b.power + b.combo + b.cc + b.utility + b.position + b.chakra + b.pet
+  b.sim + b.power + b.combo + b.cc + b.utility + b.position + b.chakra + b.pet
+
+// ---------------- Estágio 3: SIMULAÇÃO (a verdade final) ----------------
+const SIM_CANDIDATES = 140
+
+function avgStatsOf(pool: Ninja[]): { life: number; attack: number; defense: number; ninjutsu: number; resistance: number } {
+  if (!pool.length) return { life: 80, attack: 80, defense: 80, ninjutsu: 80, resistance: 80 }
+  const acc = { life: 0, attack: 0, defense: 0, ninjutsu: 0, resistance: 0 }
+  for (const n of pool) {
+    acc.life += n.stats.life; acc.attack += n.stats.attack; acc.defense += n.stats.defense
+    acc.ninjutsu += n.stats.ninjutsu; acc.resistance += n.stats.resistance
+  }
+  const k = pool.length
+  return {
+    life: acc.life / k, attack: acc.attack / k, defense: acc.defense / k,
+    ninjutsu: acc.ninjutsu / k, resistance: acc.resistance / k,
+  }
+}
+
+export function simLine(sc: string, r: SimReport): string {
+  if (sc === 'fukuru')
+    return `⚔️ SIM: ${Math.round(r.enemyHpLostPct)}% do Gato em ${r.rounds} rodadas · ${r.petTriggers} gatilhos de invocação · pico ${r.comboPeak} combos`
+  if (sc === 'exam')
+    return r.enemyAlive > 0
+      ? `⚔️ SIM: chefe a ${Math.round(100 - r.enemyHpLostPct)}% de vida após ${r.rounds} rodadas`
+      : `⚔️ SIM: chefe morto em ${r.ttk} rodadas · ${Math.round(100 - r.ourHpLostPct)}% da vida preservada`
+  if (sc === 'farm')
+    return `⚔️ SIM: onda limpa em ${r.ttk} rodadas · ${r.enemyAlive === 0 ? 'varredura total' : `${r.enemyAlive} inimigos de pé`}`
+  if (sc === 'survival')
+    return `⚔️ SIM: ${Math.round(100 - r.ourHpLostPct)}% da vida após ${r.rounds} rodadas · ${r.ourAlive}/4 de pé`
+  return `⚔️ SIM: margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%${r.enemyAlive === 0 ? ` · vitória em ${r.ttk} rodadas` : ''}`
+}
+
+/** Roda a batalha determinística do cenário contra o adversário de referência. */
+function runScenarioSims(sc: string, side: ReturnType<typeof buildOurs>, avg: ReturnType<typeof avgStatsOf>): SimReport {
+  if (sc === 'exam') return simulateBattle(side, buildBoss(avg))
+  if (sc === 'farm') return simulateBattle(side, buildWave(avg))
+  if (sc === 'survival') return simulateBattle(side, buildAttrition(avg))
+  if (sc === 'fukuru') return simulateBattle(side, buildMoneyCat(avg))
+  return simulateBattle(side, buildMirror(avg, false)) // arena/beginner (nós primeiro)
+}
 
 // ---------------- Estágio 1: teto de cadeia (união de talentos) ----------------
 interface UnionEval { max: number; openings: number }
@@ -372,7 +423,7 @@ export function optimizeDominus(
         const chains = buildChains(team)
         if (!chains.length) continue
         const metrics = teamMetrics(team, chains)
-        const breakdown = makeBreak(w, s.tp, metrics, chains.length, info.quality)
+        const breakdown = makeBreak(w, s.tp, metrics, chains.length, info.quality, 0)
         const r: DominusResult = {
           leaderId: leader.id,
           memberIds: s.combo,
@@ -393,6 +444,8 @@ export function optimizeDominus(
           petVariantIdx: null,
           petBonus: 0,
           petChainGain: 0,
+          sim: null,
+          simScore: 0,
         }
         if (!bestForTrio || r.score > bestForTrio.score) bestForTrio = r
       }
@@ -403,11 +456,49 @@ export function optimizeDominus(
   results.sort((a, b) => b.score - a.score)
   // Kuchiyose: melhor invocação nos candidatos do topo
   if (account.petId !== 'none') {
-    const head = results.slice(0, 40).map(r => attachPet(r, account))
-    head.sort((a, b) => b.score - a.score)
+    const head40 = results.slice(0, 40).map(r => attachPet(r, account))
+    head40.sort((a, b) => b.score - a.score)
     results.length = 0
-    results.push(...head, ...results.slice(40))
+    results.push(...head40, ...results.slice(40))
   }
+
+  // ---- ESTÁGIO 3: SIMULAÇÃO DE BATALHA (domina a nota final) ----
+  const topPool = [...pool].sort((a, b) => ninjaPower(b).total - ninjaPower(a).total).slice(0, Math.min(24, pool.length))
+  const avg = avgStatsOf(topPool)
+  const head = results.slice(0, SIM_CANDIDATES).map(r => {
+    const leader = LEADERS.find(l => l.id === r.leaderId)
+    if (!leader) return r
+    const members = r.memberIds.map(id => NINJA_BY_ID[id] || null)
+    const rows: Row[] = members.map(m => {
+      const f = m ? r.plan.find(p => p.id === m.id) : null
+      return (f ? (f.role === 'FRENTE' ? 0 : f.role === 'MEIO' ? 1 : 2) : 1) as Row
+    })
+    const pet = r.petName ? PETS.find(p => p.name === r.petName) || null : null
+    const side = buildOurs({
+      leader, cfg: r.cfg, members, rows, mainLevel: account.mainLevel,
+      pet, petVariant: r.petVariantIdx ?? 0,
+    })
+    const report = runScenarioSims(scenario.id, side, avg)
+    let sim0 = scenarioScore(scenario.id, report)
+    if (scenario.id === 'beginner') {
+      const mirrored = scenarioScore('beginner', simulateBattle(side, buildMirror(avg, true)))
+      sim0 = Math.round((sim0 + mirrored) / 2) // iniciativa nos dois sentidos
+    }
+    const breakdown = makeBreak(w, { avg: r.powerAvg, norm: r.powerNorm, carries: r.carries, newest: null }, r.metrics, r.chainCount, r.positionQuality, sim0)
+    return {
+      ...r,
+      sim: report,
+      simScore: sim0,
+      breakdown: { ...breakdown, pet: r.petBonus },
+      reasons: [simLine(scenario.id, report), ...r.reasons].slice(0, 6),
+    }
+  })
+  head.forEach(h => { h.score = sumBreak(h.breakdown) })
+  head.sort((a, b) => b.score - a.score)
+  const rest = results.slice(SIM_CANDIDATES)
+  results.length = 0
+  results.push(...head, ...rest)
+
   // Diversidade: máx. 3 por main, trio único
   const perLeader: Record<string, number> = {}
   const perTrio = new Set<string>()

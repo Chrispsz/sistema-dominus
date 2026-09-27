@@ -12,6 +12,7 @@ import {
 import { CURATED_FORMATIONS } from '@/lib/nol'
 import { GradeBadge, StateFlow, NinjaFace, LeaderFace } from './ui-bits'
 import metaCompsJson from '@/data/meta_comps.json'
+import Doutrina from './doutrina'
 
 interface MetaComp {
   name: string; leaderId: string; leaderPt: string
@@ -91,7 +92,7 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
               🎯 ajustar Main/invocação
             </Button>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2">
             {SCN.map(s => (
               <button
                 key={s.id}
@@ -167,7 +168,7 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
               🏆 RANKING DE FORMAÇÕES — {sc.name.toUpperCase()}
             </h3>
             <Badge variant="outline" className="text-[10px] border-emerald-500/40 text-emerald-300 font-mono whitespace-normal max-w-[70vw] text-right">
-              score = PODER + cadeia + CC real + utilidade + posição
+              score = ⚔️ SIMULAÇÃO (domina) + poder + cadeia + CC + utilidade
             </Badge>
           </div>
           {results.length === 0 ? (
@@ -186,6 +187,9 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
 
       {/* META DA COMUNIDADE por modo real do jogo */}
       <MetaSection ownedIds={ownedIds} onLoadTeam={onLoadTeam} />
+
+      {/* DOUTRINA — a matemática e a filosofia dos metas */}
+      <Doutrina />
 
       {/* Formações clássicas comprovadas */}
       <Card className="bg-stone-900/70 border-stone-700/60">
@@ -335,6 +339,9 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
       <div className="flex items-center gap-2 mb-2 flex-wrap">
         <span className="w-7 h-7 rounded-full bg-emerald-500 text-black font-black text-sm flex items-center justify-center">{rank}</span>
         <Badge className="bg-emerald-500/15 text-emerald-300 border-emerald-500/40 font-mono">SCORE {r.score}</Badge>
+        {r.simScore > 0 && (
+          <Badge className="bg-red-500/15 text-red-300 border-red-500/40 font-mono" title="Nota da batalha simulada (determinística) contra o adversário de referência do modo">⚔️ SIM {r.simScore}</Badge>
+        )}
         <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40 font-mono" title="Poder médio das 4 unidades (raridade × recência × meta × kit)">🔥 PODER {r.powerAvg}</Badge>
         <Badge className="bg-orange-500/15 text-orange-300 border-orange-500/40">Combo {r.metrics.maxChain}</Badge>
         {r.petName && (
@@ -354,7 +361,8 @@ function DominusCard({ rank, r, onLoadTeam }: { rank: number; r: DominusResult; 
 
       {/* Decomposição do score — transparência total da decisão */}
       <div className="flex gap-1.5 flex-wrap mb-2 font-mono text-[10px] text-slate-500 max-w-full">
-        <span className="text-amber-300/90">🔥 poder {r.breakdown.power}</span>
+        <span className="text-red-300/90">⚔️ sim {r.breakdown.sim}</span>
+        <span>·</span><span className="text-amber-300/90">🔥 poder {r.breakdown.power}</span>
         <span>·</span><span className="text-orange-300/80">⛓️ cadeia {r.breakdown.combo}</span>
         <span>·</span><span className="text-purple-300/80">🎯 cc {r.breakdown.cc}</span>
         <span>·</span><span className="text-sky-300/80">💚 utilidade {r.breakdown.utility}</span>

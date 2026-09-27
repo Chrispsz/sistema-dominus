@@ -192,3 +192,26 @@ Stage Summary:
 - Decisão de composição 100% por dados reais da conta — zero viés de aquisição em ranking/tips/labels
 - Motor agora tem canal de APRENDIZADO contínuo: meta-study diário alimenta padrões da comunidade por modo real e propõe calibrações com governança anti-fake
 - Site cobre os modos que o usuário citou: PvP temporada, Salão da Abundância (打猫), GGN/organização, Exame, Treino de Invocações — com why + padrões + comps carregáveis
+
+---
+Task ID: 10
+Agent: main (Super Z)
+Task: v2.7 — Matemática Absoluta: simulador de batalha determinístico + Doutrina dos Metas + cenário Fukurukumaro (combo infinito)
+
+Work Log:
+- PESQUISA (web CN ×9 consultas → research/pipeline/dojo/): 福禄丸 identificado = chefe-evento semanal do dinheiro (gato gordo 又肉又吝啬) + forma de summon; fórmulas: chakra 20 inicial +20/rodada (confirmado em 2 fontes), crítico 2× ignorando parte da defesa, frente age primeiro (1-3号位), multiplicadores oficiais em reviews (奥义单体120%, 普攻系数50)
+- SONDA do banco (scripts/probe_kit_data.py): 84% chases e 68% místicas têm [X%]伤害 explícito (faltantes = variantes de formato); flags de era abundantes (truehit 116, interrupt 101, comboCount 102, growth 46, extraNormal 43, hpCost 17)
+- src/lib/kit.ts (NOVO): parser de kit real — multiplicadores de dano (regex strict/loose), alvos ([X]体/全体/小队), cura/escudo/growth/DoT, CC (effects + texto), 16 flags de era; fallbacks calibrados e documentados (normal 50%, chase 25%, mística 100%)
+- src/lib/sim.ts (NOVO): simulador de batalha determinístico ZERO RNG — rodadas, iniciativa por fileira, chakra 20+20/teto 100, mística (custo/cd/entrada/hpCost), normal (frente primeiro, cegueira/confusão), AUTÔMATO DE PERSEGUIÇÕES (estado→chase→estado com orçamento times/rodada), contador de COMBO, pets de limiar (忍犬5/蜘蛛10/山椒鱼20-30连击 disparam 1×/rodada), DoT no fim da rodada, 打断 por ritmo determinístico, 免疫/复活(30%HP)/刷新 de cooldown/成长 acumulativo/追加普攻
+- src/lib/scenarios.ts (NOVO): adversários de referência — Espelho do Meta (stats médios do topo do pool + kit de controle), Chefe (HP×8 def×1.2 imune CC), Onda (×0.75), Desgaste (DoT), GATO DO DINHEIRO 福禄丸 (HP×15 def×1.35 imune CC modo damage); nota 0..200 por cenário
+- Motor v5 (dominus.ts): ESTÁGIO 3 = simulação domina a nota (sim 136/250 + poder 60 + combo/cc/util/posição) nos top-140 candidatos; métricas no resultado (sim, simScore) + linha ⚔️ SIM nos reasons; cenário NOVO fukuru (combo infinito) em nol.ts/DOM_W
+- src/data/meta_doctrine.json (NOVO): doutrina formal — 5 condições de vitória (Burst/Lock/Overflow/Sustain/Punish com fórmulas), corrida armamentista das keywords 2018→2026, 6 eras com reis + POR QUE caíram + lição, doutrina 福禄丸 completa, anatomia da queda de um ninja (multiplicador fixo vs inflação, keyword faltante, dependência de estado, custo de oportunidade, stat≠kit)
+- UI: componente doutrina.tsx (5 win-cons coloridas, timeline, eras, bloco gato) no tab DOMINUS; badges ⚔️ SIM + decomposição com sim dominante; grid de cenários 6 colunas; intro v5 + header v2.5
+- CORREÇÃO: bug de splice no estágio 3 (head duplicado) — pego na revisão própria antes do commit
+- RESULTADOS (pool 346, lv60): arena topo = Mascarado/Minato Kurama/Itachi Susanoo/Teuchi (meta real); Conta Nova = Boruto/Lee/Mitsuki/Killer Bee com cadeias 9-13 (A-grade chain teams dominam como no jogo real); FUKURU topo = cadeia 9 com relé da invocação no loop, 26% do gato, 5 gatilhos, pico 42-48 combos
+- VERIFICAÇÃO: tsc src 0, lint 0, 8 invariantes OK (determinismo bit-a-bit, sim presente em todos, fukuru medido, carries preservados); agent-browser: 6 cenários, ranking com SIM, doutrina completa, mobile 390px sem overflow, fluxo Simulador ✓, console 0 erros
+
+Stage Summary:
+- Ranking agora é VERDADE MATEMÁTICA: nota final dominada por batalha simulada determinística (mesmo input → mesmo ranking SEMPRE), com multiplicadores oficiais das descrições e a máquina de estados 追打 completa incluindo pets de limiar de combo
+- Fukurukumaro formalizado como cenário próprio + doutrina do OVERFLOW — o usuário já pode ver POR QUE cada composição chega ao combo infinito e como adaptar (abridor confiável + relés sobrando + pet de limiar + growth)
+- Doutrina dos Metas documentada na UI: por que cada era caiu (keyword nova, não número), as 5 win-conditions formais e a anatomia da queda — base para o usuário validar no servidor e calibrar (meta-study diário já existente propõe ajustes com governança)
