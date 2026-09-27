@@ -26,17 +26,24 @@ function brtStamp() {
 function dueNow(job) {
   const { day, hhmm, weekday } = brtStamp();
   if (lastFired[job.job] === `${day} ${hhmm}`) return false; // já disparou neste minuto
-  if (job.job === 'completeness') return weekday === 0 && hhmm === '10:00';
-  return job.timesBrt.includes(hhmm);
+  for (const t of job.timesBrt) {
+    if (t.startsWith('dom ')) { if (weekday === 0 && hhmm === t.slice(4)) return true; }
+    else if (t === hhmm) return true;
+  }
+  return false;
 }
 
 function fire(job) {
   const { day, hhmm } = brtStamp();
   lastFired[job.job] = `${day} ${hhmm}`;
-  log(`⏰ job ${job.job} venceu (${job.timesBrt.join('/')} BRT) → node run.mjs`);
-  const child = spawn('node', ['scripts/pipeline/run.mjs', ...(job.job === 'watchdog' ? ['--watchdog'] : [])], {
-    cwd: '/home/z/my-project', stdio: 'inherit',
-  });
+  // Comando por tipo de job (camada local = dados; QA de UI/UX fica nos longtasks LLM)
+  const args = job.job.startsWith('polish')
+    ? ['scripts/pipeline/run.mjs', '--watchdog', '--attempts=5']
+    : job.job === 'varredura'
+      ? ['scripts/pipeline/run.mjs', '--only=completeness-scan', '--attempts=5']
+      : ['scripts/pipeline/run.mjs', '--attempts=5'];
+  log(`⏰ job ${job.job} venceu (${job.timesBrt.join('/')} BRT) → node ${args.join(' ')}`);
+  const child = spawn('node', args, { cwd: '/home/z/my-project', stdio: 'inherit' });
   child.on('exit', (code) => log(`job ${job.job} terminou com código ${code}`));
 }
 
