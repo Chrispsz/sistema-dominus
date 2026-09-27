@@ -346,3 +346,24 @@ Work Log:
 Stage Summary:
 - A dúvida do usuário (SS vs ninja do gato) virou DOUTRINA na ferramenta: ativo gerador de renda (loop do gato, ninja S barato) antes de SS premium; SS fica p/ 封印招募/expedição planejada; ninjas de evento adiam. Tool: cenário 🐱 Fukurukumaro do DOMINUS aponta quem do pool fecha o loop infinito.
 - Pendência: calibrar com prints do jogo do usuário (janelas atuais, marcos de dano, loja de troca).
+
+---
+Task ID: abundance-scenarios
+Agent: main (Super Z)
+Task: Gerar composições COM requisitos específicos para os modos da Sala da Abundância no engine (usuário: "esses modos tambem tem requisitos e composicoes especificas... deve gerar comp para eles tao perfeito quanto os outros")
+
+Work Log:
+- Pesquisa (web-search + page_reader): mecânicas reais calibradas de guias CN — 经验修炼 = onda fraca + AOE + 3★ libera 扫荡; 赏金试炼/铜币 = "单个NPC，在规定时间内将其击溃" (7xz) níveis lv19/32/44/56; 无限狼 = matilha, "被一群狼群咬老是死" → clones absorvem + mística todo round + AOE (4399/9game/xiaomi/QQ oficial "极限打狼阵容...上千万伤害"); fases de época (新世代再来/慕留人) = esquadrão elite com chase, item p/ loja de troca.
+- src/lib/nol.ts: ScenarioId + 5 entradas SCENARIOS (abExp/abCoin/abRepute/abWolves/abEra) com desc/modes/tips das doutrinas CN e weights próprios (EXP aoe 14; Bounty chain 3.0/power 8/aoe -1; Reputação heal 12; Lobos aoe 12/chakra 0.35; Boruto control 8/power 6).
+- src/lib/scenarios.ts: buildExpTrial (onda ×0.65), buildCoinBoss (NPC único HP×2.5 ccImmune FALSE + chase), buildReputeTrial (boss HP×3 + 2 adds HP×1.5), buildWolfPack (6 lobos ×0.7 em 3 fileiras), buildEraPhase (elite ×1.1 com CC+chase) + scenarioScore com os REQUISITOS: EXP -25/unmorto (sem sweep), Bounty -45 se NPC sobrevive + CC medido compra timer, Lobos 8×killed + sobrevivência, Boruto/Reputação clear+vida.
+- src/lib/dominus.ts: imports, runScenarioSims (5 cases), simLine por modo (3★/falhou/6-6 lobos/margem).
+- src/lib/explain.ts: whyThisComp com desfecho por modo (3★ e sweep / cobre no teto / 声望 no teto / quem aguenta a matilha / item de troca garantido) + sobrevivência inclui abRepute/abWolves/abEra.
+- intel.json "abundance.scenarios" + intel.tsx: bloco 🧩 NO DOMINUS listando os 6 cenários (incl. gata).
+- page.tsx: header v7.3-FERRAMENTA, footer engine v7.3 · 11 cenários.
+- QA: tsc src 0 erros · eslint limpo · test_engine 11 cenários 100% verde (442.800 triplas, 20.291 batalhas, determinismo, invariante FUKURU×HAN intacto) · test_explain verde nos 11 · browser: pool lv13/9 ninjas — chips 11, cada cenário novo roda com SIM/porquê corretos e #1 DIFERENTE por modo (Bounty elegeu Kiba Inuzuka[Guerra Ninja]), TrustPanel ok, 0 console errors, 0 overflow 390px · screenshot download/dominus-abundance-scenarios.png · commit.
+- Nota: crash do browser com injected account era shape inválido meu (unlocked precisa ser ARRAYS booleanos) — não regressão; docs do shape: DominusAccount em dominus.ts.
+- Script QA persistido: scripts/qa_abundance_browser.js (clica 5 cenários e valida SIM/porquê/erro).
+
+Stage Summary:
+- A Sala da Abundância agora é PRIMEIRA CLASSE no engine: 6 cenários próprios (gata + 5 novos), cada um com adversário de referência modelado pela mecânica real do modo e nota que pune falhar o requisito (sem 3★, NPC vivo, matilha de pé) — a comp "perfeita" passa a ser por MODO, não genérica.
+- Pendência de calibração: fatores HP/def/stats dos adversários são estimativas dos guias — prints do jogo do usuário refinam buildX() (fatores são constantes nomeadas em scenarios.ts).
