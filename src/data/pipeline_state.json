@@ -1,13 +1,13 @@
 {
  "version": 2,
- "updatedAt": "2026-09-27T18:09:56.872Z",
+ "updatedAt": "2026-09-27T18:14:05.752Z",
  "runs": {
   "sync-official": {
-   "at": "2026-09-27T18:09:55.204Z",
-   "atBrt": "2026-09-27 15:09 BRT",
+   "at": "2026-09-27T18:14:04.117Z",
+   "atBrt": "2026-09-27 15:14 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 224,
+   "ms": 357,
    "changes": [
     "calendário admin: nenhum ninja novo"
    ],
@@ -15,6 +15,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T18:14:04.117Z",
+     "atBrt": "2026-09-27 15:14 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 357,
+     "changes": [
+      "calendário admin: nenhum ninja novo"
+     ],
+     "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
+     "error": ""
+    },
     {
      "at": "2026-09-27T18:09:55.204Z",
      "atBrt": "2026-09-27 15:09 BRT",
@@ -143,11 +155,11 @@
    ]
   },
   "sync-news": {
-   "at": "2026-09-27T18:09:56.842Z",
-   "atBrt": "2026-09-27 15:09 BRT",
+   "at": "2026-09-27T18:14:05.723Z",
+   "atBrt": "2026-09-27 15:14 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 1638,
+   "ms": 1605,
    "changes": [
     "canal 5687: status -2",
     "canal 5688: status -2",
@@ -159,6 +171,22 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T18:14:05.723Z",
+     "atBrt": "2026-09-27 15:14 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1605,
+     "changes": [
+      "canal 5687: status -2",
+      "canal 5688: status -2",
+      "canal 18703: status -2",
+      "canal 18705: status -2",
+      "nenhuma notícia nova"
+     ],
+     "summary": "0 nova(s) notícia(s) em 9 canais",
+     "error": ""
+    },
     {
      "at": "2026-09-27T18:09:56.842Z",
      "atBrt": "2026-09-27 15:09 BRT",
@@ -274,8 +302,8 @@
    ]
   },
   "sync-codes": {
-   "at": "2026-09-27T18:09:56.844Z",
-   "atBrt": "2026-09-27 15:09 BRT",
+   "at": "2026-09-27T18:14:05.724Z",
+   "atBrt": "2026-09-27 15:14 BRT",
    "status": "ok",
    "attempts": 1,
    "ms": 1,
@@ -286,6 +314,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T18:14:05.724Z",
+     "atBrt": "2026-09-27 15:14 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1,
+     "changes": [
+      "nenhum sinal de código novo no feed"
+     ],
+     "summary": "0 sinal(is), 0 com códigos",
+     "error": ""
+    },
     {
      "at": "2026-09-27T18:09:56.844Z",
      "atBrt": "2026-09-27 15:09 BRT",
@@ -371,8 +411,8 @@
    ]
   },
   "qa-tests": {
-   "at": "2026-09-27T18:09:56.853Z",
-   "atBrt": "2026-09-27 15:09 BRT",
+   "at": "2026-09-27T18:14:05.733Z",
+   "atBrt": "2026-09-27 15:14 BRT",
    "status": "ok",
    "attempts": 1,
    "ms": 8,
@@ -383,6 +423,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T18:14:05.733Z",
+     "atBrt": "2026-09-27 15:14 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 8,
+     "changes": [
+      "todos os checks passaram"
+     ],
+     "summary": "11 checks · 0 problema(s)",
+     "error": ""
+    },
     {
      "at": "2026-09-27T18:09:56.853Z",
      "atBrt": "2026-09-27 15:09 BRT",
@@ -483,8 +535,8 @@
    ]
   },
   "translate-audit": {
-   "at": "2026-09-27T18:09:56.861Z",
-   "atBrt": "2026-09-27 15:09 BRT",
+   "at": "2026-09-27T18:14:05.741Z",
+   "atBrt": "2026-09-27 15:14 BRT",
    "status": "ok",
    "attempts": 1,
    "ms": 8,
@@ -495,6 +547,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T18:14:05.741Z",
+     "atBrt": "2026-09-27 15:14 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 8,
+     "changes": [
+      "cobertura de tradução estável"
+     ],
+     "summary": "nomes 100% · releases 100% · kits 99%",
+     "error": ""
+    },
     {
      "at": "2026-09-27T18:09:56.861Z",
      "atBrt": "2026-09-27 15:09 BRT",
@@ -582,8 +646,8 @@
    ]
   },
   "completeness-scan": {
-   "at": "2026-09-27T18:09:56.872Z",
-   "atBrt": "2026-09-27 15:09 BRT",
+   "at": "2026-09-27T18:14:05.752Z",
+   "atBrt": "2026-09-27 15:14 BRT",
    "status": "ok",
    "attempts": 1,
    "ms": 10,
@@ -594,6 +658,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T18:14:05.752Z",
+     "atBrt": "2026-09-27 15:14 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 10,
+     "changes": [
+      "checklist da obra: 99/143 presentes no jogo CN"
+     ],
+     "summary": "em jogo: 99 · fora: 44 · maior cobertura: 377 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
+     "error": ""
+    },
     {
      "at": "2026-09-27T18:09:56.872Z",
      "atBrt": "2026-09-27 15:09 BRT",
@@ -999,7 +1075,7 @@
   "autofixedThisRun": 0
  },
  "qa": {
-  "ranAt": "2026-09-27 15:09 BRT",
+  "ranAt": "2026-09-27 15:14 BRT",
   "total": 11,
   "issues": 0,
   "checks": [
@@ -1062,7 +1138,7 @@
   "topIssues": []
  },
  "completeness": {
-  "ranAt": "2026-09-27 15:09 BRT",
+  "ranAt": "2026-09-27 15:14 BRT",
   "checklistSize": 143,
   "inGame": 99,
   "missing": 44,
@@ -1357,9 +1433,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-09-27T18:09:54.979Z",
-  "atBrt": "2026-09-27 15:09 BRT",
+  "at": "2026-09-27T18:14:03.759Z",
+  "atBrt": "2026-09-27 15:14 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-27 15:09 BRT"
+ "updatedAtBrt": "2026-09-27 15:14 BRT"
 }

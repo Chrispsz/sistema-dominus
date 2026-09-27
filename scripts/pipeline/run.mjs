@@ -54,6 +54,9 @@ export const SCHEDULE = [
 ];
 
 const args = process.argv.slice(2);
+// Só executa main() quando invocado DIRETAMENTE (node run.mjs).
+// Importações (scheduler/instrumentation) não podem disparar pipeline no boot.
+const INVOKED_DIRECTLY = !!process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('/run.mjs');
 const getArg = (k, d) => { const m = args.find((a) => a.startsWith(`--${k}=`)); return m ? m.split('=')[1] : d; };
 const ONLY = getArg('only', '');
 const ATTEMPTS = parseInt(getArg('attempts', '3'), 10);
@@ -130,4 +133,4 @@ async function main() {
   if (failed.length) { console.log(`FALHAS: ${failed.map((f) => f.id).join(', ')} → watchdog re-roda às 12:30 BRT`); process.exitCode = 2; }
 }
 
-main().catch((e) => { console.error('ERRO FATAL:', e); process.exit(1); });
+if (INVOKED_DIRECTLY) main().catch((e) => { console.error('ERRO FATAL:', e); process.exit(1); });
