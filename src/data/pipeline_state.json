@@ -1,13 +1,13 @@
 {
  "version": 2,
- "updatedAt": "2026-09-27T18:14:36.921Z",
+ "updatedAt": "2026-09-27T20:19:39.304Z",
  "runs": {
   "sync-official": {
-   "at": "2026-09-27T18:14:35.359Z",
-   "atBrt": "2026-09-27 15:14 BRT",
+   "at": "2026-09-27T20:19:37.718Z",
+   "atBrt": "2026-09-27 17:19 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 196,
+   "ms": 445,
    "changes": [
     "calendário admin: nenhum ninja novo"
    ],
@@ -15,6 +15,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T20:19:37.718Z",
+     "atBrt": "2026-09-27 17:19 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 445,
+     "changes": [
+      "calendário admin: nenhum ninja novo"
+     ],
+     "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
+     "error": ""
+    },
     {
      "at": "2026-09-27T18:14:35.359Z",
      "atBrt": "2026-09-27 15:14 BRT",
@@ -149,29 +161,15 @@
      ],
      "summary": "calendário admin 343 · releases 343 · zlk 0 · pets 12",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T17:41:38.259Z",
-     "atBrt": "2026-09-27 14:41 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 658,
-     "changes": [
-      "calendário admin: nenhum ninja novo",
-      "281 campo(s) alterado(s) no calendário: 11006301.how, 11005201.how, 11019201.how, 11019301.how, 11020201.how…",
-      "ATENÇÃO: API antiga do simulador mudou (1571 ids) — revisar merge"
-     ],
-     "summary": "calendário admin 343 · releases 343 · zlk 1571 · pets 12",
-     "error": ""
     }
    ]
   },
   "sync-news": {
-   "at": "2026-09-27T18:14:36.862Z",
-   "atBrt": "2026-09-27 15:14 BRT",
+   "at": "2026-09-27T20:19:39.274Z",
+   "atBrt": "2026-09-27 17:19 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 1502,
+   "ms": 1555,
    "changes": [
     "canal 5687: status -2",
     "canal 5688: status -2",
@@ -183,6 +181,22 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T20:19:39.274Z",
+     "atBrt": "2026-09-27 17:19 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1555,
+     "changes": [
+      "canal 5687: status -2",
+      "canal 5688: status -2",
+      "canal 18703: status -2",
+      "canal 18705: status -2",
+      "nenhuma notícia nova"
+     ],
+     "summary": "0 nova(s) notícia(s) em 9 canais",
+     "error": ""
+    },
     {
      "at": "2026-09-27T18:14:36.862Z",
      "atBrt": "2026-09-27 15:14 BRT",
@@ -330,8 +344,8 @@
    ]
   },
   "sync-codes": {
-   "at": "2026-09-27T18:14:36.864Z",
-   "atBrt": "2026-09-27 15:14 BRT",
+   "at": "2026-09-27T20:19:39.276Z",
+   "atBrt": "2026-09-27 17:19 BRT",
    "status": "ok",
    "attempts": 1,
    "ms": 1,
@@ -342,6 +356,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T20:19:39.276Z",
+     "atBrt": "2026-09-27 17:19 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1,
+     "changes": [
+      "nenhum sinal de código novo no feed"
+     ],
+     "summary": "0 sinal(is), 0 com códigos",
+     "error": ""
+    },
     {
      "at": "2026-09-27T18:14:36.864Z",
      "atBrt": "2026-09-27 15:14 BRT",
@@ -451,8 +477,8 @@
    ]
   },
   "qa-tests": {
-   "at": "2026-09-27T18:14:36.873Z",
-   "atBrt": "2026-09-27 15:14 BRT",
+   "at": "2026-09-27T20:19:39.285Z",
+   "atBrt": "2026-09-27 17:19 BRT",
    "status": "ok",
    "attempts": 1,
    "ms": 8,
@@ -463,6 +489,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T20:19:39.285Z",
+     "atBrt": "2026-09-27 17:19 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 8,
+     "changes": [
+      "todos os checks passaram"
+     ],
+     "summary": "11 checks · 0 problema(s)",
+     "error": ""
+    },
     {
      "at": "2026-09-27T18:14:36.873Z",
      "atBrt": "2026-09-27 15:14 BRT",
@@ -587,8 +625,8 @@
    ]
   },
   "translate-audit": {
-   "at": "2026-09-27T18:14:36.882Z",
-   "atBrt": "2026-09-27 15:14 BRT",
+   "at": "2026-09-27T20:19:39.293Z",
+   "atBrt": "2026-09-27 17:19 BRT",
    "status": "ok",
    "attempts": 1,
    "ms": 8,
@@ -599,6 +637,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T20:19:39.293Z",
+     "atBrt": "2026-09-27 17:19 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 8,
+     "changes": [
+      "cobertura de tradução estável"
+     ],
+     "summary": "nomes 100% · releases 100% · kits 99%",
+     "error": ""
+    },
     {
      "at": "2026-09-27T18:14:36.882Z",
      "atBrt": "2026-09-27 15:14 BRT",
@@ -710,11 +760,11 @@
    ]
   },
   "completeness-scan": {
-   "at": "2026-09-27T18:14:36.893Z",
-   "atBrt": "2026-09-27 15:14 BRT",
+   "at": "2026-09-27T20:19:39.304Z",
+   "atBrt": "2026-09-27 17:19 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 11,
+   "ms": 10,
    "changes": [
     "checklist da obra: 99/143 presentes no jogo CN"
    ],
@@ -722,6 +772,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-27T20:19:39.304Z",
+     "atBrt": "2026-09-27 17:19 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 10,
+     "changes": [
+      "checklist da obra: 99/143 presentes no jogo CN"
+     ],
+     "summary": "em jogo: 99 · fora: 44 · maior cobertura: 377 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
+     "error": ""
+    },
     {
      "at": "2026-09-27T18:14:36.893Z",
      "atBrt": "2026-09-27 15:14 BRT",
@@ -1151,7 +1213,7 @@
   "autofixedThisRun": 0
  },
  "qa": {
-  "ranAt": "2026-09-27 15:14 BRT",
+  "ranAt": "2026-09-27 17:19 BRT",
   "total": 11,
   "issues": 0,
   "checks": [
@@ -1214,7 +1276,7 @@
   "topIssues": []
  },
  "completeness": {
-  "ranAt": "2026-09-27 15:14 BRT",
+  "ranAt": "2026-09-27 17:19 BRT",
   "checklistSize": 143,
   "inGame": 99,
   "missing": 44,
@@ -1506,12 +1568,28 @@
    ],
    "engine": "sandbox-longtask",
    "why": "Domingo = comunidade CN mais ativa; caça personagens ausentes da obra com validação dupla (anti-fake)."
+  },
+  {
+   "job": "meta-study",
+   "agents": [
+    "(estudo LLM: composições da comunidade por modo)"
+   ],
+   "role": "ESTUDO DE META",
+   "timesBrt": [
+    "20:30"
+   ],
+   "cronBrt": [
+    "30 20 * * *"
+   ],
+   "engine": "sandbox-longtask",
+   "localSkip": true,
+   "why": "Minera comps da comunidade por modo REAL (斗祭/丰饶打猫/组织战/忍考/通灵兽/eventos) → meta_comps.json; o motor aprende padrões e se aprimora."
   }
  ],
  "heartbeat": {
-  "at": "2026-09-27T18:14:35.162Z",
-  "atBrt": "2026-09-27 15:14 BRT",
+  "at": "2026-09-27T20:19:37.273Z",
+  "atBrt": "2026-09-27 17:19 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-27 15:14 BRT"
+ "updatedAtBrt": "2026-09-27 17:19 BRT"
 }
