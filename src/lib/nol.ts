@@ -1,0 +1,468 @@
+// ============================================================
+// Naruto OL — Motor de Combos & Otimizador de Formações
+// Baseado na lógica oficial do simulador da comunidade
+// (combo.js de a20181229mnq) + dados oficiais hyrzol.qq.com
+// ============================================================
+import ninjasJson from '@/data/ninjas.json'
+import leadersJson from '@/data/leaders.json'
+import petsJson from '@/data/pets.json'
+import statesJson from '@/data/states.json'
+
+export interface ChaseSkill {
+  skillId: string; name: string; des: string
+  triggers: string[]; effects: string[]; allEffects: string[]; times: number
+}
+export interface SkillInfo {
+  name: string; des: string; skillId: string; effects: string[]
+  chakra?: number; cooldown?: number; entryCooldown?: number
+}
+export interface Ninja {
+  id: string; ingameId: string; name: string; namePt: string; grade: string
+  element: string; elementCn: string; elementIcon: string; tags: string[]
+  stats: { life: number; attack: number; defense: number; ninjutsu: number; resistance: number }
+  mystic: SkillInfo; normal: SkillInfo; chases: ChaseSkill[]
+  passives: { name: string; des: string }[]
+  summary: string; matches: string[]
+  img: { avatar: string; painting: string }
+}
+export interface Leader {
+  id: string; ingameId: string; name: string; namePt: string; grade: string
+  element: string; elementCn: string; elementIcon: string; tags: string[]
+  stats: Ninja['stats']; intro: string
+  mystics: SkillInfo[]; normals: SkillInfo[]; chases: ChaseSkill[]
+  passivesA: { name: string; des: string }[]; passivesB: { name: string; des: string }[]
+  img: { avatar: string; painting: string }
+}
+export interface PetVariant { triggers: string[]; effects: string[] }
+export interface Pet { id: string; name: string; namePt: string; grade: string; des: string; variants: PetVariant[] }
+
+export const NINJAS = ninjasJson as unknown as Ninja[]
+export const LEADERS = leadersJson as unknown as Leader[]
+export const PETS = petsJson as unknown as Pet[]
+export const NINJA_BY_ID: Record<string, Ninja> = Object.fromEntries(NINJAS.map(n => [n.id, n]))
+export const LEADER_BY_ID: Record<string, Leader> = Object.fromEntries(LEADERS.map(l => [l.id, l]))
+
+export const MOVE_STATES = ['30000053', '30000054', '30000055', '30000056']
+export const MOVE_SET = new Set(MOVE_STATES)
+
+export interface StateInfo { cn: string; pt: string; short: string; kind: string }
+const STATE_PT: Record<string, string> = {
+  '30000053': 'Derrubado', '30000054': 'Flutuação Baixa', '30000055': 'Flutuação Alta', '30000056': 'Repulsão',
+  '40000101': 'Ignição', '40000102': 'Veneno', '40000201': 'Cegueira', '40000202': 'Paralisia',
+  '40000203': 'Selo de Chakra', '40000204': 'Sono', '40000205': 'Imobilizado', '40000206': 'Confusão',
+  '40000301': 'Marcado', '40000302': 'Fraqueza', '40000303': 'Lentidão', 'combo10': 'Combo 10 golpes',
+}
+const STATE_SHORT: Record<string, string> = {
+  '30000053': 'DER', '30000054': 'FLB', '30000055': 'FLA', '30000056': 'REP',
+  '40000101': 'IGN', '40000102': 'VEN', '40000201': 'CEG', '40000202': 'PAR',
+  '40000203': 'SEL', '40000204': 'SON', '40000205': 'IMO', '40000206': 'CON',
+  '40000301': 'MRC', '40000302': 'FRQ', '40000303': 'LEN', 'combo10': 'C10',
+}
+export const STATES: Record<string, StateInfo> = Object.fromEntries(
+  Object.entries(statesJson as Record<string, { cn: string; kind: string }>).map(([k, v]) => [
+    k, { cn: v.cn, kind: v.kind, pt: STATE_PT[k] || v.cn, short: STATE_SHORT[k] || v.cn },
+  ])
+)
+export const statePt = (id: string) => STATES[id]?.pt ?? id
+export const stateShort = (id: string) => STATES[id]?.short ?? '??'
+export const stateKind = (id: string) => STATES[id]?.kind ?? 'debuff'
+
+// ---------------- Configuração de talento do líder ----------------
+export interface LeaderCfg { mystic: number; normal: number; chase: number; passA: number; passB: number }
+export const DEFAULT_LEADER_CFG: LeaderCfg = { mystic: 0, normal: 0, chase: 0, passA: 0, passB: 0 }
+
+export interface TeamSlot { ninja: Ninja | null }
+export interface Team {
+  leader: Leader
+  cfg: LeaderCfg
+  members: (Ninja | null)[] // 3 membros + líder
+  pet: Pet | null
+  petVariant: number
+}
+
+// ---------------- Motor de cadeias (espelho do combo.js) ----------------
+export interface ChainStep { memberIdx: number; chase: ChaseSkill; trigger: string; caused: string }
+export interface Chain {
+  memberIdx: number; kind: 'mystic' | 'normal'; skillName: string
+  startState: string; steps: ChainStep[]; length: number
+}
+interface CombatChase extends ChaseSkill { memberIdx: number; key: string }
+
+export function leaderChases(team: Team): ChaseSkill[] {
+  const base = [team.leader.chases[team.cfg.chase]]
+  if (team.pet && team.pet.variants[team.petVariant]) {
+    const v = team.pet.variants[team.petVariant]
+    base.push({
+      skillId: `pet-${team.pet.id}-${team.petVariant}`,
+      name: `${team.pet.name} (Kuchiyose)`,
+      des: team.pet.des,
+      triggers: v.triggers, effects: v.effects.filter(e => MOVE_SET.has(e)),
+      allEffects: v.effects, times: 1,
+    })
+  }
+  return base
+}
+
+export function buildChains(team: Team): Chain[] {
+  // Perseguições disponíveis por membro
+  const memberChases: CombatChase[][] = []
+  leaderChases(team).forEach((c, k) =>
+    memberChases.push([{ ...c, memberIdx: 0, key: `L${k}` }]))
+  team.members.forEach((m, i) => {
+    const list: CombatChase[] = (m?.chases || []).map((c, k) => ({ ...c, memberIdx: i + 1, key: `${m.id}-${k}` }))
+    memberChases.push(list)
+  })
+  const all: CombatChase[] = memberChases.flat()
+
+  const startStates: { memberIdx: number; kind: 'mystic' | 'normal'; name: string; states: string[] }[] = []
+  const lm = team.leader.mystics[team.cfg.mystic]
+  const ln = team.leader.normals[team.cfg.normal]
+  startStates.push({ memberIdx: 0, kind: 'mystic', name: lm?.name || 'ÓTIMA', states: (lm?.effects || []).filter(s => MOVE_SET.has(s)) })
+  startStates.push({ memberIdx: 0, kind: 'normal', name: ln?.name || 'Normal', states: (ln?.effects || []).filter(s => MOVE_SET.has(s)) })
+  team.members.forEach((m, i) => {
+    if (!m) return
+    startStates.push({ memberIdx: i + 1, kind: 'mystic', name: m.mystic.name, states: m.mystic.effects.filter(s => MOVE_SET.has(s)) })
+    startStates.push({ memberIdx: i + 1, kind: 'normal', name: m.normal.name, states: m.normal.effects.filter(s => MOVE_SET.has(s)) })
+  })
+
+  const chains: Chain[] = []
+  for (const ss of startStates) {
+    for (const start of ss.states) {
+      const used: Record<string, number> = {}
+      const steps: ChainStep[] = []
+      let cur = start
+      let guard = 0
+      while (MOVE_SET.has(cur) && guard < 14) {
+        guard++
+        let fired = false
+        for (const ch of all) {
+          if (!ch.triggers.includes(cur)) continue
+          const u = used[ch.key] || 0
+          if (u >= (ch.times || 1)) continue
+          used[ch.key] = u + 1
+          const caused = ch.effects.find(e => MOVE_SET.has(e)) || ''
+          steps.push({ memberIdx: ch.memberIdx, chase: ch, trigger: cur, caused })
+          cur = caused
+          fired = true
+          break
+        }
+        if (!fired) break
+      }
+      if (steps.length > 0) {
+        chains.push({ memberIdx: ss.memberIdx, kind: ss.kind, skillName: ss.name, startState: start, steps, length: steps.length + 1 })
+      }
+    }
+  }
+  chains.sort((a, b) => b.length - a.length)
+  return chains
+}
+
+// ---------------- Métricas de equipe ----------------
+export interface TeamMetrics {
+  maxChain: number; teamHits: number; controlCount: number; dotCount: number
+  aoeCount: number; healCount: number; chakraTotal: number; power: number
+}
+const GRADE_W: Record<string, number> = { SS: 4, S: 3, A: 2, B: 1 }
+const gradeW = (g: string) => GRADE_W[g] || 2
+
+export function teamMetrics(team: Team, chains: Chain[]): TeamMetrics {
+  const members = [null, ...team.members] // idx0 = líder
+  const controls = new Set<string>()
+  const dots = new Set<string>()
+  let aoe = 0, heal = 0, chakra = 0
+  const healRe = /(恢复|治疗|再生|吸血|护盾|生命)/
+  const aoeRe = /(小队|全体|\[[2-9]\]体|横排|竖排|全体敌人)/
+
+  // místico do líder
+  const lm = team.leader.mystics[team.cfg.mystic]
+  if (lm) {
+    chakra += lm.chakra || 0
+    if (aoeRe.test(lm.des)) aoe++
+    if (healRe.test(lm.des)) heal++
+    lm.effects.forEach(e => { if (['40000203','40000204','40000205','40000206'].includes(e)) controls.add(e) })
+    ;(lm.effects || []).forEach(e => { if (e === '40000101' || e === '40000102') dots.add(e) })
+  }
+  // membros
+  for (const m of team.members) {
+    if (!m) continue
+    if (aoeRe.test(m.mystic.des)) aoe++
+    if (healRe.test(m.mystic.des)) heal++
+    chakra += m.mystic.chakra || 0
+    m.mystic.effects.forEach(e => {
+      if (['40000203','40000204','40000205','40000206'].includes(e)) controls.add(e)
+      if (e === '40000101' || e === '40000102') dots.add(e)
+    })
+    m.chases.forEach(c => (c.allEffects || []).forEach(e => {
+      if (['40000203','40000204','40000205','40000206'].includes(e)) controls.add(e)
+      if (e === '40000101' || e === '40000102') dots.add(e)
+    }))
+    m.passives.forEach(p => { if (healRe.test(p.des)) heal++ })
+  }
+  const maxChain = chains.length ? chains[0].length : 0
+  const teamHits = chains.reduce((acc, c) => acc + c.steps.length, 0)
+  const power = members.reduce((acc, m, i) => acc + (i === 0 ? 3 : gradeW(m?.grade || 'A')), 0) / 4
+  return { maxChain, teamHits, controlCount: controls.size, dotCount: dots.size, aoeCount: aoe, healCount: heal, chakraTotal: chakra, power }
+}
+
+// ---------------- Cenários ----------------
+export type ScenarioId = 'arena' | 'exam' | 'farm' | 'survival' | 'beginner'
+export interface Scenario {
+  id: ScenarioId; name: string; icon: string; desc: string
+  modes: string[]; tips: string[]
+  weights: { chain: number; hits: number; control: number; dot: number; aoe: number; heal: number; chakra: number; power: number }
+  gradeCap?: string[] // restrição de raridade p/ iniciante
+}
+export const SCENARIOS: Scenario[] = [
+  {
+    id: 'arena', name: 'Duelo (PvP)', icon: '⚔️',
+    desc: 'Arena, Duelo Ranqueado e confrontos contra outros jogadores.',
+    modes: ['Arena', 'Duelo Ranqueado', 'Guerra de Vilas', 'Org. Confronto'],
+    tips: ['Controle (Imobilizado/Confusão/Selo) decide lutas', 'Cadeias curtas e rápidas com pouco custo de chakra', 'Deixe o iniciador mais rápido com o golpe inicial'],
+    weights: { chain: 2.0, hits: 0.7, control: 14, dot: 3, aoe: 2, heal: 4, chakra: 0.35, power: 6 },
+  },
+  {
+    id: 'exam', name: 'Exame Ninja / Chefe', icon: '🏆',
+    desc: 'Torre do Exame Ninja, Bosses de mundo e chefes de elite (alvo único).',
+    modes: ['Exame Ninja', 'Boss Mundial', 'Elite das Sombras', 'Invasão de Organização'],
+    tips: ['Máxima cadeia de perseguições no alvo único', 'Dano concentrado > área', 'Ignição/Veneno escalam bem em lutas longas'],
+    weights: { chain: 3.0, hits: 1.2, control: 4, dot: 8, aoe: -1, heal: 3, chakra: 0.15, power: 8 },
+  },
+  {
+    id: 'farm', name: 'PvE / Eventos', icon: '🌀',
+    desc: 'Limpeza de fases, elites diários e eventos com vários inimigos.',
+    modes: ['Campanha', 'Elite Diário', 'Eventos de Horda', 'Missões Diárias'],
+    tips: ['ÓTIMAs em área (小队/全体) limpam ondas inteiras', 'Cadeias com múltiplos alvos rendem estrelas', 'Priorize custo baixo de chakra para virar o round'],
+    weights: { chain: 1.6, hits: 0.8, control: 3, dot: 2, aoe: 14, heal: 3, chakra: 0.3, power: 4 },
+  },
+  {
+    id: 'survival', name: 'Sobrevivência', icon: '🛡️',
+    desc: 'Prova de Sobrevivência: várias lutas seguidas com a vida mantida.',
+    modes: ['Prova de Sobrevivência', 'Defesa Infinita', 'Expedições'],
+    tips: ['Cura e escudos valem mais que dano bruto', 'Controle evita dano desnecessário entre rounds', 'Veneno/Ignição matam sem gastar recursos'],
+    weights: { chain: 1.2, hits: 0.5, control: 10, dot: 6, aoe: 2, heal: 16, chakra: 0.2, power: 4 },
+  },
+  {
+    id: 'beginner', name: 'Iniciante F2P', icon: '🌱',
+    desc: 'Melhor formação com unidades fáceis de conseguir no começo.',
+    modes: ['Primeiros dias', 'Conta nova', 'Sem investimento'],
+    tips: ['Graus B/A e os primeiros S são suficientes', 'O Time 7 (Naruto/Sasuke/Sakura) é a base perfeita', 'Foque em 1 líder e evolua os talentos dele'],
+    weights: { chain: 2.2, hits: 1.0, control: 6, dot: 3, aoe: 5, heal: 6, chakra: 0.3, power: 1 },
+    gradeCap: ['B', 'A'],
+  },
+]
+
+// ---------------- Recomendador ----------------
+export interface TeamResult {
+  team: Team; chains: Chain[]; metrics: TeamMetrics
+  score: number; reasons: string[]; bestChain: Chain | null
+}
+
+function reasonsFor(sc: Scenario, m: TeamMetrics): string[] {
+  const r: string[] = []
+  if (m.maxChain >= 4) r.push(`Cadeia impressionante de ${m.maxChain} golpes`)
+  else if (m.maxChain >= 3) r.push(`Cadeia sólida de ${m.maxChain} golpes`)
+  if (m.controlCount >= 2) r.push(`${m.controlCount} fontes de controle (imobilizar/confundir/selar)`)
+  if (m.aoeCount >= 2) r.push(`${m.aoeCount} ÓTIMAs em área — limpa ondas`)
+  if (m.healCount >= 2) r.push(`${m.healCount} fontes de cura/sustentação`)
+  if (m.dotCount >= 1) r.push('Aplica dano contínuo (Ignição/Veneno)')
+  if (m.chakraTotal <= 40) r.push('Custo de chakra enxuto — místico todo round')
+  if (m.power >= 3.2) r.push('Poder bruto de elite (graus altos)')
+  if (!r.length) r.push('Combinação equilibrada para o cenário')
+  return r.slice(0, 4)
+}
+
+function scoreOf(sc: Scenario, m: TeamMetrics): number {
+  const w = sc.weights
+  return Math.round(
+    m.maxChain * 10 * w.chain + m.teamHits * 2 * w.hits + m.controlCount * w.control +
+    m.dotCount * w.dot + m.aoeCount * w.aoe + m.healCount * w.heal -
+    m.chakraTotal * w.chakra + m.power * w.power
+  )
+}
+
+const COMBINATIONS_CACHE: Record<number, number[][]> = {}
+function combinations(n: number, k: number): number[][] {
+  if (COMBINATIONS_CACHE[n * 100 + k]) return COMBINATIONS_CACHE[n * 100 + k]
+  const res: number[][] = []
+  const rec = (start: number, acc: number[]) => {
+    if (acc.length === k) { res.push([...acc]); return }
+    for (let i = start; i < n; i++) { acc.push(i); rec(i + 1, acc); acc.pop() }
+  }
+  rec(0, [])
+  COMBINATIONS_CACHE[n * 100 + k] = res
+  return res
+}
+
+export function recommendTeams(ownedIds: string[], scenario: ScenarioId, limit = 6): TeamResult[] {
+  const sc = SCENARIOS.find(s => s.id === scenario)!
+  let pool = ownedIds.map(id => NINJA_BY_ID[id]).filter(Boolean)
+  if (!pool.length) return []
+  if (sc.gradeCap) {
+    const capped = pool.filter(n => sc.gradeCap!.includes(n.grade))
+    if (capped.length >= 6) pool = capped
+  }
+  // Limita o pool preservando perseguidores e melhores graus
+  if (pool.length > 28) {
+    pool = [...pool].sort((a, b) =>
+      (b.chases.length * 1000 + gradeW(b.grade) * 100 + b.stats.life + b.stats.ninjutsu) -
+      (a.chases.length * 1000 + gradeW(a.grade) * 100 + a.stats.life + a.stats.ninjutsu)
+    ).slice(0, 28)
+  }
+  const results: TeamResult[] = []
+  const seen = new Set<string>()
+  const combos = combinations(pool.length, Math.min(3, pool.length))
+  for (const leader of LEADERS) {
+    for (const ci of [0, 1, 2]) {
+      for (const ni of [0, 1, 2]) {
+        for (const mi of [0, 1, 2]) {
+          const cfg: LeaderCfg = { mystic: mi, normal: ni, chase: ci, passA: 0, passB: 0 }
+          for (const combo of combos) {
+            const members = combo.map(i => pool[i])
+            if (new Set(members.map(m => m.id)).size !== members.length) continue
+            const team: Team = { leader, cfg, members, pet: null, petVariant: 0 }
+            const chains = buildChains(team)
+            const m = teamMetrics(team, chains)
+            const score = scoreOf(sc, m)
+            const key = [leader.id, ...members.map(x => x.id).sort(), ci, ni, mi].join('_')
+            if (seen.has(key)) continue
+            seen.add(key)
+            insertResult(results, { team, chains, metrics: m, score, reasons: reasonsFor(sc, m), bestChain: chains[0] || null }, limit, leader.id)
+          }
+        }
+      }
+    }
+  }
+  return results
+}
+function insertResult(arr: TeamResult[], r: TeamResult, limit: number, leaderId: string) {
+  const perLeader = arr.filter(x => x.team.leader.id === leaderId).length
+  if (perLeader >= Math.max(2, Math.floor(limit / 2))) return
+  arr.push(r)
+  arr.sort((a, b) => b.score - a.score)
+  if (arr.length > limit * 3) arr.length = limit * 3
+  // re-balanceia diversidade após ordenar
+  const counts: Record<string, number> = {}
+  const final: TeamResult[] = []
+  for (const x of arr) {
+    const c = counts[x.team.leader.id] || 0
+    if (c >= Math.max(2, Math.floor(limit / 2))) continue
+    counts[x.team.leader.id] = c + 1
+    final.push(x)
+    if (final.length >= limit) break
+  }
+  arr.length = 0
+  arr.push(...final)
+}
+
+// ---------------- Formações curadas (verificadas nos dados) ----------------
+export interface CuratedFormation {
+  id: string; name: string; scenario: ScenarioId | 'all'; leaderId: string
+  memberIds: string[]; cfg?: Partial<LeaderCfg>; petId?: string
+  desc: string; howto: string[]
+}
+export const CURATED_FORMATIONS: CuratedFormation[] = [
+  {
+    id: 'team7', name: 'Time 7 Clássico', scenario: 'beginner', leaderId: '63',
+    memberIds: ['1', '2', '3'],
+    desc: 'A formação perfeita para começar: Naruto, Sasuke e Sakura (Jovem) com o Mestre do Raio. Dano em cadeia desde o dia 1.',
+    howto: ['Naruto inicia com Flutuação Baixa (normal)', 'Raio persegue LF→Repulsão (弦月斩)', 'Sakura termina em Flutuação Alta'],
+  },
+  {
+    id: 'raio-furia', name: 'Fúria do Raio', scenario: 'arena', leaderId: '63',
+    memberIds: ['46', '2', '20'], cfg: { chase: 0, mystic: 0, normal: 0 },
+    desc: 'Loop infinito de perseguições do Raio (×2 por rodada) com Naruto Kurama e Guy. Assassino de PvP.',
+    howto: ['Talentos do Raio: 雷光奈落剑 (×2), 一闪, 鬼人 + 无双', 'Comece com 一闪 (Derrubado) para disparar o loop', 'Naruto Kurama fecha com Repulsão→Derrubado'],
+  },
+  {
+    id: 'nevoa', name: 'Névoa Sangrenta', scenario: 'exam', leaderId: '64',
+    memberIds: ['7', '72', '38'],
+    desc: 'Zabuza + Haku: loop de Repulsão↔Flutuação que triplica golpes no chefe, com cura da Shizune.',
+    howto: ['Zabuza persegue Flut. Baixa→Repulsão (2× por rodada)', 'Haku devolve Repulsão→Flut. Baixa', 'Inicie com a normal do líder ou do Zabuza'],
+  },
+  {
+    id: 'muralha', name: 'Muralha de Konoha', scenario: 'exam', leaderId: '66',
+    memberIds: ['4', '1', '18'],
+    desc: 'A clássica formação de Exame Ninja: Terra tanque + Iruka + Naruto + Asuma. Sólida e barata.',
+    howto: ['Terra com 岩拳术·坠 (Derrubado→Flut. Baixa)', 'Asuma inicia com Repulsão e persegue para Derrubado', 'Ideal para fases longas do Exame'],
+  },
+  {
+    id: 'vendaval', name: 'Vendaval de Folhas', scenario: 'farm', leaderId: '62',
+    memberIds: ['17', '16', '15'],
+    desc: 'Vento com Tenten, Lee e Neji: cadeia de 4+ golpes que varre ondas inteiras de inimigos.',
+    howto: ['Normal do Vento inicia em Flut. Baixa', 'Lee (表莲华 ×2) e Neji alternam Flut. Alta↔Derrubado', 'Perfeito para elites e eventos de horda'],
+  },
+  {
+    id: 'marionetes', name: 'Teatro das Marionetes', scenario: 'farm', leaderId: '65',
+    memberIds: ['89', '34', '74'],
+    desc: 'Chiyo (10 Marionetes) auto-alimenta sua própria cadeia HF↔RP com Kankurō e Sasori.',
+    howto: ['Chiyo tem 2 perseguições que se alternam', 'Kankurō abre Derrubado→Flut. Baixa', 'Fogo finaliza com Flut. Alta→Flut. Baixa'],
+  },
+  {
+    id: 'akatsuki-fogo', name: 'Chamas Akatsuki', scenario: 'arena', leaderId: '65',
+    memberIds: ['54', '50', '20'],
+    desc: 'Itachi (ANBU) + Kimimaro + Guy: pressão constante com Kimimaro perseguindo 2× por rodada.',
+    howto: ['Kimimaro persegue Flut. Alta→Repulsão duas vezes', 'Guy converte Repulsão→Flut. Alta', 'Místico do Itachi derruba e abre a cadeia'],
+  },
+  {
+    id: 'controle', name: 'Controle Tático', scenario: 'arena', leaderId: '64',
+    memberIds: ['11', '9', '7'],
+    desc: 'Ino (Confusão) + Shikamaru (Imobilização) + Zabuza: trava o time inimigo enquanto sangra.',
+    howto: ['Místico da Ino confunde o alvo principal', 'Shikamaru imobiliza o second target', 'Zabuza pune com a cadeia de Repulsão'],
+  },
+  {
+    id: 'serpentes', name: 'Serpentes Venenosas', scenario: 'survival', leaderId: '66',
+    memberIds: ['126', '33', '93'],
+    desc: 'Orochimaru Akatsuki + Anko + Kabuto: veneno empilhado e cura — pesadelo da Sobrevivência.',
+    howto: ['Normal do Orochimaru aplica Veneno + Repulsão', 'Anko e Kabuto mantêm a cadeia KD→HF→KD', 'Cura do Kabuto sustenta várias lutas'],
+  },
+  {
+    id: 'cura', name: 'Cura Eterna', scenario: 'survival', leaderId: '64',
+    memberIds: ['99', '120', '38'], cfg: { mystic: 2 },
+    desc: 'Tsunade + Karin + Shizune com Mestre da Água curandeiro: praticamente imortal.',
+    howto: ['Místico do líder: 治活再生术 (cura em área)', 'Tsunade persegue Flut. Baixa→Flut. Alta', 'Karin regenera chakra e vida do time'],
+  },
+  {
+    id: 'sannin', name: 'Sannin Lendários', scenario: 'arena', leaderId: '62',
+    memberIds: ['58', '21', '99'],
+    desc: 'Jiraiya + Orochimaru + Tsunade: o time dos lendários com cadeia e poder bruto de SS.',
+    howto: ['Jiraiya persegue Repulsão→Flut. Baixa (2×)', 'Orochimaru converte Flut. Alta→Derrubado', 'Tsunade arremessa Flut. Baixa→Flut. Alta'],
+  },
+  {
+    id: 'elite-guerra', name: 'Elite da Guerra', scenario: 'exam', leaderId: '63',
+    memberIds: ['61', '89', '54'],
+    desc: 'Minato (4º Hokage) + Chiyo + Itachi: a formação de burst definitivo para chefes.',
+    howto: ['Místico do Minato abre Flut. Alta', 'Chiyo converte para Repulsão', 'Minato fecha Repulsão→Derrubado e o Raio recomeça'],
+  },
+]
+
+// ---------------- Utilidades ----------------
+export const ELEMENT_PT: Record<string, { name: string; color: string }> = {
+  'Água': { name: 'Água', color: '#38bdf8' },
+  'Fogo': { name: 'Fogo', color: '#f87171' },
+  'Vento': { name: 'Vento', color: '#4ade80' },
+  'Raio': { name: 'Raio', color: '#facc15' },
+  'Terra': { name: 'Terra', color: '#d97706' },
+}
+export const GRADE_COLOR: Record<string, string> = {
+  SS: 'linear-gradient(135deg,#f59e0b,#ef4444)',
+  S: 'linear-gradient(135deg,#eab308,#f97316)',
+  A: 'linear-gradient(135deg,#8b5cf6,#6366f1)',
+  B: 'linear-gradient(135deg,#64748b,#475569)',
+}
+export function avatarUrl(id: string) {
+  return `https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/${id}/avatar.png`
+}
+export function paintingUrl(id: string) {
+  return `https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/${id}/painting-3.png`
+}
+export function leaderAvatarUrl(id: string) {
+  const map: Record<string, string> = {
+    '62': 'https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-t.png',
+    '63': 'https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-l.png',
+    '64': 'https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-s.png',
+    '65': 'https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-f.png',
+    '66': 'https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-h.png',
+  }
+  return map[id] || avatarUrl(id)
+}
+export const STARTER_PACK = ['1', '2', '3', '4', '9', '11', '13', '14', '15', '16', '17', '12', '10', '35', '34', '72', '38', '120', '47', '33']

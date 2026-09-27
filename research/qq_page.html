@@ -1,0 +1,455 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+  <meta charset="gbk">
+  <meta name="robots" content="all">
+  <meta name="author" content="Tencent-TGideas">
+  <meta name="Copyright" content="Tencent">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no,viewport-fit=cover"
+  />
+  <meta name="Description" content="火影忍者Online,火影忍者中文网页游戏,火影OL是国内唯一获得正版火影忍者漫画授权及正版火影忍者游戏改编权的游戏,腾讯游戏 魔方工作室出品" />
+  <meta name="Keywords" content="火影，火影ol，火影online，火影页游，火影手游，火影策略手游，火影卡牌，火影回合制，回合制手游，策略手游，忍者，羁绊，鸣人，佐助，小樱，火影回合制手游，火影正版手游，忍者大师, 火影忍者,火影游戏,火影忍者动漫,火影忍者在线漫画,火影忍者在线观看,火影忍者online,火影ol,火影忍者ol,火影忍者漫画,火影忍者最新,火影网页版,火影网页游戏,火影忍者全集,火影忍者疾风传,火影忍者中文网,海贼王,海贼王漫画,死神,死神漫画,漩涡鸣人,宇智波佐助,春野樱,鹿丸,日向宁次,小李,大蛇丸,宇智波鼬,自来也,卡卡西"
+  />
+  <title>模拟器-火影忍者OL手游官方网站-腾讯游戏</title>
+  <script>
+    // 适配移动端
+    if (!/Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent)) {
+      window.location.href = "//hyrzol.qq.com/cp/a20181229mnq/" + location.search;
+    }
+  </script>
+  <script>
+    //Rem
+    (function (win, doc) {
+      if (!win.addEventListener) return;
+      var html = document.documentElement;
+
+      function setFont() {
+        var w = html.clientWidth,
+          h = html.clientHeight;
+        html.style.fontSize = w > h ? w / 1334 * 100 + "px" : w / 750 * 100 + "px";
+      }
+
+      setFont();
+
+      setTimeout(function () {
+        setFont();
+      }, 0);
+      doc.addEventListener('DOMContentLoaded', setFont, false);
+      win.addEventListener('resize', setFont, false);
+      win.addEventListener('load', setFont, false);
+    })(window, document);
+  </script>
+  <link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/reset.css">
+  <link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/common.css">
+  <link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/skill.css">
+  <link rel="stylesheet" href="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/attack.css">
+
+  <style>
+    [v-cloak] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="wrap" id="app" @click.stop="closeAllPop()" v-cloak>
+    <transition name="msg">
+      <div class="msg_tips" v-show="msgText!=''">
+        <i>{{msgText}}</i>
+      </div>
+    </transition>
+    <div class="header">
+      <!--主体标题-->
+      <h3 class="header-title" v-show="showInitModule"></h3>
+      <!--主角天赋标题-->
+      <h3 class="header-title header-title-lead" v-show="!showInitModule"></h3>
+      <a class="dia-close btn-back"  id="btn-back" ontouchend="PTTSendClick('btn','btn-back','返回');" v-show="flags" href="//hyrzol.qq.com/m/index.html"></a>
+      <!-- 主角天赋关闭按钮 -->
+      <a class="dia-close " v-show="!showInitModule" @click.stop="closeAllPop()" href="javascript:;"></a>
+    </div>
+    <!--功能标签-->
+    <transition name="slide-fade-right">
+      <ul class="features" v-show="showInitModule">
+        <!-- 显示/隐藏主角天赋 -->
+        <li @click.stop="leadingTalent()" class="features-item1">
+          <img :src="isCurrent ? leadingList[0].iconImg : currentLeading.iconImg" class="features-item1-img" alt="">
+        </li>
+        <!-- 切换无主模式 -->
+        <li class="features-item2" @click="noLeading()" v-show="!notingSele"></li>
+        <li class="features-item2-hide" @click.stop="btnLeadingShow()" v-show="notingSele"></li>
+        <!-- 重新配置 -->
+        <li class="features-item3" @click="reset()"></li>
+      </ul>
+    </transition>
+
+    <!-- part1 模拟器主体 -->
+    <div class="wrap-content" v-show="showInitModule">
+      <!-- 布阵-->
+      <div class="drag-array">
+        <div class="content" v-cloak>
+          <i v-for="(item,index) in pos" :class="item.hover?'on':''" @click.stop="clickUp(item,$event)">
+            <transition name="vanish">
+              <div v-show="item.el!=''" :class="item.active?'drag-box on':'drag-box'">
+                <img class="person-img" :class="item.el.ingame_id == '11026101' || item.el.ingame_id == '11024101' ? 'specia-img' : ''" v-bind:src="item.el!=''?urlNinjaOnline+item.el.id+'/painting-3.png':'//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/fire.png'">
+              </div>
+            </transition>
+
+            <h4 v-if="item.id">{{item.id}}</h4>
+            <div v-if="item.active" class="drag-box-copy">
+              <img class="person-img" v-bind:src="urlNinjaOnline+(item.el!=''?item.el.id:'')+'/painting-3.png'">
+            </div>
+          </i>
+        </div>
+      </div>
+      <!-- 忍者列表模块 -->
+      <transition name="slide-fade-left">
+        <div class="content-right" v-show="showInitModule">
+          <!-- 筛选区域 -->
+          <ul class="right-select">
+            <li class="select-item" @click.stop="toggleSelect(1,1)">{{ninjaFilter.currentTag.id == -1 ? "标签" : ninjaFilter.currentTag.text}}
+            </li>
+            <li class="select-item" @click.stop="toggleSelect(2,1)">{{ninjaFilter.currentAttack.id == -1 ? "追打" : ninjaFilter.currentAttack.text}}
+            </li>
+            <li class="select-item" @click.stop="toggleSelect(3,1)">{{ninjaFilter.currentEffect.id == -1 ? "造成" : ninjaFilter.currentEffect.text}}
+            </li>
+            <li class="search-najia">
+              <a href="javascript:;" @click="ninjaFilter.showInput?search(ninjaFilter,1):ninjaFilter.showInput=true" class="search-icon"></a>
+              <div v-show="ninjaFilter.showInput">
+                <input type="text" placeholder="请输入忍者名称" v-model="ninjaFilter.searchTxt">
+                <span class="btn-close" @click="ninjaFilter.showInput=false;ninjaFilter.searchTxt='';search(ninjaFilter,1)">×</span>
+              </div>
+            </li>
+          </ul>
+
+          <!-- 下拉框列表 -->
+          <transition name="slide-fade-left">
+            <ul class="select-list" v-show="ninjaFilter.showList">
+              <!--  <li v-for="(item,index) in ninjaFilter.list" :class="item.id==ninjaFilter.currentId?'on':''" @click.stop="selectItem(item,1)">{{item.text}}</li> -->
+              <li v-for="(item,index) in ninjaFilter.list" :class="item.id==ninjaFilter.currentId?'on':''" @click.stop="selectItem(item,1);">{{item.text}}</li>
+            </ul>
+          </transition>
+          <!-- 忍者列表 -->
+          <div class="ninja-list">
+            <ul class="content">
+
+              <li v-for="(item,index) in posNinjaList" @click.stop="viewNinjaInfo(item,false,$event)">
+                <div class="drag-box" style="display:none;">
+                  <img v-bind:src="urlNinjaOnline+item.id+'/painting-3.png'" :class="true ? 'specia-img' : ''">
+                </div>
+                <img v-if="item.id" class="person-head" v-bind:src="urlNinjaOnline+item.id+'/avatar.png'" alt="">
+                <img class="item-level" v-if="item.game_grade" :src="urlLocal + $options.filters.getLevelImg(item.game_grade)" alt="">
+                <span class="used"></span>
+              </li>
+              <transition name="zoom" v-for="(item,index) in tempNinjaList" :key="index">
+                <li v-show="!item.used" @click.stop="viewNinjaInfo(item,false,$event)">
+                  <div class="drag-box">
+                    <img v-bind:src="urlNinjaOnline+item.id+'/painting-3.png'" :class="item.ingame_id == '11026101' || item.ingame_id == '11024101' ? 'specia-img' : ''">
+                  </div>
+                  <img v-if="item.id" class="person-head" v-bind:src="urlNinjaOnline+item.id+'/avatar.png'" alt="">
+                  <img class="item-level" v-if="item.game_grade" :src="urlLocal + $options.filters.getLevelImg(item.game_grade)" alt="">
+                </li>
+              </transition>
+
+            </ul>
+            <div v-if="!loadStatus" style="font-size:0.1rem;color:#fff;text-align:center;">{{!loadStatus?'加载中...':(tempNinjaList.length==0)?'没找到相关数据':'加载完成'}}</div>
+          </div>
+        </div>
+      </transition>
+    </div>
+    <!-- part2 主角天赋 -->
+    <transition name="slide-fade-left">
+      <div class="wrap-content2" @click.stop="closeAttack()" v-show="!showInitModule" v-cloak>
+        <!-- 主角立绘区域 -->
+        <div class="content-left" v-show="!showInitModule">
+          <img v-show="isLeadingMode" :src="currentLeading.src" class="img-actorSel" alt="">
+          <!-- 功能标签 -->
+          <ul class="features features-two" v-show="!showInitModule">
+            <!-- 切换主角按钮 -->
+            <li class="features-item1" @click.stop="btnLeadingShow()"></li>
+            <!-- 通灵兽按钮 -->
+            <li class="features-item2" @click.stop="clickShowPetList()"></li>
+          </ul>
+
+
+        </div>
+        <div class="content-right content-right-position">
+          <!-- 无主模式背景图 -->
+          <div class="skill-choice choice-details2" v-show="!isLeadingMode">
+            <img src="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/another.jpg" alt="">
+          </div>
+          <!-- 主角技能选择 -->
+
+          <div class="skill-choice" v-show="isLeadingMode">
+            <h4 class="title">
+              <img src="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/skill-choice-tit.png" alt="">
+            </h4>
+            <ul class="choice-details">
+              <li v-for="(item,index) in leadingSkillList" :key="item">
+                <span>{{item.skill_type | getSkillTypeText}}</span>
+                <!-- 技能选择 icon -->
+                <div class="item-img-box active" :class="isQQ ? 'isshow' : 'isfalse'" v-if="index2<3" v-for="(item2,index2) in item.list" :key="item2.id" @click="leadingSkillToggle(index,index2)"
+                  pressTime="500" v-longtap="function() { currentSkillInfo(item2,true) }">
+                  <!-- 主角技能 -->
+                  <img v-if="item2.available_Protagonist == '1'" class="item-img" :src="urlNinjaOnline+item2.ninja_id+'/icon-skill-'+item2.skill_num+'-'+item2.skill_num2+'.png'"
+                    alt="">
+                  <!-- 通灵兽技能 -->
+                  <img v-else class="item-img" :src="urlPetOnline+item2.pet_id+'/icon-skill-'+item2.skill_num2+'.png'" alt="">
+                  <span class="item-use" v-if="(index2+1) == item.skill_num2">使用中</span>
+                </div>
+              </li>
+              <li class="btn-petlist" v-show="showPetAdd">
+                <span>通灵兽</span>
+                <!-- 技能选择 icon -->
+                <div class="item-img-box" @click.stop="clickShowPetList()" v-for="item in 3">
+                  <img class="item-img" src="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/btn-add.png">
+                </div>
+              </li>
+            </ul>
+            <a class="btn-useing" href="javascript:;" @click.stop="btnOff()">
+              <img src="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/btn-use.png" alt="">
+            </a>
+          </div>
+          <!--追打详情-->
+          <div class="beat-details">
+            <h4 class="title">
+              <img src="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/beat-details-text.png" alt="">
+            </h4>
+            <div class="beat-details-bottom">
+              <div class="beat-details-roll">
+                <!-- 奥义连招 -->
+                <h5>
+                  <span>奥义起手</span>
+                  <span>
+                    <i>{{currentBattle.upanishad.length}}</i>追打</span>
+                </h5>
+                <ul class="double-hit-list">
+                  <li v-for="item in currentBattle.upanishad">
+                    <!-- 忍者头像 -->
+                    <img class="item-img1" :src="urlNinjaOnline+item.ninja_id+'/avatar.png'" alt="">
+                    <!-- 忍者技能（主角） -->
+                    <img v-if="item.available_Protagonist == '1'" @click.stop="currentAttackSkillInfo(item,true)" class="item-img2" :src="urlNinjaOnline+item.ninja_id+'/icon-skill-'+item.skill_num+'-'+item.skill_num2+'.png'"
+                      alt="">
+                    <!-- 通灵兽技能 -->
+                    <img v-else-if="item.isPet" class="item-img2" @click.stop="currentAttackSkillInfo(item,true)" :src="urlPetOnline+item.pet_id+'/icon-skill-'+item.skill_num+'.png'"
+                      alt="">
+                    <!-- 忍者技能（普通角色） -->
+                    <img v-else class="item-img2" @click.stop="currentAttackSkillInfo(item,true)" :src="urlNinjaOnline+item.ninja_id+'/icon-skill-'+item.skill_num+'.png'"
+                      alt="">
+                    <!-- 造成状态文字显示 -->
+                    <span class="item-state" style="color: #fff; font-size: .2rem;">{{item.effect | getStateText}}</span>
+                  </li>
+                </ul>
+                <!-- 普攻连招 -->
+                <h5>
+                  <span>普攻起手</span>
+                  <span>
+                    <i>{{currentBattle.general.length}}</i>追打</span>
+                </h5>
+                <ul class="double-hit-list">
+                  <li v-for="item in currentBattle.general">
+                    <img class="item-img1" :src="urlNinjaOnline+item.ninja_id+'/avatar.png'" alt="">
+                    <img v-if="item.available_Protagonist == '1'" @click.stop="currentAttackSkillInfo(item,true)" class="item-img2" :src="urlNinjaOnline+item.ninja_id+'/icon-skill-'+item.skill_num+'-'+item.skill_num2+'.png'"
+                      alt="">
+                    <!-- 通灵兽技能 -->
+                    <img v-else-if="item.isPet" class="item-img2" @click.stop="currentAttackSkillInfo(item,true)" :src="urlPetOnline+item.pet_id+'/icon-skill-'+item.skill_num+'.png'"
+                      alt="">
+                    <img v-else class="item-img2" @click.stop="currentAttackSkillInfo(item,true)" :src="urlNinjaOnline+item.ninja_id+'/icon-skill-'+item.skill_num+'.png'"
+                      alt="">
+                    <span class="item-state" style="color: #fff; font-size: .2rem;">{{item.effect | getStateText}}</span>
+                  </li>
+                </ul>
+              </div>
+              <!-- 上阵忍者列表 -->
+              <ul class="beat-details-tab">
+                <li v-for="(item,index) in battleList" :key="item.id" :class="{'active':index == currentBattleIndex}" pressTime="500" v-longtap="function() { viewNinjaInfo(item,true) }"
+                  @click.stop="changeTab(index)">
+                  <img :src="urlNinjaOnline+item.id+'/avatar.png'" alt="">
+                  <span class="item-text" style="color: #fee97d; width: 100%; text-align: center;top: auto;bottom: 0">{{Math.max(item.upanishad && item.upanishad.length,item.general && item.general.length)}}追打</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <!--通灵兽列表-->
+        <div class="tlBeast-box" v-show="showPetList">
+          <!-- 筛选条件 -->
+          <ul class="tlBeast-tab">
+            <li class="tab-list" @click.stop="toggleSelect(2,2)">{{petFilter.currentAttack.id == -1 ? "追打" : petFilter.currentAttack.text}}
+            </li>
+            <li class="tab-list" @click.stop="toggleSelect(3,2)">{{petFilter.currentEffect.id == -1 ? "造成" : petFilter.currentEffect.text}}
+            </li>
+            <li class="tab-list" @click.stop="showPetList = false;showPetInfo = false"></li>
+          </ul>
+          <!-- 下拉框列表 -->
+          <transition name="slide-fade-right">
+            <ul class="select-list" v-show="petFilter.showList">
+              <li v-for="(item,index) in petFilter.list" :class="item.id==petFilter.currentId?'on':''" @click.stop="selectItem(item,2)">
+                {{item.text}}</li>
+            </ul>
+          </transition>
+
+          <!-- 通灵兽列表 -->
+          <ul class="tlBeast-con" @click.stop>
+            <li class="con-list " @click.stop="selectPet(null)"></li>
+            <li class="con-list " :key="item.id" v-for="(item,index) in tempPetList" :class="[item.id == currentPetInfo.id ? 'active' : '', $options.filters.getPetBg(item.game_grade)]"
+              pressTime="500" v-longtap="function(){viewPetInfo(item)}" @click.stop="selectPet(item)">
+              <img v-if="item.id" :src="urlPetOnline+item.id+'/avatar.png'" class="pet1" alt="">
+              <!-- 等级 -->
+              <img v-if="item.game_grade" class="item-level" :src="urlLocal+ $options.filters.getLevelImg(item.game_grade)" alt="">
+            </li>
+          </ul>
+
+        </div>
+      </div>
+    </transition>
+    <!-- 主角选择列表 -->
+    <ul class="sele-actor" v-show="showLeadingList">
+      <li v-for="(item,index) in leadingList" :class="item.ingame_id==currentLeading.ingame_id ? 'on': ''" @click.stop="selectLeading(item,index)">
+      </li>
+    </ul>
+    <!-- part3 忍者详情浮层 -->
+    <div :class="[isActive ? 'skill-details-position' : '', 'skill-details']" @click.stop v-show="showNinjaInfo">
+      <div class="details-top">
+        <div class="top-tx">
+          <img v-if="currentNinjaInfo.id" :src="urlNinjaOnline+currentNinjaInfo.id+'/avatar.png'" alt="">
+        </div>
+        <div class="top-information">
+          <span>
+            {{currentNinjaInfo.name}}
+            <img v-if="currentNinjaInfo.property" :src="urlLocal+'tag/'+$options.filters.getSkillProperty(currentNinjaInfo.property)"
+              alt="">
+          </span>
+          <p class="p">
+            <span v-for="item in currentNinjaInfo.ninja_tags && currentNinjaInfo.ninja_tags.split('|')">
+              <img :src="urlLocal+'tag/'+$options.filters.getTagImg(item)" alt="">
+            </span>
+          </p>
+        </div>
+      </div>
+      <ul class="skill-list">
+        <li class="list-item" v-for="(item,index) in currentNinjaInfo.skillList">
+          <span class="skill-text">
+            {{item.skill_type | getSkillTypeText}}
+          </span>
+          <img v-if="item.available_Protagonist == '1'" class="skill-img" :src="urlNinjaOnline+item.ninja_id+'/icon-skill-'+item.skill_num+'-'+item.skill_num2+'.png'"
+            alt="">
+          <img v-else class="skill-img" :src="urlNinjaOnline+item.ninja_id+'/icon-skill-'+item.skill_num+'.png'" alt="">
+          <div class="skill-type">
+            <img v-if="item.skill_tags && item.skill_tags.split('|')[0] == 1" :src="urlLocal+'tag/'+$options.filters.getNinjutsuImg1(item.skill_tags && item.skill_tags.split('|')[0])"
+              alt="">
+            <img v-if="item.skill_tags && item.skill_tags.split('|')[1] == 1" :src="urlLocal+'tag/'+$options.filters.getNinjutsuImg2(item.skill_tags && item.skill_tags.split('|')[1])"
+              alt="">
+
+          </div>
+          <div class="skill-description">
+            <p class="skill-description-text">{{item.skill_name | formatSkilText}}:
+              <span class="description-details" v-html="$options.filters.formatSkilText(item.skill_des,1)"></span>
+            </p>
+            <p class="p2">{{currentNinjaInfo.note1}}</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <!-- 通灵兽详情  -->
+    <div :class="[isActive ? 'skill-details-pet' : '', 'skill-details']" @click.stop v-show="showPetInfo">
+      <div class="details-top">
+        <div class="top-tx">
+          <img v-if="currentPetInfo.id" :src="urlPetOnline+currentPetInfo.id+'/avatar.png'" alt="">
+        </div>
+        <div class="top-information">
+          <span>
+            {{currentPetInfo.name}}
+            <img :src="currentPetInfo.property | getSkillProperty" alt="">
+          </span>
+          <p class="p">
+            <span v-for="item in currentPetInfo.ninja_tags && currentPetInfo.ninja_tags.split('|')">
+              <img :src="urlLocal+'tag/'+$options.filters.getTagImg(item)" alt="">
+            </span>
+          </p>
+        </div>
+      </div>
+      <ul class="skill-list">
+        <li class="list-item" v-for="(item,index) in currentPetInfo.skillList">
+          <span class="skill-text">
+            {{item.skill_type | getSkillTypeText}}
+          </span>
+          <img class="skill-img" :src="urlPetOnline+item.pet_id+'/icon-skill-'+item.skill_num+'.png'" alt="">
+          <div class="skill-type">
+            <img v-if="item.skill_tags && item.skill_tags.split('|')[0] == 1" :src="urlLocal+'tag/'+$options.filters.getNinjutsuImg1(item.skill_tags && item.skill_tags.split('|')[0])"
+              alt="">
+            <img v-if="item.skill_tags && item.skill_tags.split('|')[1] == 1" :src="urlLocal+'tag/'+$options.filters.getNinjutsuImg2(item.skill_tags && item.skill_tags.split('|')[1])"
+              alt="">
+
+          </div>
+          <div class="skill-description">
+            <p class="skill-description-text">{{item.skill_name | formatSkilText}}:
+              <span class="description-details" v-html="$options.filters.formatSkilText(item.skill_des,1)"></span>
+            </p>
+            <p class="p2">{{currentPetInfo.note}}</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <!-- 技能描述  弹窗 end-->
+
+    <!-- 当前忍者技能弹窗 Start -->
+    <div class="skill-details-current" @click.stop v-show="currentInfomation">
+      <div class="list-item">
+        <span class="skill-text">
+          {{currentNinjaSkillInfo.skill_type | getSkillTypeText}}
+        </span>
+        <img v-if="currentNinjaSkillInfo.available_Protagonist == '1'" class="skill-img" :src="urlNinjaOnline+currentNinjaSkillInfo.ninja_id+'/icon-skill-'+currentNinjaSkillInfo.skill_num+'-'+currentNinjaSkillInfo.skill_num2+'.png'">
+        <div class="skill-type">
+          <span>
+            {{currentNinjaSkillInfo.skill_name}}
+          </span>
+          <img v-if="currentNinjaSkillInfo.skill_tags && currentNinjaSkillInfo.skill_tags.split('|')[0] == 1" :src="urlLocal+'tag/'+$options.filters.getNinjutsuImg1(currentNinjaSkillInfo.skill_tags && currentNinjaSkillInfo.skill_tags.split('|')[0])"
+            alt="">
+          <img v-if="currentNinjaSkillInfo.skill_tags && currentNinjaSkillInfo.skill_tags.split('|')[1] == 1" :src="urlLocal+'tag/'+$options.filters.getNinjutsuImg2(currentNinjaSkillInfo.skill_tags && currentNinjaSkillInfo.skill_tags.split('|')[1])"
+            alt="">
+
+        </div>
+      </div>
+
+      <div class="skill-description ">
+        <p class="skill-description-text">
+          {{currentNinjaSkillInfo.skill_name | formatSkilText}}:
+          <span class="description-details" v-html="$options.filters.formatSkilText(currentNinjaSkillInfo.skill_des,1)"></span>
+        </p>
+        <p class="p2">{{currentNinjaSkillInfo.skill_note}}</p>
+
+      </div>
+    </div>
+    <!-- 技能单独弹窗 End -->
+
+  </div>
+</body>
+<!-- <script src="//ossweb-img.qq.com/images/js/jquery/jquery-1.9.1.min.js"></script> -->
+<script src="//ossweb-img.qq.com/images/js/zepto/zepto1.2.min.js"></script>
+<script src="//ossweb-img.qq.com/images/js/vue_component/vue-2.2.6.min.js"></script>
+<script src="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/data/select_list.js"></script>
+<script src="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/app_required/drag.js"></script>
+<script src="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/app_required/combo.js" charset="utf-8"></script>
+<script src="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/app_required/directive_touch.js"></script>
+<script data-main="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/app.js" src="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/require.js"></script>
+<script id="customerLandscape" src="//game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/landscape.js" charset="utf-8"
+  isvertical="0"></script>
+<script src="//ossweb-img.qq.com/images/js/PTT/ping_tcss_tgideas_https_min.js"></script>
+<!-- //game.gtimg.cn/images/hyrzol/cp/a20181229mnqm/    -->
+<script>
+  //此段代码不能放到外链JS中，
+  var setSite = { //设置网站属性 
+        siteType:"os", //必填项:"os"代表是官网，如果不是，则填写actName例如a20160701xxx
+        pageType:"moniqi", //必填项:本页面的定位；按照页面含义填写例如main||list||detail||download||share||page1||pageN,不支持点(.)、下划线(_)
+        pageName:"模拟器", //必填项:页面中文名 
+        project:"base", //选填项:如果是官网模块则是必填;按照模块内容，填写固定的对应值;官网微社区base;同人站doujin;赛事match;故事站story;文化站history;粉丝站fans;爆料站coming;论坛bbs;皮肤skin;默认other;
+        osact:'m' //选填项:默认是0。osact=0表示非官网专题；osact=pc表示pc官网/pc官网专题；osact=m表示移动官网/移动官网专题；osact=ingame表示微社区/微社区专题
+    };
+  if (typeof (pgvMain) == 'function') pgvMain();//千万不能忘记！
+</script>
+
+</html>
