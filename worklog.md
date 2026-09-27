@@ -300,3 +300,19 @@ Work Log:
 Stage Summary:
 - Site agora é FERRAMENTA pura: Dominus abre no ranking, Guia é um cheat-sheet de 2 minutos, Intel só tem blocos acionáveis, Automação sumiu da UI (opera em segundo plano no sandbox como sempre).
 - Nada de dados/agents foi perdido: o que foi cortado da UI continua em intel.json/meta_doctrine.json e nos longtasks.
+
+---
+Task ID: cleanup-meta-comunidade
+Agent: main (Super Z)
+Task: Remover seção 🧠 META DA COMUNIDADE — POR MODO REAL (usuário: "isso na minha visao esta errado")
+
+Work Log:
+- Diagnóstico: a seção exibia comps mineradas da web (Killer Bee SS, Deidara S, Han S, Zabuza S) FORA do pool F2P e contradizia os vereditos do próprio engine v7 (que já calcula o meta por modo real via simulação — 6 cenários). Duas fontes de verdade conflitantes = errado para o usuário.
+- src/components/nol/dominus.tsx: removidos import meta_comps.json, tipos MetaComp/MetaMode, const META, render <MetaSection> e a função MetaSection inteira (~85 linhas de UI a menos no tab DOMINUS).
+- autonomous/LONGTASKS_ATIVAR.md: meta-study agora é dataset INTERNO de pesquisa (NÃO renderizar na UI); o meta por modo exibido é o próprio engine v7.
+- meta_comps.json e scripts/build_meta_comps.py mantidos no repo (pesquisa/calibração dos agents; meta_tiers.json ainda cita como fonte do power.ts).
+- Lint OK (eslint limpo). Browser QA: página renderiza, "META DA COMUNIDADE" = ausente, RANKING com ⚔️ SIM ok, tabs Intel/Guia ok, 0 erros no console e dev.log. Screenshot: download/dominus-check.png.
+
+Stage Summary:
+- DOMINUS agora é 100% tool-first: UMA fonte de verdade (engine v7 simulando cada modo real). Seção de opinião da comunidade eliminada da UI; mineração segue como pesquisa interna de calibração.
+- Estado: 346 ninjas · pool do usuário 52 · v7.1-FERRAMENTA · 6 abas (sem Automação, sem META DA COMUNIDADE).

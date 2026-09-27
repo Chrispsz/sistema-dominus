@@ -13,19 +13,7 @@ import {
 } from '@/lib/dominus'
 import { CURATED_FORMATIONS } from '@/lib/nol'
 import { GradeBadge, StateFlow, NinjaFace, LeaderFace } from './ui-bits'
-import metaCompsJson from '@/data/meta_comps.json'
 import Doutrina from './doutrina'
-
-interface MetaComp {
-  name: string; leaderId: string; leaderPt: string
-  members: { id: string; namePt: string; grade: string }[]
-  why: string; src: string; confidence: string
-}
-interface MetaMode {
-  id: string; cn: string; pt: string; why: string
-  patterns: string[]; comps: MetaComp[]
-}
-const META = metaCompsJson as unknown as { updatedAt: string; source: string; modes: MetaMode[] }
 
 interface Props {
   ownedIds: string[]
@@ -259,9 +247,6 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
         <StarterPanel starter={data.starter} />
       )}
 
-      {/* META DA COMUNIDADE por modo real do jogo */}
-      <MetaSection ownedIds={ownedIds} onLoadTeam={onLoadTeam} />
-
       {/* DOUTRINA — a matemática e a filosofia dos metas */}
       <Doutrina />
 
@@ -316,89 +301,6 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
         </CardContent>
       </Card>
     </div>
-  )
-}
-
-/** Seção META DA COMUNIDADE: padrões + composições por modo REAL do jogo (atualizada pela task meta-study). */
-function MetaSection({ ownedIds, onLoadTeam }: { ownedIds: string[]; onLoadTeam: Props['onLoadTeam'] }) {
-  const [modeId, setModeId] = useState(META.modes[0]?.id || 'fenji')
-  const mode = META.modes.find(m => m.id === modeId) || META.modes[0]
-  const owned = new Set(ownedIds)
-
-  return (
-    <Card className="bg-stone-900/70 border-cyan-500/25">
-      <CardContent className="p-4">
-        <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
-          <h3 className="font-black text-cyan-300 tracking-widest text-sm">🧠 META DA COMUNIDADE — POR MODO REAL</h3>
-          <Badge variant="outline" className="text-[10px] border-cyan-500/30 text-cyan-300/80 font-mono whitespace-normal max-w-[60vw]">
-            estuda comps CN · atualizado {META.updatedAt} · task meta-study diária
-          </Badge>
-        </div>
-        <div className="flex gap-1.5 flex-wrap mb-3">
-          {META.modes.map(m => (
-            <button
-              key={m.id}
-              onClick={() => setModeId(m.id)}
-              className={`px-2.5 py-1 rounded-md border text-[11px] font-bold whitespace-normal text-left ${modeId === m.id
-                ? 'border-cyan-400 text-cyan-300 bg-cyan-500/10' : 'border-stone-700 text-slate-400 hover:border-stone-500'}`}
-            >
-              {m.pt}
-            </button>
-          ))}
-        </div>
-        {mode && (
-          <div className="space-y-3">
-            <p className="text-xs text-cyan-200/90 bg-cyan-500/5 border border-cyan-500/20 rounded-lg p-2.5">
-              <b>Por que esse modo é diferente:</b> {mode.why}
-            </p>
-            <div>
-              <p className="text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-1">Padrões extraídos da comunidade</p>
-              <ul className="space-y-1">
-                {mode.patterns.map((p, i) => (
-                  <li key={i} className="text-[11px] text-slate-300 flex gap-1.5"><span className="text-cyan-400">▸</span>{p}</li>
-                ))}
-              </ul>
-            </div>
-            {mode.comps.length > 0 ? (
-              <div className="space-y-2">
-                <p className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Composições de referência</p>
-                {mode.comps.map(c => {
-                  // Mains (protagonistas) estão sempre disponíveis — só membros entram na checagem de posse
-                  const missing = c.members.filter(m => !owned.has(m.id))
-                  const hasAll = missing.length === 0
-                  return (
-                    <div key={c.name} className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
-                      <div className="flex items-center gap-2 flex-wrap mb-1.5">
-                        <p className="text-xs font-bold text-cyan-300">{c.name}</p>
-                        <Badge className={hasAll ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-stone-500/15 text-slate-300 border-stone-600/40'}>
-                          {hasAll ? '✓ VOCÊ TEM TUDO' : `faltam ${missing.length} unidade(s) no seu pool`}
-                        </Badge>
-                        <Badge variant="outline" className="text-[9px] border-stone-600 text-slate-500">{c.confidence}</Badge>
-                        <Button size="sm" variant="outline" className="ml-auto h-7 text-[10px] border-cyan-500/40 text-cyan-300"
-                          onClick={() => onLoadTeam(c.leaderId, c.members.map(m => m.id))}>
-                          Carregar →
-                        </Button>
-                      </div>
-                      <div className="flex items-center gap-1.5 flex-wrap mb-1.5">
-                        <LeaderFace leader={LEADER_BY_ID[c.leaderId]} size={34} />
-                        {c.members.map(m => <NinjaFace key={m.id} ninja={NINJA_BY_ID[m.id]} size={34} />)}
-                        <span className="text-[11px] text-slate-400">
-                          {c.leaderPt}{c.members.length ? ' + ' + c.members.map(m => m.namePt).join(' + ') : ''}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-slate-400">{c.why}</p>
-                      <p className="text-[9px] text-slate-600 font-mono mt-1">fonte: {c.src}</p>
-                    </div>
-                  )
-                })}
-              </div>
-            ) : (
-              <p className="text-[11px] text-slate-500">Comps específicas deste modo ainda sob coleta da task meta-study — os padrões acima já estão ativos no aprendizado do motor.</p>
-            )}
-          </div>
-        )}
-      </CardContent>
-    </Card>
   )
 }
 
