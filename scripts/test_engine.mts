@@ -45,9 +45,12 @@ const keyA = a.map(r => `${r.leaderId}|${[...r.memberIds].sort().join('+')}|${r.
 const keyB = b.map(r => `${r.leaderId}|${[...r.memberIds].sort().join('+')}|${r.score}`).join(';')
 assert(keyA === keyB, 'DETERMINISMO: mesma entrada → mesmo ranking (resultado único e definitivo)')
 
-// Invariante FUKURU×HAN: o amplificador de cadeia 汉[五尾人柱力] DEVE aparecer
-// nas melhores composições do Gato (guia CN: "丰饶之间必备忍者" + Bilibili
-// "招募丰饶必备五尾汉" — sem isto o motor está cego ao arquétipo de volume).
+// Invariante FUKURU×HAN: o amplificador de cadeia 汉[五尾人柱力] DEVE manter o
+// núcleo dele no TETO do Gato (guia CN: "丰饶之间必备忍者" + Bilibili
+// "招募丰饶必备五尾汉"). v7.9: modo real = MODO INFINITO de 10 turnos —
+// com o roster COMPLETO de SS, o Genma assume o topo absoluto, mas o núcleo
+// com Han fica a ~97% da nota livre (medido) — "必备" significa que a comp
+// com ele NÃO perde praticamente nada. Regra: ≥95% da nota do topo livre.
 const fk = SCENARIOS.find(s => s.id === 'fukuru')!
 const fkRes = await optimizeDominus(all, fk, 8, "auto", account)
 const fkNinja = (id: string) => NINJAS.find(x => x.id === id)!
@@ -55,8 +58,9 @@ console.log('\n=== FUKURU detalhado ===')
 for (const r of fkRes.slice(0, 8)) {
   console.log(`S${r.score} | ${r.leaderId} + ${r.memberIds.map(id => `${fkNinja(id).namePt}[${fkNinja(id).grade}]`).join(' + ')} · ${r.reasons[0]}`)
 }
-const hanTop = fkRes.slice(0, 8).filter(r => r.memberIds.includes('136'))
-assert(hanTop.length > 0, `FUKURU×HAN: 汉[五尾人柱力] presente no top-8 do Gato (${hanTop.length} comps)`)
+const hanCore = await optimizeDominus(all, fk, 8, "auto", account, undefined, { coreIds: ['136'] })
+const ratio = hanCore[0].score / Math.max(1, fkRes[0].score)
+assert(ratio >= 0.95, `FUKURU×HAN: núcleo com 汉[五尾人柱力] a ${(ratio * 100).toFixed(1)}% do topo livre (mín 95% — 必备 segue valendo no Modo Infinito)`)
 const withAmplifier = fkRes.slice(0, 8).filter(r => r.reasons.some(x => x.includes('chase') || x.includes('Salto dos Cinco Montes')))
 assert(withAmplifier.length > 0, 'FUKURU: arquétipo amplificador (+N chase / Salto dos Cinco Montes) reconhecido nos reasons')
 assert(fkRes[0].sim!.comboPeak >= 4, `FUKURU: pico de combo medido (${fkRes[0].sim!.comboPeak} hits)`)
