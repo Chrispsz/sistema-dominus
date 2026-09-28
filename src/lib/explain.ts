@@ -76,23 +76,6 @@ export function whyThisComp(r: DominusResult, scId: string): string[] {
       case 'fukuru':
         out.push(`${Math.round(s.enemyHpLostPct)}% do HP do Gato · ${s.petTriggers} gatilho(s) de invocação · pico ${s.comboPeak} combos`)
         break
-      case 'abExp':
-        out.push(s.enemyAlive === 0 && s.ourAlive === 4
-          ? `onda EXP varrida em ${s.ttk} rodadas com os 4 de pé — 3★ e a VARREDURA (sweep) garantidos`
-          : s.enemyAlive === 0
-            ? `onda limpa, mas só ${s.ourAlive}/4 terminam de pé — SEM 3★, sem varredura: a renda diária morre`
-            : `onda EXP não termina: ${s.enemyAlive} inimigo(s) de pé (a simulação pune isso)`)
-        break
-      case 'abCoin':
-        out.push(s.enemyAlive === 0
-          ? `NPC da Masmorra de Moedas cai em ${s.ttk} rodadas — dentro do limite de tempo, moeda no teto`
-          : `NPC sobrevive ao limite de tempo (${Math.round(s.enemyHpLostPct)}% de dano) — tentativa desperdiçada`)
-        break
-      case 'abRepute':
-        out.push(s.enemyAlive === 0
-          ? `chefe + 2 adicionais limpos em ${s.ttk} rodadas — reputação no teto para treinar invocações`
-          : `chefe + adicionais não caem no limite (${Math.round(s.enemyHpLostPct)}% de dano) — reputação parcial`)
-        break
       case 'abWolves':
         out.push(`${6 - s.enemyAlive}/6 lobos abatidos com ${s.ourAlive}/4 de pé — quem AGUENTA a matilha pontua no ranking`)
         break
@@ -111,16 +94,16 @@ export function whyThisComp(r: DominusResult, scId: string): string[] {
           out.push(`dano acumulado ${acc}% da referência · ${share(t.mystic)}% veio de JUTSUS MÍSTICOS (aura ×11) — burst de alto coeficiente rege`)
         break
       }
-      case 'abEra':
+      case 'phantom':
         out.push(s.enemyAlive === 0
-          ? `esquadrão elite da época limpo em ${s.ttk} rodadas — item de troca do evento garantido`
-          : `${s.enemyAlive} inimigo(s) de elite sobrevivem — item parcial da fase`)
+          ? `onda elite da Masmorra dos Ninjas limpa em ${s.ttk} rodada(s) — score no teto dos 10 turnos do Modo Infinito`
+          : `${s.enemyAlive} ninja(s) de elite sobrevivem — a pontuação do turno fica abaixo do teto`)
         break
       default:
         out.push(`margem de ${Math.round(s.enemyHpLostPct - s.ourHpLostPct)}% contra o espelho do meta (iniciativa média ida e volta)`)
     }
     // 2) sobrevivência (o outro lado da moeda)
-    if (['farm', 'exam', 'fukuru', 'abRepute', 'abWolves', 'kyuubi1', 'kyuubi2', 'kyuubi3', 'abEra'].includes(scId)) {
+    if (['farm', 'exam', 'fukuru', 'abWolves', 'phantom', 'kyuubi1', 'kyuubi2', 'kyuubi3'].includes(scId)) {
       if (s.ourAlive === 4 && s.ourHpLostPct < 40) {
         out.push(`os 4 terminam de pé com ${Math.round(100 - s.ourHpLostPct)}% de vida — margem para erros e lutas seguidas`)
       } else if (s.ourAlive < 4) {

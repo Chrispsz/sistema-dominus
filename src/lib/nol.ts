@@ -215,7 +215,7 @@ export function teamMetrics(team: Team, chains: Chain[]): TeamMetrics {
 // ---------------- Cenários ----------------
 export type ScenarioId =
   | 'arena' | 'exam' | 'farm' | 'survival' | 'beginner' | 'fukuru'
-  | 'abExp' | 'abCoin' | 'abRepute' | 'abWolves' | 'kyuubi1' | 'kyuubi2' | 'kyuubi3' | 'abEra'
+  | 'abWolves' | 'kyuubi1' | 'kyuubi2' | 'kyuubi3' | 'phantom'
 export interface Scenario {
   id: ScenarioId; name: string; icon: string; desc: string
   modes: string[]; tips: string[]
@@ -260,38 +260,17 @@ export const SCENARIOS: Scenario[] = [
     gradeCap: ['B', 'A'],
   },
   {
-    id: 'fukuru', name: 'Gato Infinito (Fukurukumaru)', icon: '🐱',
-    desc: 'Masmorra do Gato do Dinheiro: chefe de HP gigante, imune a controle, rodadas limitadas — a recompensa escala com o DANO total (cupons/moedas). Só o combo infinito vence.',
-    modes: ['Evento do Gato (janela)', 'Corrida de dano', 'Boss de score'],
+    id: 'fukuru', name: 'Masmorra do Gato (Fukurukumaru)', icon: '🐱',
+    desc: 'Masmorra do Gato — paga RYOS (dinheiro). Níveis até liberar o MODO INFINITO: 10 turnos para marcar o MÁXIMO contra o chefe de HP gigante (imune a controle) e brigar no RANKING SEMANAL, que paga CUPONS no reset de segunda. Só o combo infinito vence.',
+    modes: ['Níveis → Modo Infinito', '10 turnos de score', 'Ranking semanal → cupons'],
     tips: ['Combo infinito = autômato fechado: a cadeia volta ao mesmo estado e recomeça com relés sobrando', 'Invocações de limiar (5/10/20/30 combos) convertem volume de hits em dano em área', 'Amplicadores de chase (+N) e crescimento por rodada escalam cada rodada — controle é inútil aqui'],
     weights: { chain: 3.0, hits: 1.4, control: 0.5, dot: 5, aoe: 2, heal: 1, chakra: 0.2, power: 5 },
   },
   {
-    id: 'abExp', name: 'Masmorra de EXP', icon: '💠',
-    desc: 'Trial Room · Experience Trial (diária): onda fraca de ninjas para EXP da conta. Terminar com os 4 de pé = 3★ → libera a VARREDURA (sweep) — a renda diária automática.',
-    modes: ['Experience Trial', 'Masmorra de EXP', 'Varredura 3★'],
-    tips: ['3★ NÃO é detalhe: sem os 4 de pé não há varredura — você volta a farmar na mão todo dia', 'ÓTIMAs em área varrem a onda em 2-3 rodadas (Sasuke AOE é o guia CN)', 'Rápido = menos tempo por dia: a masmorra repete TODA semana'],
-    weights: { chain: 1.6, hits: 0.8, control: 2, dot: 2, aoe: 14, heal: 2, chakra: 0.3, power: 4 },
-  },
-  {
-    id: 'abCoin', name: 'Masmorra de Moedas', icon: '🪙',
-    desc: 'Trial Room · Bounty Trial (diária): NPC ÚNICO que precisa cair DENTRO do limite de tempo. Níveis abrem por level (19/32/44/56).',
-    modes: ['Bounty Trial', 'Masmorra de Moedas', 'NPC único c/ tempo'],
-    tips: ['Não matar no tempo = FALHOU: dano por rodada manda, controle ajuda (o NPC é controlável)', 'Cadeia no alvo único (estilo chefe) — dano em área desperdiça o timer', 'Equipamento come mais moeda do que produz — nunca perca a tentativa'],
-    weights: { chain: 3.0, hits: 1.2, control: 3, dot: 5, aoe: -1, heal: 2, chakra: 0.15, power: 8 },
-  },
-  {
-    id: 'abRepute', name: 'Masmorra de Reputação', icon: '📜',
-    desc: 'Trial Room · Repute Trial (diária): chefe + adicionais. A reputação treina as INVOCAÇÕES — o combustível do próprio combo infinito.',
-    modes: ['Repute Trial', 'Masmorra de Reputação', 'Chefe + adds'],
-    tips: ['Reputação alimenta as invocações que alimentam a cadeia — renda composta', 'Sustentação vence luta mais longa: cura/escudo preservam os 4', 'Controle os adicionais para não tomar dano cruzado'],
-    weights: { chain: 1.8, hits: 0.8, control: 6, dot: 4, aoe: 4, heal: 12, chakra: 0.25, power: 5 },
-  },
-  {
-    id: 'abWolves', name: 'Lobo Infinito (Masmorra do Lobo)', icon: '🐺',
-    desc: 'A matilha que não acaba: score por LOBOS ABATIDOS com o time de pé (ranking semanal). Doutrina BR: carry principal posicionado POR ÚLTIMO, suportes buffando antes; invocação Panda (Cão para iniciantes).',
-    modes: ['Masmorra do Lobo', 'Lobo Infinito', 'Ranking de abates'],
-    tips: ['Carry (estilo Gengetsu) entra POR ÚLTIMO: recebe os buffs dos suportes e carrega o placar', 'Matilha batendo junto: quem AGUENTA pontua, não quem mata 1 lobo rápido', 'ÓTIMAs em área atinge o bando inteiro; invocação Panda amplifica o farm'],
+    id: 'abWolves', name: 'Masmorra do Lobo (Infinito)', icon: '🐺',
+    desc: 'Masmorra do Lobo — paga COMIDA. A matilha não acaba: pontue abatendo lobos com o time de pé nos 10 turnos do MODO INFINITO (níveis liberam o modo) e brigue no RANKING SEMANAL — CUPONS no reset de segunda. Doutrina BR: carry POR ÚLTIMO, suportes buffando antes.',
+    modes: ['Níveis → Modo Infinito', '10 turnos de score', 'Ranking semanal → cupons'],
+    tips: ['Carry (estilo Gengetsu) entra POR ÚLTIMO: recebe os buffs dos suportes e carrega o placar', 'Matilha batendo junto: quem AGUENTA pontua, não quem mata 1 lobo rápido', 'ÓTIMAs em área atinge o bando inteiro; invocação Panda amplifica o farm (Cão p/ iniciantes)'],
     weights: { chain: 1.8, hits: 1.0, control: 3, dot: 3, aoe: 10, heal: 8, chakra: 0.35, power: 4 },
   },
   {
@@ -316,10 +295,10 @@ export const SCENARIOS: Scenario[] = [
     weights: { chain: 1.0, hits: 0.8, control: 0.5, dot: 3, aoe: 2, heal: 2, chakra: 0.1, power: 8 },
   },
   {
-    id: 'abEra', name: 'Fase de Evento (Boruto)', icon: '🎆',
-    desc: 'Fase rotativa de época dentro da Sala da Abundância (ex.: Boruto/Nova Geração): esquadrão ELITE com perseguições — derrotar dá o item de troca da loja do evento.',
-    modes: ['Fase de evento', 'Loja de troca', 'Elite da época'],
-    tips: ['Elite com chase de verdade: cadeia e interrupt dos dois lados', 'Limpar com 4 de pé mantém o item diário no teto', 'Jogue todo dia a janela aberta e decida a loja só no fim'],
+    id: 'phantom', name: 'Masmorra dos Ninjas (Phantom)', icon: '🧩',
+    desc: 'Masmorra dos Ninjas — paga FRAGMENTOS de ninja. Ondas de elite com chase de verdade: limpar rápido (ideal 1 turno por onda) mantém a pontuação no teto nos 10 turnos do MODO INFINITO (níveis liberam o modo). RANKING SEMANAL paga CUPONS no reset.',
+    modes: ['Níveis → Modo Infinito', '10 turnos de score', 'Ranking semanal → cupons'],
+    tips: ['Elite com chase de verdade: cadeia e interrupt dos dois lados', 'Limpar a onda no 1º turno mantém a pontuação no teto — tempo é score', 'Fragmentos compram NINJA: priorize os que completam o seu time de farm'],
     weights: { chain: 2.0, hits: 0.8, control: 8, dot: 4, aoe: 6, heal: 6, chakra: 0.25, power: 6 },
   },
 ]

@@ -54,10 +54,12 @@ const cacheKey = (owned: string[], scenarioId: string, account: DominusAccount, 
   `${scenarioId}|${leaderFilter}|${limit}|${account.mainLevel}|${account.petId}|${account.petVariant}|${JSON.stringify(account.unlocked)}|${owned.slice().sort().join(',')}`
 
 // grupos de cenários — a UI AGRUPA para não virar parede de cartões;
-// o engine continua com os 14 cenários completos (rigor por modo intacto)
+// o engine continua com os 11 cenários completos (rigor por modo intacto).
+// MODELO REAL (comunidade BR): só existem 3 masmorras de farm — Gato paga
+// RYOS, Lobo paga COMIDA, Ninjas (Phantom) paga FRAGMENTOS — todas com
+// NÍVEIS → MODO INFINITO (10 turnos) → RANKING SEMANAL paga CUPONS no reset.
 const SC_GROUPS: { label: string; cadence: string; ids: ScenarioId[] }[] = [
-  { label: 'MASMORRAS DE FARM', cadence: '💰 dinheiro · 🍖 comida · 🧩 fragmentos — ranking semanal', ids: ['fukuru', 'abWolves', 'abEra'] },
-  { label: 'Dailies da Sala da Abundância', cadence: '~10 min · 3★ → varredura', ids: ['abExp', 'abCoin', 'abRepute'] },
+  { label: 'MASMORRAS DE FARM', cadence: '🐱 ryos · 🐺 comida · 🧩 fragmentos — níveis → Modo Infinito (10 turnos) · ranking semanal → cupons', ids: ['fukuru', 'abWolves', 'phantom'] },
   { label: 'Evento', cadence: 'só quando a janela abre', ids: ['kyuubi1', 'kyuubi2', 'kyuubi3'] },
   { label: 'PvP & progressão', cadence: 'sempre', ids: ['arena', 'exam', 'farm', 'survival', 'beginner'] },
 ]
@@ -65,16 +67,17 @@ const SC_GROUPS: { label: string; cadence: string; ids: ScenarioId[] }[] = [
 /** O que importa HOJE: prioridade determinística por dia da semana + nível da conta.
  *  Roda no cliente (useEffect) — sem risco de mismatch de hidratação. */
 function todayFocus(mainLevel: number): { ids: ScenarioId[]; note: string } {
-  const ids: ScenarioId[] = ['abExp', 'abCoin', 'abRepute', 'abWolves']
+  // Os 3 de farm, SEMPRE: Gato (ryos) · Lobo (comida) · Ninjas (fragmentos)
+  const ids: ScenarioId[] = ['fukuru', 'abWolves', 'phantom']
   const parts: string[] = []
   if (mainLevel < 25) {
     ids.unshift('beginner')
     parts.push('conta nova → comece por 🌱 Conta Nova')
   }
   const weekday = new Date().getDay() // 0 dom · 1 seg … 6 sáb
-  if (weekday === 1) parts.push('segunda = ranking semanal zerou — Lobo e Nove-Caudas valem mais hoje')
-  else if (weekday === 0) parts.push('domingo: fecha o ranking da semana antes do reset')
-  parts.push('🦊 Nove-Caudas 2×/dia e 🐱 Gato quando a janela do evento abrir')
+  if (weekday === 1) parts.push('segunda = ranking semanal zerou — pontue desde o dia 1: os 3 de farm pagam CUPONS no reset')
+  else if (weekday === 0) parts.push('domingo: fecha o ranking semanal antes do reset')
+  parts.push('níveis liberam o Modo Infinito = 10 turnos para marcar o máximo · 🦊 Nove-Caudas 2×/dia')
   return { ids, note: parts.join(' · ') }
 }
 

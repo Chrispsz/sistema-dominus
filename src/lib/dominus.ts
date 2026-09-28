@@ -32,7 +32,7 @@ import { ninjaPower, leaderPower, TeamPower } from './power'
 import { SimReport, simulateBattle } from './sim'
 import {
   buildOurs, buildMirror, buildBoss, buildWave, buildAttrition, buildMoneyCat,
-  buildExpTrial, buildCoinBoss, buildReputeTrial, buildWolfPack, buildEraPhase,
+  buildWolfPack, buildPhantomWaves,
   buildKyuubi, scenarioScore,
 } from './scenarios'
 import { parseLeaderKit, UnitKit } from './kit'
@@ -282,12 +282,10 @@ const DOM_W: Record<string, { power: number; combo: number; cc: number; util: nu
   // Gato: corrida de dano contra boneco imune a CC — raridade pesa MENOS que
   // volume de cadeia (o guia oficial chama 汉 de "必备" aqui; poder dele é só "S")
   fukuru:   { power: 0.55, combo: 1.60, cc: 0.30, util: 0.70, minChain: 5 },
-  // Mas morras da Sala da Abundância (Trial Room)
-  abExp:    { power: 0.85, combo: 0.80, cc: 0.30, util: 1.50, minChain: 3 },
-  abCoin:   { power: 1.00, combo: 1.30, cc: 0.50, util: 0.50, minChain: 5 },
-  abRepute: { power: 0.85, combo: 0.80, cc: 0.60, util: 1.60, minChain: 3 },
+  // Masmorras de farm: Lobo (comida) e Ninjas/Phantom (fragmentos) — o modelo
+  // real é NÍVEIS → MODO INFINITO (10 turnos) → ranking semanal paga cupons
   abWolves: { power: 0.85, combo: 1.10, cc: 0.50, util: 1.30, minChain: 4 },
-  abEra:    { power: 0.90, combo: 1.00, cc: 0.90, util: 1.10, minChain: 4 },
+  phantom:  { power: 0.90, combo: 1.00, cc: 0.90, util: 1.10, minChain: 4 },
   // Nove-Caudas: a AURA da fase manda — F1 chase-stack, F2 normal-stack, F3 mística
   kyuubi1:  { power: 0.55, combo: 1.60, cc: 0.30, util: 0.60, minChain: 5 },
   kyuubi2:  { power: 0.85, combo: 0.90, cc: 0.40, util: 0.80, minChain: 3 },
@@ -344,18 +342,10 @@ function avgStatsOf(pool: Ninja[]): { life: number; attack: number; defense: num
 }
 
 export function simLine(sc: string, r: SimReport): string {
-  if (sc === 'abExp')
-    return `⚔️ SIM: onda EXP limpa em ${r.ttk} rodadas · ${r.ourAlive === 4 ? '3★ — varredura liberada' : `SEM 3★ (${r.ourAlive}/4 de pé)`}`
-  if (sc === 'abCoin')
-    return r.enemyAlive > 0
-      ? `⚔️ SIM: NPC ainda de pé no limite de tempo (${Math.round(r.enemyHpLostPct)}% de dano) — falhou`
-      : `⚔️ SIM: NPC abatido em ${r.ttk} rodadas${r.enemyCcRounds > 0 ? ` · ${r.enemyCcRounds} rodada(s) de CC` : ''}`
-  if (sc === 'abRepute')
-    return `⚔️ SIM: chefe+adds ${r.enemyAlive === 0 ? `limpos em ${r.ttk} rodadas` : `a ${Math.round(100 - r.enemyHpLostPct)}% de vida`} · ${Math.round(100 - r.ourHpLostPct)}% da nossa vida`
   if (sc === 'abWolves')
     return `⚔️ SIM: ${6 - r.enemyAlive}/6 lobos abatidos · ${r.ourAlive}/4 de pé com ${Math.round(100 - r.ourHpLostPct)}% de vida`
-  if (sc === 'abEra')
-    return `⚔️ SIM: fase Boruto ${r.enemyAlive === 0 ? `limpa em ${r.ttk} rodadas` : `${r.enemyAlive} de pé`} · ${r.ourAlive === 4 ? '4/4' : `${r.ourAlive}/4`} · margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%`
+  if (sc === 'phantom')
+    return `⚔️ SIM: onda elite ${r.enemyAlive === 0 ? `limpa em ${r.ttk} rodada(s)` : `${r.enemyAlive} de pé`} · ${r.ourAlive === 4 ? '4/4' : `${r.ourAlive}/4`} · margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%`
   if (sc === 'kyuubi1' || sc === 'kyuubi2' || sc === 'kyuubi3') {
     const t = r.dmgTypes
     const tot = Math.max(1, t.chase + t.normal + t.mystic)
@@ -384,11 +374,8 @@ function runScenarioSims(sc: string, side: ReturnType<typeof buildOurs>, avg: Re
   if (sc === 'farm') return simulateBattle(side, buildWave(avg))
   if (sc === 'survival') return simulateBattle(side, buildAttrition(avg))
   if (sc === 'fukuru') return simulateBattle(side, buildMoneyCat(avg))
-  if (sc === 'abExp') return simulateBattle(side, buildExpTrial(avg))
-  if (sc === 'abCoin') return simulateBattle(side, buildCoinBoss(avg))
-  if (sc === 'abRepute') return simulateBattle(side, buildReputeTrial(avg))
   if (sc === 'abWolves') return simulateBattle(side, buildWolfPack(avg))
-  if (sc === 'abEra') return simulateBattle(side, buildEraPhase(avg))
+  if (sc === 'phantom') return simulateBattle(side, buildPhantomWaves(avg))
   if (sc === 'kyuubi1') return simulateBattle(side, buildKyuubi(avg, 1))
   if (sc === 'kyuubi2') return simulateBattle(side, buildKyuubi(avg, 2))
   if (sc === 'kyuubi3') return simulateBattle(side, buildKyuubi(avg, 3))

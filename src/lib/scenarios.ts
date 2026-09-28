@@ -151,7 +151,8 @@ export function buildAttrition(avg: typeof STAT0): EnemySpec {
 }
 
 /** 福禄丸 — o Gato do Dinheiro: HP×15, def×1.35, imune a CC,
- *  quase não revida. Vence quem maximiza dano/rodada + combo. */
+ *  quase não revida. MODO INFINITO = 10 turnos de score — vence
+ *  quem maximiza dano/turno + combo (dano total decide o rank). */
 export function buildMoneyCat(avg: typeof STAT0): EnemySpec {
   const catKit = kitOf({ dmg: 0, heal: 0, targets: 1, cooldown: 9, chakra: 999 }, [])
   const cat = enemyUnit('福禄丸', 0, 1, avg, 1.0, catKit, true)
@@ -159,63 +160,23 @@ export function buildMoneyCat(avg: typeof STAT0): EnemySpec {
   cat.def *= 1.35
   cat.res *= 1.35
   cat.atk *= 0.35
-  return { name: 'Fukurukumaro', units: [cat], ccImmune: true, weFirst: true, maxRounds: 6, mode: 'damage', interruptRhythm: 0 }
+  return { name: 'Fukurukumaro', units: [cat], ccImmune: true, weFirst: true, maxRounds: 10, mode: 'damage', interruptRhythm: 0 }
 }
 
-// ---------------- Sala da Abundância (丰饶之间) ----------------
-// Adversários de referência dos modos pesquisados nos guias CN (7xz/9game/
-// biubiu/QQ oficial). Modelo calibrável — prints do jogo refinam os fatores.
-
-/** 经验修炼 — onda FRACA de ninjas (stats×0.65). O requisito real é o 3★:
- *  os 4 do nosso lado precisam terminar de PÉ para liberar 扫荡 (sweep),
- *  que é a renda diária. Limpar rápido só economiza tempo. */
-export function buildExpTrial(avg: typeof STAT0): EnemySpec {
-  const kit = kitOf({ dmg: 55, targets: 1, cooldown: 3 }, [])
-  return {
-    name: 'Onda EXP', ccImmune: false, weFirst: true, maxRounds: 6, mode: 'kill', interruptRhythm: 0,
-    units: [
-      enemyUnit('e1', 0, 0, avg, 0.65, kit),
-      enemyUnit('e2', 0, 2, avg, 0.65, kit),
-      enemyUnit('e3', 1, 1, avg, 0.65, kit, true),
-      enemyUnit('e4', 2, 1, avg, 0.65, kit),
-    ],
-  }
-}
-
-/** 赏金试炼 (铜币) — NPC ÚNICO com LIMITE DE TEMPO (guias: "单个NPC，在
- *  规定时间内将其击溃"; níveis lv19/32/44/56). NPC é controlável (ccImmune
- *  false) e tem HP suficiente para o ttk separar times de verdade. */
-export function buildCoinBoss(avg: typeof STAT0): EnemySpec {
-  const npcKit = kitOf({ dmg: 75, targets: 2, cooldown: 2 }, enemyChase(['30000054'], '30000053'))
-  const npc = enemyUnit('赏金NPC', 0, 1, avg, 1.0, npcKit, true)
-  npc.hpMax *= 2.5
-  npc.def *= 1.15
-  npc.res *= 1.15
-  return { name: 'Bounty NPC', units: [npc], ccImmune: false, weFirst: true, maxRounds: 6, mode: 'kill', interruptRhythm: 0 }
-}
-
-/** 声望试炼 — chefe + 2 adds (luta mais longa, dano cruzado). Recompensa
- *  声望 → treina 通灵术 (invocações), que realimenta o próprio loop de chase. */
-export function buildReputeTrial(avg: typeof STAT0): EnemySpec {
-  const addKit = kitOf({ dmg: 55, targets: 1, cooldown: 2 }, [])
-  const bossKit = kitOf({ dmg: 70, targets: 2, cooldown: 2, dot: 4 }, [])
-  const boss = enemyUnit('声望BOSS', 1, 1, avg, 1.0, bossKit, true)
-  boss.hpMax *= 3
-  boss.def *= 1.1
-  boss.res *= 1.1
-  const a1 = enemyUnit('add1', 0, 1, avg, 0.9, addKit); a1.hpMax *= 1.5
-  const a2 = enemyUnit('add2', 2, 1, avg, 0.9, addKit); a2.hpMax *= 1.5
-  return { name: 'Reputação', units: [a1, boss, a2], ccImmune: false, weFirst: true, maxRounds: 8, mode: 'kill', interruptRhythm: 0 }
-}
+// ---------------- Masmorras de farm (3, com Modo Infinito) ----------------
+// GATO paga RYOS · LOBO paga COMIDA · NINJAS (Phantom) paga FRAGMENTOS.
+// Modelo real (comunidade BR): níveis liberam o MODO INFINITO = 10 turnos
+// para marcar o máximo → RANKING SEMANAL paga CUPONS no reset de segunda.
 
 /** 无限狼 — MATILHA de 6 lobos agressivos (guia CN: "被一群狼群咬老是死").
  *  Score = lobos abatidos × sobrevivência × vida preservada — exatamente a
- *  doutrina dos guias (clones absorvem, AOE limpa o bando, mística todo round). */
+ *  doutrina dos guias (clones absorvem, AOE limpa o bando, mística todo round).
+ *  MODO INFINITO: 10 turnos de score. */
 export function buildWolfPack(avg: typeof STAT0): EnemySpec {
   const wolfKit = kitOf({ dmg: 45, targets: 1, cooldown: 3 }, [])
   const f = 0.7
   return {
-    name: 'Matilha', ccImmune: false, weFirst: true, maxRounds: 8, mode: 'kill', interruptRhythm: 0,
+    name: 'Matilha', ccImmune: false, weFirst: true, maxRounds: 10, mode: 'kill', interruptRhythm: 0,
     units: [
       enemyUnit('狼1', 0, 0, avg, f, wolfKit),
       enemyUnit('狼2', 0, 1, avg, f, wolfKit),
@@ -227,18 +188,19 @@ export function buildWolfPack(avg: typeof STAT0): EnemySpec {
   }
 }
 
-/** Fase rotativa de época (新世代再来/慕留人) — esquadrão ELITE da era
- *  com perseguições e interrupt de verdade (não é onda fraca: é PvE de
- *  evento). Cair dá o item de troca para a loja do evento. */
-export function buildEraPhase(avg: typeof STAT0): EnemySpec {
+/** Masmorra dos NINJAS (Phantom) — ondas de ELITE com perseguições e
+ *  interrupt de verdade (não é onda fraca). MODO INFINITO: 10 turnos —
+ *  limpar as ondas rápido (ideal 1 turno) mantém o score no teto e o
+ *  ranking semanal paga CUPONS. Paga FRAGMENTOS de ninja. */
+export function buildPhantomWaves(avg: typeof STAT0): EnemySpec {
   const eliteKit = kitOf({ dmg: 85, targets: 2, cooldown: 2, cc: ['40000205'] }, enemyChase(['30000054'], '30000053'))
   return {
-    name: 'Fase Boruto', ccImmune: false, weFirst: true, maxRounds: 8, mode: 'kill', interruptRhythm: 0,
+    name: 'Ninjas Elite', ccImmune: false, weFirst: true, maxRounds: 10, mode: 'kill', interruptRhythm: 0,
     units: [
-      enemyUnit('era1', 0, 1, avg, 1.1, eliteKit),
-      enemyUnit('era2', 1, 1, avg, 1.1, eliteKit, true),
-      enemyUnit('era3', 1, 2, avg, 1.1, eliteKit),
-      enemyUnit('era4', 2, 1, avg, 1.1, eliteKit),
+      enemyUnit('nin1', 0, 1, avg, 1.1, eliteKit),
+      enemyUnit('nin2', 1, 1, avg, 1.1, eliteKit, true),
+      enemyUnit('nin3', 1, 2, avg, 1.1, eliteKit),
+      enemyUnit('nin4', 2, 1, avg, 1.1, eliteKit),
     ],
   }
 }
@@ -308,46 +270,20 @@ export function scenarioScore(sc: string, r: SimReport): number {
       // resolução (o amplificador 汉[五尾] caía no empate por PODER).
       return clamp200(2.3 * r.enemyHpLostPct + 4 * Math.min(r.petTriggers, 4) + 0.35 * Math.min(r.comboPeak, 60))
     }
-    case 'abExp': {
-      // Requisito REAL do trial: 3★ = os 4 terminam de pé (sem sweep a
-      // renda diária morre). Limpar rápido é bônus de tempo.
-      let s = 60 + 0.7 * (r.enemyHpLostPct - r.ourHpLostPct)
-      if (r.enemyAlive === 0) s += 20 - 3 * Math.max(0, r.ttk - 2)
-      else s -= 12
-      if (r.ourAlive === 4) s += 15 // 3★ garantido
-      else s -= 25 * (4 - r.ourAlive) // sem sweep — o pior desfecho possível
-      return clamp200(s)
-    }
-    case 'abCoin': {
-      // NPC único + limite de tempo (guias CN): não matar = FALHOU.
-      // ttk domina; CC medido na simulação compra rodadas de timer.
-      let s = 118 - 13 * r.ttk + 0.2 * (100 - r.ourHpLostPct) + 2.5 * r.enemyCcRounds
-      if (r.enemyAlive > 0) s -= 45
-      return clamp200(s)
-    }
-    case 'abRepute': {
-      // Chefe + adds, luta mais longa: limpar E preservar vida (声望 estável
-      // toda semana sem gastar pílulas de revive).
-      let s = 80 + 0.55 * (r.enemyHpLostPct - r.ourHpLostPct) - 5 * r.ttk
-      if (r.enemyAlive === 0) s += 18
-      else s -= 22
-      if (r.ourAlive === 4) s += 8
-      return clamp200(s)
-    }
     case 'abWolves': {
       // Matilha: score por VOLUME — lobos abatidos (de 6) × nossa
       // sobrevivência × vida preservada. Doutrina dos guias: AOE + aguentar
-      // o bando > matar 1 lobo rápido.
+      // o bando > matar 1 lobo rápido. 10 turnos do Modo Infinito.
       const killed = 6 - r.enemyAlive
       let s = 8 * killed + 0.5 * (100 - r.ourHpLostPct) + 6 * (r.ourAlive - 2)
       if (killed === 6) s += 18
       return clamp200(s)
     }
-    case 'abEra': {
-      // Esquadrão elite da época: limpar dá o item de troca; 4 de pé mantém
-      // o rendimento diário da janela no teto.
+    case 'phantom': {
+      // Masmorra dos Ninjas (Phantom): ondas de elite — limpar rápido
+      // (ttk baixo) mantém o score no teto; 4 de pé preserva a semana.
       let s = 55 + 0.8 * (r.enemyHpLostPct - r.ourHpLostPct)
-      if (r.enemyAlive === 0) s += 22 - 4 * Math.max(0, r.ttk - 3)
+      if (r.enemyAlive === 0) s += 22 - 4 * Math.max(0, r.ttk - 2)
       else s -= 18
       if (r.ourAlive === 4) s += 10
       return clamp200(s)
