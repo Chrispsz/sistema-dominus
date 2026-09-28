@@ -1,8 +1,9 @@
 'use client'
 // ============================================================
 // SISTEMA DOMINUS — INTEL (enxuta, tool-first)
-// Blocos acionáveis: relógio, eventos, CDKeys, calendário,
-// wave nova, ranking de mains, rotina semanal e fontes.
+// Blocos acionáveis: relógio, masmorras & renda, prioridades de
+// investimento, regras de recurso, eventos, CDKeys, calendário,
+// wave nova, ranking de mains, progressão & guilda, checklist e fontes.
 // ============================================================
 import { useEffect, useState } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
@@ -66,6 +67,16 @@ export default function Intel({ ownedIds, goToDominus }: {
     masmorras: {
       title: string; note: string; order: string; resetNote: string; verdict: string
       modes: { icon: string; name: string; cadence: string; req: string; gain: string; weekly: string; scenario: string; tip?: string; scId: string | null; ccId: string | null }[]
+    }
+    investPriority: {
+      title: string; note: string
+      stages: { icon: string; label: string; items: { id: string | null; note?: string; name: string; tag: string; why: string }[] }[]
+      expedition: { title: string; order: { id: string | null; note?: string; name: string; pos: string; why: string }[] }
+    }
+    progressao: {
+      title: string; note: string; sets: string
+      cpPath: { step: string; name: string; detail: string }[]
+      guildBosses: { boss: string; goal: string; team: string; comp: string }[]
     }
   }
 
@@ -178,6 +189,75 @@ export default function Intel({ ownedIds, goToDominus }: {
           <p className="text-xs text-slate-200 mt-3 rounded-lg border border-lime-500/30 bg-lime-500/5 p-3">
             <b className="text-lime-300">🎯 Veredito de investimento:</b> {meta.masmorras.verdict}
           </p>
+        </CardContent>
+      </Card>
+
+      {/* PRIORIDADES DE INVESTIMENTO — quem buscar primeiro (comunidade set/2026) */}
+      <Card className="bg-gradient-to-b from-violet-950/60 to-stone-900/70 border-violet-500/40">
+        <CardContent className="p-4">
+          <h3 className="font-black text-violet-300 tracking-widest text-base mb-1">{meta.investPriority.title}</h3>
+          <p className="text-[11px] text-slate-400 mb-3">{meta.investPriority.note}</p>
+          <div className="grid md:grid-cols-3 gap-2">
+            {meta.investPriority.stages.map((st, i) => (
+              <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-3 space-y-2">
+                <p className="text-xs font-black text-violet-200">{st.icon} {st.label}</p>
+                {st.items.map((it, j) => {
+                  const n = it.id ? NINJA_BY_ID[it.id] : null
+                  return (
+                    <div key={j} className="rounded border border-stone-800 bg-stone-950/40 p-2">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {n && <NinjaFace ninja={n} size={22} />}
+                        <span className="text-[11px] font-bold text-slate-100">{it.name}</span>
+                        <Badge className="ml-auto text-[8px] bg-violet-500/15 text-violet-300 border-violet-500/40">{it.tag}</Badge>
+                      </div>
+                      <p className="text-[11px] text-slate-400 mt-1">{it.why}</p>
+                      {it.note && <p className="text-[9px] text-slate-600 mt-1 italic">⚙️ {it.note}</p>}
+                    </div>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
+          <div className="rounded-lg border border-cyan-500/25 bg-cyan-500/5 p-3 mt-3">
+            <p className="text-[11px] font-black text-cyan-300 mb-1.5">🎫 {meta.investPriority.expedition.title}</p>
+            <div className="space-y-1">
+              {meta.investPriority.expedition.order.map((o, i) => {
+                const n = o.id ? NINJA_BY_ID[o.id] : null
+                return (
+                  <div key={i} className="flex items-start gap-1.5 flex-wrap text-[11px]">
+                    <span className="font-mono font-black text-cyan-200">{o.pos}</span>
+                    {n && <NinjaFace ninja={n} size={20} />}
+                    <span className="font-bold text-slate-100">{o.name}</span>
+                    <span className="text-slate-400 min-w-0 flex-1">— {o.why}</span>
+                    {o.note && <span className="text-[9px] text-slate-600 italic">⚙️ {o.note}</span>}
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* REGRAS DE OURO DO RECURSO — f2pEconomy (32k, 220 pulls, Chōji, lojas...) */}
+      <Card className="bg-stone-900/70 border-amber-500/25">
+        <CardContent className="p-4">
+          <h3 className="font-black text-amber-300 tracking-widest text-sm mb-1">💎 {meta.f2pEconomy.title}</h3>
+          <p className="text-[11px] text-slate-400 mb-3">{meta.f2pEconomy.note}</p>
+          <div className="grid md:grid-cols-2 gap-2">
+            {meta.f2pEconomy.rules.map((r, i) => (
+              <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-2.5">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <p className="text-[11px] font-bold text-slate-100">{r.name}</p>
+                  <Badge className={`ml-auto text-[8px] border ${r.priority === 'crítica'
+                    ? 'bg-rose-500/15 text-rose-300 border-rose-500/40'
+                    : r.priority === 'alta'
+                      ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+                      : 'bg-slate-500/15 text-slate-300 border-slate-500/40'}`}>{r.priority}</Badge>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-1">{r.detail}</p>
+              </div>
+            ))}
+          </div>
         </CardContent>
       </Card>
 
@@ -336,6 +416,39 @@ export default function Intel({ ownedIds, goToDominus }: {
           <p className="text-xs text-slate-300 mt-3 rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3">
             <b className="text-emerald-300">Resumo:</b> comece com <b>Terra</b> (PvE mais barato), migre para <b>Raio</b> quando tiver carries de burst — é o main do meta.
           </p>
+        </CardContent>
+      </Card>
+
+      {/* PROGRESSÃO & GUILDA — caminho de CP + chefes de guilda */}
+      <Card className="bg-stone-900/70 border-cyan-500/20">
+        <CardContent className="p-4">
+          <h3 className="font-black text-cyan-300 tracking-widest text-sm mb-1">{meta.progressao.title}</h3>
+          <p className="text-[11px] text-slate-400 mb-3">{meta.progressao.note}</p>
+          <div className="space-y-1.5 mb-3">
+            {meta.progressao.cpPath.map((c, i) => (
+              <div key={i} className="flex items-start gap-2 rounded border border-stone-800 bg-stone-900/50 px-2.5 py-1.5">
+                <span className="font-mono font-black text-cyan-300 text-xs mt-0.5">{c.step}</span>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-slate-100">{c.name}</p>
+                  <p className="text-[11px] text-slate-400">{c.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="text-[11px] text-fuchsia-200/90 rounded border border-fuchsia-500/25 bg-fuchsia-500/5 p-2 mb-3">{meta.progressao.sets}</p>
+          <p className="text-[11px] font-black text-slate-200 mb-1.5">🐉 CHEFES DE GUILDA — cada um pontua diferente</p>
+          <div className="grid md:grid-cols-3 gap-2">
+            {meta.progressao.guildBosses.map((b, i) => (
+              <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-2.5">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <p className="text-[11px] font-bold text-slate-100">{b.boss}</p>
+                  <Badge className="ml-auto text-[8px] bg-cyan-500/15 text-cyan-300 border-cyan-500/40">{b.goal}</Badge>
+                </div>
+                <p className="text-[11px] text-slate-300 mt-1"><b className="text-emerald-300">Time:</b> {b.team}</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">{b.comp}</p>
+              </div>
+            ))}
+          </div>
         </CardContent>
       </Card>
 
