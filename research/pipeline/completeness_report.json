@@ -1,8 +1,8 @@
 {
- "ranAt": "2026-09-27 18:30 BRT",
+ "ranAt": "2026-09-28 18:30 BRT",
  "checklistSize": 143,
- "inGame": 99,
- "missing": 44,
+ "inGame": 100,
+ "missing": 43,
  "missingList": [
   {
    "pt": "Hiashi Hyūga",
@@ -150,11 +150,6 @@
    "inCalendar": false
   },
   {
-   "pt": "Torune",
-   "cn": "托尔内",
-   "inCalendar": false
-  },
-  {
    "pt": "Ashura",
    "cn": "阿修罗",
    "inCalendar": false
@@ -203,7 +198,12 @@
    "pt": "Shinki",
    "cn": "新木",
    "inCalendar": false
+  },
+  {
+   "pt": "Yodo",
+   "cn": "义堀",
+   "inCalendar": false
   }
  ],
- "variantsSum": 377
+ "variantsSum": 379
 }
