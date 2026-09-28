@@ -18,7 +18,7 @@
 //   dominada pela simulação (máx 136/250) + poder (raridade×
 //   qualidade×meta) + cadeia + CC + utilidade. Mesmo input,
 //   mesmo ranking, SEMPRE.
-// v7: pool expandido (88 ninjas avaliados), SIM_CAP 24.000 (dezenas de
+// v7: pool expandido (88 ninjas avaliados), SIM_CAP 30.000 (dezenas de
 //   milhares de batalhas por busca), progresso ao vivo (worker não bloqueia
 //   a UI), talentos do Main EXPOSTOS na composição e veredito de Main
 //   inicial (conta nova, talento slot 1).
@@ -33,7 +33,7 @@ import { SimReport, simulateBattle } from './sim'
 import {
   buildOurs, buildMirror, buildBoss, buildWave, buildAttrition, buildMoneyCat,
   buildWolfPack, buildPhantomWaves,
-  buildKyuubi, scenarioScore, setFarmInfinite, farmInfiniteActive, FARM_INFINITE_LEVEL,
+  buildKyuubi, scenarioScore, setFarmInfinite, farmInfiniteActive,
 } from './scenarios'
 import { parseLeaderKit, UnitKit } from './kit'
 import { kitOfNinjaCache } from './kitcache'
@@ -164,8 +164,10 @@ export interface DominusAccount {
   unlocked: { mystic: boolean[]; normal: boolean[]; chase: boolean[] }
   petId: string
   petVariant: number
-  /** Modo das masmorras de farm: 'auto' (Infinito a partir do nv6) · 'on' · 'off' (só NÍVEIS). */
-  farmInfinite?: 'auto' | 'on' | 'off'
+  /** Modo das masmorras de farm — 100% MANUAL: true = MODO INFINITO (10 turnos,
+   *  o chefe volta) · false/ausente = NÍVEIS (5 turnos; derrotou, acabou).
+   *  Sem automático por nível — o botão é o comando (pedido do jogador). */
+  farmInfinite?: boolean
 }
 
 export const TALENT_LADDER = {
@@ -322,12 +324,12 @@ const sumBreak = (b: ScoreBreakdown) =>
   b.sim + b.power + b.combo + b.cc + b.utility + b.position + b.chakra + b.pet
 
 // ---------------- Estágio 3: SIMULAÇÃO (a verdade final) ----------------
-// O simulador roda ~9.000 batalhas/s (benchmark M10). v7: SIM_CAP 24.000
-// (dezenas de milhares de batalhas por busca) rodando em WORKER — a UI
-// fica fluida com barra de progresso ao vivo.
-const SIM_CAP = 24000           // teto p/ dispositivos fracos (worker não bloqueia UI)
-const FINALIST_CAP = 120        // quem recebe permutação de posição + invocação + passivas
-const SURVIVOR_CAP = 1000       // por Main, entrada do Estágio 2
+// O simulador roda ~9.000 batalhas/s (benchmark M10). v7.12: SIM_CAP 30.000
+// (dezenas de milhares de batalhas por busca) — a dedução SEM CLONE removeu
+// triplas redundantes, então a busca cresceu dentro do mesmo orçamento.
+const SIM_CAP = 30000           // teto p/ dispositivos fracos (worker não bloqueia a UI)
+const FINALIST_CAP = 144        // quem recebe permutação de posição + invocação + passivas
+const SURVIVOR_CAP = 1200       // por Main, entrada do Estágio 2
 
 function avgStatsOf(pool: Ninja[]): { life: number; attack: number; defense: number; ninjutsu: number; resistance: number } {
   if (!pool.length) return { life: 80, attack: 80, defense: 80, ninjutsu: 80, resistance: 80 }
@@ -346,9 +348,9 @@ function avgStatsOf(pool: Ninja[]): { life: number; attack: number; defense: num
 export function simLine(sc: string, r: SimReport): string {
   const inf = farmInfiniteActive()
   if (sc === 'abWolves')
-    return `⚔️ SIM: ${6 - r.enemyAlive}/6 lobos abatidos${inf ? ' (a matilha volta — 10 turnos de volume)' : ' · nível limpo'} · ${r.ourAlive}/4 de pé com ${Math.round(100 - r.ourHpLostPct)}% de vida`
+    return `⚔️ SIM: ${6 - r.enemyAlive}/6 lobos abatidos${inf ? ' (a matilha não acaba — 10 turnos de volume)' : ' · nível limpo no teto de 5 turnos'} · ${r.ourAlive}/4 de pé com ${Math.round(100 - r.ourHpLostPct)}% de vida`
   if (sc === 'phantom')
-    return `⚔️ SIM: onda elite ${r.enemyAlive === 0 ? `limpa em ${r.ttk} rodada(s)${inf ? ' · a próxima entra na hora' : ''}` : `${r.enemyAlive} de pé`} · ${r.ourAlive === 4 ? '4/4' : `${r.ourAlive}/4`} · margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%`
+    return `⚔️ SIM: onda elite ${r.enemyAlive === 0 ? `limpa em ${r.ttk} turno(s)${inf ? ' · a próxima entra na hora (10 turnos de score)' : ' · teto de 5 turnos'}` : `${r.enemyAlive} de pé`} · ${r.ourAlive === 4 ? '4/4' : `${r.ourAlive}/4`} · margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%`
   if (sc === 'kyuubi1' || sc === 'kyuubi2' || sc === 'kyuubi3') {
     const t = r.dmgTypes
     const tot = Math.max(1, t.chase + t.normal + t.mystic)
@@ -359,10 +361,10 @@ export function simLine(sc: string, r: SimReport): string {
   }
   if (sc === 'fukuru')
     return inf
-      ? `⚔️ SIM: ${Math.round(r.enemyHpLostPct)}% do Gato em ${r.rounds} rodadas · ${r.petTriggers} gatilhos de invocação · pico ${r.comboPeak} combos${r.campReleases > 0 ? ` · campo ×${r.campReleases}` : ''}${r.chaseBonusRounds > 0 ? ` · chase+1 em ${r.chaseBonusRounds} rodadas` : ''}`
+      ? `⚔️ SIM: ${Math.round(r.enemyHpLostPct)}% do Gato em ${r.rounds}/10 turnos · ${r.petTriggers} gatilhos de invocação · pico ${r.comboPeak} combos${r.campReleases > 0 ? ` · campo ×${r.campReleases}` : ''}${r.chaseBonusRounds > 0 ? ` · chase+1 em ${r.chaseBonusRounds} rodadas` : ''}`
       : r.enemyAlive === 0
-        ? `⚔️ SIM: gato do nível derrotado em ${r.ttk} rodada(s) · ${Math.round(100 - r.ourHpLostPct)}% da vida preservada`
-        : `⚔️ SIM: gato do nível a ${Math.round(100 - r.enemyHpLostPct)}% de vida após ${r.rounds} rodadas`
+        ? `⚔️ SIM: gato do nível derrotado em ${r.ttk}/5 turnos · ${Math.round(100 - r.ourHpLostPct)}% da vida preservada`
+        : `⚔️ SIM: gato do nível a ${Math.round(100 - r.enemyHpLostPct)}% de vida após os 5 turnos`
   if (sc === 'exam')
     return r.enemyAlive > 0
       ? `⚔️ SIM: chefe a ${Math.round(100 - r.enemyHpLostPct)}% de vida após ${r.rounds} rodadas`
@@ -650,14 +652,10 @@ export async function optimizeDominus(
   const t0 = Date.now()
   t0_GLOBAL = t0
   const tick = makeTicker(onProgress)
-  // MODO DAS MASMORRAS DE FARM: 'auto' = Infinito a partir do nv6 (liberação no jogo);
-  // 'on' força o MODO INFINITO (10 turnos de score) · 'off' modela só os NÍVEIS
-  // (derrotou o chefe, acabou — sem score, sem respawn).
-  setFarmInfinite(
-    account.farmInfinite === 'on' ? true
-      : account.farmInfinite === 'off' ? false
-        : account.mainLevel >= FARM_INFINITE_LEVEL,
-  )
+  // MODO DAS MASMORRAS DE FARM — TOGGLE MANUAL: true = MODO INFINITO (10 turnos
+  // de score, o chefe VOLTA) · false = NÍVEIS (5 turnos; derrotou, acabou).
+  // Nada de automático por nível: o botão manda e o engine otimiza o modo exato.
+  setFarmInfinite(account.farmInfinite === true)
   RUN_STATS.poolReceived = ownedIds.length
   RUN_STATS.triosTested = 0
   RUN_STATS.survivors = 0

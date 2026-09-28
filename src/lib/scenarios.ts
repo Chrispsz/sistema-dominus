@@ -17,12 +17,13 @@ import { SimUnit, SimSide, EnemySpec, SimReport, scaleStats, HP_SCALE } from './
 import { UnitKit, parseLeaderKit, parseNinjaKit, petChaseKit } from './kit'
 import { Leader, LeaderCfg, Ninja, Pet, MOVE_SET } from './nol'
 
-// ---------------- MODO DAS MASMORRAS DE FARM ----------------
+// ---------------- MODO DAS MASMORRAS DE FARM (toggle 100% MANUAL) ----------------
 // true  = MODO INFINITO (10 turnos de score; o chefe VOLTA ao ser derrotado)
-// false = só NÍVEIS (derrotou o chefe, acabou — sem score, sem respawn)
-// 'auto' resolve para Infinito a partir do nv6 (liberação no jogo).
-export const FARM_INFINITE_LEVEL = 6
-let FARM_INFINITE = true
+// false = só NÍVEIS (5 turnos; derrotou o chefe, acabou — sem score, sem respawn)
+// SEM automático por nível: o jogador aperta o botão e o engine otimiza
+// EXATAMENTE para o modo escolhido (pedido do jogador — menos sujeito a erro).
+// (No jogo, o Infinito libera por volta do nível de conta 6 — só informativo.)
+let FARM_INFINITE = false
 export function setFarmInfinite(v: boolean) { FARM_INFINITE = v }
 export function farmInfiniteActive(): boolean { return FARM_INFINITE }
 
@@ -162,7 +163,7 @@ export function buildAttrition(avg: typeof STAT0): EnemySpec {
 /** 福禄丸 — o Gato do Dinheiro.
  *  MODO INFINITO: HP×15, def×1.35, imune a CC — o gato VOLTA ao ser derrotado,
  *  então vence quem maximiza dano/turno + combo nos 10 turnos (dano total decide).
- *  NÍVEIS: gato normal de fase (HP×4, batível) — derrotou, acabou. */
+ *  NÍVEIS: gato normal de fase (HP×4, batível), TETO DE 5 TURNOS — derrotou, acabou. */
 export function buildMoneyCat(avg: typeof STAT0): EnemySpec {
   const inf = FARM_INFINITE
   const catKit = kitOf({ dmg: 0, heal: 0, targets: 1, cooldown: 9, chakra: 999 }, [])
@@ -171,7 +172,7 @@ export function buildMoneyCat(avg: typeof STAT0): EnemySpec {
   cat.def *= inf ? 1.35 : 1.15
   cat.res *= inf ? 1.35 : 1.15
   cat.atk *= 0.35
-  return { name: inf ? 'Fukurukumaro ∞' : 'Fukurukumaro (nível)', units: [cat], ccImmune: true, weFirst: true, maxRounds: 10, mode: inf ? 'damage' : 'kill', interruptRhythm: 0 }
+  return { name: inf ? 'Fukurukumaro ∞' : 'Fukurukumaro (nível)', units: [cat], ccImmune: true, weFirst: true, maxRounds: inf ? 10 : 5, mode: inf ? 'damage' : 'kill', interruptRhythm: 0 }
 }
 
 // ---------------- Masmorras de farm (3, com Modo Infinito) ----------------
@@ -182,12 +183,14 @@ export function buildMoneyCat(avg: typeof STAT0): EnemySpec {
 /** 无限狼 — MATILHA de 6 lobos agressivos (guia CN: "被一群狼群咬老是死").
  *  Score = lobos abatidos × sobrevivência × vida preservada — exatamente a
  *  doutrina dos guias (clones absorvem, AOE limpa o bando, mística todo round).
- *  MODO INFINITO: 10 turnos de score. */
+ *  NÍVEIS: teto de 5 turnos (matou os lobos da fase, acabou).
+ *  MODO INFINITO: 10 turnos de score — a matilha não acaba. */
 export function buildWolfPack(avg: typeof STAT0): EnemySpec {
+  const inf = FARM_INFINITE
   const wolfKit = kitOf({ dmg: 45, targets: 1, cooldown: 3 }, [])
   const f = 0.7
   return {
-    name: 'Matilha', ccImmune: false, weFirst: true, maxRounds: 10, mode: 'kill', interruptRhythm: 0,
+    name: 'Matilha', ccImmune: false, weFirst: true, maxRounds: inf ? 10 : 5, mode: 'kill', interruptRhythm: 0,
     units: [
       enemyUnit('狼1', 0, 0, avg, f, wolfKit),
       enemyUnit('狼2', 0, 1, avg, f, wolfKit),
@@ -200,13 +203,15 @@ export function buildWolfPack(avg: typeof STAT0): EnemySpec {
 }
 
 /** Masmorra dos NINJAS (Phantom) — ondas de ELITE com perseguições e
- *  interrupt de verdade (não é onda fraca). MODO INFINITO: 10 turnos —
- *  limpar as ondas rápido (ideal 1 turno) mantém o score no teto e o
- *  ranking semanal paga CUPONS. Paga FRAGMENTOS de ninja. */
+ *  interrupt de verdade (não é onda fraca). NÍVEIS: teto de 5 turnos —
+ *  derrotou, acabou. MODO INFINITO: 10 turnos — limpar as ondas rápido
+ *  (ideal 1 turno) mantém o score no teto e o ranking semanal paga CUPONS.
+ *  Paga FRAGMENTOS de ninja. */
 export function buildPhantomWaves(avg: typeof STAT0): EnemySpec {
+  const inf = FARM_INFINITE
   const eliteKit = kitOf({ dmg: 85, targets: 2, cooldown: 2, cc: ['40000205'] }, enemyChase(['30000054'], '30000053'))
   return {
-    name: 'Ninjas Elite', ccImmune: false, weFirst: true, maxRounds: 10, mode: 'kill', interruptRhythm: 0,
+    name: 'Ninjas Elite', ccImmune: false, weFirst: true, maxRounds: inf ? 10 : 5, mode: 'kill', interruptRhythm: 0,
     units: [
       enemyUnit('nin1', 0, 1, avg, 1.1, eliteKit),
       enemyUnit('nin2', 1, 1, avg, 1.1, eliteKit, true),

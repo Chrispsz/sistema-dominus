@@ -11,7 +11,6 @@ import {
   optimizeDominus, bestMainVerdicts, starterMainVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit, DominusAccount,
   RUN_STATS, EngineProgress, StarterVerdict,
 } from '@/lib/dominus'
-import { FARM_INFINITE_LEVEL } from '@/lib/scenarios'
 import { CURATED_FORMATIONS } from '@/lib/nol'
 import { rankGap, whyThisComp } from '@/lib/explain'
 import { ptSkillName } from '@/lib/skillTranslate'
@@ -53,15 +52,16 @@ interface EngineData {
 // Cache em nível de módulo: voltar p/ cenário/aba já calculada = instantâneo
 const ENGINE_CACHE = new Map<string, EngineData>()
 const cacheKey = (owned: string[], scenarioId: string, account: DominusAccount, leaderFilter: string, limit: number) =>
-  `${scenarioId}|${leaderFilter}|${limit}|${account.mainLevel}|${account.petId}|${account.petVariant}|${account.farmInfinite || 'auto'}|${JSON.stringify(account.unlocked)}|${owned.slice().sort().join(',')}`
+  `${scenarioId}|${leaderFilter}|${limit}|${account.mainLevel}|${account.petId}|${account.petVariant}|${account.farmInfinite ? 'inf' : 'niv'}|${JSON.stringify(account.unlocked)}|${owned.slice().sort().join(',')}`
 
 // grupos de cenários — a UI AGRUPA para não virar parede de cartões;
 // o engine continua com os 11 cenários completos (rigor por modo intacto).
 // MODELO REAL (comunidade BR): só existem 3 masmorras de farm — Gato paga
 // RYOS, Lobo paga COMIDA, Ninjas (Phantom) paga FRAGMENTOS — todas com
-// NÍVEIS → MODO INFINITO (10 turnos) → RANKING SEMANAL paga CUPONS no reset.
+// NÍVEIS (5 turnos; derrotou, acabou) → MODO INFINITO (10 turnos; o boss
+// VOLTA ao ser derrotado) → RANKING SEMANAL paga CUPONS no reset de segunda.
 const SC_GROUPS: { label: string; cadence: string; ids: ScenarioId[] }[] = [
-  { label: 'MASMORRAS DE FARM', cadence: '🐱 ryos · 🐺 comida · 🧩 fragmentos — níveis → Infinito → Inferno (10 turnos, o boss VOLTA ao ser derrotado) · ranking semanal → cupons', ids: ['fukuru', 'abWolves', 'phantom'] },
+  { label: 'MASMORRAS DE FARM', cadence: '🐱 ryos · 🐺 comida · 🧩 fragmentos — NÍVEIS 5 turnos · ♾️ Infinito 10 turnos (o boss VOLTA) · ranking semanal → cupons', ids: ['fukuru', 'abWolves', 'phantom'] },
   { label: 'Evento', cadence: 'só quando a janela abre', ids: ['kyuubi1', 'kyuubi2', 'kyuubi3'] },
   { label: 'PvP & progressão', cadence: 'sempre', ids: ['arena', 'exam', 'farm', 'survival', 'beginner'] },
 ]
@@ -79,7 +79,7 @@ function todayFocus(mainLevel: number): { ids: ScenarioId[]; note: string } {
   const weekday = new Date().getDay() // 0 dom · 1 seg … 6 sáb
   if (weekday === 1) parts.push('segunda = ranking semanal zerou — pontue desde o dia 1: os 3 de farm pagam CUPONS no reset')
   else if (weekday === 0) parts.push('domingo: fecha o ranking semanal antes do reset')
-  parts.push('níveis → Modo Infinito → Inferno: 10 turnos, o boss volta ao ser derrotado — marque o máximo · 🦊 Nove-Caudas 2×/dia')
+  parts.push('NÍVEIS = 5 turnos (derrotou o chefe, acabou) · ♾️ MODO INFINITO = 10 turnos (o boss volta — marque o MÁXIMO) · 🦊 Nove-Caudas 2×/dia')
   return { ids, note: parts.join(' · ') }
 }
 
@@ -92,14 +92,11 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
   const [today, setToday] = useState<{ ids: ScenarioId[]; note: string } | null>(null)
   const autoSetRef = useRef<ScenarioId | null>(null)
 
-  // ♾️ MODO DAS MASMORRAS: 'auto' liga o Infinito a partir do nv6 (liberação no
-  // jogo); 'on'/'off' forçam. O engine lê isso por busca (scenarios.setFarmInfinite).
-  const farmInfEff = account.farmInfinite === 'on' ? true : account.farmInfinite === 'off' ? false : account.mainLevel >= FARM_INFINITE_LEVEL
-  const farmInfMode = account.farmInfinite || 'auto'
-  const cycleFarmInf = () => setAccount(a => {
-    const cur = a.farmInfinite || 'auto'
-    return { ...a, farmInfinite: cur === 'auto' ? 'on' : cur === 'on' ? 'off' : 'auto' }
-  })
+  // ♾️ MODO DAS MASMORRAS — TOGGLE 100% MANUAL (sem automático por nível):
+  // LIGADO = Infinito (10 turnos, o boss volta) · DESLIGADO = Níveis (5 turnos).
+  // O engine lê isso por busca (scenarios.setFarmInfinite) e otimiza o modo exato.
+  const farmInfOn = account.farmInfinite === true
+  const cycleFarmInf = () => setAccount(a => ({ ...a, farmInfinite: a.farmInfinite !== true }))
 
   const sc = SCENARIOS.find(s => s.id === scenario)!
 
@@ -262,11 +259,11 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
                   {g.label === 'MASMORRAS DE FARM' && (
                     <button
                       onClick={cycleFarmInf}
-                      title="Modo Infinito = 10 turnos de score (o boss volta ao ser derrotado) · Níveis = derrotou, acabou. AUTO liga o Infinito a partir do nível de conta que libera o modo (nv6). Toque para alternar: auto → ligado → só níveis."
-                      className={`ml-auto px-2 py-0.5 rounded-md border text-[10px] font-bold transition-colors ${farmInfEff
+                      title="TOGGLE MANUAL (sem automático): NÍVEIS = 5 turnos — derrotou o chefe, acabou. MODO INFINITO = 10 turnos — o chefe VOLTA ao ser derrotado, pontue o MÁXIMO (no jogo libera por volta do nível de conta 6). O engine otimiza EXATAMENTE o modo escolhido."
+                      className={`ml-auto px-2 py-0.5 rounded-md border text-[10px] font-bold transition-colors ${farmInfOn
                         ? 'border-cyan-400 bg-cyan-500/10 text-cyan-300'
                         : 'border-amber-500/60 bg-amber-500/10 text-amber-300'}`}>
-                      ♾️ MODO INFINITO: {farmInfMode === 'auto' ? `AUTO (nv${FARM_INFINITE_LEVEL}+ → ${farmInfEff ? 'ON' : 'OFF'})` : farmInfEff ? 'LIGADO' : 'SÓ NÍVEIS'}
+                      {farmInfOn ? '♾️ MODO INFINITO: LIGADO · 10 turnos' : '📙 MODO NÍVEIS: 5 turnos · Infinito OFF'}
                     </button>
                   )}
                 </div>

@@ -4,7 +4,9 @@ import { NINJAS, SCENARIOS, BASE_CHAR_BY_ID } from '../src/lib/nol'
 import { optimizeDominus, DEFAULT_ACCOUNT, unlockedAtLevel, starterMainVerdicts, RUN_STATS } from '../src/lib/dominus'
 
 const all = NINJAS.map(n => n.id)
-const account = { ...DEFAULT_ACCOUNT, mainLevel: 60, unlocked: unlockedAtLevel(60), petId: 'auto', petVariant: -1 }
+// v7.12: o toggle do Modo Infinito é 100% MANUAL — a conta do teste liga o
+// Infinito explicitamente (a ausência do campo = NÍVEIS, 5 turnos).
+const account = { ...DEFAULT_ACCOUNT, mainLevel: 60, unlocked: unlockedAtLevel(60), petId: 'auto', petVariant: -1, farmInfinite: true }
 
 let failures = 0
 const assert = (cond: boolean, msg: string) => {
@@ -118,6 +120,19 @@ assert(dupBases === 0, `SEM CLONE: nenhuma comp repete personagem-base (${dupBas
 const dupProbe = await optimizeDominus(['170', 'AD0006', '136', '58', '61'], SCENARIOS.find(s => s.id === 'arena')!, 8, 'auto', account)
 assert(dupProbe.every(r => !(r.memberIds.includes('170') && r.memberIds.includes('AD0006'))),
   'SEM CLONE: probe 2× Homem Mascarado (170 + AD0006) nunca aparece junto — o caso do usuário')
+
+// v7.12: TOGGLE MANUAL dos turnos — NÍVEIS = 5 turnos · INFINITO = 10 turnos.
+// Sem automático por nível: quem manda é o campo farmInfinite da conta.
+const fkNiv = await optimizeDominus(all, fk, 5, 'auto', { ...account, farmInfinite: false })
+assert(fkNiv.length > 0 && fkNiv.every(r => r.sim && r.sim.rounds <= 5),
+  `TURNOS NÍVEIS: gato simulado com teto de 5 turnos (${fkNiv[0]?.sim?.rounds ?? '?'} rodadas no topo)`)
+const fkInf = await optimizeDominus(all, fk, 5, 'auto', { ...account, farmInfinite: true })
+assert(fkInf.length > 0 && fkInf.every(r => r.sim && r.sim.rounds === 10),
+  `TURNOS INFINITO: gato VOLTA e a batalha vai até o turno 10 (${fkInf[0]?.sim?.rounds ?? '?'} rodadas no topo)`)
+const wolfNiv = await optimizeDominus(all, SCENARIOS.find(s => s.id === 'abWolves')!, 3, 'auto', { ...account, farmInfinite: false })
+const phantNiv = await optimizeDominus(all, SCENARIOS.find(s => s.id === 'phantom')!, 3, 'auto', { ...account, farmInfinite: false })
+assert(wolfNiv.every(r => r.sim && r.sim.rounds <= 5) && phantNiv.every(r => r.sim && r.sim.rounds <= 5),
+  'TURNOS NÍVEIS: Lobo e Phantom também respeitam o teto de 5 turnos')
 
 console.log(failures === 0 ? '\n🏁 TODOS OS INVARIANTES OK' : `\n💥 ${failures} invariantes violados`)
 process.exit(failures === 0 ? 0 : 1)
