@@ -444,3 +444,19 @@ Work Log:
 Stage Summary:
 - v7.6-FERRAMENTA: a Intel conta a história UMA vez (modo → requisito → ganho → semana → comps da comunidade → cenário do engine) e o DOMINUS agora MEDE as comps que a comunidade valida em vídeo NA CONTA do usuário — núcleo travado, lacunas completadas pelo pool, mesma simulação determinística dos dois lados. A promessa "superar a comunidade (ou acompanhar ela)" virou feature: veredito numérico por conta.
 - Pendências de calibração: Menma/Guruguru/Sasori (Jovem) fora do catálogo (entrar quando o banco 346 ganhar os dados); Phantom = hipótese abEra (confirmar nome no servidor com print); transcrições YouTube seguem bloqueadas p/ esta sessão (títulos+descrições dos 3 canais salvos em scripts/yt_data/).
+
+---
+Task ID: video-knowledge-v77
+Agent: main (Super Z)
+Task: Confirmar estudo do material dos 3 canais + integrar a fatia AINDA NÃO presente no site (regras de recursos, prioridades de meta, ordem da Expedição, chefes de guilda, caminho de CP) — usuário: "leu tudo e estudou tudo que mandei no ultimo prompt? era muita coisa"
+
+Work Log:
+- Auditoria de cobertura: community_comps.json (3 masmorras × 3 tiers) e Intel reorganizada já existiam (v7.6); faltavam 32k/220/Fuin/Cobra/lojas/dupla conta (0 hits), Darui/Choji/Juvito/Kakuzu nas prioridades (0 hits), chefes de guilda e CP path.
+- scripts/integrate_video_knowledge.py: intel.json +7 regras em f2pEconomy (total 15), +investPriority (3 estágios + expedição em 6 posições), +progressao (5 passos de CP + sets Gato Preto/Flor Verde-Jasmim + 3 chefes de guilda). IDs conferidos no banco 346: Hinata 248, Chōji 112, Darui 158, Gengetsu 212, Han 136, Jiraiya 58, Kakuzu 90, Kimimaro Edo AD0034, Minato 61, Hashirama 211, Tobirama 57, Kushina 195, Zetsu 155; fora do catálogo marcados com nota: Menma, Juvito (Obito Jūbi), Fuka, Guran.
+- intel.tsx: +3 cards (🎯 PRIORIDADES violeta com faces + 🎫 passe da Expedição; 💎 REGRAS DE OURO amber com badges crítica/alta/média; 📈 PROGRESSÃO & GUILDA cyan com CP numerado + grid de chefes). Anti-"parede de cartões": cards compactos, nada colapsado por padrão exceto comps (details).
+- page.tsx: v7.6 → v7.7 (header + footer).
+- QA: tsc src 0 erros · eslint limpo · next build verde · scripts/qa_v77.js 31/31 (v7.6 intacto 3 checks, 24 checks novos, anti-duplicação 3×, regressão DOMINUS OK) · screenshot download/intel-v77.png · commit 27a6907.
+
+Stage Summary:
+- v7.7-FERRAMENTA: TODO o material enviado pelo usuário agora está no site — masmorras com comps da comunidade + VS COMUNIDADE (v7.6) e agora economia de recursos, ordem de investimento, passe da Expedição, chefes de guilda e caminho de CP, tudo em linguagem de jogador BR.
+- Pendências mantidas: Menma/Guruguru/Sasori (Jovem)/Juvito/Fuka/Guran fora do catálogo do engine (entrar quando o banco 346 ganhar os dados); Phantom = hipótese abEra (confirmar nome com print); transcrições YouTube bloqueadas nesta sessão (títulos+descrições salvos em scripts/yt_data/).
