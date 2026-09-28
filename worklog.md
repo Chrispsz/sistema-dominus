@@ -460,3 +460,22 @@ Work Log:
 Stage Summary:
 - v7.7-FERRAMENTA: TODO o material enviado pelo usuário agora está no site — masmorras com comps da comunidade + VS COMUNIDADE (v7.6) e agora economia de recursos, ordem de investimento, passe da Expedição, chefes de guilda e caminho de CP, tudo em linguagem de jogador BR.
 - Pendências mantidas: Menma/Guruguru/Sasori (Jovem)/Juvito/Fuka/Guran fora do catálogo do engine (entrar quando o banco 346 ganhar os dados); Phantom = hipótese abEra (confirmar nome com print); transcrições YouTube bloqueadas nesta sessão (títulos+descrições salvos em scripts/yt_data/).
+
+---
+Task ID: translate-aliases-v78
+Agent: main (Super Z)
+Task: Correções do usuário — (1) redundância no card/grupos de masmorras ("só são esses 3 e os do boruto": Gato=moedas, Lobo=comida, [Phantom]=fragmentos); (2) banco TEM todos os ninjas, o problema era deixar em chinês (exemplo: Homem Mascarado (Caminho do Ninja) = "genma" da comunidade; Guruguru = Rosto Espiral (Guerra Ninja)); (3) ler tudo dos personagens e fazer o quebra-cabeça perfeito medindo os times da comunidade
+
+Work Log:
+- Verificação do banco: AD0006 = 神秘面具男[忍者之路] (Homem Mascarado Caminho do Ninja = GENMA) e AD0031 = 圈圈脸[忍界大战] (Rosto Espiral = GURUGURU) presentes com kit completo; Menma (面麻) realmente não existe no banco (mantido como fora do catálogo); Black Zetsu = AD0049; White Zetsu ≈ 155.
+- skillTranslate.ts (NOVO): tradutor CN→PT template-based em passadas (estados colchetados → regras específicas → probabilidade/dano → vocabulário genérico ~120 termos → colchetes residuais como referência de jutsu). Nomes: prefixos X遁→Estilo X, 九面兽→Nove-Faces, jutsus conhecidos; nome único permanece CN (referência inline). Resumo PT gerado da estrutura do kit quando o summary é prosa CN; tokens "via 封印招募" traduzidos (Banner do Selo/Força/Limitado...).
+- fix_names_aliases.py: 52 namePt com CN corrigidos (黑绝→Black Zetsu, 麻布伊→Mabui, 卡鲁伊→Karui, 奈良鹿久的数据项→Shikaku Nara, 少年→Jovem, 夏日→Verão, "晓"袍→Manto da Akatsuki etc.) — 0 CJK restante em namePt. ninja_aliases.json (Genma/Guruguru/Moo/White Zetsu/Gengetsu) + ALIAS_BY_ID no nol.ts + badge 🔊 e busca por apelido no banco.
+- Tradução aplicada: database.tsx (SkillBlock/chases/passivas em PT com <details> CN original; resumo; alias), dominus.tsx TalentStrip (ptSkillName nos slots do Main).
+- Redundância resolvida: intel.json masmorras → 5 modos (Lobo🍖/Gato💰/Phantom🧩 + Nove-Caudas + missões), Trial Rooms (EXP/Moedas/Reputação) saem do card e viram dailiesNote compacta; pagamentos corrigidos (Gato=DINHEIRO/cobre, Lobo=COMIDA, Phantom=FRAGMENTOS); SC_GROUPS do DOMINUS = MASMORRAS DE FARM (fukuru/abWolves/abEra) / Dailies da Abundância / Evento / PvP.
+- community_comps.json: Guruguru = AD0031 REAL (chips ✔ no UI), goals corrigidos.
+- measure_v78.mts (quebra-cabeça perfeito com roster completo): GATO meta N3 travado 109.0 vs N1 155.0 vs LIVRE 203.0 (Main 63 + Han + Jiraiya + GENMA AD0006); LOBO doutrina travada 132.0 vs LIVRE 172.0 (Main 64 + Han + Minato + GENMA) — o engine SUPERA as comps da comunidade com o roster completo, e o Genma entra nos 2 núcleos vencedores (chase 2×/rodada que recupera chakra + reduz recarga do místico + passiva de roubo de vida/growth = perfil exato de amplificador de farm).
+- QA: tsc src 0 · eslint limpo · test_engine invariantes verdes (incl. core-lock) · next build ok · qa_v78.js 18/18 · commit 9c5beba.
+
+Stage Summary:
+- v7.8-FERRAMENTA: skills traduzidas em PT (CN só como referência), apelidos da comunidade viram cidadãos de primeira classe (busca por "genma"/"guruguru" funciona), masmorras na estrutura que a comunidade usa (3 de farm + boruto) e medição com roster completo mostrando que o DOMINUS já encontra comps SUPERIORES às da comunidade — com Genma como descoberta central.
+- Pendências: Menma/Sasori (Jovem)/Fuka/Guran seguem fora do catálogo (não existem no banco com esses nomes — confirmar grafia CN com o usuário se necessário); tradutor cobre ~90% dos templates comuns (prosa única de passivas raras pode manter trecho CN como referência).
