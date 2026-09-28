@@ -53,7 +53,7 @@ export const ROW_CELLS: Record<RowRole, number[]> = {
 }
 
 export const ROW_DESC: Record<RowRole, string> = {
-  FRENTE: 'Células 1-2-3: agem PRIMEIRO (mov1-3). Tanque no Nº2 (guia oficial), abridor de 打断 no Nº1',
+  FRENTE: 'Células 1-2-3: agem PRIMEIRO (mov1-3). Tanque no Nº2 (guia oficial), abridor de Interrupção no Nº1',
   MEIO: 'Células 4-5-6: segunda onda de ação. Main padrão no Nº5 (centro)',
   FUNDO: 'Células 7-8-9: agem por último. Curandeiro no Nº9 (cura após o dano), apoio/buffer no Nº7',
 }
@@ -125,7 +125,7 @@ export function solveFormation(leader: Leader, memberIds: string[]): FormationPl
     if (e.role === 'FRENTE') {
       // Main ficou na célula 1 → tanque vai para o 2 (guia); senão abridor 1 / tanque 2
       if (leaderCell === 1) { cell = pick('FRENTE', [2, 3]); note = 'Tanque da frente (Nº2 do guia oficial)' }
-      else if (hasInterrupt(e.n)) { cell = pick('FRENTE', [1, 2]); note = 'Abridor: 打断 na célula 1 (mov1)' }
+      else if (hasInterrupt(e.n)) { cell = pick('FRENTE', [1, 2]); note = 'Abridor: Interrupção na célula 1 (mov1)' }
       else { cell = pick('FRENTE', [2, 1, 3]); note = `Tanque da equipe (vida+def ${Math.round(tankIndex(e.n.stats))})` }
     } else if (e.role === 'MEIO') {
       cell = pick('MEIO', [4, 6]) // age antes do Main (Nº5): buffs/abertura primeiro
@@ -145,7 +145,7 @@ export function solveFormation(leader: Leader, memberIds: string[]): FormationPl
   ].sort((a, b) => a.cell - b.cell)
   const movOf = (cell: number) => all.findIndex(a => a.cell === cell) + 1
   const leaderNote = leaderCell === 1
-    ? 'Main abridor: 打断 na célula 1 (mov1 do esquadrão)'
+    ? 'Main abridor: Interrupção na célula 1 (mov1 do esquadrão)'
     : 'Main no centro (Nº5) — pela regra oficial 1-3 frente · 4-6 meio · 7-9 fundo'
 
   return {
@@ -360,7 +360,7 @@ export function simLine(sc: string, r: SimReport): string {
     const t = r.dmgTypes
     const tot = Math.max(1, t.chase + t.normal + t.mystic)
     const part = (x: number) => Math.round((x / tot) * 100)
-    const nota = sc === 'kyuubi1' ? 'perseguições (aura ×6)' : sc === 'kyuubi2' ? 'ataques normais (aura ×2)' : 'místicas (aura ×11)'
+    const nota = sc === 'kyuubi1' ? 'chases (aura ×6)' : sc === 'kyuubi2' ? 'ataques normais (aura ×2)' : 'jutsus místicos (aura ×11)'
     const acc = Math.round((100 * r.dmgTotal) / Math.max(1, r.refHp))
     return `⚔️ SIM: dano acumulado ${acc}% da referência da fase em ${r.rounds} rodadas · ${part(sc === 'kyuubi1' ? t.chase : sc === 'kyuubi2' ? t.normal : t.mystic)}% veio de ${nota}`
   }
@@ -1063,17 +1063,17 @@ function amplifierReasons(
     const k = kitOfNinjaCache(m)
     const mt = k.mystic.chaseBonusTeam || 0
     if (mt > 0) chaseTeam += mt
-    if (k.onEnemyMysticChaseBonus > 0) r.push(`⚡ ${m.namePt.split(' (')[0]}: +${k.onEnemyMysticChaseBonus} 追打 ao time após a 奥义 inimiga (九面兽)`)
+    if (k.onEnemyMysticChaseBonus > 0) r.push(`⚡ ${m.namePt.split(' (')[0]}: +${k.onEnemyMysticChaseBonus} chase ao time após o jutsu místico inimigo (Nove-Faces)`)
     if (k.campDmg) campName = m.namePt.split(' (')[0]
     comboAura += k.aura.comboRate
   }
   const lk = parseLeaderKit(leader, cfg)
   if (lk.mystic.chaseBonusTeam) chaseTeam += lk.mystic.chaseBonusTeam
-  if (report.chaseBonusRounds > 0 && chaseTeam > 0) r.push(`⚡ Amplificador: 追打次数+${chaseTeam} em ${report.chaseBonusRounds} rodadas — a CADEIA INTEIRA dispara ${1 + chaseTeam}× mais`)
-  if (campName && report.campReleases > 0) r.push(`🐱 五山跳 de ${campName} liberado ${report.campReleases}× — dano total em TODO o campo inimigo`)
-  if (comboAura > 0) r.push(`🎯 连击率 +${comboAura}% de aura passiva para o esquadrão`)
-  if (lk.leaderPassive && lk.leaderPassive.chakraPerRound > 0) r.push(`🜂 ${lk.leaderPassive.name}: +${lk.leaderPassive.chakraPerRound} chakra/rodada — 奥义 TODA rodada`)
-  else if (lk.leaderPassive && lk.leaderPassive.teamNinPct > 0) r.push(`🜂 ${lk.leaderPassive.name}: +${lk.leaderPassive.teamNinPct}% 忍术 do esquadrão`)
+  if (report.chaseBonusRounds > 0 && chaseTeam > 0) r.push(`⚡ Amplificador: +${chaseTeam} chase em ${report.chaseBonusRounds} rodadas — a CADEIA INTEIRA dispara ${1 + chaseTeam}× mais`)
+  if (campName && report.campReleases > 0) r.push(`🐱 Salto dos Cinco Montes de ${campName} liberado ${report.campReleases}× — dano total em TODO o campo inimigo`)
+  if (comboAura > 0) r.push(`🎯 Taxa de combo +${comboAura}% de aura passiva para o esquadrão`)
+  if (lk.leaderPassive && lk.leaderPassive.chakraPerRound > 0) r.push(`🜂 ${lk.leaderPassive.name}: +${lk.leaderPassive.chakraPerRound} chakra/rodada — jutsu místico TODA rodada`)
+  else if (lk.leaderPassive && lk.leaderPassive.teamNinPct > 0) r.push(`🜂 ${lk.leaderPassive.name}: +${lk.leaderPassive.teamNinPct}% ninjutsu do esquadrão`)
   return r.slice(0, 3)
 }
 
@@ -1091,7 +1091,7 @@ function dominusReasons(
   else if (m.maxChain >= 3) r.push(`Combo funcional: ${m.maxChain} golpes`)
   if (m.controlCount >= 2) r.push(`${m.controlCount} tipos de CC real (paralisar/selar/imobilizar/confundir)`)
   if (chainCount >= 8) r.push(`${chainCount} aberturas de cadeia — imprevisível`)
-  if (m.aoeCount >= 2) r.push('Múltiplas ÓTIMAs em área')
+  if (m.aoeCount >= 2) r.push('Múltiplos jutsus místicos em área')
   if (m.healCount >= 2) r.push('Sustentação de cura presente')
   if (m.dotCount >= 1) r.push('Dano contínuo (Ignição/Veneno)')
   const front = plan.find(p => p.role === 'FRENTE')
@@ -1161,11 +1161,11 @@ export async function starterMainVerdicts(ownedIds: string[]): Promise<StarterVe
     const notes: string[] = []
     if (l) {
       const m0 = l.mystics[0]?.des || ''
-      if (/打断|中断|封穴/.test(m0)) notes.push('Mística slot 1 já tem 打断 — corta a 奥义 inimiga no mov1')
+      if (/打断|中断|封穴/.test(m0)) notes.push('Jutsu místico slot 1 já tem Interrupção — corta o jutsu inimigo no mov1')
       const solo = unionChainEval(l, [null, null, null], un20)
       if (solo.max >= 3) notes.push(`Cadeia própria de ${solo.max} golpes já com os talentos iniciais`)
-      if ((l.passivesA || []).some(p => /恢复\[\d+\]查克拉/.test(p.des))) notes.push('Passiva A devolve +20 chakra/rodada — 奥义 mais frequente')
-      if (l.chases[0] && (l.chases[0].times || 1) > 1) notes.push(`追打 do Main dispara ${(l.chases[0].times || 1)}× por rodada`)
+      if ((l.passivesA || []).some(p => /恢复\[\d+\]查克拉/.test(p.des))) notes.push('Passiva A devolve +20 chakra/rodada — jutsu místico mais frequente')
+      if (l.chases[0] && (l.chases[0].times || 1) > 1) notes.push(`Chase do Main dispara ${(l.chases[0].times || 1)}× por rodada`)
       if (best && best.metrics.controlCount > 0) notes.push(`${best.metrics.controlCount} tipo(s) de CC no esquadrão inicial`)
     }
     return {

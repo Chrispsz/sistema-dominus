@@ -53,6 +53,10 @@ export default function Intel() {
     mains: MainEntry[]
     newNinjas: { title: string; note: string; ninjas: { id: string; pt: string; cn: string; grade: string; element: string; how: string; release: string; verdict: string; kit: { slot: string; name: string; des: string }[] }[] }
     f2pEconomy: { title: string; note: string; rules: { name: string; detail: string; priority: string }[]; weeklyChecklist: string[] }
+    rewardsChain: {
+      title: string; note: string; order: string; resetNote: string
+      items: { icon: string; name: string; cadence: string; req: string; gain: string; weekly: string; scenario: string }[]
+    }
     abundance: {
       title: string; note: string
       modes: { name: string; cn: string; reward: string; tip: string }[]
@@ -81,6 +85,37 @@ export default function Intel() {
           <p className="text-xs text-slate-400 mt-3">
             BR = CN − 11h · Reset diário <b className="text-cyan-300">{meta.dailyReset.cn} CN</b> ={' '}
             <b className="text-emerald-300">{meta.dailyReset.br} BR</b> (energias/dailies) · Reset semanal segunda {meta.weeklyReset.cn} CN.
+          </p>
+        </CardContent>
+      </Card>
+
+      {/* CADEIA DE RECOMPENSAS — o coração da Intel */}
+      <Card className="bg-gradient-to-b from-emerald-950/60 to-stone-900/70 border-emerald-500/40">
+        <CardContent className="p-4">
+          <h3 className="font-black text-emerald-300 tracking-widest text-base mb-1">🎯 {meta.rewardsChain.title}</h3>
+          <p className="text-[11px] text-slate-400 mb-2">{meta.rewardsChain.note}</p>
+          <p className="text-[11px] font-bold text-emerald-200 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5 mb-3">{meta.rewardsChain.order}</p>
+          <div className="space-y-2">
+            {meta.rewardsChain.items.map((it, i) => (
+              <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-3">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-base">{it.icon}</span>
+                  <span className="text-xs font-black text-slate-100">{it.name}</span>
+                  <Badge className="ml-auto text-[9px] bg-cyan-500/15 text-cyan-300 border-cyan-500/40">{it.cadence}</Badge>
+                </div>
+                <ul className="mt-2 space-y-1 text-[11px]">
+                  <li className="text-slate-300"><b className="text-sky-300">O que pede:</b> {it.req}</li>
+                  <li className="text-slate-300"><b className="text-amber-300">Paga no dia:</b> {it.gain}</li>
+                  <li className="text-slate-300"><b className="text-emerald-300">Vale para a semana:</b> {it.weekly}</li>
+                </ul>
+                {it.scenario !== '—' && (
+                  <p className="text-[10px] text-lime-300/90 mt-1.5 font-mono">⚡ DOMINUS → cenário "{it.scenario}" (busca exaustiva para a comp exata deste modo)</p>
+                )}
+              </div>
+            ))}
+          </div>
+          <p className="text-[11px] text-amber-200/90 rounded-lg border border-amber-500/25 bg-amber-500/5 p-2.5 mt-3">
+            ⏰ {meta.rewardsChain.resetNote}
           </p>
         </CardContent>
       </Card>
@@ -119,7 +154,7 @@ export default function Intel() {
         <CardContent className="p-4">
           <h3 className="font-black text-amber-300 tracking-widest text-sm mb-1">🎁 CDKEYS — janelas ativas</h3>
           <p className="text-[11px] text-slate-500 mb-3">
-            Códigos nascem SÓ no WeChat 公众号 [火影忍者忍者新世代] após cada manutenção com queda (~12:00 CN / 01:00 BR) e morrem no prazo · 1 resgate por conta.
+            Códigos nascem SÓ no canal oficial do WeChat (火影忍者忍者新世代) após cada manutenção com queda (~12:00 CN / 01:00 BR) e morrem no prazo · 1 resgate por conta.
           </p>
           <div className="grid md:grid-cols-2 gap-2 mb-3 [&>*]:min-w-0">
             {meta.cdkeys.activeWindows.map((w, i) => (
@@ -134,7 +169,7 @@ export default function Intel() {
             ))}
           </div>
           <p className="text-[11px] text-slate-400 mb-3">
-            📍 Resgatar: no jogo <b className="text-slate-200">福利 → 兑换中心</b> · ou no site oficial de CDK (servidor + personagem + código).
+            📍 Resgatar: no jogo, <b className="text-slate-200">Benefícios (福利) → Centro de Trocas (兑换中心)</b> · ou no site oficial de CDK (servidor + personagem + código).
           </p>
           <div className="flex gap-2 flex-wrap">
             {meta.cdkeys.officialChannels.map((o, i) => (
@@ -281,7 +316,7 @@ export default function Intel() {
       {/* Rotina semanal */}
       <Card className="bg-stone-900/70 border-stone-700/60">
         <CardContent className="p-4">
-          <h3 className="font-black text-slate-100 text-sm mb-3">⏱️ ROTINA SEMANAL — o que fazer</h3>
+          <h3 className="font-black text-slate-100 text-sm mb-3">⏱️ CHECKLIST SEMANAL — a rotina que paga</h3>
           <ul className="space-y-1.5">
             {meta.f2pEconomy.weeklyChecklist.map((c, i) => (
               <li key={i} className="text-[11px] text-slate-300 flex gap-1.5"><span className="text-emerald-400">▸</span>{c}</li>

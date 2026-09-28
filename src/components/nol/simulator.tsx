@@ -79,11 +79,11 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
 
         <Card className="bg-stone-900/70 border-stone-700/60">
           <CardContent className="p-4">
-            <SectionTitle icon="🎛️" title="Talentos do Líder" sub="1 místico + 1 normal + 1 perseguição + 2 passivas" />
+            <SectionTitle icon="🎛️" title="Talentos do Líder" sub="1 jutsu místico + 1 ataque normal + 1 chase + 2 passivas" />
             <div className="grid sm:grid-cols-2 gap-2 min-w-0 max-w-full">
-              <TalentSelect label="ÓTIMA (Místico)" options={team.leader.mystics} value={team.cfg.mystic} onChange={v => setCfg('mystic', v)} />
+              <TalentSelect label="Jutsu Místico" options={team.leader.mystics} value={team.cfg.mystic} onChange={v => setCfg('mystic', v)} />
               <TalentSelect label="Ataque Normal" options={team.leader.normals} value={team.cfg.normal} onChange={v => setCfg('normal', v)} />
-              <TalentSelect label="Perseguição (追打)" options={team.leader.chases} value={team.cfg.chase} onChange={v => setCfg('chase', v)} />
+              <TalentSelect label="Chase (emenda de combo)" options={team.leader.chases} value={team.cfg.chase} onChange={v => setCfg('chase', v)} />
               <TalentSelect label="Passiva A" options={team.leader.passivesA} value={team.cfg.passA} onChange={v => setCfg('passA', v)} />
               <TalentSelect label="Passiva B" options={team.leader.passivesB} value={team.cfg.passB} onChange={v => setCfg('passB', v)} />
               <div>
@@ -178,13 +178,13 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
             <SectionTitle icon="📊" title="Resumo da Formação" />
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <Stat label="Maior combo" value={`${metrics.maxChain} golpes`} highlight />
-              <Stat label="Perseguições/rodada" value={String(metrics.teamHits)} />
+              <Stat label="Chases/rodada" value={String(metrics.teamHits)} />
               <Stat label="Controles" value={String(metrics.controlCount)} />
-              <Stat label="Chakra (ÓTIMAs)" value={String(metrics.chakraTotal)} />
+              <Stat label="Chakra (jutsus místicos)" value={String(metrics.chakraTotal)} />
             </div>
             {metrics.maxChain <= 1 && (
               <p className="text-xs text-amber-400 mt-2">
-                ⚠️ Nenhuma cadeia detectada. Dica: combine ninjas cujas perseguições (追打) casem com os estados que o time causa
+                ⚠️ Nenhuma cadeia detectada. Dica: combine ninjas cujos chases casem com os estados que o time causa
                 (Flut. Baixa / Flut. Alta / Repulsão / Derrubado).
               </p>
             )}
@@ -241,7 +241,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
                       <GradeBadge grade={n.grade} />
                       <ElementChip element={n.element} />
                       {n.chases.length > 0 && (
-                        <span className="text-[9px] text-emerald-300">{n.chases.length}×追打</span>
+                        <span className="text-[9px] text-emerald-300">{n.chases.length}× chase</span>
                       )}
                     </div>
                   </div>
@@ -301,7 +301,7 @@ function ChainView({ chain, team }: { chain: Chain; team: Team }) {
         <img src={memberImg(chain.memberIdx)} alt="" className="w-7 h-7 rounded object-cover" />
         <span className="text-xs font-bold text-slate-200">{cleanName(memberName(chain.memberIdx))}</span>
         <Badge variant="outline" className="text-[9px] border-stone-600 text-slate-400">
-          {chain.kind === 'mystic' ? 'ÓTIMA' : 'NORMAL'} {cleanName(chain.skillName)}
+          {chain.kind === 'mystic' ? 'MÍSTICO' : 'NORMAL'} {cleanName(chain.skillName)}
         </Badge>
         <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/40 text-[10px]">{chain.length} golpes</Badge>
         <span className="ml-auto"><StateChip id={chain.startState} /></span>

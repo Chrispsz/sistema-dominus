@@ -259,7 +259,7 @@ export const SCENARIOS: Scenario[] = [
     id: 'fukuru', name: 'Gato Infinito (Fukurukumaru)', icon: '🐱',
     desc: 'Masmorra do Gato do Dinheiro: chefe de HP gigante, imune a controle, rodadas limitadas — a recompensa escala com o DANO total (cupons/moedas). Só o combo infinito vence.',
     modes: ['Evento do Gato (janela)', 'Corrida de dano', 'Boss de score'],
-    tips: ['Combo infinito = autômato fechado: a cadeia volta ao mesmo estado e recomeça com relés sobrando', 'Invocações de limiar (5/10/20/30 combos) convertem volume de hits em dano em área', 'Amplicadores de perseguição (chase +N) e crescimento por rodada escalam cada rodada — controle é inútil aqui'],
+    tips: ['Combo infinito = autômato fechado: a cadeia volta ao mesmo estado e recomeça com relés sobrando', 'Invocações de limiar (5/10/20/30 combos) convertem volume de hits em dano em área', 'Amplicadores de chase (+N) e crescimento por rodada escalam cada rodada — controle é inútil aqui'],
     weights: { chain: 3.0, hits: 1.4, control: 0.5, dot: 5, aoe: 2, heal: 1, chakra: 0.2, power: 5 },
   },
   {
@@ -299,16 +299,16 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'kyuubi2', name: 'Nove-Caudas · Fase 2', icon: '🥊',
-    desc: 'AURA da fase 2: ATAQUE NORMAL +100% e o chefe fica IMUNE a perseguição — a cadeia de chase causa ZERO. Times de normais extras (e quem cresce) vencem.',
+    desc: 'AURA da fase 2: ATAQUE NORMAL +100% e o chefe fica IMUNE a chase — a cadeia causa ZERO. Times de normais extras (e quem cresce) vencem.',
     modes: ['Fase 2 · normal +100%', 'Imune a chase', 'Troca de doutrina'],
-    tips: ['REQUISITO da fase: perseguição NÃO funciona — leve o time de normais extras', 'Amplicadores de ataque normal (normal +N do esquadrão) dobram o fluxo', 'Suportes que crescem o ataque próprio continuam escalando'],
+    tips: ['REQUISITO da fase: chase NÃO funciona — leve o time de normais extras', 'Amplicadores de ataque normal (normal +N do esquadrão) dobram o fluxo', 'Suportes que crescem o ataque próprio continuam escalando'],
     weights: { chain: 0.8, hits: 1.6, control: 0.5, dot: 3, aoe: 2, heal: 1, chakra: 0.2, power: 6 },
   },
   {
     id: 'kyuubi3', name: 'Nove-Caudas · Fase 3', icon: '💥',
-    desc: 'AURA da fase 3: MÍSTICA +1000% e imune a perseguição — estourar a mística de maior coeficiente (e fazê-la crescer) é o único caminho para o topo do ranking.',
-    modes: ['Fase 3 · mística +1000%', 'Imune a chase', 'Burst de mística'],
-    tips: ['REQUISITO da fase: mística de alto coeficiente disparando TODO round', 'Chakra enxuto + recargas baixas mantêm o ritmo de mística', 'Crescimento (acúmulo) empilha com a aura — cada rodada vale mais'],
+    desc: 'AURA da fase 3: JUTSU MÍSTICO +1000% e imune a chase — estourar o jutsu místico de maior coeficiente (e fazê-lo crescer) é o único caminho para o topo do ranking.',
+    modes: ['Fase 3 · jutsu místico +1000%', 'Imune a chase', 'Burst de jutsu místico'],
+    tips: ['REQUISITO da fase: jutsu místico de alto coeficiente disparando TODO round', 'Chakra enxuto + recargas baixas mantêm o ritmo de jutsu místico', 'Crescimento (acúmulo) empilha com a aura — cada rodada vale mais'],
     weights: { chain: 1.0, hits: 0.8, control: 0.5, dot: 3, aoe: 2, heal: 2, chakra: 0.1, power: 8 },
   },
   {
@@ -334,7 +334,7 @@ function reasonsFor(sc: Scenario, m: TeamMetrics): string[] {
   if (m.aoeCount >= 2) r.push(`${m.aoeCount} ÓTIMAs em área — limpa ondas`)
   if (m.healCount >= 2) r.push(`${m.healCount} fontes de cura/sustentação`)
   if (m.dotCount >= 1) r.push('Aplica dano contínuo (Ignição/Veneno)')
-  if (m.chakraTotal <= 40) r.push('Custo de chakra enxuto — místico todo round')
+  if (m.chakraTotal <= 40) r.push('Custo de chakra enxuto — jutsu místico todo round')
   if (m.power >= 3.2) r.push('Poder bruto de elite (graus altos)')
   if (!r.length) r.push('Combinação equilibrada para o cenário')
   return r.slice(0, 4)

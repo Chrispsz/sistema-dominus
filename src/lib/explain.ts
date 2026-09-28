@@ -104,11 +104,11 @@ export function whyThisComp(r: DominusResult, scId: string): string[] {
         const share = (x: number) => Math.round((x / tot) * 100)
         const acc = Math.round((100 * s.dmgTotal) / Math.max(1, s.refHp))
         if (scId === 'kyuubi1')
-          out.push(`dano acumulado ${acc}% da referência · ${share(t.chase)}% saiu de PERSEGUIÇÕES (aura ×6) — o requisito da fase é volume de cadeia`)
+          out.push(`dano acumulado ${acc}% da referência · ${share(t.chase)}% saiu de CHASES (aura ×6) — o requisito da fase é volume de cadeia`)
         else if (scId === 'kyuubi2')
-          out.push(`dano acumulado ${acc}% da referência · ${share(t.normal)}% veio de ATAQUES NORMAIS (aura ×2) — perseguição causa ZERO nesta fase`)
+          out.push(`dano acumulado ${acc}% da referência · ${share(t.normal)}% veio de ATAQUES NORMAIS (aura ×2) — chase causa ZERO nesta fase`)
         else
-          out.push(`dano acumulado ${acc}% da referência · ${share(t.mystic)}% veio de MÍSTICAS (aura ×11) — burst de alto coeficiente rege`)
+          out.push(`dano acumulado ${acc}% da referência · ${share(t.mystic)}% veio de JUTSUS MÍSTICOS (aura ×11) — burst de alto coeficiente rege`)
         break
       }
       case 'abEra':

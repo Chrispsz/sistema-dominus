@@ -91,7 +91,7 @@ export default function Home() {
                 SISTEMA <span className="text-emerald-400 dominus-glow">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.4-FERRAMENTA
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.5-FERRAMENTA
               </p>
             </div>
           </div>
@@ -132,7 +132,7 @@ export default function Home() {
 
           <TabsContent value="sim">
             <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; Monte o time e veja as cadeias de perseguição (追打) — fio a fio como no servidor.
+              &gt; Monte o time e veja as cadeias de chase — fio a fio como no servidor.
             </p>
             <Simulator team={team} setTeam={setTeam} ownedIds={ownedIds} />
           </TabsContent>
@@ -162,7 +162,7 @@ export default function Home() {
       <footer className="mt-auto border-t border-stone-700/60 bg-stone-950/90">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 justify-between text-[11px] text-slate-500">
           <p className="font-mono">
-            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.4 · 14 cenários
+            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.5 · 14 cenários
           </p>
           <p className="font-mono">FEITO PARA DOMINAR · INFORMAÇÃO É PODER 🍥</p>
         </div>

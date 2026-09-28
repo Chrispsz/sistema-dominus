@@ -74,7 +74,7 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
                 />
               </div>
               <p className="text-[10px] text-slate-500 mt-2">
-                Subiu de nível? Arraste e os talentos desbloqueiam pela escada: 普攻 lv.{TALENT_LADDER.normal.join('/')} · 追打 lv.{TALENT_LADDER.chase.join('/')} · 奥义 lv.{TALENT_LADDER.mystic.join('/')}
+                Subiu de nível? Arraste e os talentos desbloqueiam pela escada: Ataque Normal lv.{TALENT_LADDER.normal.join('/')} · Chase lv.{TALENT_LADDER.chase.join('/')} · Jutsu Místico lv.{TALENT_LADDER.mystic.join('/')}
               </p>
             </div>
             {/* Talentos desbloqueados */}
@@ -84,7 +84,7 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
                 {(['normal', 'chase', 'mystic'] as const).map(kind => (
                   <div key={kind}>
                     <p className="text-[9px] uppercase tracking-wider text-slate-500 mb-1">
-                      {kind === 'normal' ? '普攻 Normal' : kind === 'chase' ? '追打 Chase' : '奥义 Mística'}
+                      {kind === 'normal' ? 'Ataque Normal' : kind === 'chase' ? 'Chase' : 'Jutsu Místico'}
                     </p>
                     <div className="space-y-1">
                       {account.unlocked[kind].map((on, i) => (
@@ -111,7 +111,7 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
             </div>
             {/* Invocação */}
             <div className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
-              <p className="text-xs font-bold text-slate-200 mb-2">Kuchiyose (通灵)</p>
+              <p className="text-xs font-bold text-slate-200 mb-2">Invocações (Kuchiyose)</p>
               <Select value={account.petId} onValueChange={v => setAccount({ ...account, petId: v })}>
                 <SelectTrigger className="bg-stone-800 border-stone-600 text-xs"><SelectValue /></SelectTrigger>
                 <SelectContent className="bg-stone-900 border-stone-700">
@@ -141,7 +141,7 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
             <StatBox label="S" value={stats.S} />
             <StatBox label="A" value={stats.A} />
             <StatBox label="B" value={stats.B} />
-            <StatBox label="Com 追打" value={stats.withChase} />
+            <StatBox label="Com chase" value={stats.withChase} />
           </div>
           <div className="flex gap-2 flex-wrap">
             <Button size="sm" className="bg-emerald-500 hover:bg-emerald-600 text-white"
@@ -185,7 +185,7 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
             <Button size="sm" variant={onlyChase ? 'default' : 'outline'}
               className={onlyChase ? 'bg-emerald-500' : 'border-stone-700'}
               onClick={() => setOnlyChase(!onlyChase)}>
-              Só com perseguição
+              Só com chase
             </Button>
           </div>
           <ScrollArea className="max-h-[540px] pr-2">
@@ -205,7 +205,7 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
                       <div className="flex gap-1 items-center mt-0.5">
                         <ElementChip element={n.element} />
                         {n.chases.length > 0 && (
-                          <Badge variant="outline" className="text-[8px] px-1 py-0 border-emerald-500/40 text-emerald-300">追打</Badge>
+                          <Badge variant="outline" className="text-[8px] px-1 py-0 border-emerald-500/40 text-emerald-300">chase</Badge>
                         )}
                       </div>
                     </div>

@@ -8,18 +8,35 @@ import { STATES, MOVE_STATES } from '@/lib/nol'
 import { SectionTitle, StateChip } from './ui-bits'
 
 const GOLDEN_RULES = [
-  ['Banner do dia 1º', 'gaste 招募券 só nele — decida ANTES, o resto do mês é farm.'],
-  ['口令码 toda queda', 'WeChat 公众号 pós-manutenção (~01:00 BR) — renda grátis, prazo curto.'],
+  ['Banner do dia 1º', 'gaste convocações só nele — decida ANTES, o resto do mês é farm.'],
+  ['Código de brinde toda queda', 'canal oficial do WeChat pós-manutenção (~01:00 BR) — renda grátis, prazo curto.'],
   ['Expedição Ninja', 'todo passe de temporada entrega um SS — sua renda de SS sem pagar.'],
   ['Servidor novo', 'comece com até 1 semana de abertura — bônus pagam seu primeiro S.'],
   ['Cadeia > raridade', 'time A/B com combo de 6 vence time S aleatório sem sinergia.'],
 ]
 
-const GLOSSARIO: [string, string][] = [
-  ['奥义', 'ÓTIMA (místico)'], ['普攻', 'ataque normal'], ['追打', 'perseguição'],
-  ['倒地', 'Derrubado'], ['小浮空', 'Flut. Baixa'], ['大浮空', 'Flut. Alta'],
-  ['击退', 'Repulsão'], ['点燃', 'Ignição'], ['中毒', 'Veneno'],
-  ['定身', 'Imobilizado'], ['混乱', 'Confusão'], ['封穴', 'Selo de Chakra'],
+const GLOSSARIO_TOOL: [string, string][] = [
+  ['Chase', 'o golpe que "emenda" o combo quando um estado de movimento acontece (o jogo também chama de perseguição)'],
+  ['Jutsu Místico', 'a habilidade FORTE do ninja — manual, custa chakra, tem recarga'],
+  ['Ataque Normal', 'a ação automática de cada rodada — é ela que dispara a cadeia'],
+  ['Cadeia / Combo', 'a sequência estado → Chase → estado → Chase — cada golpe engata o próximo'],
+  ['Varredura', 'repetir instantaneamente uma masmorra já vencida com 3★ — sem batalhar de novo'],
+  ['Interrupção', 'corta o jutsu místico inimigo no meio — anti-burst'],
+  ['Queda · Ar · Recuo', 'estados de movimento que engatilham chases específicas'],
+  ['Buff / Debuff', 'bônus / penalidade num time (ataque, defesa, taxa de combo…)'],
+  ['3★ (3 estrelas)', 'vitória perfeita da masmorra (ex.: 4 ninjas vivos) — libera a varredura'],
+  ['Banner', 'recrutamento limitado de um ninja específico'],
+  ['Rate-up', 'janela com chance aumentada (invocações voltam em pares por dia)'],
+  ['Farm', 'repetir conteúdo para acumular recursos'],
+  ['ACC', 'sua conta (account)'],
+  ['F2P / P2W', 'jogador gratuito / quem paga por vantagem'],
+]
+
+const GLOSSARIO_CN: [string, string][] = [
+  ['奥义', 'Jutsu Místico'], ['普攻', 'ataque normal'], ['追打', 'chase'],
+  ['倒地', 'Queda'], ['小浮空', 'Ar Leve'], ['大浮空', 'Ar Alto'],
+  ['击退', 'Recuo'], ['点燃', 'Queimadura'], ['中毒', 'Veneno'],
+  ['定身', 'Paralisia'], ['混乱', 'Confusão'], ['封穴', 'Bloqueio de Chakra'],
   ['打断', 'Interrupção'], ['免疫', 'Imunidade'], ['复活', 'Ressurreição'],
   ['阵容', 'formação'], ['竞技场', 'Arena'], ['忍考', 'Exame Ninja'],
 ]
@@ -35,9 +52,9 @@ export default function Guide() {
           <div className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
             <p className="text-xs font-black text-emerald-300 mb-2">⚔️ BATALHA EM 30 SEGUNDOS</p>
             <ul className="space-y-1.5 text-xs text-slate-300">
-              <li>▸ <b>Ordem:</b> célula 1-3 (frente) age primeiro · 4-6 (meio) · 7-9 (fundo). Tanque no Nº2, abridor de 打断 no Nº1, cura no Nº9.</li>
-              <li>▸ <b>Chakra:</b> 20 inicial + 20/rodada (teto 100). ÓTIMAs custam 20–60 — time bom roda místico TODO round.</li>
-              <li>▸ <b>3 tipos:</b> 奥义 ÓTIMA (manual, custo/recarga) · 普攻 normal (automática, dispara cadeias) · 追打 chase (automática, reage a estados).</li>
+              <li>▸ <b>Ordem:</b> célula 1-3 (frente) age primeiro · 4-6 (meio) · 7-9 (fundo). Tanque no Nº2, abridor de Interrupção no Nº1, cura no Nº9.</li>
+              <li>▸ <b>Chakra:</b> 20 inicial + 20/rodada (teto 100). Jutsus místicos custam 20–60 — time bom roda jutsu místico TODO round.</li>
+              <li>▸ <b>3 tipos de ação:</b> Jutsu Místico (manual, custo/recarga) · Ataque Normal (automático, dispara cadeias) · Chase (automático, reage a estados).</li>
             </ul>
           </div>
 
@@ -59,7 +76,7 @@ export default function Guide() {
               ))}
             </div>
             <p className="text-xs text-slate-300">
-              A chase só continua se <b className="text-emerald-300">causar</b> um novo estado de movimento. Chase que causa Ignição/Veneno encerra o combo (mas aplica dano contínuo). &quot;每回合至多N次&quot; = limite por rodada — chases ×2 formam loops.
+              A chase só continua se <b className="text-emerald-300">causar</b> um novo estado de movimento. Chase que causa Queimadura/Veneno encerra o combo (mas aplica dano contínuo). "Até N vezes por rodada" = limite por rodada — chases ×2 formam loops.
             </p>
           </div>
 
@@ -73,11 +90,25 @@ export default function Guide() {
             </ul>
           </div>
 
-          {/* 4. Glossário */}
+          {/* 4. Glossário da ferramenta */}
+          <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3 mt-2">
+            <p className="text-xs font-black text-emerald-300 mb-2">📖 PALAVRAS DA FERRAMENTA (o que cada termo significa)</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+              {GLOSSARIO_TOOL.map(([term, def]) => (
+                <div key={term} className="rounded border border-stone-800 bg-stone-900/50 px-2 py-1.5">
+                  <span className="text-emerald-300 font-bold">{term}</span>
+                  <span className="text-slate-300"> — {def}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 5. Glossário CN (para ler guias chineses) */}
           <div className="rounded-lg border border-stone-700 bg-stone-800/40 p-3 mt-2">
-            <p className="text-xs font-black text-slate-200 mb-2">🈶 GLOSSÁRIO CN → PT (para ler guias chineses)</p>
+            <p className="text-xs font-black text-slate-200 mb-1">🈶 GLOSSÁRIO CN → PT</p>
+            <p className="text-[10px] text-slate-500 mb-2">Só para quem lê guias chineses (a maior fonte de guias do jogo). A ferramenta inteira já fala português.</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
-              {GLOSSARIO.map(([cn, pt]) => (
+              {GLOSSARIO_CN.map(([cn, pt]) => (
                 <div key={cn} className="flex justify-between gap-1 rounded border border-stone-800 bg-stone-900/50 px-2 py-1.5">
                   <span className="text-slate-300">{cn}</span>
                   <span className="text-emerald-300 font-medium text-right">{pt}</span>

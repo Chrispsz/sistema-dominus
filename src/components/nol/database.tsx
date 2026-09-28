@@ -16,7 +16,7 @@ const TRIGGERS = [
   { id: '30000054', label: 'Persegue Flut. Baixa' },
   { id: '30000055', label: 'Persegue Flut. Alta' },
   { id: '30000056', label: 'Persegue Repulsão' },
-  { id: 'none', label: 'Sem perseguição' },
+  { id: 'none', label: 'Sem chase' },
 ]
 
 export default function NinjaDatabase() {
@@ -119,11 +119,11 @@ export default function NinjaDatabase() {
                   )}
                 </div>
               </div>
-              <SkillBlock title="ÓTIMA (Místico)" skill={detail.mystic} showChakra />
+              <SkillBlock title="Jutsu Místico" skill={detail.mystic} showChakra />
               <SkillBlock title="Ataque Normal" skill={detail.normal} />
               {detail.chases.length > 0 && (
                 <div>
-                  <p className="text-sm font-bold text-emerald-300 mb-1">Perseguições (追打)</p>
+                  <p className="text-sm font-bold text-emerald-300 mb-1">Chases (emendam o combo)</p>
                   {detail.chases.map((c, i) => (
                     <div key={i} className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2 mb-1.5">
                       <div className="flex items-center gap-2 flex-wrap">

@@ -314,7 +314,7 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
           )}
           {results.length === 0 ? (
             <p className="text-sm text-slate-500 py-4 text-center">
-              {progress ? '🧩 montando o quebra-cabeça…' : 'Nenhuma sinergia de perseguição encontrada no pool para este filtro. Tente outro Main ou marque mais ninjas.'}
+              {progress ? '🧩 montando o quebra-cabeça…' : 'Nenhuma sinergia de chase encontrada no pool para este filtro. Tente outro Main ou marque mais ninjas.'}
             </p>
           ) : (
             <div className="space-y-3">
@@ -382,7 +382,7 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
             ))}
           </ul>
           <p className="text-[10px] text-slate-500 mt-2">
-            Regra OFICIAL (guia CN de 布阵): 1-2-3 = frente · 4-5-6 = meio · 7-8-9 = fundo — o NÚMERO da célula é o slot de ação da rodada (mov1 age primeiro). Tanque no Nº2, abridor de 打断 no Nº1, cura no Nº9. Chakra: 20 inicial + 20/rodada (teto 100); Mains com passiva de chakra estendem as 奥义.
+            Regra OFICIAL do posicionamento: 1-2-3 = frente · 4-5-6 = meio · 7-8-9 = fundo — o NÚMERO da célula é o slot de ação da rodada (mov1 age primeiro). Tanque no Nº2, abridor de Interrupção no Nº1, cura no Nº9. Chakra: 20 inicial + 20/rodada (teto 100); Mains com passiva de chakra estendem os jutsus místicos.
           </p>
         </CardContent>
       </Card>
@@ -405,7 +405,7 @@ function TrustPanel() {
           Os talentos, células (Nº1-9) e a ordem de ação já vêm resolvidos: é copiar exatamente como está no card.
         </p>
         <p className="text-slate-300">
-          <b className="text-amber-300">⚠️ O que pode variar no jogo real:</b> 连击/acerto têm RNG (o simulador usa a expectativa
+          <b className="text-amber-300">⚠️ O que pode variar no jogo real:</b> combo/acerto têm RNG (o simulador usa a expectativa
           matemática exata), iniciativa em PvP oscila (o engine já mede os DOIS sentidos), e o level/equipamento do inimigo real
           difere da referência. Efeito prático: comps separadas por 1–3 pontos são equivalentes NA PRÁTICA — a ORDEM do top 3 pode
           oscilar numa luta específica, mas a SELEÇÃO (quem entra no top 8) não muda.
@@ -414,7 +414,7 @@ function TrustPanel() {
           <b className="text-sky-300">📌 Regras de uso:</b> ① use EXATAMENTE os talentos e células indicados (o mov1 abre a cadeia);
           ② trocou 1 ninja, invocação ou subiu de nível → recalcule (o botão ajustar Main/invocação re-roda tudo);
           ③ a comp é a melhor PARA SUA CONTA (pool + nível + invocação), não um meta global de servidor;
-          ④ prefira a Nº1–Nº3 pela margem — as demais são sidegrades por estilo (ex.: Nº4 com 奥义 toda rodada é mais divertida).
+          ④ prefira a Nº1–Nº3 pela margem — as demais são sidegrades por estilo (ex.: Nº4 com jutsu místico toda rodada é mais divertida).
         </p>
       </div>
     </details>
@@ -442,8 +442,8 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
         {r.petName && (
           <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40">🐾 {r.petName}</Badge>
         )}
-        {r.reasons.some(x => x.includes('追打次数') || x.includes('五山跳')) && (
-          <Badge className="bg-orange-500/15 text-orange-300 border-orange-500/40" title="Amplificador de cadeia: 追打次数+1 / 五山跳 (dano de campo)">⚡ AMPLIFICADOR</Badge>
+        {r.reasons.some(x => x.includes('chase') || x.includes('Salto dos Cinco Montes')) && (
+          <Badge className="bg-orange-500/15 text-orange-300 border-orange-500/40" title="Amplificador de cadeia: +1 chase para o time / dano de campo (Salto dos Cinco Montes)">⚡ AMPLIFICADOR</Badge>
         )}
         {r.metrics.controlCount > 0 && (
           <Badge className="bg-purple-500/15 text-purple-300 border-purple-500/40">CC {r.metrics.controlCount}</Badge>
@@ -600,7 +600,7 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
   )
 }
 
-/** TALENTOS DO MAIN: qual slot de 奥义/普攻/追打 + passivas usar nesta composição. */
+/** TALENTOS DO MAIN: qual slot de jutsu místico/ataque normal/chase + passivas usar nesta composição. */
 function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
   const l = LEADER_BY_ID[leaderId]
   if (!l) return null

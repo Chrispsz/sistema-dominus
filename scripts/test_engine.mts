@@ -57,8 +57,8 @@ for (const r of fkRes.slice(0, 8)) {
 }
 const hanTop = fkRes.slice(0, 8).filter(r => r.memberIds.includes('136'))
 assert(hanTop.length > 0, `FUKURU×HAN: 汉[五尾人柱力] presente no top-8 do Gato (${hanTop.length} comps)`)
-const withAmplifier = fkRes.slice(0, 8).filter(r => r.reasons.some(x => x.includes('追打') || x.includes('五山跳')))
-assert(withAmplifier.length > 0, 'FUKURU: arquétipo amplificador (追打次数+/五山跳) reconhecido nos reasons')
+const withAmplifier = fkRes.slice(0, 8).filter(r => r.reasons.some(x => x.includes('chase') || x.includes('Salto dos Cinco Montes')))
+assert(withAmplifier.length > 0, 'FUKURU: arquétipo amplificador (+N chase / Salto dos Cinco Montes) reconhecido nos reasons')
 assert(fkRes[0].sim!.comboPeak >= 4, `FUKURU: pico de combo medido (${fkRes[0].sim!.comboPeak} hits)`)
 assert(fkRes[0].sim!.enemyHpLostPct > 10, `FUKURU: dano real no gato (${fkRes[0].sim!.enemyHpLostPct.toFixed(1)}% do HP)`)
 
