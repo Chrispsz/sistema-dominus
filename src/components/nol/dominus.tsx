@@ -59,7 +59,7 @@ const cacheKey = (owned: string[], scenarioId: string, account: DominusAccount, 
 // RYOS, Lobo paga COMIDA, Ninjas (Phantom) paga FRAGMENTOS — todas com
 // NÍVEIS → MODO INFINITO (10 turnos) → RANKING SEMANAL paga CUPONS no reset.
 const SC_GROUPS: { label: string; cadence: string; ids: ScenarioId[] }[] = [
-  { label: 'MASMORRAS DE FARM', cadence: '🐱 ryos · 🐺 comida · 🧩 fragmentos — níveis → Modo Infinito (10 turnos) · ranking semanal → cupons', ids: ['fukuru', 'abWolves', 'phantom'] },
+  { label: 'MASMORRAS DE FARM', cadence: '🐱 ryos · 🐺 comida · 🧩 fragmentos — níveis → Infinito → Inferno (10 turnos, o boss VOLTA ao ser derrotado) · ranking semanal → cupons', ids: ['fukuru', 'abWolves', 'phantom'] },
   { label: 'Evento', cadence: 'só quando a janela abre', ids: ['kyuubi1', 'kyuubi2', 'kyuubi3'] },
   { label: 'PvP & progressão', cadence: 'sempre', ids: ['arena', 'exam', 'farm', 'survival', 'beginner'] },
 ]
@@ -77,7 +77,7 @@ function todayFocus(mainLevel: number): { ids: ScenarioId[]; note: string } {
   const weekday = new Date().getDay() // 0 dom · 1 seg … 6 sáb
   if (weekday === 1) parts.push('segunda = ranking semanal zerou — pontue desde o dia 1: os 3 de farm pagam CUPONS no reset')
   else if (weekday === 0) parts.push('domingo: fecha o ranking semanal antes do reset')
-  parts.push('níveis liberam o Modo Infinito = 10 turnos para marcar o máximo · 🦊 Nove-Caudas 2×/dia')
+  parts.push('níveis → Modo Infinito → Inferno: 10 turnos, o boss volta ao ser derrotado — marque o máximo · 🦊 Nove-Caudas 2×/dia')
   return { ids, note: parts.join(' · ') }
 }
 

@@ -500,3 +500,22 @@ Stage Summary:
 - v7.9-MASMORRAS-REIAS: o site agora fala o idioma do jogo que o usuário JOGA — 3 masmorras de farm (Gato=ryos, Lobo=comida, Ninjas=fragmentos), todas níveis → Modo Infinito (10 turnos) com ranking semanal pagando cupons no reset de segunda; "melhores comps" viram o eixo (VS COMUNIDADE medindo cada masmorra). Trial Rooms e Boruto deixaram de existir no engine, na UI e nos dados.
 - Verdade medida: com roster completo de SS, Genma assume o topo absoluto do Gato nos 10 turnos, mas o núcleo com Han fica a 97,3% — o "必备" da comunidade segue correto para contas reais.
 - Pendências mantidas: Menma/Sasori (Jovem)/Fuka/Guran fora do catálogo; confirmar com print o nome in-game exato da Masmorra dos Ninjas (Phantom) e se o Gato tem janela de abertura (texto atual assume rotina diária).
+
+---
+Task ID: masmorras-turnos-pesquisa-v710
+Agent: main (Super Z)
+Task: Pesquisa pedida pelo usuário sobre TURNOS nas masmorras ("pesquisa pois não lembro como é nas masmorras... no modo infinito vai até o turno 10 pois mesmo derrotando o boss ele retorna, antes do infinito ao derrotar já acaba... e por isso talvez seja reduzido os turnos, pesquisa melhor") — validar no jogo real e integrar ao site.
+
+Work Log:
+- Pesquisa (fontes CN): motores gerais (z-ai web_search ×8) trouxeram pouco; Baidu/Sogou/Tieba bloqueados (captcha/antispider). Rotas que FUNCIONARAM: busca Bilibili (agent-browser) — títulos de vídeos de 丰饶之间 dos canais CN ativos — + snippets de 9game/zhidao/gamersky/tgbus via web_search.
+- CONFIRMAÇÕES: (1) Sala da Abundância = 丰饶之间 com 3 provas: 赏金=GATO→铜币(ryos), 经验=LOBO→食物(comida), 幻象=PHANTOM→碎片(fragments) — "经验副本可获取各种食物奖励" (9game/zhidao); vídeo "经验试炼炼狱难度" descreve "随手打的狼". (2) Modo Infinito = 10 TURNOS: título "280万战力丰饶猫10回合...伤害19.3亿" + o boss VOLTA ao ser derrotado (contadores de "formatura": 525 lobos, 232 ondas, "只差最后一只猫"). (3) Cadeia de dificuldade: NÍVEIS → 无限 (Infinito) → 炼狱 (INFERNO) — "新区丰饶未开无限&炼狱 前应该怎么打". (4) NÍVEIS = limpeza de progresso SEM score: nenhum indício de teto de turnos reduzido (tipo 5) — a batalha simplesmente acaba ao derrotar o chefe; a briga de score é só no Infinito/Inferno. (5) Ranking semanal → cupons: "内卷拿下丰饶第一名", "容易拿前三名", "周一·激情丰饶" (reset SEGUNDA confirmado), "丰饶4000点券/月" (tgbus) ≈ 1.000 cupons/semana. (6) Boruto: 3 salas limitadas DENTRO da abundância, 2 tentativas/dia, só derrotar (gamersky). (7) Phantom = ondas ("两波"/后续回合).
+- nol.ts: descs dos 3 cenários reescritas — NÍVEIS (derrotou, acabou, sem score) → MODO INFINITO (10 turnos, o chefe VOLTA) → INFERNO (炼狱); lobo marcado como "prova de EXP" do jogo (comida = EXP dos ninjas); modes → 'Níveis → Infinito → Inferno'.
+- dominus.tsx: cadence do grupo MASMORRAS DE FARM e nota do todayFocus atualizadas com a cadeia completa + boss volta.
+- intel.json (scripts/update_masmorras_v710.py): title/note/order/resetNote + cadence/req/gain/weekly/tip ×3 — ~1.000 CUPONS/semana (~4.000/mês), formatura por contadores, lobo=经验试炼, Boruto 2 tentativas/dia.
+- page.tsx: v7.9 → v7.10 (header + footer).
+- QA: tsc src 0 · eslint limpo · build verde · test_engine/test_explain 🏁 (invariantes + core-lock intactos) · scripts/qa_v710.js 25/25 (cadeia nos 3 cenários, Inferno no DOMINUS+Intel, prova de EXP, ~1.000 cupons, Boruto 2×/dia, regressões VS COMUNIDADE e zero Trial Rooms) · screenshot download/intel-v710.png · commit.
+
+Stage Summary:
+- v7.10-MASMORRAS-REIAS: a mecânica de turnos está agora calibrada no que o jogo REALmente faz (evidência de vídeo CN + guias): níveis são limpeza sem score (acaba ao derrotar — sem teto reduzido de turnos), Infinito/Inferno são 10 turnos com o boss voltando, ranking semanal paga ~1.000 cupons/semana no reset de segunda. O engine já modelava 10 turnos — o site agora EXPLICA a mecânica com precisão de jogador.
+- Resposta direta ao usuário: sim, o Infinito vai até o turno 10 (boss retorna); antes do Infinito a batalha acaba ao derrotar o chefe (não há evidência de teto reduzido — e o score não existe lá de qualquer forma).
+- Pendências mantidas: Menma/Sasori (Jovem)/Fuka/Guran fora do catálogo; confirmar com print o nome in-game exato da Masmorra dos Ninjas (Phantom).
