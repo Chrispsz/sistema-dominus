@@ -406,3 +406,24 @@ Work Log:
 Stage Summary:
 - 14 cenários continuam no engine (rigor por modo intacto), mas a UI agora organiza em 4 grupos + prioridade do dia — a ferramenta diz O QUE fazer hoje em vez de cuspir 14 módulos iguais.
 - A doutrina da comunidade está codificada nos descs/tips de cada cenário (o porquê mora na ferramenta, não só na resposta).
+
+---
+Task ID: rewards-chain-v75
+Agent: main (Super Z)
+Task: Responder ao feedback "não está alinhado aos requisitos dos eventos diários para extrair o máximo da recompensa semanal" + "sequer consegui entender o que significa alguns"
+
+Work Log:
+- YouTube: nova rota innertube /next puxou descrições dos vídeos-chave (yt_desc.mjs → yt_data/descriptions.json); legendas seguem impossíveis (LOGIN_REQUIRED em WEB/ANDROID/IOS — flag de IP da sessão). Material usado: ~150 títulos com datas dos 3 canais + descrições + guias CN + AI summary do usuário.
+- Diagnóstico da reclamação "não entendi alguns": havia ~120 termos CHINESES renderizados na UI (奥义 ×18, 口令码 ×12, 公众号 ×11, 封印招募 ×9...) + jargões internos ("ÓTIMA" como tradução de 奥义).
+- VOCABULÁRIO PADRONIZADO (língua da comunidade BR): chase · jutsu místico (antes "ÓTIMA"/"mística") · ataque normal · interrupção · taxa de combo · varredura 3★ · Salto dos Cinco Montes · Nove-Faces · código de brinde · Banner do Selo/Força. CN sobrevive APENAS como referência para achar no jogo (menus Benefícios/福利, nomes de skill/servidor/canal WeChat, campos .cn do calendário) + glossário CN→PT isolado com aviso de função.
+- ARQUIVOS TRADUZIDOS: dominus.ts (reasons/notas renderizadas: "+N chase ao time após o jutsu místico inimigo", "Salto dos Cinco Montes de X liberado N×", células "Interrupção na célula 1"), dominus.tsx (badge AMPLIFICADOR testa vocab novo, TrustPanel, regras do grid), roster/simulator/database (labels de talentos/invocações), guide.tsx (regras de ouro + tipos de ação + cadeia), page/layout (SEO), explain.ts/nol.ts (desfechos por fase: CHASES/ATAQUES NORMAIS/JUTSUS MÍSTICOS).
+- NOVA SEÇÃO PRINCIPAL na Intel: 🎯 DO EVENTO DIÁRIO AO PRÊMIO SEMANAL (rewardsChain no intel.json, render no TOPO): 8 nós (Masmorra de EXP/Moedas/Reputação, Lobo, Nove-Caudas, Gato, Fase de Evento, Missões diárias) × estrutura fixa "O que pede / Paga no dia / Vale para a semana" + pill ⚡ DOMINUS → cenário + ordem do dia (~20 min) + nota de reset (segunda 18:00 BR, perder 1 dia = ~14% da renda semanal). CHECKLIST SEMANAL renomeada e reescrita sem CN.
+- intel.json reescrito via scripts/rewrite_rewards_intel.mjs (DICT CN→PT com ~90 termos + fixes de dupla tradução + SKIP para campos de referência; eventos com nome PT primeiro e CN entre parênteses; regras F2P/invocações/patch notes traduzidos; metaReport.summary limpo). Screenshot: download/dominus-intel-rewards-chain.png + dominus-intel-chain-cards.png.
+- Glossário novo na Guia: 📖 PALAVRAS DA FERRAMENTA (14 termos PT com definição de jogador) antes do glossário CN→PT.
+- QA: tsc src 0 · eslint limpo · test_engine.mts TODOS os invariantes OK (442.800 triplas, 20.293 batalhas, FUKURU×HAN intacto — asserção do amplificador atualizada ao vocab novo) · test_explain.mts verde · QA browser scripts/qa_rewards_chain.js 24/24: cadeia com 8 nós, eventos PT, sem CN decifrável, badge AMPLIFICADOR com "+N chase", Salto dos Cinco Montes, porquê, TrustPanel, console limpo, sem overflow · header/footer v7.5.
+- Nota técnica: testes renomeados para .mts (tsx exigia ESM) + scripts/tsconfig.json com paths; QA usa Han id 136 no pool para exercitar amplificador.
+
+Stage Summary:
+- A Intel agora abre com a RESPOSTA direta à dúvida do usuário: para cada evento do jogo — o que ele exige, o que paga no dia, o que acumula para o prêmio semanal e onde o DOMINUS entra.
+- A ferramenta inteira fala a língua da comunidade BR (chase, jutsu místico, varredura...) — chinês só onde serve para achar no jogo; resto é vocabulário dos vídeos (títulos/descrições dos 3 canais).
+- Pendência: calibração fina de kit de ninjas novos (newNinjas.kit.des ainda com CN denso — dados de skill do jogo) e transcrições YouTube seguem bloqueadas para esta sessão.
