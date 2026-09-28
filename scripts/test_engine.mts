@@ -87,5 +87,17 @@ const starter = await starterMainVerdicts(all)
 assert(starter.length >= 3 && starter[0].score > 0 && starter[0].notes.length > 0,
   `MAIN INICIAL: veredito kit (${starter[0]?.leaderId} · ${starter[0]?.notes.length} notas · score ${starter[0]?.score})`)
 
+// v7.6: CORE-LOCK (VS COMUNIDADE) — núcleo travado aparece no resultado e a busca continua determinística
+const ccPool = ['212', '209', '112', '158', '136', 'AD0065', 'AD0017', '206', '73', '174', '7', '58', '61', '155']
+const ccAcc = { ...DEFAULT_ACCOUNT, mainLevel: 60, unlocked: unlockedAtLevel(60), petId: 'auto', petVariant: -1 }
+const fukuruSc = SCENARIOS.find(s => s.id === 'fukuru')!
+const ccFree = await optimizeDominus(ccPool, fukuruSc, 4, 'auto', ccAcc)
+const ccLocked = await optimizeDominus(ccPool, fukuruSc, 4, 'auto', ccAcc, undefined, { coreIds: ['212', '209'], leaderId: '66' })
+assert(ccFree.length > 0 && ccLocked.length > 0, 'CORE-LOCK: comp livre e travada retornam resultados')
+assert(ccLocked.every(r => r.memberIds.includes('212') && r.memberIds.includes('209')),
+  'CORE-LOCK: núcleo travado (Gengetsu + Mū) presente em TODOS os resultados')
+const coreTop = ccLocked[0]!
+console.log(`   ⚔️ CORE-LOCK top: ${coreTop.leaderId} + ${coreTop.memberIds.join('+')} · SIM ${coreTop.simScore.toFixed(1)} (livre: ${ccFree[0]!.simScore.toFixed(1)})`)
+
 console.log(failures === 0 ? '\n🏁 TODOS OS INVARIANTES OK' : `\n💥 ${failures} invariantes violados`)
 process.exit(failures === 0 ? 0 : 1)

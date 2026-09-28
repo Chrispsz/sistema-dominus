@@ -9,7 +9,9 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import intelJson from '@/data/intel.json'
-import { leaderAvatarUrl, LEADER_BY_ID } from '@/lib/nol'
+import ccJson from '@/data/community_comps.json'
+import { leaderAvatarUrl, LEADER_BY_ID, NINJA_BY_ID } from '@/lib/nol'
+import { NinjaFace } from './ui-bits'
 
 interface IntelEvent { day: string; name: string; cn: string; br: string; conf: string; tip: string }
 interface IntelSource { name: string; url: string; desc: string; tag: string }
@@ -17,6 +19,11 @@ interface MainEntry {
   id: string; namePt: string; verdict: string; overall: number; f2p: number
   role: string; why: string; signature: string
 }
+interface CCMember { id: string | null; pt: string; note?: string }
+interface CCTier { label: string; mainId: string | null; mainPt: string | null; members: CCMember[]; summon: string; why: string; src: string }
+interface CCDungeon { id: string; icon: string; pt: string; scenarioHint: string; goal: string; mechanic: string; tiers: CCTier[]; extra?: string }
+const CC_META = ccJson as unknown as { updatedAt: string; sourceLabel: string; dungeons: CCDungeon[] }
+const CC_DUNGEON_LIST = CC_META.dungeons
 
 const TAG_STYLE: Record<string, string> = {
   OFICIAL: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
@@ -27,7 +34,10 @@ const TAG_STYLE: Record<string, string> = {
   FERRAMENTA: 'bg-purple-500/15 text-purple-300 border-purple-500/40',
 }
 
-export default function Intel() {
+export default function Intel({ ownedIds, goToDominus }: {
+  ownedIds: string[]
+  goToDominus: (scId?: string) => void
+}) {
   const [now, setNow] = useState<{ cn: string; br: string } | null>(null)
 
   useEffect(() => {
@@ -53,16 +63,9 @@ export default function Intel() {
     mains: MainEntry[]
     newNinjas: { title: string; note: string; ninjas: { id: string; pt: string; cn: string; grade: string; element: string; how: string; release: string; verdict: string; kit: { slot: string; name: string; des: string }[] }[] }
     f2pEconomy: { title: string; note: string; rules: { name: string; detail: string; priority: string }[]; weeklyChecklist: string[] }
-    rewardsChain: {
-      title: string; note: string; order: string; resetNote: string
-      items: { icon: string; name: string; cadence: string; req: string; gain: string; weekly: string; scenario: string }[]
-    }
-    abundance: {
-      title: string; note: string
-      modes: { name: string; cn: string; reward: string; tip: string }[]
-      cat: { name: string; rules: string[]; doctrine: string }
-      verdict: string
-      scenarios: string[]
+    masmorras: {
+      title: string; note: string; order: string; resetNote: string; verdict: string
+      modes: { icon: string; name: string; cadence: string; req: string; gain: string; weekly: string; scenario: string; tip?: string; scId: string | null; ccId: string | null }[]
     }
   }
 
@@ -89,33 +92,91 @@ export default function Intel() {
         </CardContent>
       </Card>
 
-      {/* CADEIA DE RECOMPENSAS — o coração da Intel */}
+      {/* MASMORRAS & RENDA — cada modo UMA vez (fusão v7.6: cadeia + abundância) */}
       <Card className="bg-gradient-to-b from-emerald-950/60 to-stone-900/70 border-emerald-500/40">
         <CardContent className="p-4">
-          <h3 className="font-black text-emerald-300 tracking-widest text-base mb-1">🎯 {meta.rewardsChain.title}</h3>
-          <p className="text-[11px] text-slate-400 mb-2">{meta.rewardsChain.note}</p>
-          <p className="text-[11px] font-bold text-emerald-200 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5 mb-3">{meta.rewardsChain.order}</p>
+          <h3 className="font-black text-emerald-300 tracking-widest text-base mb-1">🗺️ {meta.masmorras.title}</h3>
+          <p className="text-[11px] text-slate-400 mb-2">{meta.masmorras.note}</p>
+          <p className="text-[11px] font-bold text-emerald-200 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5 mb-3">{meta.masmorras.order}</p>
           <div className="space-y-2">
-            {meta.rewardsChain.items.map((it, i) => (
-              <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-3">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-base">{it.icon}</span>
-                  <span className="text-xs font-black text-slate-100">{it.name}</span>
-                  <Badge className="ml-auto text-[9px] bg-cyan-500/15 text-cyan-300 border-cyan-500/40">{it.cadence}</Badge>
+            {meta.masmorras.modes.map((m, i) => {
+              const cc = m.ccId ? CC_DUNGEON_LIST.find(d => d.id === m.ccId) : null
+              return (
+                <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-3">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-base">{m.icon}</span>
+                    <span className="text-xs font-black text-slate-100">{m.name}</span>
+                    <Badge className="ml-auto text-[9px] bg-cyan-500/15 text-cyan-300 border-cyan-500/40">{m.cadence}</Badge>
+                  </div>
+                  <ul className="mt-2 space-y-1 text-[11px]">
+                    <li className="text-slate-300"><b className="text-sky-300">O que pede:</b> {m.req}</li>
+                    <li className="text-slate-300"><b className="text-amber-300">Paga no dia:</b> {m.gain}</li>
+                    <li className="text-slate-300"><b className="text-emerald-300">Vale para a semana:</b> {m.weekly}</li>
+                  </ul>
+                  {m.tip && <p className="text-[10px] text-slate-400 mt-1.5">💡 {m.tip}</p>}
+                  {m.scId && (
+                    <div className="mt-1.5 flex items-center gap-2 flex-wrap">
+                      <p className="text-[10px] text-lime-300/90 font-mono">⚡ Cenário "{m.scenario}" no DOMINUS — busca exaustiva para a comp exata deste modo</p>
+                      <Button size="sm" variant="outline" className="h-6 text-[10px] border-lime-500/40 text-lime-300" onClick={() => goToDominus(m.scId || undefined)}>
+                        {m.ccId ? '⚔️ medir no engine' : 'abrir cenário →'}
+                      </Button>
+                    </div>
+                  )}
+                  {cc && (
+                    <details className="mt-2 rounded-lg border border-amber-500/25 bg-amber-500/5 open:border-amber-500/40">
+                      <summary className="cursor-pointer select-none list-none px-2.5 py-2 text-[11px] font-black text-amber-300">
+                        👥 Equipes da comunidade · 3 níveis de conta ({CC_META.updatedAt}) — abrir ▾
+                      </summary>
+                      <div className="px-2.5 pb-2.5 space-y-2">
+                        <p className="text-[10px] text-slate-400"><b className="text-slate-200">Mecânica:</b> {cc.mechanic} · <b className="text-slate-200">Prêmio:</b> {cc.goal}</p>
+                        {cc.tiers.map((t, ti) => {
+                          const own = t.members.filter(mm => mm.id && ownedIds.includes(mm.id)).length
+                          return (
+                            <div key={ti} className="rounded border border-stone-700 bg-stone-900/60 p-2.5">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <Badge className="text-[9px] bg-stone-700/40 text-slate-100 border-stone-600">{t.label}</Badge>
+                                {t.mainPt && <span className="text-[10px] text-slate-400 font-bold">Main: {t.mainPt}</span>}
+                                <span className="text-[10px] text-slate-500">Invocação: {t.summon}</span>
+                                <span className={`ml-auto text-[9px] font-mono font-bold ${own > 0 ? 'text-emerald-300/90' : 'text-slate-500'}`}>{own}/{t.members.length} no seu pool</span>
+                              </div>
+                              <div className="flex items-center gap-1.5 flex-wrap mt-1.5">
+                                {t.members.map((mm, j) => {
+                                  const n = mm.id ? NINJA_BY_ID[mm.id] : null
+                                  const has = !!mm.id && ownedIds.includes(mm.id)
+                                  if (n) {
+                                    return (
+                                      <span key={j} title={mm.note || n.namePt} className={`flex items-center gap-1 rounded-md border pl-0.5 pr-1.5 py-0.5 ${has ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-rose-500/40 bg-rose-500/5'}`}>
+                                        <NinjaFace ninja={n} size={22} />
+                                        <span className={`text-[10px] font-bold ${has ? 'text-emerald-200' : 'text-rose-300'}`}>{has ? '✔' : '✖'} {n.namePt.split(' (')[0]}</span>
+                                      </span>
+                                    )
+                                  }
+                                  return (
+                                    <span key={j} title={mm.note || 'fora do catálogo do engine'} className="rounded-md border border-rose-500/40 bg-rose-500/5 px-1.5 py-1 text-[10px] font-bold text-rose-300">
+                                      ✖ {mm.pt} (sem dados)
+                                    </span>
+                                  )
+                                })}
+                              </div>
+                              <p className="text-[11px] text-slate-300 mt-1.5">{t.why}</p>
+                              <p className="text-[9px] text-slate-600 font-mono mt-0.5">📍 {t.src}</p>
+                            </div>
+                          )
+                        })}
+                        {cc.extra && <p className="text-[10px] text-slate-300 rounded border border-cyan-500/20 bg-cyan-500/5 p-2">📌 {cc.extra}</p>}
+                        <p className="text-[9px] text-slate-600 font-mono">Fonte: {CC_META.sourceLabel} · medidas no engine na aba DOMINUS (núcleo travado vs busca exaustiva)</p>
+                      </div>
+                    </details>
+                  )}
                 </div>
-                <ul className="mt-2 space-y-1 text-[11px]">
-                  <li className="text-slate-300"><b className="text-sky-300">O que pede:</b> {it.req}</li>
-                  <li className="text-slate-300"><b className="text-amber-300">Paga no dia:</b> {it.gain}</li>
-                  <li className="text-slate-300"><b className="text-emerald-300">Vale para a semana:</b> {it.weekly}</li>
-                </ul>
-                {it.scenario !== '—' && (
-                  <p className="text-[10px] text-lime-300/90 mt-1.5 font-mono">⚡ DOMINUS → cenário "{it.scenario}" (busca exaustiva para a comp exata deste modo)</p>
-                )}
-              </div>
-            ))}
+              )
+            })}
           </div>
           <p className="text-[11px] text-amber-200/90 rounded-lg border border-amber-500/25 bg-amber-500/5 p-2.5 mt-3">
-            ⏰ {meta.rewardsChain.resetNote}
+            ⏰ {meta.masmorras.resetNote}
+          </p>
+          <p className="text-xs text-slate-200 mt-3 rounded-lg border border-lime-500/30 bg-lime-500/5 p-3">
+            <b className="text-lime-300">🎯 Veredito de investimento:</b> {meta.masmorras.verdict}
           </p>
         </CardContent>
       </Card>
@@ -274,41 +335,6 @@ export default function Intel() {
           </div>
           <p className="text-xs text-slate-300 mt-3 rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3">
             <b className="text-emerald-300">Resumo:</b> comece com <b>Terra</b> (PvE mais barato), migre para <b>Raio</b> quando tiver carries de burst — é o main do meta.
-          </p>
-        </CardContent>
-      </Card>
-
-      {/* SALA DA ABUNDÂNCIA — fábrica de renda F2P */}
-      <Card className="bg-stone-900/70 border-lime-500/25">
-        <CardContent className="p-4">
-          <h3 className="font-black text-lime-300 tracking-widest text-sm mb-1">💰 {meta.abundance.title}</h3>
-          <p className="text-[11px] text-slate-500 mb-3">{meta.abundance.note}</p>
-          <div className="space-y-1.5 mb-3">
-            {meta.abundance.modes.map((m, i) => (
-              <div key={i} className="rounded-lg border border-stone-700 bg-stone-800/40 p-2.5">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs font-bold text-slate-100">{m.name}</span>
-                  <span className="text-[10px] text-slate-500 font-mono">{m.cn}</span>
-                  <Badge variant="outline" className="ml-auto text-[9px] border-lime-500/40 text-lime-300">{m.reward}</Badge>
-                </div>
-                <p className="text-[11px] text-slate-400 mt-1">{m.tip}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-[11px] text-lime-200/90 rounded-lg border border-lime-500/25 bg-lime-500/5 p-2.5 mb-3">
-            <b className="text-lime-300">🧩 NO DOMINUS:</b> cada modo tem cenário próprio no motor — ele roda a busca exaustiva (triplas × mains × posições × talentos × invocações) contra o adversário de referência DO MODO e devolve a composição perfeita para aquele requisito. Aba DOMINUS → {meta.abundance.scenarios.join(' · ')}.
-          </p>
-          <div className="rounded-lg border border-amber-500/25 bg-amber-500/5 p-3">
-            <p className="text-xs font-black text-amber-300 mb-2">🐱 {meta.abundance.cat.name}</p>
-            <ul className="space-y-1 mb-2">
-              {meta.abundance.cat.rules.map((r, i) => (
-                <li key={i} className="text-[11px] text-slate-300 flex gap-1.5"><span className="text-amber-400">▸</span>{r}</li>
-              ))}
-            </ul>
-            <p className="text-[11px] text-amber-200/90 font-semibold">{meta.abundance.cat.doctrine}</p>
-          </div>
-          <p className="text-xs text-slate-200 mt-3 rounded-lg border border-lime-500/30 bg-lime-500/5 p-3">
-            <b className="text-lime-300">🎯 Veredito:</b> {meta.abundance.verdict}
           </p>
         </CardContent>
       </Card>

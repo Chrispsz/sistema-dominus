@@ -15,6 +15,17 @@ import { CURATED_FORMATIONS } from '@/lib/nol'
 import { rankGap, whyThisComp } from '@/lib/explain'
 import { GradeBadge, StateFlow, NinjaFace, LeaderFace } from './ui-bits'
 import Doutrina from './doutrina'
+import ccJson from '@/data/community_comps.json'
+
+// COMPS DA COMUNIDADE (set/2026 — ferus9908/tiojeffreybr/Mizutmoon):
+// 3 masmorras × 3 tiers, verificadas em vídeo e MEDIDAS pelo engine na conta do usuário.
+interface CCMember { id: string | null; pt: string; note?: string }
+interface CCTier { label: string; mainId: string | null; mainPt: string | null; members: CCMember[]; summon: string; why: string; src: string }
+interface CCDungeon { id: string; icon: string; pt: string; scenarioHint: string; goal: string; mechanic: string; tiers: CCTier[]; extra?: string }
+const CC_DUNGEONS = ccJson as unknown as { updatedAt: string; sourceLabel: string; note: string; dungeons: CCDungeon[] }
+const CC_DUNGEON_LIST = CC_DUNGEONS.dungeons
+const CC_BY_SCENARIO = new Map<string, CCDungeon>(CC_DUNGEON_LIST.map(d => [d.scenarioHint, d]))
+interface CCRun { dungeonId: string; tierIdx: number; tier: CCTier; result: DominusResult | null; missing: { pt: string; reason: string }[]; locked: string[] }
 
 interface Props {
   ownedIds: string[]
@@ -33,6 +44,7 @@ interface EngineData {
   starter: StarterVerdict[]
   stats: EngineStats
   ms: number
+  cc?: CCRun[]
 }
 
 // Cache em nível de módulo: voltar p/ cenário/aba já calculada = instantâneo
@@ -43,7 +55,7 @@ const cacheKey = (owned: string[], scenarioId: string, account: DominusAccount, 
 // grupos de cenários — a UI AGRUPA para não virar parede de cartões;
 // o engine continua com os 14 cenários completos (rigor por modo intacto)
 const SC_GROUPS: { label: string; cadence: string; ids: ScenarioId[] }[] = [
-  { label: 'Mas morras diárias', cadence: 'Trial Room · todo dia, ~10 min', ids: ['abExp', 'abCoin', 'abRepute'] },
+  { label: 'Masmorras diárias', cadence: 'Trial Room · todo dia, ~10 min', ids: ['abExp', 'abCoin', 'abRepute'] },
   { label: 'Farm de renda', cadence: 'cupons/recursos · ranking semanal', ids: ['abWolves', 'fukuru'] },
   { label: 'Evento', cadence: 'só quando a janela abre', ids: ['kyuubi1', 'kyuubi2', 'kyuubi3', 'abEra'] },
   { label: 'PvP & progressão', cadence: 'sempre', ids: ['arena', 'exam', 'farm', 'survival', 'beginner'] },
@@ -119,7 +131,29 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
           // Main inicial por último (reseta RUN_STATS) — stats já capturados
           const starter = leaderFilter === 'auto' ? await starterMainVerdicts(ownedIds) : []
           if (!alive()) return
-          const ed: EngineData = { results, verdicts, starter, stats, ms: stats.msElapsed }
+          // ⚔️ VS COMUNIDADE: mede o núcleo de cada tier da comunidade NA CONTA
+          // (core travado + lacunas do pool) — mesma simulação determinística.
+          const ccD = CC_BY_SCENARIO.get(scenario)
+          let ccRuns: CCRun[] | undefined
+          if (ccD) {
+            ccRuns = []
+            for (let ti = 0; ti < ccD.tiers.length; ti++) {
+              const tier = ccD.tiers[ti]
+              const locked = [...new Set(tier.members.filter(m => m.id && ownedIds.includes(m.id)).map(m => m.id!))]
+              const missing = tier.members
+                .filter(m => !m.id || !ownedIds.includes(m.id))
+                .map(m => ({ pt: m.pt, reason: !m.id ? 'fora do catálogo do engine' : 'não está no seu pool' }))
+              if (locked.length === 0) {
+                ccRuns.push({ dungeonId: ccD.id, tierIdx: ti, tier, result: null, missing, locked })
+                continue
+              }
+              if (alive()) setProgress({ stage: 4, label: `⚔️ medindo a comp da comunidade — ${tier.label}`, pct: 96 + ti * 0.8, triosTested: RUN_STATS.triosTested, simsRun: RUN_STATS.simsRun, ms: stats.msElapsed })
+              const cRes = await optimizeDominus(ownedIds, sc, 2, 'auto', account, undefined, { coreIds: locked, leaderId: tier.mainId || undefined })
+              if (!alive()) return
+              ccRuns.push({ dungeonId: ccD.id, tierIdx: ti, tier, result: cRes[0] || null, missing, locked })
+            }
+          }
+          const ed: EngineData = { results, verdicts, starter, stats, ms: stats.msElapsed, cc: ccRuns }
           ENGINE_CACHE.set(key, ed)
           setData(ed); setProgress(null)
         } catch {
@@ -131,8 +165,21 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
     return () => { cancelled = true; clearTimeout(t) }
   }, [ownedIds, scenario, account, leaderFilter, limit, sc])
 
+  // 🎯 Atalho da Intel: pular direto para o cenário do modo (evento 'dominus:scenario')
+  useEffect(() => {
+    const h = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail
+      if (!id) return
+      autoSetRef.current = id as ScenarioId
+      setScenario(id as ScenarioId)
+    }
+    window.addEventListener('dominus:scenario', h)
+    return () => window.removeEventListener('dominus:scenario', h)
+  }, [])
+
   const results = (data?.results || []).slice(0, 8)
   const verdicts = leaderFilter === 'auto' ? (data?.verdicts || []) : []
+  const ccDungeon = CC_BY_SCENARIO.get(scenario) || null
 
   if (ownedIds.length < 4) {
     return (
@@ -326,6 +373,11 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
         </CardContent>
       </Card>
 
+      {/* ⚔️ VS COMUNIDADE — as comps verificadas em vídeo, medidas na SUA conta */}
+      {ccDungeon && data?.cc && data.cc.length > 0 && (
+        <CommunityCompare dungeon={ccDungeon} runs={data.cc} dominusBest={results[0] || null} sourceLabel={CC_DUNGEONS.sourceLabel} updatedAt={CC_DUNGEONS.updatedAt} />
+      )}
+
       <TrustPanel />
 
       {/* Melhor Main para COMEÇAR (conta nova — até liberar a troca de main) */}
@@ -387,6 +439,99 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+/** ⚔️ VS COMUNIDADE — comp verificada em vídeo vs melhor do DOMINUS para a SUA conta. */
+function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }: {
+  dungeon: CCDungeon
+  runs: CCRun[]
+  dominusBest: DominusResult | null
+  sourceLabel: string
+  updatedAt: string
+}) {
+  const domScore = dominusBest?.simScore ?? 0
+  const bestRun = runs.reduce<CCRun | null>((b, r) => ((r.result?.simScore ?? -1) > (b?.result?.simScore ?? -1) ? r : b), null)
+  const ccBest = bestRun?.result?.simScore ?? 0
+  const max = Math.max(domScore, ccBest, 1)
+  const domWins = domScore >= ccBest
+  const fmt = (v: number) => v >= 1000 ? Math.round(v).toLocaleString('pt-BR') : v.toFixed(1)
+  return (
+    <Card className="bg-stone-900/70 border-amber-500/30">
+      <CardContent className="p-4">
+        <div className="flex items-center gap-2 flex-wrap mb-1">
+          <h3 className="font-black text-amber-300 tracking-widest text-sm">⚔️ VS COMUNIDADE — {dungeon.icon} {dungeon.pt.toUpperCase()}</h3>
+          <Badge variant="outline" className="text-[9px] border-stone-600 text-slate-400">verificado em vídeo · {updatedAt}</Badge>
+        </div>
+        <p className="text-[11px] text-slate-400 mb-1"><b className="text-slate-200">Como o modo funciona:</b> {dungeon.mechanic} · <b className="text-slate-200">Prêmio:</b> {dungeon.goal}</p>
+        <p className="text-[11px] text-slate-500 mb-3">
+          O núcleo de cada comp da comunidade entra TRAVADO no engine (posições × invocações × talentos refinados igual)
+          e as lacunas são completadas pelo SEU pool — depois tudo é comparado com a Nº1 da busca exaustiva na MESMA simulação determinística.
+        </p>
+        <div className="space-y-2">
+          {runs.map(r => {
+            const s = r.result?.simScore ?? 0
+            const pct = r.result ? Math.max(4, (s / max) * 100) : 0
+            const beats = dominusBest && r.result && s > domScore
+            return (
+              <div key={r.tierIdx} className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <Badge className={`text-[10px] font-black border ${beats ? 'bg-amber-500/15 text-amber-300 border-amber-500/40' : 'bg-stone-700/40 text-slate-200 border-stone-600'}`}>{r.tier.label}</Badge>
+                  {r.tier.mainPt && <span className="text-[10px] text-slate-400 font-bold">Main: {r.tier.mainPt}</span>}
+                  <span className="text-[10px] text-slate-500">Invocação: {r.tier.summon}</span>
+                  {r.result && <span className="ml-auto text-[11px] font-mono font-black text-amber-200">⚔️ {fmt(s)}</span>}
+                </div>
+                <div className="flex items-center gap-1.5 flex-wrap mt-2">
+                  {r.tier.members.map((m, i) => {
+                    const n = m.id ? NINJA_BY_ID[m.id] : null
+                    const owned = !!m.id && r.locked.includes(m.id!)
+                    if (n && owned) {
+                      return (
+                        <span key={i} title={m.note || n.namePt} className="flex items-center gap-1.5 rounded-md border border-emerald-500/40 bg-emerald-500/5 pl-0.5 pr-2 py-0.5">
+                          <NinjaFace ninja={n} size={26} />
+                          <span className="text-[10px] font-bold text-emerald-200">✔ {n.namePt.split(' (')[0]}</span>
+                        </span>
+                      )
+                    }
+                    return (
+                      <span key={i} title={m.note || (m.id ? 'não está no seu pool' : 'fora do catálogo do engine')} className="rounded-md border border-rose-500/40 bg-rose-500/5 px-2 py-1 text-[10px] font-bold text-rose-300">
+                        ✖ {m.pt}<span className="font-normal text-rose-300/70"> ({m.id ? 'não tem' : 'sem dados'})</span>
+                      </span>
+                    )
+                  })}
+                </div>
+                {r.result ? (
+                  <div className="mt-2">
+                    <div className="h-1.5 bg-stone-800 rounded-full overflow-hidden">
+                      <div className={`h-full rounded-full ${beats ? 'bg-gradient-to-r from-amber-500 to-yellow-300' : 'bg-gradient-to-r from-stone-600 to-stone-500'}`} style={{ width: `${pct}%` }} />
+                    </div>
+                    <p className="text-[10px] text-slate-500 mt-1">núcleo travado: {r.locked.length}/{r.tier.members.length} · lacunas completadas pelo seu pool</p>
+                  </div>
+                ) : (
+                  <p className="text-[10px] text-rose-300/80 mt-2">nenhum membro do núcleo está na sua conta — a comp não pode ser medida ainda</p>
+                )}
+                <p className="text-[11px] text-slate-300 mt-2 leading-relaxed">{r.tier.why}</p>
+                <p className="text-[9px] text-slate-600 font-mono mt-1">📍 {r.tier.src}</p>
+              </div>
+            )
+          })}
+        </div>
+        {dominusBest && bestRun?.result && (
+          <p className={`text-[11px] font-bold rounded-lg border p-2.5 mt-3 ${domWins ? 'border-emerald-500/30 bg-emerald-500/5 text-emerald-200' : 'border-amber-500/30 bg-amber-500/5 text-amber-200'}`}>
+            {domWins
+              ? `⚡ Veredito para a SUA conta: a busca exaustiva do DOMINUS empata ou supera a comunidade — Nº1 ${fmt(domScore)} vs melhor comp da comunidade (${bestRun.tier.label}) ${fmt(ccBest)} (${domScore > ccBest ? '+' : ''}${fmt(domScore - ccBest)} pts).`
+              : `👥 Veredito para a SUA conta: a comp da comunidade segue à frente — (${bestRun.tier.label}) ${fmt(ccBest)} vs Nº1 do DOMINUS ${fmt(domScore)} (${fmt(ccBest - domScore)} pts a favor). Vale montar a da comunidade até você completar as lacunas.`}
+          </p>
+        )}
+        {!dominusBest && (
+          <p className="text-[11px] text-slate-400 rounded-lg border border-stone-700 p-2.5 mt-3">
+            Sem Nº1 do DOMINUS para comparar neste filtro — escolha outro Main ou amplie o pool.
+          </p>
+        )}
+        {dungeon.extra && <p className="text-[11px] text-slate-300 rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 mt-2">📌 {dungeon.extra}</p>}
+        <p className="text-[9px] text-slate-600 font-mono mt-2">Fonte: {sourceLabel} · nomes/mecânicas conforme os vídeos — calibração fina com prints do servidor continua aberta</p>
+      </CardContent>
+    </Card>
   )
 }
 

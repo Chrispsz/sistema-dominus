@@ -651,6 +651,7 @@ export async function optimizeDominus(
   leaderFilter: string = 'auto',
   account: DominusAccount = DEFAULT_ACCOUNT,
   onProgress?: ProgressCb,
+  opts?: { coreIds?: string[]; leaderId?: string },
 ): Promise<DominusResult[]> {
   const t0 = Date.now()
   t0_GLOBAL = t0
@@ -668,6 +669,12 @@ export async function optimizeDominus(
     if (capped.length >= 6) pool = capped
   }
   const w = weightsFor(scenario)
+
+  // CORE-LOCK (VS COMUNIDADE): mede uma composição ESPECÍFICA (ex.: comp da comunidade)
+  // na MESMA conta. Membros válidos do núcleo são travados; as vagas restantes do trio
+  // são completadas pelo pool. Membros fora do catálogo/pool são simplesmente não-travados
+  // (a UI mostra a lacuna) — a medição continua possível.
+  const core = (opts?.coreIds || []).filter(id => NINJA_BY_ID[id] && ownedIds.includes(id))
 
   // PODA HONESTA: topo por PODER + UNIÃO COMPLETA DE ARQUÉTIPOS.
   // Nenhum amplificador, suporte ou relé relevante é excluído — o valor
@@ -691,13 +698,29 @@ export async function optimizeDominus(
       .slice(0, RELAY_CAP)
     pool = [...base, ...amplifiers, ...supports, ...relays]
   }
+  // núcleo travado NUNCA cai na poda de pool
+  if (core.length) {
+    const have = new Set(pool.map(p => p.id))
+    for (const id of core) {
+      if (!have.has(id)) pool.push(NINJA_BY_ID[id]!)
+    }
+  }
   RUN_STATS.poolKept = pool.length
 
-  const leaders = leaderFilter === 'auto' ? LEADERS : LEADERS.filter(l => l.id === leaderFilter)
+  const leaderFilterEff = opts?.leaderId && LEADERS.some(l => l.id === opts.leaderId) ? opts.leaderId : leaderFilter
+  const leaders = leaderFilterEff === 'auto' ? LEADERS : LEADERS.filter(l => l.id === leaderFilterEff)
   const un = account.unlocked
   const results: DominusResult[] = []
   const trioIds = pool.map(p => p.id)
-  const combos = kCombinations(trioIds, Math.min(3, trioIds.length))
+  const combos = core.length
+    ? core.length >= 3
+      ? [core.slice(0, 3)]
+      : (() => {
+          const rest = pool.filter(p => !core.includes(p.id)).map(p => p.id)
+          const fill = kCombinations(rest, 3 - core.length).map(c => [...core, ...c])
+          return fill.length ? fill : kCombinations(trioIds, Math.min(3, trioIds.length))
+        })()
+    : kCombinations(trioIds, Math.min(3, trioIds.length))
   const totalTrioEvals = combos.length * Math.max(1, leaders.length)
   await tick(1, `testando TODAS as ${combos.length.toLocaleString('pt-BR')} triplas × ${leaders.length} main(s)`, 2)
 
@@ -748,7 +771,8 @@ export async function optimizeDominus(
         const n = NINJA_BY_ID[id]
         return n ? isAmplifier(n) || isSupportSpec(n) : false
       })
-      const keep = union.max >= w.minChain - 1 || tp.norm >= 0.62 || info.carries.length > 0 || hasSpec
+      // core-lock: as triplas já são poucas — mantém TODAS (medir a comp fielmente)
+      const keep = core.length > 0 || union.max >= w.minChain - 1 || tp.norm >= 0.62 || info.carries.length > 0 || hasSpec
       if (keep) survivors.push({ combo, union, tp })
     }
     RUN_STATS.survivors += Math.min(survivors.length, SURVIVOR_CAP)
