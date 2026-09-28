@@ -13,6 +13,7 @@ import {
 } from '@/lib/dominus'
 import { CURATED_FORMATIONS } from '@/lib/nol'
 import { rankGap, whyThisComp } from '@/lib/explain'
+import { ptSkillName } from '@/lib/skillTranslate'
 import { GradeBadge, StateFlow, NinjaFace, LeaderFace } from './ui-bits'
 import Doutrina from './doutrina'
 import ccJson from '@/data/community_comps.json'
@@ -55,9 +56,9 @@ const cacheKey = (owned: string[], scenarioId: string, account: DominusAccount, 
 // grupos de cenários — a UI AGRUPA para não virar parede de cartões;
 // o engine continua com os 14 cenários completos (rigor por modo intacto)
 const SC_GROUPS: { label: string; cadence: string; ids: ScenarioId[] }[] = [
-  { label: 'Masmorras diárias', cadence: 'Trial Room · todo dia, ~10 min', ids: ['abExp', 'abCoin', 'abRepute'] },
-  { label: 'Farm de renda', cadence: 'cupons/recursos · ranking semanal', ids: ['abWolves', 'fukuru'] },
-  { label: 'Evento', cadence: 'só quando a janela abre', ids: ['kyuubi1', 'kyuubi2', 'kyuubi3', 'abEra'] },
+  { label: 'MASMORRAS DE FARM', cadence: '💰 dinheiro · 🍖 comida · 🧩 fragmentos — ranking semanal', ids: ['fukuru', 'abWolves', 'abEra'] },
+  { label: 'Dailies da Sala da Abundância', cadence: '~10 min · 3★ → varredura', ids: ['abExp', 'abCoin', 'abRepute'] },
+  { label: 'Evento', cadence: 'só quando a janela abre', ids: ['kyuubi1', 'kyuubi2', 'kyuubi3'] },
   { label: 'PvP & progressão', cadence: 'sempre', ids: ['arena', 'exam', 'farm', 'survival', 'beginner'] },
 ]
 
@@ -763,7 +764,7 @@ function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
         ))}
       </span>
       <span className="text-[10px] text-emerald-300 font-semibold truncate max-w-[240px]" title={clean(list[chosen]?.des)}>
-        {clean(list[chosen]?.name) || '—'}
+        {list[chosen]?.name ? ptSkillName(list[chosen].name) : '—'}
       </span>
     </div>
   )
@@ -776,7 +777,7 @@ function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
       <div className="flex items-center gap-1.5 flex-wrap min-w-0">
         <span className="text-[10px] font-bold text-slate-400 w-[92px] shrink-0">📜 Passivas</span>
         <span className="text-[10px] text-emerald-300 font-semibold truncate" title={`${clean(l.passivesA[cfg.passA]?.des)}\n${clean(l.passivesB[cfg.passB]?.des)}`}>
-          {clean(l.passivesA[cfg.passA]?.name) || '—'} + {clean(l.passivesB[cfg.passB]?.name) || '—'}
+          {l.passivesA[cfg.passA]?.name ? ptSkillName(l.passivesA[cfg.passA].name) : '—'} + {l.passivesB[cfg.passB]?.name ? ptSkillName(l.passivesB[cfg.passB].name) : '—'}
         </span>
       </div>
     </div>

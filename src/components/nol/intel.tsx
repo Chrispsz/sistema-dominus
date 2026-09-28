@@ -108,7 +108,10 @@ export default function Intel({ ownedIds, goToDominus }: {
         <CardContent className="p-4">
           <h3 className="font-black text-emerald-300 tracking-widest text-base mb-1">🗺️ {meta.masmorras.title}</h3>
           <p className="text-[11px] text-slate-400 mb-2">{meta.masmorras.note}</p>
-          <p className="text-[11px] font-bold text-emerald-200 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5 mb-3">{meta.masmorras.order}</p>
+          <p className="text-[11px] font-bold text-emerald-200 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5 mb-2">{meta.masmorras.order}</p>
+          {'dailiesNote' in meta.masmorras && (
+            <p className="text-[10px] text-slate-400 rounded-lg border border-stone-700 bg-stone-900/60 p-2.5 mb-3">{(meta.masmorras as { dailiesNote?: string }).dailiesNote}</p>
+          )}
           <div className="space-y-2">
             {meta.masmorras.modes.map((m, i) => {
               const cc = m.ccId ? CC_DUNGEON_LIST.find(d => d.id === m.ccId) : null

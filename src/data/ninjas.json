@@ -4327,7 +4327,7 @@
   "id": "230",
   "ingameId": "11099101",
   "name": "奈良鹿久的数据项",
-  "namePt": "奈良鹿久的数据项",
+  "namePt": "Shikaku Nara",
   "grade": "S",
   "element": "Fogo",
   "elementCn": "火",
@@ -12547,7 +12547,7 @@
   "id": "75",
   "ingameId": "11016201",
   "name": "旗木卡卡西[神威】",
-  "namePt": "Kakashi Hatake [神威]",
+  "namePt": "Kakashi Hatake [Kamui]",
   "grade": "S",
   "element": "Raio",
   "elementCn": "雷",
@@ -18972,7 +18972,7 @@
   "id": "AD0001",
   "ingameId": "11137301",
   "name": "无[二代土影]",
-  "namePt": "无 (2º Tsuchikage)",
+  "namePt": "Mū (2º Tsuchikage)",
   "grade": "SS",
   "element": "Terra",
   "elementCn": "土",
@@ -19052,7 +19052,7 @@
   "id": "AD0002",
   "ingameId": "11109601",
   "name": "宇智波带土[沼之矛]",
-  "namePt": "宇智波带土 (Lança do Pântano)",
+  "namePt": "Obito Uchiha (Lança do Pântano)",
   "grade": "SS",
   "element": "Fogo",
   "elementCn": "火",
@@ -19199,7 +19199,7 @@
     "des": "花火入场时为自身附加[沐光]并获得[100]必杀值。己小队忍者释放奥义后，自身触发[花火流·贯月]，每回合至多触发[1]次。"
    }
   ],
-  "summary": "Lançado em 2026-10-01 via 限定招募. Papel: Ataque.",
+  "summary": "Lançado em 2026-10-01 via Banner Limitado. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11160201.png",
@@ -19258,7 +19258,7 @@
     "des": "正面敌小队忍者[结印]后触发：对处在结印状态且手位靠后[1]体忍者造成[1%]必中伤害，[打断]并附加[混乱]，每回合至多触发[1]次。每当敌小队忍者[结印]后，敌小队查克拉[-5]。"
    }
   ],
-  "summary": "Lançado em 2026-09-11 via 忍界远征. Papel: Suporte.",
+  "summary": "Lançado em 2026-09-11 via Expedição Ninja. Papel: Suporte.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11020001.png",
@@ -19338,7 +19338,7 @@
     "des": "正面敌方小队存在[劫脉]忍者时触发，本回合雏田攻击附带[劫脉]的忍者必中，且极大概率暴击。"
    }
   ],
-  "summary": "Lançado em 2026-09-01 via 活动招募. Papel: Ataque.",
+  "summary": "Lançado em 2026-09-01 via Banner de Evento. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11012801.png",
@@ -19416,7 +19416,7 @@
     "des": "正面敌方小队每回合首次释放[奥义]后触发，对敌小队造成[100%]伤害并给最后一个行动的单位附加[南北·封禁]，之后已方小队忍者获得[1]次额外追打次数。"
    }
   ],
-  "summary": "Lançado em 2026-08-14 via 封印招募. Papel: Ataque.",
+  "summary": "Lançado em 2026-08-14 via Banner do Selo. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11081101.png",
@@ -19494,7 +19494,7 @@
     "des": "佐助拥有[瞬身]。己小队每上阵[1]名女性忍者，佐助获得[30%]体忍与暴击。佐助受到攻击时，为其目标附加[1]层[心动]。"
    }
   ],
-  "summary": "Lançado em 2026-08-01 via 限定招募. Papel: Suporte.",
+  "summary": "Lançado em 2026-08-01 via Banner Limitado. Papel: Suporte.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11002111.png",
@@ -19569,7 +19569,7 @@
     "des": "香燐受到敌方攻击时有[10%]概率额外释放[1]次无消耗的[紧急避险]，每回合至多触发[2]次。"
    }
   ],
-  "summary": "Lançado em 2026-07-24 via 特惠礼包. Papel: Ataque.",
+  "summary": "Lançado em 2026-07-24 via Pacote Especial. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11051401.png",
@@ -19648,7 +19648,7 @@
     "des": "己方小队[风]、[火]属性忍者获得[仙人庇佑]。同时己方小队[风]、[火]属性忍者释放[奥义]或[触发技]时成长[12%]忍术以及对应属性攻击，[7]次后自来也触发[仙法·旋炎一闪]。"
    }
   ],
-  "summary": "Lançado em 2026-07-17 via 强忍降临. Papel: Ataque.",
+  "summary": "Lançado em 2026-07-17 via Banner de Força. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11022701.png",
@@ -19725,7 +19725,7 @@
     "des": "全场每名附带[虫沼]的角色会使油女龙马提升[10%]忍术，至多叠加[10]层。油女龙马攻击带有[虫沼]的目标伤害提升[50%]并立即结算一次[虫沼]伤害。"
    }
   ],
-  "summary": "Lançado em 2026-07-01 via 活动招募. Papel: Ataque.",
+  "summary": "Lançado em 2026-07-01 via Banner de Evento. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11112001.png",
@@ -19736,7 +19736,7 @@
   "id": "AD0011",
   "ingameId": "11044401",
   "name": "波风水门[夏装]",
-  "namePt": "波风水门 (Traje de Verão)",
+  "namePt": "Minato Namikaze (Traje de Verão)",
   "grade": "SS",
   "element": "Vento",
   "elementCn": "风",
@@ -19797,7 +19797,7 @@
     "des": "己小队忍者释放技能时若持有[50]必杀值则[必中]，若持有[100]必杀值则[极大概率暴击]。己小队[玖辛奈]释放[甜蜜合击！]后水门和玖辛奈成长[20%]体忍，水门触发[甜蜜合击！]"
    }
   ],
-  "summary": "Lançado em 2026-06-12 via 忍界远征. Papel: Suporte.",
+  "summary": "Lançado em 2026-06-12 via Expedição Ninja. Papel: Suporte.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11044401.png",
@@ -19870,7 +19870,7 @@
     "des": "每回合首次闪避后触发，对敌小队造成[100%]伤害，驱散全部增益和护盾，同时使己方小队角色获得[40%]抗性的护盾。"
    }
   ],
-  "summary": "Lançado em 2026-06-01 via 限定招募. Papel: Ataque.",
+  "summary": "Lançado em 2026-06-01 via Banner Limitado. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11080601.png",
@@ -19881,7 +19881,7 @@
   "id": "AD0013",
   "ingameId": "11075401",
   "name": "奇拉比[少年]",
-  "namePt": "Killer Bee (少年)",
+  "namePt": "Killer Bee (Jovem)",
   "grade": "A",
   "element": "Raio",
   "elementCn": "雷",
@@ -19952,7 +19952,7 @@
     "des": "己小队[云隐]忍者释放[奥义]后触发，奇拉比恢复[20]查克拉并获得[50]必杀值，并使自身在下次释放奥义前造成的伤害极大概率造成暴击。每回合至多[1]次。"
    }
   ],
-  "summary": "Lançado em 2026-05-15 via 参与庆典活动获取. Papel: Ataque.",
+  "summary": "Lançado em 2026-05-15 via evento de aniversário do jogo. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11075401.png",
@@ -20019,7 +20019,7 @@
     "des": "开启[有为转变]时，己方小队全体角色获得[20%]抗性护盾。自身结界下，正面敌方小队角色使用[奥义]/[追打]时使其造成的最终伤害减少[30%]，同时不缘会释放[陷阱·石雨]/[陷阱·毒蛾]，每回合上限均为[1]次。"
    }
   ],
-  "summary": "Lançado em 2026-05-01 via 活动招募. Papel: Ataque.",
+  "summary": "Lançado em 2026-05-01 via Banner de Evento. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11080501.png",
@@ -20030,7 +20030,7 @@
   "id": "AD0015",
   "ingameId": "11070301",
   "name": "艾[三代雷影]",
-  "namePt": "艾 (3º Raikage)",
+  "namePt": "A (3º Raikage)",
   "grade": "SS",
   "element": "Raio",
   "elementCn": "雷",
@@ -20095,7 +20095,7 @@
     "des": "艾免疫[定身]以外的[不良状态]，且拥有[盾]与[矛]两种形态，奇数回合初始为[盾]形态，偶数回合初始为[矛]形态，释放奥义将切换形态，每次切换形态后奥义可重新释放。（战败复活或传送回场地重置为[盾]形态。）"
    }
   ],
-  "summary": "Lançado em 2026-04-10 via 强忍降临. Papel: Ataque.",
+  "summary": "Lançado em 2026-04-10 via Banner de Força. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11070301.png",
@@ -20174,7 +20174,7 @@
     "des": "枇杷十藏极大概率闪避攻击，每回合至多触发[1]次。闪避成功后本回合获得[1]次额外普攻。"
    }
   ],
-  "summary": "Lançado em 2026-04-01 via 限定招募. Papel: Ataque.",
+  "summary": "Lançado em 2026-04-01 via Banner Limitado. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11146101.png",
@@ -20251,7 +20251,7 @@
     "des": "己方小队木叶忍者追打时，木叶丸成长[10%]体忍，每回合最多[50%]。"
    }
   ],
-  "summary": "Lançado em 2026-03-26 via 签到币兑换. Papel: Ataque.",
+  "summary": "Lançado em 2026-03-26 via moeda de check-in. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11045401.png",
@@ -20308,7 +20308,7 @@
     "des": "己小队忍者受到任何包含相同属性攻击时减免[40%]最终伤害并成长[3%]体忍。全场忍者受到任何包含克制属性攻击时增加[20%]最终伤害并降低[3%]防抗。不风战败仍然生效。"
    }
   ],
-  "summary": "Lançado em 2026-03-13 via 远征战令. Papel: Suporte.",
+  "summary": "Lançado em 2026-03-13 via Passe da Expedição. Papel: Suporte.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11080101.png",
@@ -20383,7 +20383,7 @@
     "des": "战斗开始时获得[100]点必杀。奥义被打断时冷却[-3]。"
    }
   ],
-  "summary": "Lançado em 2026-03-01 via 活动招募. Papel: Ataque.",
+  "summary": "Lançado em 2026-03-01 via Banner de Evento. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11145101.png",
@@ -20491,7 +20491,7 @@
    }
   ],
   "passives": [],
-  "summary": "Lançado em 2026-02-13 via 新春活动. Papel: Ataque.",
+  "summary": "Lançado em 2026-02-13 via evento de Ano Novo Lunar. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11100201.png",
@@ -20502,7 +20502,7 @@
   "id": "AD0021",
   "ingameId": "11138301",
   "name": "鬼灯幻月[二代水影]",
-  "namePt": "鬼灯幻月 (2º Mizukage)",
+  "namePt": "Gengetsu Hōzuki (2º Mizukage)",
   "grade": "SS",
   "element": "Água",
   "elementCn": "水",
@@ -20570,7 +20570,7 @@
     "des": "己方小队或正面敌方忍者小队释放普攻将使鬼灯幻月成长[5%]水攻和忍术，并为鬼灯幻月蓄积[1]能量点，满[7]点触发[蒸危爆威]。"
    }
   ],
-  "summary": "Lançado em 2026-02-13 via 封印招募. Papel: Ataque.",
+  "summary": "Lançado em 2026-02-13 via Banner do Selo. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11138301.png",
@@ -20655,7 +20655,7 @@
     "des": "宁次极大概率闪避攻击，并对攻击者造成[100%]伤害。每回合至多触发[1]次。己小队忍者获得[中吉]或[大吉]时，宁次获得[1]气点，累计获得[6]气点后成长[10%]防抗并触发[回天·福绽]。"
    }
   ],
-  "summary": "Lançado em 2026-02-01 via 限定招募. Papel: Ataque.",
+  "summary": "Lançado em 2026-02-01 via Banner Limitado. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11005401.png",
@@ -20733,7 +20733,7 @@
     "des": "己方小队[木叶]或[忍联合军]忍者释放[奥义]时，成长[20%]奥义伤害和[10%]暴击率，同时纲手回复[8%]最大生命，每回合首次触发纲手进入[战斗意志]状态：受到除[奥义]以外的伤害降低[40%]，且免疫暴击，持续至回合结束。"
    }
   ],
-  "summary": "Lançado em 2026-01-16 via 强忍降临. Papel: Suporte.",
+  "summary": "Lançado em 2026-01-16 via Banner de Força. Papel: Suporte.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11023801.png",
@@ -20744,7 +20744,7 @@
   "id": "AD0024",
   "ingameId": "11003701",
   "name": "樱[冰雪]",
-  "namePt": "樱 (Neve)",
+  "namePt": "Sakura (Neve)",
   "grade": "S",
   "element": "Água",
   "elementCn": "水",
@@ -20804,7 +20804,7 @@
     "des": "樱每回合开始时成长[40%]体术。且樱正前方无其他忍者时，获得霸体，首回合开始时己方小队木叶忍者成长50%防抗。"
    }
   ],
-  "summary": "Lançado em 2026-01-01 via 活动招募. Papel: Ataque.",
+  "summary": "Lançado em 2026-01-01 via Banner de Evento. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11003701.png",
@@ -20815,7 +20815,7 @@
   "id": "AD0025",
   "ingameId": "11034401",
   "name": "千手扉间[斩舞龙吟]",
-  "namePt": "千手扉间 (Dança da Lâmina)",
+  "namePt": "Tobirama Senju (Dança da Lâmina)",
   "grade": "SS",
   "element": "Água",
   "elementCn": "水",
@@ -20882,7 +20882,7 @@
     "des": "己小队忍者攻击目标附加[1]层[龙威]。[水属性]忍者额外附加[1]层且攻击携带[龙威]的目标时，扉间获得[1]点刀技。扉间每拥有[1]点刀技提升[10%]暴伤，满[8]点时获得[1]次额外普攻并触发[极·水遁·水龙断波]。"
    }
   ],
-  "summary": "Lançado em 2025-12-12 via 远征战令. Papel: Suporte.",
+  "summary": "Lançado em 2025-12-12 via Passe da Expedição. Papel: Suporte.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11034401.png",
@@ -20958,7 +20958,7 @@
     "des": "战败时触发，己小队获得[3]层鼓舞，为己小队手位最低忍者施加[40%]忍术治疗和[50%]抗性护盾。若目标为[纲手]则使其奥义冷却清零并可重新释放，同时获得[2]次额外普攻，回复[40]查克拉并清除全部不良状态，额外获得[6]层鼓舞。"
    }
   ],
-  "summary": "Lançado em 2025-12-01 via 限定招募. Papel: Suporte.",
+  "summary": "Lançado em 2025-12-01 via Banner Limitado. Papel: Suporte.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11079101.png",
@@ -21031,7 +21031,7 @@
     "des": "山中亥一同一横排身后每有一个忍者，自身提升[30%]忍术和抗性。"
    }
   ],
-  "summary": "Lançado em 2025-12-01 via 竞技场赛季奖励. Papel: Ataque.",
+  "summary": "Lançado em 2025-12-01 via prêmio de temporada da Arena. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11098101.png",
@@ -21108,7 +21108,7 @@
     "des": "纲手提升[30%]暴击率，并提升[50%]对男性角色造成的伤害。"
    }
   ],
-  "summary": "Lançado em 2025-11-14 via 七周年庆典活动. Papel: Ataque.",
+  "summary": "Lançado em 2025-11-14 via 7º aniversário do jogo. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11023701.png",
@@ -21119,7 +21119,7 @@
   "id": "AD0029",
   "ingameId": "11065301",
   "name": "佩恩[六道集结]",
-  "namePt": "佩恩 (六道集结)",
+  "namePt": "Pain (Reunião dos Seis Caminhos)",
   "grade": "SS",
   "element": "Raio",
   "elementCn": "雷",
@@ -21195,7 +21195,7 @@
     "des": "佩恩免疫[封穴]外的不良状态，极大概率闪避攻击，每回合[1]次，闪避时对攻击者造成[200%]伤害。敌小队每回合首次释放奥义后触发[饿鬼道·封术吸印]，每释放[1]次奥义，佩恩获得[1]次额外普攻。"
    }
   ],
-  "summary": "Lançado em 2025-11-14 via 封印招募. Papel: Ataque.",
+  "summary": "Lançado em 2025-11-14 via Banner do Selo. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11065301.png",
@@ -21272,7 +21272,7 @@
     "des": "角都出场时携带[4]颗[心脏]，若全场忍者战败时，角都获得[1]颗[心脏]，每回合至多增加[4]颗。自身受到伤害时成长[3%]五行攻击，同时自身每损失[1%]生命增加[2%]体忍并降低[0.5%]防抗。"
    }
   ],
-  "summary": "Lançado em 2025-11-01 via 活动招募. Papel: Ataque.",
+  "summary": "Lançado em 2025-11-01 via Banner de Evento. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11054501.png",
@@ -21347,7 +21347,7 @@
     "des": "免疫[点燃]以外的不良状态。每回合首次行动前触发[木遁·木棘壁]。圈圈脸在场时，己方小队拥有[护盾]的忍者攻击[必中]。"
    }
   ],
-  "summary": "Lançado em 2025-10-17 via 强忍降临. Papel: Ataque.",
+  "summary": "Lançado em 2025-10-17 via Banner de Força. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11066301.png",
@@ -21423,7 +21423,7 @@
     "des": "己方小队[风]属性忍者释放[奥义]后帕库拉获得[1]次额外普攻，[火]属性忍者释放[奥义]后帕库拉本回合获得[1]追打。帕库拉攻击本回合伤害过的目标会附带对方[10%]当前生命值的额外伤害，最多[9999]。"
    }
   ],
-  "summary": "Lançado em 2025-10-01 via 限定招募. Papel: Ataque.",
+  "summary": "Lançado em 2025-10-01 via Banner Limitado. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11078101.png",
@@ -21496,7 +21496,7 @@
     "des": "[50%]概率闪避奥义以外的攻击，每回合至多[10]次。每次闪避成功时，己方小队随机[2]体忍者成长[10%]体忍，同时己方小队生命值最低的[2]体忍者恢复[8%]最大生命值。"
    }
   ],
-  "summary": "Lançado em 2025-1-1 via 活动招募. Papel: Ataque.",
+  "summary": "Lançado em 2025-1-1 via Banner de Evento. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11012701.png",
@@ -21573,7 +21573,7 @@
     "des": "受到攻击时触发[破骨]，每回合至多[1]次。己小队[咒印]忍者战败后，君麻吕成长[50%]防抗并回复[50%]最大生命值。君麻吕造成伤害时，目标生命每损失[1%]则伤害提升[3%]，至多提升[210%]。"
    }
   ],
-  "summary": "Lançado em 2025-09-12 via 远征战令. Papel: Suporte.",
+  "summary": "Lançado em 2025-09-12 via Passe da Expedição. Papel: Suporte.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11025401.png",
@@ -21584,7 +21584,7 @@
   "id": "AD0035",
   "ingameId": "11007501",
   "name": "山中井野[仙子]",
-  "namePt": "山中井野 (Fada)",
+  "namePt": "Ino Yamanaka (Fada)",
   "grade": "S",
   "element": "Terra",
   "elementCn": "土",
@@ -21655,7 +21655,7 @@
     "des": "己方小队[木叶]忍者释放[奥义]后，井野会对奥义选定的敌人释放心转身之术，若奥义目标为友军则对正面敌人释放，造成[100%]伤害和[打断]，并使其获得[1]次普攻且立刻攻击队友，不可叠加，该普攻伤害提升[100%]。"
    }
   ],
-  "summary": "Lançado em 2025-09-01 via 活动招募. Papel: Ataque.",
+  "summary": "Lançado em 2025-09-01 via Banner de Evento. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11007501.png",
@@ -21666,7 +21666,7 @@
   "id": "AD0036",
   "ingameId": "11129301",
   "name": "宇智波斑[秽土转生·解]",
-  "namePt": "宇智波斑 (秽土转生·解)",
+  "namePt": "Madara Uchiha (Edo Tensei · Libertado)",
   "grade": "SS",
   "element": "Fogo",
   "elementCn": "火",
@@ -21734,7 +21734,7 @@
     "des": "斑拥有[须佐能乎·守]且免疫[目盲]以外的不良状态。己方小队[奥义冷却不为0]的忍者受到[奥义]伤害减免[50%]。斑对非忍者单位造成的伤害提升[100%]。战斗开始及偶数回合开始时，获得[100]必杀值并开启[1]回合结界：木遁·树界降诞。"
    }
   ],
-  "summary": "Lançado em 2025-08-15 via 封印招募. Papel: Suporte.",
+  "summary": "Lançado em 2025-08-15 via Banner do Selo. Papel: Suporte.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11129301.png",
@@ -21821,7 +21821,7 @@
     "des": "此忍者降低[30%]防御和抗性，提升[60%]对男性角色造成的伤害。"
    }
   ],
-  "summary": "Lançado em 2025-08-01 via 活动获取. Papel: Ataque.",
+  "summary": "Lançado em 2025-08-01 via evento. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11006501.png",
@@ -21903,7 +21903,7 @@
     "des": "狩释放技能时自身也会被附加[点燃]，自身持有[点燃]时累计受到[30%]最大生命的伤害后，移除[点燃]同时成长[50%]火攻及暴伤，至多触发[1]次。"
    }
   ],
-  "summary": "Lançado em 2025-08-01 via 限定招募. Papel: Ataque.",
+  "summary": "Lançado em 2025-08-01 via Banner Limitado. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11186101.png",
@@ -21914,7 +21914,7 @@
   "id": "AD0039",
   "ingameId": "11016901",
   "name": "旗木卡卡西[侠客列传]",
-  "namePt": "旗木卡卡西 (Saga do Andarilho)",
+  "namePt": "Kakashi Hatake (Saga do Andarilho)",
   "grade": "SS",
   "element": "Raio",
   "elementCn": "雷",
@@ -21981,7 +21981,7 @@
     "des": "卡卡西免疫[目盲]以外的不良状态。己方小队[木叶]忍者释放奥义后，卡卡西获得[旋舞]。且卡卡西拥有[双极刃淬]。"
    }
   ],
-  "summary": "Lançado em 2025-07-18 via 强忍降临. Papel: Suporte.",
+  "summary": "Lançado em 2025-07-18 via Banner de Força. Papel: Suporte.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11016901.png",
@@ -22061,7 +22061,7 @@
     "des": "刀技满[4]点时释放，对敌小队人数最多的一横排造成必中的[100%]伤害，每次释放自身成长[20%]体忍，最多[100%]。若击杀目标则额外成长[20%]暴击伤害，最多[100%]。"
    }
   ],
-  "summary": "Lançado em 2025-07-01 via 活动招募. Papel: Ataque.",
+  "summary": "Lançado em 2025-07-01 via Banner de Evento. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11003901.png",
@@ -22072,7 +22072,7 @@
   "id": "AD0041",
   "ingameId": "11094301",
   "name": "漩涡玖辛奈[夏日]",
-  "namePt": "Kushina Uzumaki (夏日)",
+  "namePt": "Kushina Uzumaki (Verão)",
   "grade": "SS",
   "element": "Vento",
   "elementCn": "风",
@@ -22137,7 +22137,7 @@
     "des": "免疫[定身]及[封穴]。自身每累积获得[30]必杀值时，获得[1]尾兽点并成长[5%]防抗，[4]次后释放[甜蜜合击!]，同时自身释放普攻、追打及受击损失生命百分比时获得的必杀值额外增加[15]点。"
    }
   ],
-  "summary": "Lançado em 2025-06-13 via 忍界远征. Papel: Ataque.",
+  "summary": "Lançado em 2025-06-13 via Expedição Ninja. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11094301.png",
@@ -22214,7 +22214,7 @@
     "des": "己方小队每存活[1]体[灰丸]，犬塚花提升[30%]体忍，最多[90%]。每存活[1]体[非忍者]单位，小队忍者提升[20%]的防抗，犬塚花额外提升[20%]的体忍。"
    }
   ],
-  "summary": "Lançado em 2025-06-01 via 限定招募. Papel: Ataque.",
+  "summary": "Lançado em 2025-06-01 via Banner Limitado. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11185101.png",
@@ -22287,7 +22287,7 @@
     "des": "结界存在时，全场忍者每回合只能普攻[1]次，己方每[1]额外普攻将转化为[10%]抗性护盾，敌方每[1]额外普攻将转化为降低[5%]抗性。持续[2]回合。"
    }
   ],
-  "summary": "Lançado em 2025-05-16 via 封印招募. Papel: Ataque.",
+  "summary": "Lançado em 2025-05-16 via Banner do Selo. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11013401.png",
@@ -22359,7 +22359,7 @@
     "des": "每回合开始召唤[1]体影分身并恢复[50]必杀，偶数回合额外召唤[1]体并驱散自身全部[不良状态]、奥义冷却[-2]。分身战败或自行退场时恢复[10]查克拉并蓄积[1]尾兽点，满[3]点随机触发[金狐裂爪]或[尾兽玉]，之后奥义冷却清零并可立即释放。"
    }
   ],
-  "summary": "Lançado em 2025-05-16 via 传说降临. Papel: Ataque.",
+  "summary": "Lançado em 2025-05-16 via Banner Lendário. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11001911.png",
@@ -22370,7 +22370,7 @@
   "id": "AD0045",
   "ingameId": "11021601",
   "name": "大蛇丸[少年]",
-  "namePt": "Orochimaru (少年)",
+  "namePt": "Orochimaru (Jovem)",
   "grade": "A",
   "element": "Vento",
   "elementCn": "风",
@@ -22436,7 +22436,7 @@
     "des": "若小队中拥有[3]位[木叶]忍者，则小队全体忍者伤害提升[45%]。"
    }
   ],
-  "summary": "Lançado em 2025-05-16 via 特惠礼包. Papel: Ataque.",
+  "summary": "Lançado em 2025-05-16 via Pacote Especial. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11021601.png",
@@ -22513,7 +22513,7 @@
     "des": "[30%]概率闪避所有攻击，闪避成功时对攻击方造成[100%]伤害并使其降低[10%]体术和忍术，最高可叠加[7]层，持续[1]回合。"
    }
   ],
-  "summary": "Lançado em 2025-05-01 via 活动招募. Papel: Ataque.",
+  "summary": "Lançado em 2025-05-01 via Banner de Evento. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11190101.png",
@@ -22524,7 +22524,7 @@
   "id": "AD0047",
   "ingameId": "11032301",
   "name": "干柿鬼鲛[狂野鲛鲨]",
-  "namePt": "Kisame Hoshigaki (狂野鲛鲨)",
+  "namePt": "Kisame Hoshigaki (Tubarão Selvagem)",
   "grade": "SS",
   "element": "Água",
   "elementCn": "水",
@@ -22588,7 +22588,7 @@
     "des": "鬼鲛免疫封穴以外的不良状态，且到\r\n忍术伤害时获得10查克拉，回合结束时，恢复自身30%最大生命值，每回合敌方小队查克拉首次降低至0时触发水牢之术。"
    }
   ],
-  "summary": "Lançado em 2025-04-11 via 强忍降临. Papel: Ataque.",
+  "summary": "Lançado em 2025-04-11 via Banner de Força. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11032301.png",
@@ -22599,7 +22599,7 @@
   "id": "AD0048",
   "ingameId": "11144101",
   "name": "特洛伊[秽土转生]",
-  "namePt": "特洛伊 (Edo Tensei)",
+  "namePt": "Toroi (Edo Tensei)",
   "grade": "S",
   "element": "Raio",
   "elementCn": "雷",
@@ -22663,7 +22663,7 @@
     "des": "受到敌方[体术]攻击时有[50%]概率给敌方附加[磁化]，正面敌方小队每存在[1]名[磁化]目标，特洛伊提升[20%]体忍和[10%]暴击伤害，攻击[磁化]敌人时附带目标当前生命值[20%]额外伤害，最多[9999]"
    }
   ],
-  "summary": "Lançado em 2025-04-01 via 限定招募. Papel: Ataque.",
+  "summary": "Lançado em 2025-04-01 via Banner Limitado. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11144101.png",
@@ -22674,7 +22674,7 @@
   "id": "AD0049",
   "ingameId": "11066201",
   "name": "黑绝",
-  "namePt": "黑绝",
+  "namePt": "Black Zetsu",
   "grade": "SS",
   "element": "Terra",
   "elementCn": "土",
@@ -22739,7 +22739,7 @@
     "des": "免疫[目盲]及[混乱]。每回合开始时，对敌小队手位靠前的[2]体忍者施加[孢子侵入]。黑绝及其召唤物吸取查克拉为[0]的目标时，扣除查克拉等量百分比血量，最多[9999]。"
    }
   ],
-  "summary": "Lançado em 2025-03-14 via 远征挑战. Papel: Ataque.",
+  "summary": "Lançado em 2025-03-14 via desafio da Expedição. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11066201.png",
@@ -22750,7 +22750,7 @@
   "id": "AD0050",
   "ingameId": "11180101",
   "name": "摩托伊",
-  "namePt": "摩托伊",
+  "namePt": "Motoi",
   "grade": "S",
   "element": "Raio",
   "elementCn": "雷",
@@ -22817,7 +22817,7 @@
     "des": "每回合开始时，使己方随机[1]名雷属性忍者获得[1]次额外普攻。枭卫门命中敌人时附带[情报追踪]。"
    }
   ],
-  "summary": "Lançado em 2025-03-01 via 活动招募. Papel: Ataque.",
+  "summary": "Lançado em 2025-03-01 via Banner de Evento. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11180101.png",
@@ -22828,7 +22828,7 @@
   "id": "AD0051",
   "ingameId": "11046201",
   "name": "乌冬[少年篇]",
-  "namePt": "乌冬 (Jovem)",
+  "namePt": "Udon (Jovem)",
   "grade": "B",
   "element": "Água",
   "elementCn": "水",
@@ -22908,7 +22908,7 @@
     "des": "己方小队每存在[1]体木叶忍者，提升小队所有[木叶]忍者[10%]体术和忍术。"
    }
   ],
-  "summary": "Lançado em 2025-02-27 via 签到兑换. Papel: Ataque.",
+  "summary": "Lançado em 2025-02-27 via check-in. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11046201.png",
@@ -22919,7 +22919,7 @@
   "id": "AD0052",
   "ingameId": "11024401",
   "name": "猿飞日斩[火影继承人]",
-  "namePt": "猿飞日斩 (火影继承人)",
+  "namePt": "Hiruzen Sarutobi (Herdeiro do Hokage)",
   "grade": "SS",
   "element": "Fogo",
   "elementCn": "火",
@@ -22981,7 +22981,7 @@
     "des": "猿飞日斩拥有[金刚庇护]，且免疫[目盲]以外的不良状态。猿魔在场时，猿飞日斩[70%]概率闪避攻击。每回合首次行动前，若猿魔在场则为其回复[20%]忍术生命。"
    }
   ],
-  "summary": "Lançado em 2025-02-14 via 封印招募. Papel: Suporte.",
+  "summary": "Lançado em 2025-02-14 via Banner do Selo. Papel: Suporte.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11024401.png",
@@ -22992,7 +22992,7 @@
   "id": "AD0053",
   "ingameId": "11041401",
   "name": "夕日红[新年]",
-  "namePt": "夕日红 (Ano Novo)",
+  "namePt": "Kurenai Yūhi (Ano Novo)",
   "grade": "S",
   "element": "Fogo",
   "elementCn": "火",
@@ -23054,7 +23054,7 @@
     "des": "每回合首次普攻后，驱散己小队忍者[1]层不良状态并回复[15%]忍术生命值。己小队[木叶]忍者每次造成[纯忍术]或[纯体术]伤害，攻击者成长[12%]对应类型体忍术属性。[7]次后触发[幻术·彩]。"
    }
   ],
-  "summary": "Lançado em 2025-02-01 via 限定招募. Papel: Suporte.",
+  "summary": "Lançado em 2025-02-01 via Banner Limitado. Papel: Suporte.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11041401.png",
@@ -23145,7 +23145,7 @@
     "des": "敌方阵营忍者战败后，清除尸体且无法复活。同时自身使用奥义技能击败[1]个单位后，成长[10%]体忍。"
    }
   ],
-  "summary": "Lançado em 2025-01-24 via 限定活动. Papel: Ataque.",
+  "summary": "Lançado em 2025-01-24 via evento limitado. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11103201.png",
@@ -23156,7 +23156,7 @@
   "id": "AD0055",
   "ingameId": "11070201",
   "name": "艾[忍界大战]",
-  "namePt": "艾 (Guerra Ninja)",
+  "namePt": "A (Guerra Ninja)",
   "grade": "SS",
   "element": "Raio",
   "elementCn": "雷",
@@ -23222,7 +23222,7 @@
     "des": "艾拥有[联军统帅]，极大概率闪避敌人攻击，每回合至多[1]次，闪避成功后艾获得[1]次额外普攻。己方小队[忍联合军]忍者每次释放[奥义]或[普攻]时艾成长[7%]体忍，每回合至多成长[6]次。"
    }
   ],
-  "summary": "Lançado em 2025-01-17 via 强忍降临. Papel: Ataque.",
+  "summary": "Lançado em 2025-01-17 via Banner de Força. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11070201.png",
@@ -23309,7 +23309,7 @@
   "id": "AD0057",
   "ingameId": "11022601",
   "name": "自来也[小说家]",
-  "namePt": "Jiraiya (小说家)",
+  "namePt": "Jiraiya (Romancista)",
   "grade": "SS",
   "element": "Fogo",
   "elementCn": "火",
@@ -23373,7 +23373,7 @@
     "des": "自来也每次释放技能获得[1]个[素材]，每拥有[1]个素材提升自身[10%]暴击率。集齐[7]个素材后触发[通灵术·蛤蟆见世之术]。回合结束时根据持有的[灵感]，触发对应灵感技能。"
    }
   ],
-  "summary": "Lançado em 2024-12-13 via 忍界远征. Papel: Ataque.",
+  "summary": "Lançado em 2024-12-13 via Expedição Ninja. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11022601.png",
@@ -23384,7 +23384,7 @@
   "id": "AD0058",
   "ingameId": "11170101",
   "name": "麻布伊",
-  "namePt": "麻布伊",
+  "namePt": "Mabui",
   "grade": "S",
   "element": "Raio",
   "elementCn": "雷",
@@ -23450,7 +23450,7 @@
     "des": "麻布伊每次释放技能后，己方小队忍者暴击率提升[10%]，并且己方小队[忍联合军]忍者暴击伤害提升[10%]，最多3层。"
    }
   ],
-  "summary": "Lançado em 2024-12-01 via 竞技场赛季奖励获取. Papel: Ataque.",
+  "summary": "Lançado em 2024-12-01 via prêmio de temporada da Arena. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11170101.png",
@@ -23461,7 +23461,7 @@
   "id": "AD0059",
   "ingameId": "11151101",
   "name": "卡鲁伊",
-  "namePt": "卡鲁伊",
+  "namePt": "Karui",
   "grade": "S",
   "element": "Raio",
   "elementCn": "雷",
@@ -23532,7 +23532,7 @@
     "des": "战斗开始时，全场奥义冷却低于[1]的忍者冷却变更为[1]，己方小队[带刀]忍者获得[雷电守护]。"
    }
   ],
-  "summary": "Lançado em 2024-12-01 via 限定招募获取. Papel: Suporte.",
+  "summary": "Lançado em 2024-12-01 via Banner Limitado. Papel: Suporte.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11151101.png",
@@ -23624,7 +23624,7 @@
   "id": "AD0061",
   "ingameId": "11109501",
   "name": "宇智波带土[忍界大战]",
-  "namePt": "宇智波带土 (Guerra Ninja)",
+  "namePt": "Obito Uchiha (Guerra Ninja)",
   "grade": "SS",
   "element": "Fogo",
   "elementCn": "火",
@@ -23682,7 +23682,7 @@
     "des": "免疫[目盲]以外的不良状态。极大概率闪避攻击，每回合至多[1]次。正面敌小队忍者普攻则带土增加[1]能量点，满[7]点触发[火遁·爆风乱舞]，触发[3]次后替换为[神威·转移]。"
    }
   ],
-  "summary": "Lançado em 2024-11-15 via 封印招募. Papel: Ataque.",
+  "summary": "Lançado em 2024-11-15 via Banner do Selo. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11109501.png",
@@ -23693,7 +23693,7 @@
   "id": "AD0062",
   "ingameId": "11127201",
   "name": "奥摩伊",
-  "namePt": "奥摩伊",
+  "namePt": "Ōmoi",
   "grade": "S",
   "element": "Raio",
   "elementCn": "雷",
@@ -24021,7 +24021,7 @@
   "id": "AD0066",
   "ingameId": "11075301",
   "name": "奇拉比[尾兽化]",
-  "namePt": "Killer Bee (尾兽化)",
+  "namePt": "Killer Bee (Bijū)",
   "grade": "SS",
   "element": "Raio",
   "elementCn": "雷",
@@ -24259,7 +24259,7 @@
   "id": "AD0069",
   "ingameId": "11003001",
   "name": "宇智波佐助[侠客列传]",
-  "namePt": "宇智波佐助 (Saga do Andarilho)",
+  "namePt": "Sasuke Uchiha (Saga do Andarilho)",
   "grade": "SS",
   "element": "Raio",
   "elementCn": "雷",
@@ -24332,7 +24332,7 @@
     "des": "己方小队除佐助外的[雷]属性忍者普攻，[火]属性忍者追打时，佐助暴伤和体忍成长[10%]。佐助拥有[千鸟剑意]和[无双]。"
    }
   ],
-  "summary": "Lançado em 2024-07-12 via 强忍降临. Papel: Ataque.",
+  "summary": "Lançado em 2024-07-12 via Banner de Força. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11003001.png",
@@ -24496,7 +24496,7 @@
   "id": "AD0072",
   "ingameId": "11093201",
   "name": "油女取根",
-  "namePt": "油女取根",
+  "namePt": "Aburame Torune",
   "grade": "S",
   "element": "Terra",
   "elementCn": "土",
@@ -24577,7 +24577,7 @@
   "id": "AD0073",
   "ingameId": "11022501",
   "name": "自来也[少年]",
-  "namePt": "Jiraiya (少年)",
+  "namePt": "Jiraiya (Jovem)",
   "grade": "A",
   "element": "Fogo",
   "elementCn": "火",
@@ -24650,7 +24650,7 @@
   "id": "AD0074",
   "ingameId": "11090401",
   "name": "宇智波止水[须佐能乎]",
-  "namePt": "宇智波止水 (须佐能乎)",
+  "namePt": "Shisui Uchiha (Susanoo)",
   "grade": "SS",
   "element": "Fogo",
   "elementCn": "火",
@@ -24721,7 +24721,7 @@
     "des": "免疫[目盲]以外的不良状态和特效。极大概率闪避攻击，使用追打后，获得[1]次额外闪避，每回合最多1次。止水拥有[极·瞬身之术]和[幻术封印]。"
    }
   ],
-  "summary": "Lançado em 2024-05-17 via 传说降临. Papel: Ataque.",
+  "summary": "Lançado em 2024-05-17 via Banner Lendário. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11090401.png",
@@ -24812,7 +24812,7 @@
   "id": "AD0076",
   "ingameId": "11092201",
   "name": "山中风",
-  "namePt": "山中风",
+  "namePt": "Yamanaka Fū",
   "grade": "S",
   "element": "Fogo",
   "elementCn": "火",
@@ -24894,7 +24894,7 @@
   "id": "AD0077",
   "ingameId": "11031501",
   "name": "宇智波鼬[绛月之侍]",
-  "namePt": "Itachi (绛月之侍)",
+  "namePt": "Itachi (Samurai da Lua Escarlate)",
   "grade": "SS",
   "element": "Fogo",
   "elementCn": "火",
@@ -24958,7 +24958,7 @@
     "des": "免疫[定身]以外的不良状态；首回合受到纯忍术伤害降低[50%]。己方小队奥义命中[黑炎]结算[1]次伤害。战斗开始开启[1]回合[月影结界]：鼬普攻和追打附带[黑炎]。"
    }
   ],
-  "summary": "Lançado em 2024-04-12 via 强忍降临. Papel: Ataque.",
+  "summary": "Lançado em 2024-04-12 via Banner de Força. Papel: Ataque.",
   "matches": [],
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/a20241218hyrzolStation/head/11031501.png",
@@ -25046,7 +25046,7 @@
   "id": "AD0079",
   "ingameId": "11051301",
   "name": "香燐[“晓”袍]",
-  "namePt": "Karin (“晓”袍)",
+  "namePt": "Karin (Manto da Akatsuki)",
   "grade": "SS",
   "element": "Fogo",
   "elementCn": "火",
@@ -25123,7 +25123,7 @@
   "id": "AD0080",
   "ingameId": "11007401",
   "name": "山中井野[忍界大战]",
-  "namePt": "山中井野 (Guerra Ninja)",
+  "namePt": "Ino Yamanaka (Guerra Ninja)",
   "grade": "S",
   "element": "Terra",
   "elementCn": "土",
@@ -25204,7 +25204,7 @@
   "id": "AD0081",
   "ingameId": "11047201",
   "name": "风祭萌黄[少年篇]",
-  "namePt": "风祭萌黄 (Jovem)",
+  "namePt": "Moegi Kazamatsuri (Jovem)",
   "grade": "B",
   "element": "Terra",
   "elementCn": "土",
@@ -25443,7 +25443,7 @@
   "id": "AD0084",
   "ingameId": "11016801",
   "name": "旗木卡卡西[新年]",
-  "namePt": "旗木卡卡西 (Ano Novo)",
+  "namePt": "Kakashi Hatake (Ano Novo)",
   "grade": "S",
   "element": "Raio",
   "elementCn": "雷",
@@ -25525,7 +25525,7 @@
   "id": "AD0085",
   "ingameId": "11034301",
   "name": "千手扉间[秽土转生]",
-  "namePt": "千手扉间 (Edo Tensei)",
+  "namePt": "Tobirama Senju (Edo Tensei)",
   "grade": "SS",
   "element": "Água",
   "elementCn": "水",
@@ -25609,7 +25609,7 @@
   "id": "AD0086",
   "ingameId": "11008301",
   "name": "奈良鹿丸[忍界大战]",
-  "namePt": "奈良鹿丸 (Guerra Ninja)",
+  "namePt": "Shikamaru Nara (Guerra Ninja)",
   "grade": "S",
   "element": "Fogo",
   "elementCn": "火",
@@ -25693,7 +25693,7 @@
   "id": "AD0087",
   "ingameId": "11033301",
   "name": "千手柱间[和服]",
-  "namePt": "千手柱间 (Kimono)",
+  "namePt": "Hashirama Senju (Kimono)",
   "grade": "SS",
   "element": "Terra",
   "elementCn": "土",
@@ -25776,7 +25776,7 @@
   "id": "AD0088",
   "ingameId": "11009301",
   "name": "秋道丁次[忍界大战]",
-  "namePt": "秋道丁次 (Guerra Ninja)",
+  "namePt": "Chōji Akimichi (Guerra Ninja)",
   "grade": "S",
   "element": "Fogo",
   "elementCn": "火",
@@ -25938,7 +25938,7 @@
   "id": "AD0090",
   "ingameId": "11129201",
   "name": "宇智波斑[秽土转生]",
-  "namePt": "宇智波斑 (Edo Tensei)",
+  "namePt": "Madara Uchiha (Edo Tensei)",
   "grade": "SS",
   "element": "Fogo",
   "elementCn": "火",
@@ -26018,7 +26018,7 @@
   "id": "AD0091",
   "ingameId": "11090301",
   "name": "宇智波止水[少年]",
-  "namePt": "宇智波止水 (少年)",
+  "namePt": "Shisui Uchiha (Jovem)",
   "grade": "A",
   "element": "Fogo",
   "elementCn": "火",
@@ -26178,7 +26178,7 @@
   "id": "AD0093",
   "ingameId": "11109401",
   "name": "宇智波带土[暴怒]",
-  "namePt": "宇智波带土 (暴怒)",
+  "namePt": "Obito Uchiha (Fúria)",
   "grade": "SS",
   "element": "Fogo",
   "elementCn": "火",
@@ -26253,7 +26253,7 @@
   "id": "AD0094",
   "ingameId": "11004501",
   "name": "李洛克[忍界大战]",
-  "namePt": "李洛克 (Guerra Ninja)",
+  "namePt": "Rock Lee (Guerra Ninja)",
   "grade": "S",
   "element": "Terra",
   "elementCn": "土",
@@ -26329,7 +26329,7 @@
   "id": "AD0095",
   "ingameId": "11053401",
   "name": "重吾[“晓”袍]",
-  "namePt": "Jūgo (“晓”袍)",
+  "namePt": "Jūgo (Manto da Akatsuki)",
   "grade": "SS",
   "element": "Terra",
   "elementCn": "土",
@@ -26406,7 +26406,7 @@
   "id": "AD0096",
   "ingameId": "11052301",
   "name": "水月[“晓”袍]",
-  "namePt": "Suigetsu (“晓”袍)",
+  "namePt": "Suigetsu (Manto da Akatsuki)",
   "grade": "S",
   "element": "Água",
   "elementCn": "水",
@@ -26487,7 +26487,7 @@
   "id": "AD0097",
   "ingameId": "11137101",
   "name": "无[秽土转生]",
-  "namePt": "无 (Edo Tensei)",
+  "namePt": "Mū (Edo Tensei)",
   "grade": "SS",
   "element": "Terra",
   "elementCn": "土",
@@ -26643,7 +26643,7 @@
   "id": "AD0099",
   "ingameId": "11123101",
   "name": "长门[青蛙小队]",
-  "namePt": "长门 (青蛙小队)",
+  "namePt": "Nagato (Esquadrão Sapo)",
   "grade": "A",
   "element": "Vento",
   "elementCn": "风",

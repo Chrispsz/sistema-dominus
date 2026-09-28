@@ -1,0 +1,267 @@
+// ============================================================
+// SISTEMA DOMINUS — TRADUTOR DE SKILL CN→PT (template-based)
+// O jogo publica as skills em chinês com template rígido
+// (对敌小队[3到4]体造成[80%]伤害...). Este módulo converte para
+// a língua da comunidade BR, termo a termo, em PASSAS ordenadas:
+// estados → regras específicas → verbos → vocabulário genérico.
+// O que sobrar de CN permanece como REFERÊNCIA (achar no jogo).
+// ============================================================
+
+// ---------- estados / efeitos entre colchetes ----------
+const ESTADO_CN: Record<string, string> = {
+  南北·封禁: 'vedação Sul-Norte', 驱散护盾: 'dispersa escudos',
+  黑九尾之力: 'Poder da Nove-Caudas Negra', 白绝附体: 'posse de White Zetsu',
+  战场能量吸收: 'absorção de energia de campo', 战场能量传递: 'transmissão de energia de campo',
+  倒地: 'derrubada', 小浮空: 'flutuação baixa', 大浮空: 'flutuação alta',
+  击退: 'repulsão', 点燃: 'ignição', 中毒: 'veneno', 目盲: 'cegueira',
+  麻痹: 'paralisia', 封穴: 'selo de chakra', 睡眠: 'sono',
+  定身: 'imobilização', 混乱: 'confusão', 标记: 'marca', 虚弱: 'fraqueza',
+  减速: 'lentidão', 恐惧: 'medo', 冻结: 'congelamento', 石化: 'petrificação',
+  护盾: 'escudo', 打断: 'interrupção', 必中: 'acerto garantido',
+  专注: 'concentração', 复活: 'renascimento', 封禁: 'vedação',
+  净化: 'purificação', 突袭: 'assalto', 连击: 'combo',
+  反击: 'contra-ataque', 闪避: 'esquiva', 融解: 'derretimento',
+}
+
+// ---------- vocabulário genérico (última passada, com espaços) ----------
+const VOCAB_CN: Record<string, string> = {
+  己方小队: ' o próprio esquadrão ', 已方小队: ' o próprio esquadrão ',
+  敌方小队: ' o esquadrão inimigo ', 敌方: ' inimigo ', 对敌: ' ao inimigo ',
+  小队: ' esquadrão ', 忍者: ' ninja ', 阵营: ' acampamento ',
+  每回合: ' a cada rodada ', 回合开始时: ' no início da rodada ',
+  回合结束时: ' no fim da rodada ', 行动前: ' antes de agir ',
+  行动后: ' depois de agir ', 战斗开始时: ' no início da batalha ',
+  首次: ' pela 1ª vez ', 释放: ' usa ', 触发: ' dispara ',
+  获得: ' ganha ', 附加: ' aplica ', 同时: ' e também ',
+  无法: ' não consegue ', 恢复: ' recupera ', 回复: ' recupera ',
+  消耗量: ' o gasto ', 消耗: ' gasto ', 抽取: ' rouba ', 夺取: ' rouba ',
+  暴击率: ' taxa de crítico ', 暴击: ' crítico ',
+  增益: ' buff ', 减益: ' debuff ', 奥义: ' jutsu místico ',
+  普攻: ' ataque normal ', 追打: ' persegue ', 伤害: ' dano ',
+  抗性: ' resistência ', 防御: ' defesa ', 攻击: ' ataque ',
+  体术: ' taijutsu ', 忍术: ' ninjutsu ', 查克拉: ' chakra ',
+  目标: ' alvo ', 敌人: ' inimigos ', 至多: ' no máximo ',
+  至少: ' no mínimo ', 大概率: ' grande chance de ',
+  高概率: ' alta chance de ', 一定概率: ' chance de ', 概率: ' chance de ',
+  必定: ' garante ', 回合: ' rodada ', 可叠加: ' (acumula) ',
+  极大概率: ' chance enorme ', 极大: ' enorme ',
+  每次: ' a cada ', 每: ' cada ', 最多: ' no máximo ',
+  持续: ' por ', 额外: ' extra ', 女性: ' mulher ', 全部: ' todos ',
+  全体: ' todo ', 成长: ' cresce ', 提升: ' + ', 降低: ' - ',
+  减少: ' - ', 造成: ' causa ', 并: ' e ', 和: ' e ', 或: ' ou ',
+  且: ' e ', 的: ' de ', 拥有: ' possui ', 在场时: ' em campo ',
+  体忍: ' taijutsu/ninjutsu ', 不良状态: ' estados negativos ',
+  生命值: ' vida ', 生命: ' vida ', 层: ' camada(s) ',
+  连击: ' combo ', 驱散: ' dispersa ', 护盾: ' escudo ',
+  必中: ' acerto garantido ', 自身: ' si ', 召唤: ' invocação ',
+  冷却: ' recarga ', 受到: ' recebe ', 闪避: ' esquiva ',
+  治疗: ' cura ', 选定: ' escolhido ', 最大: ' máximo ',
+  随机: ' aleatório ', 此: ' este ', 施加: ' aplica ',
+  免疫: ' imune a ', 防抗: ' def/res ', 战败: ' ao cair ',
+  增加: ' aumenta ', 木叶: ' Konoha ', 结束时: ' no fim ',
+  结束: ' fim ', 单位: ' unidade ', 随后: ' então ',
+  使: ' faz ', 至: ' até ', 可: ' pode ', 数: ' nº ',
+  次: ' vez ', 体: ' alvo(s) ', 时: ' quando ', 对: ' contra ',
+  后: ' depois ', 为: ' como ',
+  己方: ' próprio ', 叠加: ' acumula ', 角色: ' personagem ',
+  本回合: ' nesta rodada ', 必杀: ' crítico ', 最低: ' mínimo ',
+  敌: ' inimigo ', 改: ' muda ', 其: ' seu ', 下: ' próxima ',
+  点: ' ', 个: ' ',
+  复活: ' renascimento ', 自己: ' si ', 正面: ' à frente ',
+  减免: ' redução de dano ', 用: ' usa ', 一横行: ' uma fileira ',
+  分身: ' clone ', 结界: ' barreira ', 内: ' dentro de ',
+  率: ' taxa ', 有: ' tem ',
+  圈圈脸: ' Rosto Espiral ',
+  神秘面具男: ' o Homem Mascarado ', 面具男: ' Homem Mascarado ',
+}
+
+// ---------- prefixos de elemento em nomes de jutsu ----------
+const HOKU_CN: Record<string, string> = {
+  秽土转生: 'Edo Tensei', 须佐能乎: 'Susanoo',
+  水遁: 'Estilo Água', 火遁: 'Estilo Fogo', 风遁: 'Estilo Vento',
+  雷遁: 'Estilo Raio', 土遁: 'Estilo Terra', 木遁: 'Estilo Madeira',
+  沸遁: 'Estilo Fervura', 熔遁: 'Estilo Fusão', 冰遁: 'Estilo Gelo',
+  磁遁: 'Estilo Magnetismo', 爆遁: 'Estilo Explosão', 岚遁: 'Estilo Vendaval',
+  灼遁: 'Estilo Escaldadura', 尘遁: 'Estilo Partícula', 阴遁: 'Estilo Yin',
+  阳遁: 'Estilo Yang',
+}
+
+// ---------- nomes de jutsu conhecidos ----------
+const JUTSU_CN: Record<string, string> = {
+  体术攻击: 'Ataque de Taijutsu', 查克拉汲取: 'Extração de Chakra',
+  九面苏婆诃: 'Nove-Faces · Svaha', 九面兽: 'Nove-Faces',
+  南北三: 'Sul-Norte 3', 朱青空: 'Céu Escarlate', 白玉: 'Jade Branca',
+  螺旋丸: 'Rasengan', 影分身: 'Clone das Sombras', 尾兽玉: 'Bijūdama',
+  千鸟: 'Chidori', 雷切: 'Raikiri', 飞雷神: 'Deus Voador do Trovão',
+  神威: 'Kamui', 天照: 'Amaterasu', 月读: 'Tsukuyomi',
+  融合之力: 'Poder da Fusão', 神树之子: 'Filho da Árvore Divina',
+  千手怒连拳: 'Mil Mãos de Punhos Furiosos', 千手: 'Mil Mãos',
+  千压掌: 'Palma Compressora', 扦插之术: 'Técnica da Estaca',
+  木棘壁: 'Muralha de Espinhos', 怒连拳: 'Punhos Furiosos',
+  青龙掌: 'Palma do Dragão Azul', 雾里看花: 'Névoa Ilusória',
+  豪火球: 'Grande Bola de Fogo', 八门遁甲: 'Oito Portões',
+  写轮眼: 'Sharingan', 白眼: 'Byakugan', 咒印: 'Selo Amaldiçoado',
+  仙法: 'Arte Sábia', 六道: 'Seis Caminhos', 轮回眼: 'Rinnegan',
+}
+
+// ---------- regex de descrição, EM ORDEM (específico → genérico) ----------
+const DES_RULES: [RegExp, string][] = [
+  // 必杀 (crítico do místico) — vem em {} ou []
+  [/[{[]必杀时伤害提升(\d+)%[}\]]/g, ' {no crítico: dano +$1%} '],
+  [/[{[]必杀时必中[}\]]/g, ' {no crítico: acerto garantido} '],
+  [/[{[]必杀时([^}\]]*)[}\]]/g, ' {no crítico: $1} '],
+  // alvos com quantidade
+  [/对敌阵营\[(\d+)到(\d+)\]体/g, ' a [$1–$2] alvos do acampamento inimigo '],
+  [/对敌(方)?小队\[(\d+)到(\d+)\]体(目标)?/g, ' a [$2–$3] alvos do esquadrão inimigo '],
+  [/对敌(方)?小队\[(\d+)\]体(目标)?/g, ' a [$2] alvos do esquadrão inimigo '],
+  [/对敌方小队\[前(\d+)排\]敌人/g, ' às [$1 primeiras fileiras] do esquadrão inimigo '],
+  [/对(正面|面前)敌(人|方)/g, ' aos inimigos à frente '],
+  [/对敌小队全体/g, ' todo o esquadrão inimigo '],
+  [/对全体敌(人|方)/g, ' todos os inimigos '],
+  [/对选定(敌人|目标)/g, ' no alvo escolhido '],
+  [/选定目标/g, ' no alvo escolhido '],
+  [/对自身/g, ' em si '],
+  [/对己方小队/g, ' no próprio esquadrão '],
+  [/对敌小队/g, ' ao esquadrão inimigo '],
+  [/对敌方(单位|忍者)/g, ' no inimigo '],
+  // controle de chakra / ações fortes
+  [/并使目标本回合内无法恢复查克拉/g, ' e impede o alvo de recuperar chakra nesta rodada '],
+  [/使目标本回合内无法恢复查克拉/g, ' impede o alvo de recuperar chakra nesta rodada '],
+  [/并\[?夺取\]?全部普攻次数/g, ' e rouba TODOS os ataques normais '],
+  // chase: recarga / chakra / limites (conteúdo OBRIGATÓRIO no colchete)
+  [/同时奥义冷却减\[?(\d+)\]?/g, ' e reduz [$1] de recarga do místico '],
+  [/奥义冷却减\[?(\d+)\]?/g, ' recarga do místico -$1 '],
+  [/并回复\[?(\d+)\]?点查克拉/g, ' e recupera [$1] de chakra '],
+  [/回复\[?(\d+)\]?点(查克拉|生命值?)/g, ' recupera [$1] de $2 '],
+  [/抽取目标\[?(\d+)\]?点查克拉/g, ' rouba [$1] de chakra do alvo '],
+  [/每回合至多触发\[?(\d+)\]?次/g, ' dispara até [$1]× por rodada '],
+  [/至多触发\[?(\d+)\]?次/g, ' dispara no máximo [$1]× '],
+  // disparos com referência de jutsu entre colchetes
+  [/偶数回合开始时触发\[([^\]]+)\]/g, ' no início das rodadas pares, dispara [$1] '],
+  [/偶数回合开始时触发/g, ' no início das rodadas pares, dispara '],
+  [/每回合首次行动前触发\[([^\]]+)\]/g, ' antes da 1ª ação de cada rodada, dispara [$1] '],
+  [/每回合首次行动前触发/g, ' antes da 1ª ação de cada rodada, dispara '],
+  [/正面敌方小队每回合首次释放\[?奥义\]?后触发/g, ' dispara após o 1º místico inimigo da rodada '],
+  [/敌方小队每回合首次释放\[?奥义\]?后触发/g, ' dispara após o 1º místico inimigo da rodada '],
+  [/并给最后一个行动的单位附加\[([^\]]+)\]/g, ' e aplica [$1] no último que agiu '],
+  [/给最后一个行动的单位附加/g, ' aplica no último que agiu '],
+  // passivas comuns
+  [/此忍者拥有\[([^\]]+)\]，/g, ' este ninja possui [$1]; '],
+  [/此忍者拥有\[([^\]]+)\]/g, ' este ninja possui [$1] '],
+  [/己方小队忍者拥有\[?(\d+)%\]?的忍术吸血/g, ' ninjas do próprio esquadrão têm [$1%] de roubo de vida de ninjutsu '],
+  [/每次消耗查克拉时成长\[([^\]]+)\]的忍术和暴击率/g, ' a cada chakra gasto, cresce [$1] de ninjutsu e crítico '],
+  [/暴击率最多成长至\[?(\d+)%\]?/g, ' crítico cresce até no máximo [$1%] '],
+  [/之后已方小队忍者获得\[?(\d+)\]?次额外追打次数/g, ' então o próprio esquadrão ganha +[$1] chase '],
+  [/获得\[?(\d+)\]?次额外追打次数/g, ' ganha +[$1] chase '],
+  [/免疫\[([^\]]+)\]以外的不良状态/g, ' imune a estados negativos, exceto [$1] '],
+  [/己方小队拥有\[([^\]]+)\]的忍者攻击/g, ' ninjas do próprio esquadrão com [$1] atacam '],
+  [/降低目标\[?(\d+)%\]?抗性（可叠加）/g, ' reduz [$1%] de resistência do alvo (acumula) '],
+  [/降低目标\[?(\d+)%\]?(抗性|防御|忍术|体术)/g, ' reduz [$1%] de $2 do alvo '],
+  [/小队每有1个女性忍者，奥义目标数\[?(\+\d+)\]?/g, ' por ninja mulher no esquadrão, o místico ganha [$1] alvos '],
+  [/小队内女性忍者普攻时，(.{1,12})成长\[?(\d+)%\]?体术和忍术/g, ' quando uma ninja mulher do esquadrão ataca normal, $1 cresce [$2%] de taijutsu e ninjutsu '],
+  [/己方小队至多\[?(\d+)\]?体(.)属性忍者获得\[?(\d+)%\]?忍术和体术增益/g, ' até [$1] ninjas de $2 do próprio esquadrão ganham [$3%] de ninjutsu e taijutsu '],
+  [/，持续\[?(\d+)\]?回合/g, ', por [$1] rodadas '],
+  [/持续\[?(\d+)\]?回合/g, ' por [$1] rodadas '],
+  [/（可叠加）/g, ' (acumula) '],
+  [/（/g, ' ( '], [/）/g, ' ) '],
+  [/(\d+)到(\d+)/g, '$1–$2'],
+  [/(\d+)至(\d+)/g, '$1–$2'],
+  [/(\d+)层/g, '$1 camada(s)'],
+  // dano — depois das específicas
+  [/造成\[?(\d+)%\]?(的)?伤害/g, ' causa [$1%] de dano '],
+  // probabilidade + estado (estado já traduzido nesta altura)
+  [/大概率造成\[([^\]]+)\]/g, ' grande chance de [$1] '],
+  [/高概率造成\[([^\]]+)\]/g, ' alta chance de [$1] '],
+  [/一定概率造成\[([^\]]+)\]/g, ' chance de [$1] '],
+  [/必定造成\[([^\]]+)\]/g, ' garante [$1] '],
+  [/附带\[([^\]]+)\]/g, ' aplica [$1] '],
+  [/附带/g, ' aplica '],
+]
+
+const VOCAB_RULES: [RegExp, string][] = Object.entries(VOCAB_CN)
+  .sort((a, b) => b[0].length - a[0].length)
+  .map(([cn, pt]) => [new RegExp(cn, 'g'), pt] as [RegExp, string])
+
+const CJK = /[\u4e00-\u9fff]/
+
+/** Traduz [estado] entre colchetes ANTES das regras de verbo. */
+function translateBracketedStates(s: string): string {
+  const keys = Object.keys(ESTADO_CN).sort((a, b) => b.length - a.length)
+  for (const k of keys) s = s.split(`[${k}]`).join(`[${ESTADO_CN[k]}]`)
+  return s
+}
+
+/** Colchetes restantes com CN = referência de jutsu: traduz o que for conhecido. */
+function translateResidualBrackets(s: string): string {
+  return s.replace(/\[([^[\]]*[\u4e00-\u9fff][^\]]*)\]/g, (_m, inner: string) => {
+    let t = inner
+    for (const [cn, pt] of Object.entries(HOKU_CN)) t = t.split(cn).join(pt)
+    for (const [cn, pt] of Object.entries(JUTSU_CN).sort((a, b) => b[0].length - a[0].length)) t = t.split(cn).join(pt)
+    return ` [${t.replace(/·\s*·/g, '·').replace(/·/g, ' · ').trim()}] `
+  })
+}
+
+/** Descrição de skill CN → PT (multi-passada; CN restante = referência). */
+export function ptSkillDes(des: string): string {
+  if (!des) return ''
+  let out = translateBracketedStates(des)
+  for (let pass = 0; pass < 3; pass++) {
+    const before = out
+    for (const [re, rep] of DES_RULES) out = out.replace(re, rep)
+    if (out === before) break
+  }
+  for (const [re, rep] of VOCAB_RULES) out = out.replace(re, rep)
+  out = translateResidualBrackets(out)
+  return out
+    .replace(/\s+/g, ' ')
+    .replace(/，/g, ', ').replace(/。/g, '. ').replace(/、/g, ', ')
+    .replace(/\s+([,.)}])/g, '$1').replace(/([{(\[])\s+/g, '$1')
+    .replace(/\s+de\s+de\s+/g, ' de ')
+    .trim()
+}
+
+/** Nome de skill CN → PT (estilo + jutsus conhecidos; nome único fica como referência). */
+export function ptSkillName(name: string): string {
+  let s = name.replace(/[【】]/g, '')
+  for (const [cn, pt] of Object.entries(HOKU_CN)) s = s.split(cn).join(pt)
+  for (const [cn, pt] of Object.entries(JUTSU_CN).sort((a, b) => b[0].length - a[0].length)) s = s.split(cn).join(pt)
+  return s.replace(/·\s*·/g, '·').replace(/·/g, ' · ').replace(/\s+/g, ' ').trim()
+}
+
+/** Residuo CN em contagem de chars (para o UI decidir mostrar o original). */
+export function cnResidual(s: string): number {
+  return (s.match(new RegExp(CJK, 'g')) || []).length
+}
+
+// ---------- resumo PT gerado da estrutura do kit ----------
+interface NinjaLite {
+  summary?: string
+  grade: string
+  element: string
+  mystic?: { des?: string }
+  chases?: { times?: number; des?: string }[]
+  passives?: unknown[]
+}
+
+function extractTargets(des: string): string | null {
+  const m = /\[(\d+)–(\d+)\] alvos|\[(\d+)\] alvos/.exec(des)
+  return m ? (m[2] ? `${m[1]}–${m[2]}` : (m[3] ?? m[1])) : null
+}
+
+/** Linha "Lançado em X via Y. Papel: Z." em PT; se o summary for prosa CN, gera da estrutura. */
+export function ptSummary(n: NinjaLite): string {
+  const s = (n.summary || '').trim()
+  if (s && !/[\u4e00-\u9fff]/.test(s)) return s
+  const bits: string[] = [`${n.grade} · ${n.element}`]
+  const mdes = ptSkillDes(n.mystic?.des || '')
+  const tgt = extractTargets(mdes)
+  if (tgt) bits.push(`místico em ${tgt} alvos`)
+  const st = (n.mystic?.des || '').match(/\[([^\]]+)\]/g)
+  if (st && st.length) bits.push(st.slice(0, 2).map(x => x.replace(/[[\]]/g, '')).join(' + '))
+  const c = n.chases && n.chases.length
+    ? `chase ${n.chases.reduce((a, x) => a + (x.times || 1), 0)}×/rodada`
+    : 'sem chase'
+  bits.push(c)
+  if (n.passives?.length) bits.push(`${n.passives.length} passivas`)
+  return bits.join(' · ')
+}

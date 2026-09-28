@@ -41,6 +41,10 @@ export const LEADERS = leadersJson as unknown as Leader[]
 export const PETS = petsJson as unknown as Pet[]
 export const NINJA_BY_ID: Record<string, Ninja> = Object.fromEntries(NINJAS.map(n => [n.id, n]))
 export const LEADER_BY_ID: Record<string, Leader> = Object.fromEntries(LEADERS.map(l => [l.id, l]))
+// Apelidos da comunidade BR (Genma, Guruguru, Moo, White Zetsu...)
+import aliasesJson from '@/data/ninja_aliases.json'
+export interface NinjaAlias { alias: string; note: string }
+export const ALIAS_BY_ID: Record<string, NinjaAlias> = aliasesJson as unknown as Record<string, NinjaAlias>
 
 export const MOVE_STATES = ['30000053', '30000054', '30000055', '30000056']
 export const MOVE_SET = new Set(MOVE_STATES)

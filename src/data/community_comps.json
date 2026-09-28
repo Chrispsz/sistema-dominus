@@ -1,24 +1,33 @@
 {
  "updatedAt": "2026-09-29",
  "sourceLabel": "ferus9908 (Freaky Eveline) · tiojeffreybr · Mizutmoon",
- "note": "Equipes verificadas em vídeo pela comunidade BR (set/2026) e MEDIDAS pelo engine: o DOMINUS tranca o núcleo da comp, completa as lacunas com o SEU pool e compara com a busca exaustiva — mesma simulação determinística para os dois lados.",
+ "note": "Equipes verificadas em vídeo pela comunidade BR (set/2026) e MEDIDAS pelo engine: o DOMINUS tranca o núcleo da comp, completa as lacunas com o SEU pool e compara com a busca exaustiva. As 3 masmorras de farm: GATO paga DINHEIRO, LOBO paga COMIDA, PHANTOM paga FRAGMENTOS de ninja — mais a fase do Boruto na janela.",
  "dungeons": [
   {
    "id": "gato",
    "icon": "🐱",
    "pt": "Masmorra do Gato",
    "scenarioHint": "fukuru",
-   "goal": "cobre (runas/talismãs) + CUPONS por marco de dano",
-   "mechanic": "chefe de HP gigante, imune a controle, rodadas limitadas — DANO TOTAL decide",
+   "goal": "DINHEIRO — cobre/moedas que pagam equipamento, runas e talismãs",
+   "mechanic": "o gato do DINHEIRO: chefe de HP gigante, imune a controle, rodadas limitadas — DANO TOTAL decide",
    "tiers": [
     {
      "label": "Iniciante",
      "mainId": "65",
      "mainPt": "Mestre do Fogo",
      "members": [
-      { "id": "AD0065", "pt": "Kidōmaru (Edo Tensei)" },
-      { "id": "136", "pt": "Han [Jinchūriki 5 Caudas]" },
-      { "id": "158", "pt": "Darui" }
+      {
+       "id": "AD0065",
+       "pt": "Kidōmaru (Edo Tensei)"
+      },
+      {
+       "id": "136",
+       "pt": "Han [Jinchūriki 5 Caudas]"
+      },
+      {
+       "id": "158",
+       "pt": "Darui"
+      }
      ],
      "summon": "Panda (Cão serve)",
      "why": "Kidōmaru buffa fogo/vento dos rank-S e a passiva dele aumenta o dano contra bestas no PvE; Han dá +chase ao time todo round e imunidade a debuff; Darui fecha com burst de raio.",
@@ -29,9 +38,19 @@
      "mainId": "65",
      "mainPt": "Mestre do Fogo",
      "members": [
-      { "id": null, "pt": "Menma", "note": "fora do catálogo do engine (346) — o DOMINUS escolhe o melhor substituto do SEU pool" },
-      { "id": "136", "pt": "Han [Jinchūriki 5 Caudas]" },
-      { "id": "158", "pt": "Darui" }
+      {
+       "id": null,
+       "pt": "Menma",
+       "note": "fora do catálogo do engine (346) — o DOMINUS escolhe o melhor substituto do SEU pool"
+      },
+      {
+       "id": "136",
+       "pt": "Han [Jinchūriki 5 Caudas]"
+      },
+      {
+       "id": "158",
+       "pt": "Darui"
+      }
      ],
      "summon": "Panda (Cão serve)",
      "why": "Menma entra no lugar do Kidōmaru com escalonamento de dano melhor ao longo das rodadas — o resto da receita é igual.",
@@ -42,9 +61,19 @@
      "mainId": "66",
      "mainPt": "Mestre da Terra",
      "members": [
-      { "id": "209", "pt": "Mū [Edo Tensei]" },
-      { "id": "212", "pt": "Gengetsu Hōzuki [Edo Tensei]" },
-      { "id": null, "pt": "Guruguru", "note": "fora do catálogo do engine — o DOMINUS escolhe o substituto do SEU pool" }
+      {
+       "id": "209",
+       "pt": "Mū [Edo Tensei]"
+      },
+      {
+       "id": "212",
+       "pt": "Gengetsu Hōzuki [Edo Tensei]"
+      },
+      {
+       "id": "AD0031",
+       "pt": "Rosto Espiral (Guerra Ninja)",
+       "note": "o 'Guruguru' dos vídeos — agora com dados completos no engine"
+      }
      ],
      "summon": "Panda",
      "why": "Time de TERRA do meta: Mū + Gengetsu + Guruguru empilham buffs e o Gengetsu carrega o dano total — o mesmo núcleo domina o Lobo.",
@@ -58,17 +87,28 @@
    "icon": "🐺",
    "pt": "Masmorra do Lobo (Infinita)",
    "scenarioHint": "abWolves",
-   "goal": "recursos de personagens limitados + ranking SEMANAL de abates",
-   "mechanic": "matilha que não acaba — score por LOBOS ABATIDOS com o time de pé; carry entra POR ÚLTIMO",
+   "goal": "COMIDA — recursos de personagens limitados + ranking SEMANAL de abates",
+   "mechanic": "a matilha que não acaba: score por LOBOS ABATIDOS com o time de pé; carry entra POR ÚLTIMO",
    "tiers": [
     {
      "label": "Iniciante",
      "mainId": null,
      "mainPt": null,
      "members": [
-      { "id": "174", "pt": "Kurotsuchi" },
-      { "id": "7", "pt": "Zabuza", "note": "o espadachim da névoa — a versão Edo Tensei (id 190) serve igual" },
-      { "id": null, "pt": "Guruguru", "note": "fora do catálogo — o DOMINUS escolhe do SEU pool" }
+      {
+       "id": "174",
+       "pt": "Kurotsuchi"
+      },
+      {
+       "id": "7",
+       "pt": "Zabuza",
+       "note": "o espadachim da névoa — a versão Edo Tensei (id 190) serve igual"
+      },
+      {
+       "id": "AD0031",
+       "pt": "Rosto Espiral (Guerra Ninja)",
+       "note": "o 'Guruguru' dos vídeos — agora com dados completos no engine"
+      }
      ],
      "summon": "Cão",
      "why": "Trio acessível de controle + dano em área: Kurotsuchi e o espadachim limpam a matilha enquanto o terceiro amplifica.",
@@ -79,9 +119,20 @@
      "mainId": null,
      "mainPt": null,
      "members": [
-      { "id": "58", "pt": "Jiraiya", "note": "use o Jiraiya SS que tiver — o limitado mais recente é o mais forte" },
-      { "id": "112", "pt": "Chōji [Shippuden]" },
-      { "id": null, "pt": "Menma", "note": "fora do catálogo — o DOMINUS escolhe do SEU pool" }
+      {
+       "id": "58",
+       "pt": "Jiraiya",
+       "note": "use o Jiraiya SS que tiver — o limitado mais recente é o mais forte"
+      },
+      {
+       "id": "112",
+       "pt": "Chōji [Shippuden]"
+      },
+      {
+       "id": null,
+       "pt": "Menma",
+       "note": "fora do catálogo — o DOMINUS escolhe do SEU pool"
+      }
      ],
      "summon": "Panda",
      "why": "Jiraiya vira o carry principal; Chōji amplifica o crítico e derruba defesa/resistência da matilha inteira.",
@@ -92,7 +143,11 @@
      "mainId": null,
      "mainPt": null,
      "members": [
-      { "id": "AD0017", "pt": "Konohamaru (Jovem)", "note": "o resumo do vídeo cita só ele no nível 3 — o engine mede o núcleo e completa os outros 2 do SEU pool" }
+      {
+       "id": "AD0017",
+       "pt": "Konohamaru (Jovem)",
+       "note": "o resumo do vídeo cita só ele no nível 3 — o engine mede o núcleo e completa os outros 2 do SEU pool"
+      }
      ],
      "summon": "Panda",
      "why": "Nível 3 (end game) traz o Jovem Konohamaru em destaque; com 1 membro divulgado, o valor real sai da medição no engine.",
@@ -106,7 +161,7 @@
    "icon": "👻",
    "pt": "Phantom (Dungeon de Equipe)",
    "scenarioHint": "abEra",
-   "goal": "item de troca → loja do evento + recompensa do desafio semanal",
+   "goal": "FRAGMENTOS de ninja — item de troca → loja do evento",
    "mechanic": "ondas de elite com chase — limpar rápido (ideal: 1 turno) mantém a pontuação no teto",
    "tiers": [
     {
@@ -114,9 +169,19 @@
      "mainId": null,
      "mainPt": null,
      "members": [
-      { "id": "112", "pt": "Chōji [Shippuden]" },
-      { "id": "73", "pt": "Sasori", "note": "o vídeo cita Sasori (Jovem) — fora do catálogo; o base é a aproximação" },
-      { "id": "206", "pt": "Ringo Ameyuri [Edo Tensei]" }
+      {
+       "id": "112",
+       "pt": "Chōji [Shippuden]"
+      },
+      {
+       "id": "73",
+       "pt": "Sasori",
+       "note": "o vídeo cita Sasori (Jovem) — fora do catálogo; o base é a aproximação"
+      },
+      {
+       "id": "206",
+       "pt": "Ringo Ameyuri [Edo Tensei]"
+      }
      ],
      "summon": "auto",
      "why": "Ringo dispara a ultimate 2× com dano de raio em TODA a equipe inimiga e crítico alto; Chōji aumenta o crítico do time e derruba def/res; Sasori amarra os debuffs com as passivas de marionetes.",
@@ -127,7 +192,11 @@
      "mainId": null,
      "mainPt": null,
      "members": [
-      { "id": "58", "pt": "Jiraiya", "note": "assume o dano principal — complete os 2 suportes do SEU pool" }
+      {
+       "id": "58",
+       "pt": "Jiraiya",
+       "note": "assume o dano principal — complete os 2 suportes do SEU pool"
+      }
      ],
      "summon": "auto",
      "why": "Jiraiya assume o papel de principal causador de dano no lugar do trio de base.",
@@ -138,9 +207,19 @@
      "mainId": null,
      "mainPt": null,
      "members": [
-      { "id": "112", "pt": "Chōji [Shippuden]" },
-      { "id": "61", "pt": "Minato (4º Hokage)", "note": "entra no lugar do Sasori" },
-      { "id": "206", "pt": "Ringo Ameyuri [Edo Tensei]" }
+      {
+       "id": "112",
+       "pt": "Chōji [Shippuden]"
+      },
+      {
+       "id": "61",
+       "pt": "Minato (4º Hokage)",
+       "note": "entra no lugar do Sasori"
+      },
+      {
+       "id": "206",
+       "pt": "Ringo Ameyuri [Edo Tensei]"
+      }
      ],
      "summon": "auto",
      "why": "Minato substitui o Sasori: buffs e escudos além do dano — a variação mais forte do trio.",

@@ -7,7 +7,8 @@ import { Input } from '@/components/ui/input'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { NINJAS, MOVE_STATES, statePt } from '@/lib/nol'
+import { NINJAS, MOVE_STATES, statePt, ALIAS_BY_ID } from '@/lib/nol'
+import { ptSkillName, ptSkillDes, cnResidual, ptSummary } from '@/lib/skillTranslate'
 import { GradeBadge, ElementChip, StateChip, NinjaFace, SectionTitle } from './ui-bits'
 
 const TRIGGERS = [
@@ -33,7 +34,10 @@ export default function NinjaDatabase() {
       if (grade !== 'all' && n.grade !== grade) return false
       if (trigger === 'none' && n.chases.length > 0) return false
       if (trigger !== 'all' && trigger !== 'none' && !n.chases.some(c => c.triggers.includes(trigger))) return false
-      if (q && !n.namePt.toLowerCase().includes(q) && !n.name.includes(q)) return false
+      if (q && !n.namePt.toLowerCase().includes(q) && !n.name.includes(q)) {
+        const a = ALIAS_BY_ID[n.id]
+        if (!a || !a.alias.toLowerCase().includes(q)) return false
+      }
       return true
     })
   }, [search, element, grade, trigger])
@@ -75,6 +79,9 @@ export default function NinjaDatabase() {
                   className="flex flex-col items-center p-2 rounded-lg border border-stone-700 bg-stone-800/50 hover:border-emerald-400/60 text-center">
                   <NinjaFace ninja={n} size={64} />
                   <p className="text-[11px] font-semibold text-slate-200 mt-1 leading-tight line-clamp-2">{n.namePt}</p>
+                  {ALIAS_BY_ID[n.id] && (
+                    <p className="text-[9px] font-black text-amber-300/90 leading-tight mt-0.5">🔊 “{ALIAS_BY_ID[n.id].alias}”</p>
+                  )}
                   <div className="flex gap-1 items-center mt-1">
                     <GradeBadge grade={n.grade} />
                     <ElementChip element={n.element} />
@@ -94,6 +101,9 @@ export default function NinjaDatabase() {
                 <DialogTitle className="text-slate-100 flex items-center gap-2 flex-wrap">
                   <GradeBadge grade={detail.grade} />
                   {detail.namePt}
+                  {ALIAS_BY_ID[detail.id] && (
+                    <Badge className="text-[10px] bg-amber-500/15 text-amber-300 border-amber-500/40">🔊 “{ALIAS_BY_ID[detail.id].alias}” na comunidade</Badge>
+                  )}
                   <span className="text-sm text-slate-500 font-normal">{detail.name}</span>
                   <ElementChip element={detail.element} />
                 </DialogTitle>
@@ -101,7 +111,7 @@ export default function NinjaDatabase() {
               <div className="flex gap-4 flex-wrap">
                 <img src={detail.img.painting} alt={detail.namePt} className="w-28 h-28 rounded-lg object-cover border border-stone-700" />
                 <div className="flex-1 min-w-[200px]">
-                  <p className="text-xs text-slate-400 mb-2">{detail.summary}</p>
+                  <p className="text-xs text-slate-400 mb-2">{ptSummary(detail)}</p>
                   <div className="grid grid-cols-5 gap-1">
                     {(['life', 'attack', 'defense', 'ninjutsu', 'resistance'] as const).map(k => (
                       <div key={k} className="text-center">
@@ -124,10 +134,12 @@ export default function NinjaDatabase() {
               {detail.chases.length > 0 && (
                 <div>
                   <p className="text-sm font-bold text-emerald-300 mb-1">Chases (emendam o combo)</p>
-                  {detail.chases.map((c, i) => (
+                  {detail.chases.map((c, i) => {
+                    const nm = ptSkillName(c.name), de = ptSkillDes(c.des)
+                    return (
                     <div key={i} className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2 mb-1.5">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-bold text-slate-100">{c.name.replace(/[【】]/g, '')}</span>
+                        <span className="text-xs font-bold text-slate-100">{nm}</span>
                         <span className="text-[10px] text-slate-400">dispara <b>{c.times}×</b>/rodada</span>
                         <div className="ml-auto flex gap-1 items-center">
                           <span className="text-[9px] text-slate-500">gatilho:</span>
@@ -136,20 +148,36 @@ export default function NinjaDatabase() {
                           {c.effects.length ? c.effects.map(e => <StateChip key={e} id={e} />) : <span className="text-[10px] text-slate-500">sem estado</span>}
                         </div>
                       </div>
-                      <p className="text-[11px] text-slate-400 mt-1">{c.des}</p>
+                      <p className="text-[11px] text-slate-300 mt-1">{de}</p>
+                      {cnResidual(de) > 0 && (
+                        <details className="mt-1">
+                          <summary className="text-[9px] text-slate-600 cursor-pointer select-none hover:text-slate-500">texto original CN (para achar no jogo)</summary>
+                          <p className="text-[10px] text-slate-500 font-mono mt-0.5">{c.des}</p>
+                        </details>
+                      )}
                     </div>
-                  ))}
+                    )
+                  })}
                 </div>
               )}
               {detail.passives.length > 0 && (
                 <div>
                   <p className="text-sm font-bold text-purple-300 mb-1">Passivas</p>
-                  {detail.passives.map((p, i) => (
+                  {detail.passives.map((p, i) => {
+                    const nm = ptSkillName(p.name), de = ptSkillDes(p.des)
+                    return (
                     <div key={i} className="rounded-lg border border-purple-500/20 bg-purple-500/5 p-2 mb-1.5">
-                      <span className="text-xs font-bold text-slate-100">{p.name.replace(/[【】]/g, '')}</span>
-                      <p className="text-[11px] text-slate-400 mt-0.5">{p.des}</p>
+                      <span className="text-xs font-bold text-slate-100">{nm}</span>
+                      <p className="text-[11px] text-slate-300 mt-0.5">{de}</p>
+                      {cnResidual(de) > 0 && (
+                        <details className="mt-1">
+                          <summary className="text-[9px] text-slate-600 cursor-pointer select-none hover:text-slate-500">texto original CN (para achar no jogo)</summary>
+                          <p className="text-[10px] text-slate-500 font-mono mt-0.5">{p.des}</p>
+                        </details>
+                      )}
                     </div>
-                  ))}
+                    )
+                  })}
                 </div>
               )}
             </>
@@ -161,6 +189,8 @@ export default function NinjaDatabase() {
 }
 
 function SkillBlock({ title, skill, showChakra }: { title: string; skill: { name: string; des: string; effects: string[] }; showChakra?: boolean }) {
+  const nm = ptSkillName(skill.name)
+  const de = ptSkillDes(skill.des)
   return (
     <div>
       <p className="text-sm font-bold text-sky-300 mb-1">{title}
@@ -169,8 +199,15 @@ function SkillBlock({ title, skill, showChakra }: { title: string; skill: { name
         ) : null}
       </p>
       <div className="rounded-lg border border-sky-500/20 bg-sky-500/5 p-2">
-        <span className="text-xs font-bold text-slate-100">{skill.name.replace(/[【】]/g, '')}</span>
-        <p className="text-[11px] text-slate-400 mt-0.5">{skill.des}</p>
+        <span className="text-xs font-bold text-slate-100">{nm}</span>
+        {cnResidual(nm) > 0 && <span className="text-[10px] text-slate-500 font-mono ml-1.5">{skill.name.replace(/[【】]/g, '')}</span>}
+        <p className="text-[11px] text-slate-300 mt-0.5">{de}</p>
+        {cnResidual(de) > 0 && (
+          <details className="mt-1">
+            <summary className="text-[9px] text-slate-600 cursor-pointer select-none hover:text-slate-500">texto original CN (para achar no jogo)</summary>
+            <p className="text-[10px] text-slate-500 font-mono mt-0.5">{skill.des}</p>
+          </details>
+        )}
         {skill.effects.length > 0 && (
           <div className="flex gap-1 mt-1 items-center">
             <span className="text-[9px] text-slate-500">estados:</span>

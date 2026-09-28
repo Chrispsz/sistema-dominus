@@ -884,59 +884,47 @@
   ]
  },
  "masmorras": {
-  "title": "MASMORRAS & RENDA — do dia ao prêmio semanal",
-  "note": "Cada modo aparece UMA vez: o que pede, o que paga no dia, o que acumula para a semana, as equipes da comunidade (set/2026) e o cenário do DOMINUS que calcula a melhor comp PARA A SUA CONTA.",
-  "order": "Ordem do dia (~20 min): Masmorra de EXP → Masmorra de Moedas → Masmorra de Reputação → Lobo Infinito → missões diárias → Nove-Caudas 2× → Gato / Fase de Evento quando a janela abrir",
-  "resetNote": "Reset diário 18:00 BR · Reset semanal SEGUNDA 18:00 BR (o rank do Lobo e as janelas semanais fecham). Perdeu 1 dia de masmorra = ~14% da renda semanal daquela moeda — varredura só compensa no mesmo dia.",
+  "title": "MASMORRAS DE FARM — dinheiro, comida e fragmentos (do dia ao prêmio semanal)",
+  "note": "A visão da comunidade: só existem 3 masmorras de farm — o GATO paga DINHEIRO, o LOBO paga COMIDA (recursos de personagens limitados) e o PHANTOM paga FRAGMENTOS de ninja — mais a fase do BORUTO quando a janela abre. Cada modo aparece UMA vez: o que pede, o que paga, o que acumula, as equipes da comunidade e o cenário do DOMINUS para a SUA conta.",
+  "order": "Ordem do dia (~20 min): Sala da Abundância 3× (EXP → Moedas → Reputação, 3★ = varredura) → Lobo Infinito → missões diárias → Nove-Caudas 2× → Gato / Fase de Evento (Boruto) quando a janela abrir",
+  "resetNote": "⏰ Reset diário 18:00 BR · Reset semanal SEGUNDA 18:00 BR (fecha o rank do Lobo e as janelas semanais). Perdeu 1 dia de masmorra = ~14% da renda semanal daquela moeda — varredura só compensa no mesmo dia.",
   "verdict": "Resposta direta: SS do meta primeiro (classe Gengetsu — carry de PvP E da Masmorra do Lobo), suportes genéricos (Choji etc.) servem ao farm junto. Depois invista nos ninjas de farm anti-bestas (Han/Deidara/Kidomaru/Ringo) para multiplicar a renda do Gato/Lobo/Nove-Caudas. O DOMINUS valida com o SEU pool: rode os cenários e compare.",
   "modes": [
    {
-    "icon": "💠",
-    "name": "Masmorra de EXP (Trial Room)",
-    "cadence": "DIÁRIA",
-    "req": "Vencer com 4 ninjas VIVOS = 3 estrelas → destrava a VARREDURA (repetir o andar instantaneamente, sem batalhar).",
-    "gain": "EXP da conta (subir de nível = mais talentos de Main) + material de upgrade.",
-    "weekly": "A renda soma dia a dia; 3★ no andar mais alto mantém o valor/dia no teto. Com 3★, a varredura entrega o andar máximo em 2 toques.",
-    "scenario": "Masmorra de EXP",
-    "tip": "Daily obrigatória: é daqui que sai o level do Main. Termine com os 4 de pé = 3★ → libera a VARREDURA (sweep) e você nunca mais farma na mão.",
-    "scId": "abExp",
-    "ccId": null
-   },
-   {
-    "icon": "🪙",
-    "name": "Masmorra de Moedas (Bounty Trial)",
-    "cadence": "DIÁRIA",
-    "req": "Derrubar o NPC único ANTES do tempo acabar (dificuldade sobe com a conta: lv19/32/44/56).",
-    "gain": "Cobre — a moeda que trava upgrade de equipamento e habilidades.",
-    "weekly": "7 dias de cobre = os upgrades de equipamento da semana. Subiu de andar? A recompensa do dia inteiro aumenta junto.",
-    "scenario": "Masmorra de Moedas",
-    "tip": "NPC ÚNICO com LIMITE DE TEMPO: não matou = falhou. Dano por rodada manda; equipamento come mais moeda do que produz, então nunca perca a tentativa.",
-    "scId": "abCoin",
-    "ccId": null
-   },
-   {
-    "icon": "📜",
-    "name": "Masmorra de Reputação (Repute Trial)",
-    "cadence": "DIÁRIA",
-    "req": "Aguentar uma luta LONGA: chefe + 2 ajudantes — sobrevivência vale mais que burst.",
-    "gain": "Reputação — a moeda que TREINA invocações (kuchiyose).",
-    "weekly": "Reputação vira nível de invocação, que vira chase mais forte — realimenta o combo do seu time principal.",
-    "scenario": "Masmorra de Reputação",
-    "tip": "A reputação treina as INVOCAÇÕES — que alimentam o próprio combo infinito. Renda composta: leve sustentação (cura/escudo) e termine os 4 de pé.",
-    "scId": "abRepute",
-    "ccId": null
-   },
-   {
-    "icon": "🐺",
+    "icon": "🐺🍖",
     "name": "Lobo Infinito (Masmorra do Lobo)",
     "cadence": "DIÁRIA",
     "req": "Matar o MÁXIMO de lobos da matilha antes de cair (6/6 = teto). Suportes primeiro, carry de burst por último.",
-    "gain": "Recursos de personagens limitados + posição no ranking.",
+    "gain": "COMIDA: recursos de personagens limitados (o que sobe os seus ninjas principais) + posição no ranking.",
     "weekly": "O ranking é SEMANAL e fecha no reset de segunda — o dano/abates acumulados da semana decidem o prêmio.",
     "scenario": "Lobo Infinito",
     "tip": "Matilha que não acaba: score por LOBOS ABATIDOS com o time de pé. Doutrina BR (Eveline): carry estilo Gengetsu posicionado POR ÚLTIMO recebendo os buffs (Moo/White Zetsu/Choji/Darui); invocação Panda (Cão p/ iniciantes).",
     "scId": "abWolves",
     "ccId": "lobo"
+   },
+   {
+    "icon": "🐱💰",
+    "name": "Gato Infinito (Fukurukumaru)",
+    "cadence": "JANELA DE EVENTO",
+    "req": "Dano no gato de HP gigante (imune a controle) — quem fecha o loop de chase infinito domina. Tentativas grátis por dia na janela.",
+    "gain": "DINHEIRO: cobre/moedas — a moeda que paga equipamento, runas e talismãs (e trava a conta se faltar).",
+    "weekly": "A janela é CURTA — usar as tentativas grátis TODO dia de janela é a diferença entre 1 e 10-pulls de graça no fim da semana.",
+    "scenario": "Gato Infinito",
+    "tip": "O chefe tem HP gigante, imune a controle, rodadas limitadas — mais dano = mais cupons. Doutrina: combo infinito (autômato fechado) + invocações de limiar + amplicadores de chase. O Han[5-caudas] é o amplificador clássico aqui. Quando a janela abre, é prioridade máxima da rotina do dia.",
+    "scId": "fukuru",
+    "ccId": "gato"
+   },
+   {
+    "icon": "👻🧩",
+    "name": "Phantom — Masmorra de Equipe (fragmentos)",
+    "cadence": "JANELA ROTATIVA",
+    "req": "Esquadrão elite com chase forte — limpar as ondas (ideal: em 1 turno só, como ensinam os vídeos de ranking).",
+    "gain": "FRAGMENTOS de ninja: item de troca → loja do evento (fragmentos, adornos, recursos).",
+    "weekly": "A loja FECHA junto com o evento — item que sobra vira nada. Priorize os FRAGMENTOS que completam time.",
+    "scenario": "Fase de Evento (Boruto)",
+    "tip": "Esquadrão elite da época dentro da Sala da Abundância. Jogue todo dia a janela aberta, guarde o item e decida a loja SÓ NO FIM — a melhor troca nem sempre é o ninja da vez.",
+    "scId": "abEra",
+    "ccId": "phantom"
    },
    {
     "icon": "🦊",
@@ -951,41 +939,18 @@
     "ccId": null
    },
    {
-    "icon": "🐱",
-    "name": "Gato Infinito (Fukurukumaru)",
-    "cadence": "JANELA DE EVENTO",
-    "req": "Dano no gato de HP gigante (imune a controle) — quem fecha o loop de chase infinito domina. Tentativas grátis por dia na janela.",
-    "gain": "CUPONS (moeda de recrutamento premium) por marco de dano.",
-    "weekly": "A janela é CURTA — usar as tentativas grátis TODO dia de janela é a diferença entre 1 e 10-pulls de graça.",
-    "scenario": "Gato Infinito",
-    "tip": "O chefe tem HP gigante, imune a controle, rodadas limitadas — mais dano = mais cupons. Doutrina: combo infinito (autômato fechado) + invocações de limiar + amplicadores de chase. O Han[5-caudas] é o amplificador clássico aqui. Quando a janela abre, é prioridade máxima da rotina do dia.",
-    "scId": "fukuru",
-    "ccId": "gato"
-   },
-   {
-    "icon": "🎆",
-    "name": "Fase de Evento (Boruto/época)",
-    "cadence": "JANELA ROTATIVA",
-    "req": "Esquadrão elite com chase forte — limpar as ondas (ideal: em 1 turno só, como ensinam os vídeos de ranking).",
-    "gain": "Item de troca → loja do evento (fragmentos, adornos, recursos).",
-    "weekly": "A loja FECHA junto com o evento — item que sobra e não é trocado vira nada. Priorize fragmentos que completam time.",
-    "scenario": "Fase de Evento (Boruto)",
-    "tip": "Esquadrão elite da época dentro da Sala da Abundância. Jogue todo dia a janela aberta, guarde o item e decida a loja SÓ NO FIM — a melhor troca nem sempre é o ninja da vez.",
-    "scId": "abEra",
-    "ccId": "phantom"
-   },
-   {
     "icon": "✅",
     "name": "Missões diárias (atividade)",
     "cadence": "DIÁRIA",
-    "req": "Completar as missões do dia — as 4 masmorras acima + duelos já entregam a maior parte da atividade.",
+    "req": "Completar as missões do dia — Sala da Abundância 3× + Lobo + duelos já entregam a maior parte da atividade.",
     "gain": "Cofres de atividade → convocações, energia e recursos.",
     "weekly": "A barra de atividade SEMANAL paga no topo — dia sem dailies quebra a barra da semana inteira.",
     "scenario": "—",
     "scId": null,
     "ccId": null
    }
-  ]
+  ],
+  "dailiesNote": "💠 As dailies da SALA DA ABUNDÂNCIA (Masmorra de EXP · Masmorra de Moedas · Masmorra de Reputação) são de graça e sem segredo: vença com 4 de pé = 3★ → destrava a VARREDURA e nunca mais farma na mão. EXP sobe o Main, cobre paga o equipamento, reputação treina a invocação. Os cenários delas continuam no DOMINUS (grupo Dailies da Abundância) para quem quer a comp exata."
  },
  "investPriority": {
   "title": "🎯 QUEM BUSCAR PRIMEIRO — a ordem de investimento da comunidade",
@@ -1103,8 +1068,8 @@
      "why": "Time de ÁGUA e liga com o Minato — uso situacional, só com o topo já coberto."
     },
     {
-     "id": "155",
-     "note": "Zetsu é a aproximação do catálogo; Guran fora dele",
+     "id": "AD0049",
+     "note": "Black Zetsu agora é real no engine (AD0049); Guran segue fora do catálogo",
      "name": "Black Zetsu / Guran",
      "pos": "#6",
      "why": "PvE / completa facção — só quando tudo acima estiver coberto."
