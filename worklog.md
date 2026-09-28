@@ -479,3 +479,24 @@ Work Log:
 Stage Summary:
 - v7.8-FERRAMENTA: skills traduzidas em PT (CN só como referência), apelidos da comunidade viram cidadãos de primeira classe (busca por "genma"/"guruguru" funciona), masmorras na estrutura que a comunidade usa (3 de farm + boruto) e medição com roster completo mostrando que o DOMINUS já encontra comps SUPERIORES às da comunidade — com Genma como descoberta central.
 - Pendências: Menma/Sasori (Jovem)/Fuka/Guran seguem fora do catálogo (não existem no banco com esses nomes — confirmar grafia CN com o usuário se necessário); tradutor cobre ~90% dos templates comuns (prosa única de passivas raras pode manter trecho CN como referência).
+
+---
+Task ID: masmorras-modelo-real-v79
+Agent: main (Super Z)
+Task: Correção final das masmorras (palavra do jogador): "tem 3 masmorras... gato dando ryos, lobo dando comidas e ninjas dando fragmentos, todos com ranking semanal de pontuacao e respectiva recompensa de cupons semanal no reset da semana... elas tem level ate liberar o modo infinito que nele voce vai pontuar o maximo possivel dentro dos 10 turnos" — Trial Rooms (EXP/Moedas/Reputação) não existem como masmorra separada (Moedas=Gato), Boruto é só derrotar e sai da lista.
+
+Work Log:
+- nol.ts: ScenarioId 14→11 (removidos abExp/abCoin/abRepute/abEra); phantom criado (Masmorra dos Ninjas, 🧩, fragmentos, ondas elite); descs de Gato/Lobo/Phantom com o modelo completo NÍVEIS → MODO INFINITO (10 turnos) → RANKING SEMANAL → CUPONS no reset de segunda.
+- scenarios.ts: buildExpTrial/buildCoinBoss/buildReputeTrial DELETADOS; buildEraPhase→buildPhantomWaves (Ninjas Elite, maxRounds 10); buildMoneyCat e buildWolfPack com maxRounds 10 (Modo Infinito real); scenarioScore: casos abExp/abCoin/abRepute removidos, abEra→phantom (ttk baixo = score no teto).
+- dominus.ts: imports limpos; DOM_W fukuru/abWolves/phantom com comentário do modelo; simLine sem Trial Rooms + linha "onda elite"; runScenarioSims phantom→buildPhantomWaves.
+- explain.ts: casos abExp/abCoin/abRepute removidos; abEra→phantom (fragmentos/10 turnos); lista de sobrevivência atualizada.
+- dominus.tsx: SC_GROUPS = MASMORRAS DE FARM (fukuru/abWolves/phantom, cadence "🐱 ryos · 🐺 comida · 🧩 fragmentos — níveis → Modo Infinito (10 turnos) · ranking semanal → cupons") / Evento (Nove-Caudas) / PvP & progressão; grupo "Dailies da Sala da Abundância" DELETADO; todayFocus = ['fukuru','abWolves','phantom'] com nota "segunda = ranking zerou — os 3 de farm pagam CUPONS".
+- community_comps.json: scenarioHint do phantom = 'phantom' (era abEra — hipótese Boruto corrigida); note sem Boruto e com Modo Infinito/cupons; mechanics dos 3 com 10 turnos.
+- intel.json: masmorras — title/note/order/resetNote reescritos; cadences "NÍVEIS → MODO INFINITO" ×3; Phantom renomeado "Masmorra dos Ninjas (Phantom)" com scId phantom; dailiesNote das Trial Rooms REMOVIDO; f2pEconomy.weeklyChecklist[1] corrigido (3 masmorras + Modo Infinito + cupons).
+- Medições: scripts/measure_han_v79.mts — com pool COMPLETO (346) nos 10 turnos, topo livre S220 (Genma no núcleo) vs núcleo Han S214 = 97,3%; test_engine.mts invariante FUKURU×HAN recalibrado (≥95% do topo) em vez de "Han no top-8" (calibrado no modelo antigo de 6 rodadas).
+- QA: tsc 0 erros · eslint limpo · build verde · test_engine/test_explain/test_translate 🏁 · scripts/qa_v79.js 30/30 (zero menções a EXP/Moedas/Reputação/Sala da Abundância/Boruto na UI; 3 pills de farm; VS COMUNIDADE acoplado ao phantom; regressões v7.7/v7.8 intactas) · screenshot download/intel-v79.png.
+
+Stage Summary:
+- v7.9-MASMORRAS-REIAS: o site agora fala o idioma do jogo que o usuário JOGA — 3 masmorras de farm (Gato=ryos, Lobo=comida, Ninjas=fragmentos), todas níveis → Modo Infinito (10 turnos) com ranking semanal pagando cupons no reset de segunda; "melhores comps" viram o eixo (VS COMUNIDADE medindo cada masmorra). Trial Rooms e Boruto deixaram de existir no engine, na UI e nos dados.
+- Verdade medida: com roster completo de SS, Genma assume o topo absoluto do Gato nos 10 turnos, mas o núcleo com Han fica a 97,3% — o "必备" da comunidade segue correto para contas reais.
+- Pendências mantidas: Menma/Sasori (Jovem)/Fuka/Guran fora do catálogo; confirmar com print o nome in-game exato da Masmorra dos Ninjas (Phantom) e se o Gato tem janela de abertura (texto atual assume rotina diária).
