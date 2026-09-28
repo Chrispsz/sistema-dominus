@@ -134,5 +134,18 @@ const phantNiv = await optimizeDominus(all, SCENARIOS.find(s => s.id === 'phanto
 assert(wolfNiv.every(r => r.sim && r.sim.rounds <= 5) && phantNiv.every(r => r.sim && r.sim.rounds <= 5),
   'TURNOS NÍVEIS: Lobo e Phantom também respeitam o teto de 5 turnos')
 
+// v7.13: BURACO DE REFINAMENTO FECHADO — a busca livre deve alcançar (ou superar)
+// QUALQUER comp de núcleo travado na MESMA conta. Caso real medido: Gato Infinito,
+// pool de teste — a busca livre parava em 196.0 enquanto o core-lock media 200.0
+// (Han+Darui+Jiraiya com o Mestre do Fogo), porque o trio tinha heurística média e
+// ficava fora do corte de finalistas (nunca recebia posição/invocação/passiva).
+// Cota de finalistas por main ordenada POR SIMULAÇÃO resolveu.
+const qaPool = ['209', '212', 'AD0031', 'AD0006', 'AD0065', '136', '158', '112', '206', '73', '174', '58', '61', '1', '2', '3']
+const qaAcc = { ...DEFAULT_ACCOUNT, mainLevel: 40, unlocked: unlockedAtLevel(40), petId: 'auto', petVariant: -1, farmInfinite: true }
+const fkInfFree = await optimizeDominus(qaPool, fk, 3, 'auto', qaAcc)
+const fkInfCore = await optimizeDominus(qaPool, fk, 1, 'auto', qaAcc, undefined, { coreIds: ['136', '158'], leaderId: '65' })
+assert(fkInfFree[0]!.simScore >= fkInfCore[0]!.simScore - 0.01,
+  `FINALISTAS×SIM: busca livre (${fkInfFree[0]!.simScore.toFixed(1)}) alcança/supera o core-lock (${fkInfCore[0]!.simScore.toFixed(1)}) na mesma conta`)
+
 console.log(failures === 0 ? '\n🏁 TODOS OS INVARIANTES OK' : `\n💥 ${failures} invariantes violados`)
 process.exit(failures === 0 ? 0 : 1)

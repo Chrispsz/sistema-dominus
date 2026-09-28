@@ -41,7 +41,7 @@
             {
               "id": null,
               "pt": "Menma",
-              "note": "fora do catálogo do engine (346) — o DOMINUS escolhe o melhor substituto do SEU pool"
+              "note": "sem kit no banco: Menma não existe no servidor-base (CN) que alimenta o engine — a lista oficial de 346 ninjas não o tem; o DOMINUS escolhe o melhor substituto do SEU pool"
             },
             {
               "id": "136",
@@ -53,7 +53,7 @@
             }
           ],
           "summon": "Panda (Cão serve)",
-          "why": "Menma entra no lugar do Kidōmaru com escalonamento de dano melhor ao longo das rodadas — o resto da receita é igual.",
+          "why": "Menma entra no lugar do Kidōmaru com escalonamento de dano melhor ao longo das rodadas — o resto da receita é igual. No engine, a vaga do Menma é preenchida pelo melhor do seu pool e medida na mesma simulação.",
           "src": "Nível 2 — mesmo vídeo"
         },
         {
@@ -131,11 +131,11 @@
             {
               "id": null,
               "pt": "Menma",
-              "note": "fora do catálogo — o DOMINUS escolhe do SEU pool"
+              "note": "sem kit no banco: Menma não existe no servidor-base (CN) que alimenta o engine — a lista oficial de 346 ninjas não o tem; o DOMINUS escolhe o melhor substituto do SEU pool"
             }
           ],
           "summon": "Panda",
-          "why": "Jiraiya vira o carry principal; Chōji amplifica o crítico e derruba defesa/resistência da matilha inteira.",
+          "why": "Jiraiya vira o carry principal; Chōji amplifica o crítico e derruba defesa/resistência da matilha inteira. No engine, a vaga do Menma é preenchida pelo melhor do seu pool e medida na mesma simulação.",
           "src": "Nível 2 — mesmo vídeo"
         },
         {

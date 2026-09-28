@@ -900,9 +900,35 @@ export async function optimizeDominus(
   head.sort((a, b) => b.score - a.score)
 
   // ---- ESTÁGIO 4: FINALISTAS — posições × invocações × passivas POR SIMULAÇÃO ----
+  // v7.13: quem entra no refinamento agora é escolhido por DUAS filas — a nota
+  // heurística (já inclui sim0) E a nota de SIMULAÇÃO pura (a verdade final).
+  // Buraco fechado: um trio com heurística média mas simulação de topo (ex.:
+  // Han+Darui+Jiraiya no Gato Infinito — a busca livre parava em 196.0 enquanto o
+  // core-lock media 200.0 na MESMA conta) ficava fora do corte dos 144 e nunca
+  // recebia refinamento de posição/invocação/passiva. União das filas = o mesmo
+  // orçamento (FINALIST_CAP) cobrindo os dois sinais.
+  const FINAL_BY_SIM = Math.ceil(FINALIST_CAP * 0.6)
+  const PER_LEADER_FINALIST = Math.ceil(FINALIST_CAP / Math.max(1, leaders.length))
+  const bySimRank = [...head].sort((a, b) => (b.simScore - a.simScore) || (b.score - a.score))
+  const chosen = new Set<DominusResult>()
+  // COTA POR MAIN: cada main manda seus melhores trios POR SIMULAÇÃO direto ao
+  // refinamento. Sem a cota, um trio sensível a posição com heurística média
+  // (ex.: Han+Darui+Jiraiya com o Mestre do Fogo no Gato Infinito — a busca livre
+  // parava em 196.0 enquanto o core-lock media 200.0 na MESMA conta) ficava fora
+  // do corte global (144) e nunca recebia refinamento de posição/invocação/passiva.
+  for (const leader of leaders) {
+    const mine = head.filter(r => r.leaderId === leader.id)
+      .sort((a, b) => (b.simScore - a.simScore) || (b.score - a.score))
+    let c = 0
+    for (const r of mine) { chosen.add(r); if (++c >= PER_LEADER_FINALIST) break }
+  }
+  for (const r of bySimRank) { chosen.add(r); if (chosen.size >= FINALIST_CAP) break }
+  for (const r of head) { chosen.add(r); if (chosen.size >= FINALIST_CAP) break }
+  const finalists = [...chosen]
   await tick(4, 'refinando finalistas: posições × invocações × passivas', 92)
-  await refineFinalists(head, scenario, account, avg, Math.min(FINALIST_CAP, head.length), async (i, n) =>
+  await refineFinalists(finalists, scenario, account, avg, finalists.length, async (i, n) =>
     tick(4, `refinando finalista ${i + 1}/${n} (posições × invocações × passivas)`, 92 + ((i + 1) / n) * 7))
+  head.sort((a, b) => b.score - a.score)
 
   // Diversidade: máx. 3 por main, trio único
   const perLeader: Record<string, number> = {}

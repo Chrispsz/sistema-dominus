@@ -154,7 +154,9 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
               const locked = [...new Set(tier.members.filter(m => m.id && ownedIds.includes(m.id)).map(m => m.id!))]
               const missing = tier.members
                 .filter(m => !m.id || !ownedIds.includes(m.id))
-                .map(m => ({ pt: m.pt, reason: !m.id ? 'fora do catálogo do engine' : 'não está no seu pool' }))
+                .map(m => ({ pt: m.pt, reason: !m.id
+                  ? 'sem kit no banco — o ninja não existe no servidor-base (CN) que alimenta o engine; a lacuna é preenchida com o melhor do seu pool'
+                  : 'não está no seu pool — marque no card A MINHA CONTA para o engine medir com ele' }))
               if (locked.length === 0) {
                 ccRuns.push({ dungeonId: ccD.id, tierIdx: ti, tier, result: null, missing, locked })
                 continue
@@ -515,8 +517,11 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
                         </span>
                       )
                     }
+                    const gapTip = m.id
+                      ? 'não está no seu pool — marque no card A MINHA CONTA para o engine medir com ele'
+                      : 'sem kit no banco: o ninja NÃO existe no servidor-base (CN) que alimenta o engine — sem id, stats ou chases para simular · a vaga dele recebe o melhor substituto do SEU pool'
                     return (
-                      <span key={i} title={m.note || (m.id ? 'não está no seu pool' : 'fora do catálogo do engine')} className="rounded-md border border-rose-500/40 bg-rose-500/5 px-2 py-1 text-[10px] font-bold text-rose-300">
+                      <span key={i} title={m.note || gapTip} className="rounded-md border border-rose-500/40 bg-rose-500/5 px-2 py-1 text-[10px] font-bold text-rose-300">
                         ✖ {m.pt}<span className="font-normal text-rose-300/70"> ({m.id ? 'não tem' : 'sem dados'})</span>
                       </span>
                     )
@@ -527,7 +532,7 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
                     <div className="h-1.5 bg-stone-800 rounded-full overflow-hidden">
                       <div className={`h-full rounded-full ${beats ? 'bg-gradient-to-r from-amber-500 to-yellow-300' : 'bg-gradient-to-r from-stone-600 to-stone-500'}`} style={{ width: `${pct}%` }} />
                     </div>
-                    <p className="text-[10px] text-slate-500 mt-1">núcleo travado: {r.locked.length}/{r.tier.members.length} · lacunas completadas pelo seu pool</p>
+                    <p className="text-[10px] text-slate-500 mt-1">núcleo travado: {r.locked.length}/{r.tier.members.length} · lacunas completadas pelo seu pool{r.tier.members.some(m => !m.id) ? ' · chip vermelho = ninja sem dados no servidor-base (a vaga dele recebe o melhor substituto)' : ''}</p>
                   </div>
                 ) : (
                   <p className="text-[10px] text-rose-300/80 mt-2">nenhum membro do núcleo está na sua conta — a comp não pode ser medida ainda</p>
