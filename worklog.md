@@ -519,3 +519,22 @@ Stage Summary:
 - v7.10-MASMORRAS-REIAS: a mecânica de turnos está agora calibrada no que o jogo REALmente faz (evidência de vídeo CN + guias): níveis são limpeza sem score (acaba ao derrotar — sem teto reduzido de turnos), Infinito/Inferno são 10 turnos com o boss voltando, ranking semanal paga ~1.000 cupons/semana no reset de segunda. O engine já modelava 10 turnos — o site agora EXPLICA a mecânica com precisão de jogador.
 - Resposta direta ao usuário: sim, o Infinito vai até o turno 10 (boss retorna); antes do Infinito a batalha acaba ao derrotar o chefe (não há evidência de teto reduzido — e o score não existe lá de qualquer forma).
 - Pendências mantidas: Menma/Sasori (Jovem)/Fuka/Guran fora do catálogo; confirmar com print o nome in-game exato da Masmorra dos Ninjas (Phantom).
+
+---
+Task ID: sem-clone-infinite-toggle-v711
+Agent: main (Super Z)
+Task: (1) Regra do jogo relatada pelo usuário: o MESMO personagem não pode se repetir na comp — nem versões diferentes ("dois narutos mesmo que diferente") — evidência: ordem de ação do engine mostrava 2× Homem Mascarado (id 170 + AD0006); (2) botão para ativar/desativar o MODO INFINITO (ou auto pelo nível da conta — usuário lembra que a liberação é ~nv6); (3) "tudo agora no site é extremamente perfeito?" — resposta honesta no fechamento.
+
+Work Log:
+- Banco auditado: 84 grupos de cartas compartilham o mesmo personagem-base (12 Narutos, 9 Sasukes, 7 Tsunades, 7 Pains...) + 14 pares de grafia dividida (卡卡西≡旗木卡卡西, 水门≡波风水门, 佐助≡宇智波佐助, 止水, 再不斩, 雏田, 由木人, 志乃, 阿斯玛, 红豆, 宁次, 井野, 鹿丸, 丁次). Carta ≠ personagem.
+- nol.ts: baseCharKey() (tira [ ]/【 】/ variante) + BASE_UNIFY (14 unificações) + BASE_CHAR_BY_ID pré-computado.
+- dominus.ts: optimizeDominus filtra TODAS as triplas com personagem-base repetido (busca livre e preenchimento de core-lock; núcleo travado completo fica intacto por fidelidade de medição). DominusAccount ganha farmInfinite?: 'auto'|'on'|'off'.
+- scenarios.ts: setFarmInfinite/farmInfiniteActive + FARM_INFINITE_LEVEL=6; buildMoneyCat em NÍVEIS = gato HP×4/def×1.15 e mode 'kill' (derrotou, acabou) vs INFINITO HP×15 mode 'damage' (10 turnos); scenarioScore de fukuru/abWolves com ramos de NÍVEIS (ttk decide); simLine com frases por modo.
+- dominus.tsx: botão ♾️ MODO INFINITO no grupo MASMORRAS DE FARM — ciclo AUTO (nv6+ → ON/OFF) → LIGADO → SÓ NÍVEIS, persiste no nol-account-v1; cacheKey inclui o modo (trocar recomputa); setAccount passado pelo page.tsx; fix do ciclo (undefined ≡ auto).
+- page.tsx: v7.10 → v7.11-SEM-CLONE (header + footer).
+- Testes: test_engine.mts +2 invariantes SEM CLONE (0 violações de personagem-base em 11 cenários; probe 2× Homem Mascarado 170+AD0006 nunca junto) — TODOS os invariantes OK (FUKURU×HAN 97,3% mantido, 20.294 batalhas, determinismo). scripts/check_base_dedupe.mts: 0 violações em comps curadas + tiers da comunidade.
+- QA: tsc 0 · eslint limpo · build verde · scripts/qa_v711.js 14/14 (botão presente/estado/ciclo/persistência, SIM de NÍVEIS no Gato, ordem de ação do topo sem repetição, sem erros de página) · screenshot download/dominus-v711-toggle.png · commit.
+
+Stage Summary:
+- v7.11-SEM-CLONE: o engine agora obedece a regra real de formação do jogo — 1 personagem por equipe, independente da carta/versão (84 grupos + 14 unificações cobertos); o caso exato do usuário (2× Homem Mascarado) virou invariante de teste. E as masmorras de farm ganharam o botão ♾️ MODO INFINITO (auto nv6 → LIGADO → SÓ NÍVEIS) com modelagem distinta: Infinito = 10 turnos de score com o boss voltando; Níveis = derrotou, acabou (gato batível, ttk decide).
+- Respondido ao usuário: a base está honesta — v7.10 (turnos/mecânica real) + v7.11 (sem clone + botão). Pendências mantidas: Menma/Sasori (Jovem)/Fuka/Guran fora do catálogo; confirmar nome in-game do Phantom com print; nível exato de liberação do Infinito é "≈6" (palavra do jogador) — o botão manual cobre qualquer desvio.

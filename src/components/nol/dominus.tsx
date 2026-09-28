@@ -11,6 +11,7 @@ import {
   optimizeDominus, bestMainVerdicts, starterMainVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit, DominusAccount,
   RUN_STATS, EngineProgress, StarterVerdict,
 } from '@/lib/dominus'
+import { FARM_INFINITE_LEVEL } from '@/lib/scenarios'
 import { CURATED_FORMATIONS } from '@/lib/nol'
 import { rankGap, whyThisComp } from '@/lib/explain'
 import { ptSkillName } from '@/lib/skillTranslate'
@@ -31,6 +32,7 @@ interface CCRun { dungeonId: string; tierIdx: number; tier: CCTier; result: Domi
 interface Props {
   ownedIds: string[]
   account: DominusAccount
+  setAccount: (a: DominusAccount | ((prev: DominusAccount) => DominusAccount)) => void
   onLoadTeam: (leaderId: string, memberIds: string[], cfg?: { mystic?: number; normal?: number; chase?: number }, petId?: string | null, petVariant?: number) => void
   goToRoster: () => void
 }
@@ -51,7 +53,7 @@ interface EngineData {
 // Cache em nível de módulo: voltar p/ cenário/aba já calculada = instantâneo
 const ENGINE_CACHE = new Map<string, EngineData>()
 const cacheKey = (owned: string[], scenarioId: string, account: DominusAccount, leaderFilter: string, limit: number) =>
-  `${scenarioId}|${leaderFilter}|${limit}|${account.mainLevel}|${account.petId}|${account.petVariant}|${JSON.stringify(account.unlocked)}|${owned.slice().sort().join(',')}`
+  `${scenarioId}|${leaderFilter}|${limit}|${account.mainLevel}|${account.petId}|${account.petVariant}|${account.farmInfinite || 'auto'}|${JSON.stringify(account.unlocked)}|${owned.slice().sort().join(',')}`
 
 // grupos de cenários — a UI AGRUPA para não virar parede de cartões;
 // o engine continua com os 11 cenários completos (rigor por modo intacto).
@@ -81,7 +83,7 @@ function todayFocus(mainLevel: number): { ids: ScenarioId[]; note: string } {
   return { ids, note: parts.join(' · ') }
 }
 
-export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: Props) {
+export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goToRoster }: Props) {
   const [scenario, setScenario] = useState<ScenarioId>('arena')
   const [leaderFilter, setLeaderFilter] = useState<string>('auto')
   const [progress, setProgress] = useState<EngineProgress | null>(null)
@@ -89,6 +91,15 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
   const [err, setErr] = useState('')
   const [today, setToday] = useState<{ ids: ScenarioId[]; note: string } | null>(null)
   const autoSetRef = useRef<ScenarioId | null>(null)
+
+  // ♾️ MODO DAS MASMORRAS: 'auto' liga o Infinito a partir do nv6 (liberação no
+  // jogo); 'on'/'off' forçam. O engine lê isso por busca (scenarios.setFarmInfinite).
+  const farmInfEff = account.farmInfinite === 'on' ? true : account.farmInfinite === 'off' ? false : account.mainLevel >= FARM_INFINITE_LEVEL
+  const farmInfMode = account.farmInfinite || 'auto'
+  const cycleFarmInf = () => setAccount(a => {
+    const cur = a.farmInfinite || 'auto'
+    return { ...a, farmInfinite: cur === 'auto' ? 'on' : cur === 'on' ? 'off' : 'auto' }
+  })
 
   const sc = SCENARIOS.find(s => s.id === scenario)!
 
@@ -245,9 +256,19 @@ export default function Dominus({ ownedIds, account, onLoadTeam, goToRoster }: P
           <div className="space-y-2">
             {SC_GROUPS.map(g => (
               <div key={g.label}>
-                <div className="flex items-baseline gap-2 mb-1">
+                <div className="flex items-baseline gap-2 mb-1 flex-wrap">
                   <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">{g.label}</span>
                   <span className="text-[10px] text-slate-600">{g.cadence}</span>
+                  {g.label === 'MASMORRAS DE FARM' && (
+                    <button
+                      onClick={cycleFarmInf}
+                      title="Modo Infinito = 10 turnos de score (o boss volta ao ser derrotado) · Níveis = derrotou, acabou. AUTO liga o Infinito a partir do nível de conta que libera o modo (nv6). Toque para alternar: auto → ligado → só níveis."
+                      className={`ml-auto px-2 py-0.5 rounded-md border text-[10px] font-bold transition-colors ${farmInfEff
+                        ? 'border-cyan-400 bg-cyan-500/10 text-cyan-300'
+                        : 'border-amber-500/60 bg-amber-500/10 text-amber-300'}`}>
+                      ♾️ MODO INFINITO: {farmInfMode === 'auto' ? `AUTO (nv${FARM_INFINITE_LEVEL}+ → ${farmInfEff ? 'ON' : 'OFF'})` : farmInfEff ? 'LIGADO' : 'SÓ NÍVEIS'}
+                    </button>
+                  )}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {g.ids.map(id => {

@@ -40,6 +40,30 @@ export const NINJAS = ninjasJson as unknown as Ninja[]
 export const LEADERS = leadersJson as unknown as Leader[]
 export const PETS = petsJson as unknown as Pet[]
 export const NINJA_BY_ID: Record<string, Ninja> = Object.fromEntries(NINJAS.map(n => [n.id, n]))
+
+// ---------------- Personagem-BASE (regra do jogo: 1 personagem por equipe) ----------------
+// No jogo NÃO dá para fieldar o mesmo personagem 2× — nem em versões diferentes
+// (2 Narutos, mesmo que de séries distintas, é proibido). O banco tem 346 CARTAS,
+// mas muitas cartas são o MESMO personagem: 鸣人[少年篇]/鸣人【仙人模式】/鸣人[九喇嘛连结]
+// são todos "Naruto". A chave-base tira o colchete/【】 da variante e unifica
+// grafias divididas (卡卡西 ≡ 旗木卡卡西, 水门 ≡ 波风水门 etc.).
+const BASE_UNIFY: Record<string, string> = {
+  '宇智波止水': '止水', '桃地再不斩': '再不斩', '旗木卡卡西': '卡卡西', '日向雏田': '雏田',
+  '二位由木人': '由木人', '油女志乃': '志乃', '猿飞阿斯玛': '阿斯玛', '御手洗红豆': '红豆',
+  '波风水门': '水门', '日向宁次': '宁次', '山中井野': '井野', '宇智波佐助': '佐助',
+  '奈良鹿丸': '鹿丸', '秋道丁次': '丁次',
+}
+
+/** Chave do personagem-base a partir do nome CN da carta (ex.: 鸣人[九喇嘛连结] → 鸣人). */
+export function baseCharKey(name: string | undefined): string {
+  const b = (name || '').replace(/[【\[\(][^】\]\)]*[】\]\)]/g, '').trim()
+  return BASE_UNIFY[b] || b
+}
+
+/** id da carta → personagem-base (pré-computado uma vez). */
+export const BASE_CHAR_BY_ID: Record<string, string> = Object.fromEntries(
+  NINJAS.map(n => [n.id, baseCharKey(n.name)]),
+)
 export const LEADER_BY_ID: Record<string, Leader> = Object.fromEntries(LEADERS.map(l => [l.id, l]))
 // Apelidos da comunidade BR (Genma, Guruguru, Moo, White Zetsu...)
 import aliasesJson from '@/data/ninja_aliases.json'

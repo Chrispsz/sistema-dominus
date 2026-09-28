@@ -17,6 +17,15 @@ import { SimUnit, SimSide, EnemySpec, SimReport, scaleStats, HP_SCALE } from './
 import { UnitKit, parseLeaderKit, parseNinjaKit, petChaseKit } from './kit'
 import { Leader, LeaderCfg, Ninja, Pet, MOVE_SET } from './nol'
 
+// ---------------- MODO DAS MASMORRAS DE FARM ----------------
+// true  = MODO INFINITO (10 turnos de score; o chefe VOLTA ao ser derrotado)
+// false = só NÍVEIS (derrotou o chefe, acabou — sem score, sem respawn)
+// 'auto' resolve para Infinito a partir do nv6 (liberação no jogo).
+export const FARM_INFINITE_LEVEL = 6
+let FARM_INFINITE = true
+export function setFarmInfinite(v: boolean) { FARM_INFINITE = v }
+export function farmInfiniteActive(): boolean { return FARM_INFINITE }
+
 export type Row = 0 | 1 | 2 // 0=FRENTE 1=MEIO 2=FUNDO
 
 const STAT0 = { life: 80, attack: 80, defense: 80, ninjutsu: 80, resistance: 80 }
@@ -150,17 +159,19 @@ export function buildAttrition(avg: typeof STAT0): EnemySpec {
   }
 }
 
-/** 福禄丸 — o Gato do Dinheiro: HP×15, def×1.35, imune a CC,
- *  quase não revida. MODO INFINITO = 10 turnos de score — vence
- *  quem maximiza dano/turno + combo (dano total decide o rank). */
+/** 福禄丸 — o Gato do Dinheiro.
+ *  MODO INFINITO: HP×15, def×1.35, imune a CC — o gato VOLTA ao ser derrotado,
+ *  então vence quem maximiza dano/turno + combo nos 10 turnos (dano total decide).
+ *  NÍVEIS: gato normal de fase (HP×4, batível) — derrotou, acabou. */
 export function buildMoneyCat(avg: typeof STAT0): EnemySpec {
+  const inf = FARM_INFINITE
   const catKit = kitOf({ dmg: 0, heal: 0, targets: 1, cooldown: 9, chakra: 999 }, [])
   const cat = enemyUnit('福禄丸', 0, 1, avg, 1.0, catKit, true)
-  cat.hpMax *= 15
-  cat.def *= 1.35
-  cat.res *= 1.35
+  cat.hpMax *= inf ? 15 : 4
+  cat.def *= inf ? 1.35 : 1.15
+  cat.res *= inf ? 1.35 : 1.15
   cat.atk *= 0.35
-  return { name: 'Fukurukumaro', units: [cat], ccImmune: true, weFirst: true, maxRounds: 10, mode: 'damage', interruptRhythm: 0 }
+  return { name: inf ? 'Fukurukumaro ∞' : 'Fukurukumaro (nível)', units: [cat], ccImmune: true, weFirst: true, maxRounds: 10, mode: inf ? 'damage' : 'kill', interruptRhythm: 0 }
 }
 
 // ---------------- Masmorras de farm (3, com Modo Infinito) ----------------
@@ -264,24 +275,30 @@ export function scenarioScore(sc: string, r: SimReport): number {
       return clamp200(s)
     }
     case 'fukuru': {
-      // dano relativo ao HP do gato + gatilhos de invocação + pico de combo.
-      // v7: curva reescalada p/ NÃO saturar na faixa real (40-80% de dano) —
-      // antes 58% e 72% viravam a mesma nota 200 e a corrida de dano perdia
-      // resolução (o amplificador 汉[五尾] caía no empate por PODER).
-      return clamp200(2.3 * r.enemyHpLostPct + 4 * Math.min(r.petTriggers, 4) + 0.35 * Math.min(r.comboPeak, 60))
+      // MODO INFINITO: dano relativo ao HP do gato (que VOLTA) + gatilhos de
+      // invocação + pico de combo. Curva reescalada p/ NÃO saturar na faixa
+      // real (40-80% de dano) — o amplificador 汉[五尾] precisava de resolução.
+      if (farmInfiniteActive()) {
+        return clamp200(2.3 * r.enemyHpLostPct + 4 * Math.min(r.petTriggers, 4) + 0.35 * Math.min(r.comboPeak, 60))
+      }
+      // NÍVEIS: derrotou o gato (HP×4), acabou — limpar RÁPIDO vale mais.
+      if (r.enemyAlive === 0) return clamp200(120 - 8 * Math.max(0, r.ttk - 1) + 0.15 * (100 - r.ourHpLostPct))
+      return clamp200(40 + 1.6 * r.enemyHpLostPct)
     }
     case 'abWolves': {
       // Matilha: score por VOLUME — lobos abatidos (de 6) × nossa
       // sobrevivência × vida preservada. Doutrina dos guias: AOE + aguentar
-      // o bando > matar 1 lobo rápido. 10 turnos do Modo Infinito.
+      // o bando > matar 1 lobo rápido. No INFINITO a matilha volta (10 turnos
+      // de volume); nos NÍVEIS, matar tudo RÁPIDO dá bônus extra.
       const killed = 6 - r.enemyAlive
       let s = 8 * killed + 0.5 * (100 - r.ourHpLostPct) + 6 * (r.ourAlive - 2)
-      if (killed === 6) s += 18
+      if (killed === 6) s += farmInfiniteActive() ? 18 : 18 - 3 * Math.max(0, r.ttk - 3)
       return clamp200(s)
     }
     case 'phantom': {
       // Masmorra dos Ninjas (Phantom): ondas de elite — limpar rápido
-      // (ttk baixo) mantém o score no teto; 4 de pé preserva a semana.
+      // (ttk baixo) mantém o score no teto (no INFINITO a onda seguinte
+      // entra na hora; nos NÍVEIS é a última onda); 4 de pé preserva a semana.
       let s = 55 + 0.8 * (r.enemyHpLostPct - r.ourHpLostPct)
       if (r.enemyAlive === 0) s += 22 - 4 * Math.max(0, r.ttk - 2)
       else s -= 18

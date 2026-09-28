@@ -1,6 +1,6 @@
 // Teste de fumaça do motor DOMINUS v6 — matemática absoluta + amplificadores
 // Uso: bun scripts/test_engine.ts
-import { NINJAS, SCENARIOS } from '../src/lib/nol'
+import { NINJAS, SCENARIOS, BASE_CHAR_BY_ID } from '../src/lib/nol'
 import { optimizeDominus, DEFAULT_ACCOUNT, unlockedAtLevel, starterMainVerdicts, RUN_STATS } from '../src/lib/dominus'
 
 const all = NINJAS.map(n => n.id)
@@ -102,6 +102,22 @@ assert(ccLocked.every(r => r.memberIds.includes('212') && r.memberIds.includes('
   'CORE-LOCK: núcleo travado (Gengetsu + Mū) presente em TODOS os resultados')
 const coreTop = ccLocked[0]!
 console.log(`   ⚔️ CORE-LOCK top: ${coreTop.leaderId} + ${coreTop.memberIds.join('+')} · SIM ${coreTop.simScore.toFixed(1)} (livre: ${ccFree[0]!.simScore.toFixed(1)})`)
+
+// v7.11: REGRA DO JOGO — o MESMO personagem não pode se repetir na equipe,
+// nem em versões diferentes (2× Naruto é proibido; cartas ≠ personagem).
+// Vale para a busca livre, para o core-lock E para TODOS os cenários.
+let dupBases = 0
+for (const sc of SCENARIOS) {
+  const res = await optimizeDominus(all, sc, 8, 'auto', account)
+  for (const r of res) {
+    const keys = r.memberIds.map(id => BASE_CHAR_BY_ID[id])
+    if (new Set(keys).size !== keys.length) dupBases++
+  }
+}
+assert(dupBases === 0, `SEM CLONE: nenhuma comp repete personagem-base (${dupBases} violações em 11 cenários)`)
+const dupProbe = await optimizeDominus(['170', 'AD0006', '136', '58', '61'], SCENARIOS.find(s => s.id === 'arena')!, 8, 'auto', account)
+assert(dupProbe.every(r => !(r.memberIds.includes('170') && r.memberIds.includes('AD0006'))),
+  'SEM CLONE: probe 2× Homem Mascarado (170 + AD0006) nunca aparece junto — o caso do usuário')
 
 console.log(failures === 0 ? '\n🏁 TODOS OS INVARIANTES OK' : `\n💥 ${failures} invariantes violados`)
 process.exit(failures === 0 ? 0 : 1)

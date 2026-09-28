@@ -26,14 +26,14 @@
 import {
   NINJA_BY_ID, LEADERS, PETS, buildChains, teamMetrics,
   Team, TeamMetrics, Chain, LeaderCfg, DEFAULT_LEADER_CFG, Scenario, MOVE_SET, Leader, Ninja,
-  SCENARIOS,
+  SCENARIOS, BASE_CHAR_BY_ID,
 } from './nol'
 import { ninjaPower, leaderPower, TeamPower } from './power'
 import { SimReport, simulateBattle } from './sim'
 import {
   buildOurs, buildMirror, buildBoss, buildWave, buildAttrition, buildMoneyCat,
   buildWolfPack, buildPhantomWaves,
-  buildKyuubi, scenarioScore,
+  buildKyuubi, scenarioScore, setFarmInfinite, farmInfiniteActive, FARM_INFINITE_LEVEL,
 } from './scenarios'
 import { parseLeaderKit, UnitKit } from './kit'
 import { kitOfNinjaCache } from './kitcache'
@@ -164,6 +164,8 @@ export interface DominusAccount {
   unlocked: { mystic: boolean[]; normal: boolean[]; chase: boolean[] }
   petId: string
   petVariant: number
+  /** Modo das masmorras de farm: 'auto' (Infinito a partir do nv6) · 'on' · 'off' (só NÍVEIS). */
+  farmInfinite?: 'auto' | 'on' | 'off'
 }
 
 export const TALENT_LADDER = {
@@ -342,10 +344,11 @@ function avgStatsOf(pool: Ninja[]): { life: number; attack: number; defense: num
 }
 
 export function simLine(sc: string, r: SimReport): string {
+  const inf = farmInfiniteActive()
   if (sc === 'abWolves')
-    return `⚔️ SIM: ${6 - r.enemyAlive}/6 lobos abatidos · ${r.ourAlive}/4 de pé com ${Math.round(100 - r.ourHpLostPct)}% de vida`
+    return `⚔️ SIM: ${6 - r.enemyAlive}/6 lobos abatidos${inf ? ' (a matilha volta — 10 turnos de volume)' : ' · nível limpo'} · ${r.ourAlive}/4 de pé com ${Math.round(100 - r.ourHpLostPct)}% de vida`
   if (sc === 'phantom')
-    return `⚔️ SIM: onda elite ${r.enemyAlive === 0 ? `limpa em ${r.ttk} rodada(s)` : `${r.enemyAlive} de pé`} · ${r.ourAlive === 4 ? '4/4' : `${r.ourAlive}/4`} · margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%`
+    return `⚔️ SIM: onda elite ${r.enemyAlive === 0 ? `limpa em ${r.ttk} rodada(s)${inf ? ' · a próxima entra na hora' : ''}` : `${r.enemyAlive} de pé`} · ${r.ourAlive === 4 ? '4/4' : `${r.ourAlive}/4`} · margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%`
   if (sc === 'kyuubi1' || sc === 'kyuubi2' || sc === 'kyuubi3') {
     const t = r.dmgTypes
     const tot = Math.max(1, t.chase + t.normal + t.mystic)
@@ -355,7 +358,11 @@ export function simLine(sc: string, r: SimReport): string {
     return `⚔️ SIM: dano acumulado ${acc}% da referência da fase em ${r.rounds} rodadas · ${part(sc === 'kyuubi1' ? t.chase : sc === 'kyuubi2' ? t.normal : t.mystic)}% veio de ${nota}`
   }
   if (sc === 'fukuru')
-    return `⚔️ SIM: ${Math.round(r.enemyHpLostPct)}% do Gato em ${r.rounds} rodadas · ${r.petTriggers} gatilhos de invocação · pico ${r.comboPeak} combos${r.campReleases > 0 ? ` · campo ×${r.campReleases}` : ''}${r.chaseBonusRounds > 0 ? ` · chase+1 em ${r.chaseBonusRounds} rodadas` : ''}`
+    return inf
+      ? `⚔️ SIM: ${Math.round(r.enemyHpLostPct)}% do Gato em ${r.rounds} rodadas · ${r.petTriggers} gatilhos de invocação · pico ${r.comboPeak} combos${r.campReleases > 0 ? ` · campo ×${r.campReleases}` : ''}${r.chaseBonusRounds > 0 ? ` · chase+1 em ${r.chaseBonusRounds} rodadas` : ''}`
+      : r.enemyAlive === 0
+        ? `⚔️ SIM: gato do nível derrotado em ${r.ttk} rodada(s) · ${Math.round(100 - r.ourHpLostPct)}% da vida preservada`
+        : `⚔️ SIM: gato do nível a ${Math.round(100 - r.enemyHpLostPct)}% de vida após ${r.rounds} rodadas`
   if (sc === 'exam')
     return r.enemyAlive > 0
       ? `⚔️ SIM: chefe a ${Math.round(100 - r.enemyHpLostPct)}% de vida após ${r.rounds} rodadas`
@@ -643,6 +650,14 @@ export async function optimizeDominus(
   const t0 = Date.now()
   t0_GLOBAL = t0
   const tick = makeTicker(onProgress)
+  // MODO DAS MASMORRAS DE FARM: 'auto' = Infinito a partir do nv6 (liberação no jogo);
+  // 'on' força o MODO INFINITO (10 turnos de score) · 'off' modela só os NÍVEIS
+  // (derrotou o chefe, acabou — sem score, sem respawn).
+  setFarmInfinite(
+    account.farmInfinite === 'on' ? true
+      : account.farmInfinite === 'off' ? false
+        : account.mainLevel >= FARM_INFINITE_LEVEL,
+  )
   RUN_STATS.poolReceived = ownedIds.length
   RUN_STATS.triosTested = 0
   RUN_STATS.survivors = 0
@@ -699,7 +714,7 @@ export async function optimizeDominus(
   const un = account.unlocked
   const results: DominusResult[] = []
   const trioIds = pool.map(p => p.id)
-  const combos = core.length
+  const combos0 = core.length
     ? core.length >= 3
       ? [core.slice(0, 3)]
       : (() => {
@@ -708,6 +723,20 @@ export async function optimizeDominus(
           return fill.length ? fill : kCombinations(trioIds, Math.min(3, trioIds.length))
         })()
     : kCombinations(trioIds, Math.min(3, trioIds.length))
+  // REGRA DO JOGO: o MESMO personagem não pode se repetir na equipe — nem em
+  // versões diferentes (2× 鸣人 = 2× Naruto [Jovem] + [Modo Sábio] é PROIBIDO).
+  // Filtra triplas por chave-base; o núcleo travado da comunidade fica intacto
+  // (fidelidade da medição — a UI mostra a violação se houver).
+  const combos = core.length >= 3 ? combos0 : combos0.filter(c => {
+    const seen = new Set<string>()
+    for (const id of c) {
+      const k = BASE_CHAR_BY_ID[id]
+      if (!k) continue
+      if (seen.has(k)) return false
+      seen.add(k)
+    }
+    return true
+  })
   const totalTrioEvals = combos.length * Math.max(1, leaders.length)
   await tick(1, `testando TODAS as ${combos.length.toLocaleString('pt-BR')} triplas × ${leaders.length} main(s)`, 2)
 

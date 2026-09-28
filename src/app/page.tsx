@@ -97,7 +97,7 @@ export default function Home() {
                 SISTEMA <span className="text-emerald-400 dominus-glow">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.10-MASMORRAS-REIAS
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.11-SEM-CLONE
               </p>
             </div>
           </div>
@@ -133,7 +133,7 @@ export default function Home() {
             <p className="text-xs text-slate-400 mb-3 font-mono">
               &gt; O engine testa TODAS as triplas × posições × talentos × invocações e SIMULA cada batalha — a simulação domina a nota.
             </p>
-            <Dominus ownedIds={ownedIds} account={account} onLoadTeam={loadTeam} goToRoster={() => setTab('roster')} />
+            <Dominus ownedIds={ownedIds} account={account} setAccount={setAccount} onLoadTeam={loadTeam} goToRoster={() => setTab('roster')} />
           </TabsContent>
 
           <TabsContent value="sim">
@@ -168,7 +168,7 @@ export default function Home() {
       <footer className="mt-auto border-t border-stone-700/60 bg-stone-950/90">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 justify-between text-[11px] text-slate-500">
           <p className="font-mono">
-            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.10 · 11 cenários · comps da comunidade
+            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.11 · 11 cenários · comps da comunidade
           </p>
           <p className="font-mono">FEITO PARA DOMINAR · INFORMAÇÃO É PODER 🍥</p>
         </div>
