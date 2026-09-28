@@ -557,3 +557,22 @@ Stage Summary:
 - v7.12-TURNOS-5-10: regra de turnos CONFIRMADA pelo jogador virou modelagem do engine — NÍVEIS = 5 turnos (derrotou, acabou) e MODO INFINITO = 10 turnos (boss volta, pontue o máximo); o botão é 100% MANUAL (o usuário mandou não ligar automático) e o engine otimiza exatamente o modo escolhido, com cache separado por modo; busca cresceu (30k sims/144 finalistas/1.200 sobreviventes por main) aproveitando o orçamento que o SEM CLONE liberou.
 - Auditoria de perfeição da rodada: tsc/eslint/build/invariantes/QA 28/28 verdes; dedup SEM CLONE re-verificado (0 violações; caso do usuário coberto por invariante).
 - Pendências mantidas: Menma/Sasori (Jovem)/Fuka/Guran fora do catálogo; nome in-game do Phantom aguarda print; nível de liberação do Infinito "≈nv6" é informativo (o toggle manual cobre qualquer desvio); jogador vai mandar prints ao iniciar no jogo para calibrar ainda mais.
+
+---
+Task ID: testa-tudo-menma-v713
+Agent: main (Super Z)
+Task: Card do usuário (Lobo Intermediário — Jiraiya+Chōji+Menma "✖ sem dados"): (1) por que o Menma ficou sem dados; (2) as builds estão todas perfeitas dadas as condições? testa tudo; (3) é melhor que a dos vídeos?
+
+Work Log:
+- Diagnóstico Menma DEFINITIVO: 面麻 não existe NEM na lista admin oficial do jogo CN (jsonp hyrzol — busca por unicode escape \\u9762\\u9ebb = 0 hits; só 君麻吕/Kimimaro e 麻布伊/Mabui têm o radical 麻) · nem no banco de 346, nem nos kits individuais, nem nas listas antigas — o ninja existe no servidor BR/global mas a fonte oficial CN que alimenta o engine não o tem → sem id/kit/stats, impossível simular; o chip "✖ sem dados" estava tecnicamente correto mas não EXPLICAVA a causa.
+- UI/data: chip vermelho ganhou tooltip com a causa exata + linha no card ("chip vermelho = ninja sem dados no servidor-base (a vaga dele recebe o melhor substituto)") + notes/why dos 2 tiers de Menma (Gato/Lobo Intermediário) reescritos no community_comps.json.
+- Auditoria TESTA TUDO (scripts/measure_v713.mts): 3 masmorras × 2 modos (Níveis 5t / Infinito 10t) × 3 tiers com core-lock + busca livre — conta de teste (main 40, pool QA) + roster completo (346, foco no Lobo Intermediário). BURACO DE PERFEIÇÃO ENCONTRADO: no Gato Infinito a busca livre parava em 196.0 enquanto o core-lock media 200.0 (Han+Darui+Jiraiya, Mestre do Fogo) — o trio tinha heurística média, ficava fora do corte de 144 finalistas e nunca recebia refinamento de posição/invocação/passiva.
+- Fix em dominus.ts: finalistas do estágio 4 = cota por main (FINALIST_CAP/5 mains) ordenada POR SIMULAÇÃO + fila global por sim + fila por nota (mesmo orçamento) — a verdade da simulação agora manda na entrada do refinamento. Gato Infinito livre: 196.0 → 200.0; Gato Níveis: 198.0 → 200.0.
+- Placar final da auditoria: DOMINUS 14 × vídeo 0 × empates 2 (os empates = os 200.0 do Gato Infinito, mesma nota) · zero invariantes violados (SEM CLONE + turnos 5/10 em todos os resultados) · PASS B roster completo: vídeo perde nos 2 modos (-5.0/-2.0 no Lobo Intermediário).
+- Invariante novo no test_engine.mts: FINALISTAS×SIM — busca livre ≥ core-lock na mesma conta (regressão do caso real) · página v7.13-TESTA-TUDO.
+- QA: tsc 0 em src/ · eslint limpo · build verde · 🏁 TODOS OS INVARIANTES OK (24.209 batalhas, FUKURU×HAN 97,3%, SEM CLONE 0) · scripts/qa_v713.js 22/22 (tooltip do Menma com a causa verificada por title-attr, núcleo 2/3, veredito, toggle/Intel intactos) · screenshots download/qa-v713-menma-card.png (card exato do usuário) e qa-v713-menma-lobo.png · commit.
+
+Stage Summary:
+- v7.13-TESTA-TUDO: a pergunta "as builds estão todas perfeitas?" virou auditoria executável — e achou (e consertou) um buraco real de refinamento; a busca livre agora EMPATA OU SUPERA qualquer comp de vídeo nas condições da conta (14-0-2). O Menma "sem dados" tem causa oficial verificada (não existe no servidor-base CN) e o card agora ensina isso.
+- Lição: comparar core-lock vs busca livre é o teste canário de perfeição do engine — virou invariante permanente.
+- Pendências mantidas: Menma/Sasori (Jovem)/Fuka/Guran fora do catálogo CN; nome in-game do Phantom aguarda print; jogador vai mandar prints ao iniciar no jogo.
