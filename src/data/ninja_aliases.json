@@ -21,5 +21,20 @@
  "212": {
   "alias": "Gengetsu",
   "note": "o carry universal das masmorras"
+ },
+ "AD0018": {
+  "alias": "Fūka",
+  "also": [
+   "Fuka",
+   "Fuuka"
+  ],
+  "note": "A 不风 do arco dos Guardiões do Daimyō — a comunidade BR chama de Fuka/Fūka. Kit completo no banco (chase não existe no kit oficial: a reação dela dispara AO SER ATACADA)."
+ },
+ "AD0064": {
+  "alias": "Guren",
+  "also": [
+   "Guran"
+  ],
+  "note": "A 红莲 do arco do Três-Caudas (estilo cristal) — 'Guran' é a encurtação da comunidade BR. Kit COMPLETO no banco (SS)."
  }
 }
