@@ -128,9 +128,9 @@ export async function selftaskTrain(state) {
   if (!st) return { ok: false, error: brief(out, 300), changes: ['matriz de treino não produziu selftrain.json'], summary: 'treino falhou' };
   const changes = [
     `⚔️ ${st.battles.toLocaleString('pt-BR')} batalhas simuladas na matriz (12 cenários × níveis × modos × pools)`,
-    `🏆 ${st.buckets.length} campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)`,
+    `🏆 ${st.buckets} campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)`,
     `📖 tradução das descrições: ${(100 - st.translation.desResidualPct).toFixed(1)}% em PT-BR`,
     `🧩 saturação de nota em ${st.saturation} buckets — acima dela o ganho é medido pela curva crua`,
   ];
-  return { ok: r.status === 0, changes, ms: Date.now() - t0, summary: `treino: ${st.buckets.length} campeões · ${st.battles.toLocaleString('pt-BR')} batalhas` };
+  return { ok: r.status === 0, changes, ms: Date.now() - t0, summary: `treino: ${st.buckets} campeões · ${st.battles.toLocaleString('pt-BR')} batalhas` };
 }

@@ -239,7 +239,7 @@ export function teamMetrics(team: Team, chains: Chain[]): TeamMetrics {
 // ---------------- Cenários ----------------
 export type ScenarioId =
   | 'arena' | 'exam' | 'farm' | 'survival' | 'beginner' | 'fukuru'
-  | 'abWolves' | 'kyuubi1' | 'kyuubi2' | 'kyuubi3' | 'phantom'
+  | 'abWolves' | 'kyuubi1' | 'kyuubi2' | 'kyuubi3' | 'phantom' | 'guildboss'
 export interface Scenario {
   id: ScenarioId; name: string; icon: string; desc: string
   modes: string[]; tips: string[]
@@ -267,6 +267,13 @@ export const SCENARIOS: Scenario[] = [
     modes: ['Campanha', 'Elite Diário', 'Eventos de Horda', 'Missões Diárias'],
     tips: ['ÓTIMAs em área (小队/全体) limpam ondas inteiras', 'Cadeias com múltiplos alvos rendem estrelas', 'Priorize custo baixo de chakra para virar o round'],
     weights: { chain: 1.6, hits: 0.8, control: 3, dot: 2, aoe: 14, heal: 3, chakra: 0.3, power: 4 },
+  },
+  {
+    id: 'guildboss', name: 'Chefe da Guilda', icon: '🏰',
+    desc: 'Chefe semanal da organização: HP gigante COMPARTILHADO pelos membros — o dano acumulado do time decide a recompensa da semana.',
+    modes: ['Chefe da Organização', 'Invasão da Guilda', 'Guerra de Organizações'],
+    tips: ['Dano ACUMULADO rege — sustain para sobreviver os 10 turnos vale tanto quanto dano bruto', 'Veneno/Ignição e crescimento por rodada (Svaha, 仙法) brilham em lutas longas', 'Imune a controle: cadeia de chase + mística frequente é o caminho'],
+    weights: { chain: 2.2, hits: 1.0, control: 3, dot: 9, aoe: 0, heal: 6, chakra: 0.2, power: 7 },
   },
   {
     id: 'survival', name: 'Sobrevivência', icon: '🛡️',
@@ -532,12 +539,17 @@ export function paintingUrl(id: string) {
   return `https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/${id}/painting-3.png`
 }
 export function leaderAvatarUrl(id: string) {
+  // v7.15 — CORREÇÃO CONFIRMADA POR INSPEÇÃO VISUAL das 5 fotos do CDN:
+  // os sufixos são iniciais PINYIN do elemento: f=Fēng(风 Vento — garota do
+  // LEQUE) · l=Léi(雷 Raio — espadachim) · s=Shuǐ(水 Água) · h=Huǒ(火 Fogo —
+  // kunai) · t=Tǔ(土 Terra — punhos). O mapa antigo trocava 3 das 5 fotos
+  // (Vento com foto da Terra, Fogo com foto da Vento, Terra com foto do Fogo).
   const map: Record<string, string> = {
-    '62': 'https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-t.png',
+    '62': 'https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-f.png',
     '63': 'https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-l.png',
     '64': 'https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-s.png',
-    '65': 'https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-f.png',
-    '66': 'https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-h.png',
+    '65': 'https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-h.png',
+    '66': 'https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-t.png',
   }
   return map[id] || avatarUrl(id)
 }

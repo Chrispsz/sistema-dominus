@@ -249,6 +249,21 @@ export function buildKyuubi(avg: typeof STAT0, phase: 1 | 2 | 3): EnemySpec {
   return { name: `Nove-Caudas · Fase ${phase}`, units: [boss], ccImmune: true, weFirst: true, maxRounds: 8, mode: 'damage', interruptRhythm: 0, aura, refHp: baseHp * 10 }
 }
 
+/** Chefe da GUILDA (organização) — HP×25 compartilhado, def×1.2, imune a CC.
+ *  Modelo real: o chefe semanal da org tem vida compartilhada entre os membros;
+ *  cada time contribui DANO ACUMULADO (10 turnos) e a guilda soma o total.
+ *  refHp = HP base ×10 — a nota é o dano bruto relativo (não satura). */
+export function buildGuildBoss(avg: typeof STAT0): EnemySpec {
+  const bossKit = kitOf({ dmg: 75, targets: 4, cooldown: 2 }, enemyChase(['30000054'], '30000053'))
+  const boss = enemyUnit('CHEFE-ORG', 0, 1, avg, 1.0, bossKit, true)
+  boss.hpMax *= 25
+  boss.def *= 1.2
+  boss.res *= 1.2
+  boss.atk *= 0.6
+  const baseHp = avg.life * HP_SCALE
+  return { name: 'Chefe da Guilda', units: [boss], ccImmune: true, weFirst: true, maxRounds: 10, mode: 'damage', interruptRhythm: 0, refHp: baseHp * 10 }
+}
+
 // ---------------- Nota 0..200 por cenário ----------------
 const clamp200 = (x: number) => Math.max(0, Math.min(200, Math.round(x)))
 
@@ -318,6 +333,11 @@ export function scenarioScore(sc: string, r: SimReport): number {
       // pela referência do chefe (refHp = HP base ×10, o marco da fase 1) —
       // não satura: quem mais dano causou, mais pontua, sempre.
       return clamp200(100 * r.dmgTotal / Math.max(1, r.refHp))
+    }
+    case 'guildboss': {
+      // Chefe da guilda: HP COMPARTILHADO da org — o que vale é o dano acumulado
+      // do time na janela semanal + sobreviver (time morto cessa a contribuição).
+      return clamp200(90 * r.dmgTotal / Math.max(1, r.refHp) + 0.35 * (100 - r.ourHpLostPct) + 4 * r.ourAlive)
     }
     default:
       return clamp200(100 + 0.9 * (r.enemyHpLostPct - r.ourHpLostPct))

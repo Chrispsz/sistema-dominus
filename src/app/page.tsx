@@ -102,7 +102,7 @@ export default function Home() {
                 SISTEMA <span className="text-emerald-400 dominus-glow">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.14-MENMA-ENCONTRADO
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.15-PERFEICAO-TOTAL
               </p>
             </div>
           </div>
@@ -116,7 +116,9 @@ export default function Home() {
               </Badge>
             )}
             <Badge variant="outline" className="border-amber-500/40 text-amber-300 text-[10px] font-mono">
-              MAIN LV.{account.mainLevel} {account.petId === 'auto' ? '· KUCHIYOSE AUTO' : account.petId === 'none' ? '· SEM INVOCACAO' : `· ${PETS.find(p => p.id === account.petId)?.namePt || ''}`}
+              MAIN LV.{account.mainLevel} {account.petId === 'auto'
+                ? `· KUCHIYOSE AUTO${account.ownedPets?.length ? ` (${account.ownedPets.length}/12 SUAS)` : ''}`
+                : account.petId === 'none' ? '· SEM INVOCACAO' : `· ${PETS.find(p => p.id === account.petId)?.namePt || ''}`}
             </Badge>
           </div>
         </div>
@@ -149,7 +151,7 @@ export default function Home() {
           </TabsContent>
 
           <TabsContent value="roster">
-            <Roster ownedIds={ownedIds} setOwned={setOwnedIds} account={account} setAccount={setAccount} setMainLevel={setMainLevel} />
+            <Roster ownedIds={ownedIds} setOwned={setOwnedIds} account={account} setAccount={setAccount} setMainLevel={setMainLevel} goToDb={() => setTab('db')} />
           </TabsContent>
 
           <TabsContent value="intel">
@@ -160,7 +162,7 @@ export default function Home() {
           </TabsContent>
 
           <TabsContent value="db">
-            <NinjaDatabase />
+            <NinjaDatabase ownedIds={ownedIds} setOwned={setOwnedIds} />
           </TabsContent>
 
           <TabsContent value="guide">
@@ -173,7 +175,7 @@ export default function Home() {
       <footer className="mt-auto border-t border-stone-700/60 bg-stone-950/90">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 justify-between text-[11px] text-slate-500">
           <p className="font-mono">
-            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.14 · 11 cenários · comps da comunidade
+            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.15 · 12 cenários · comps da comunidade
           </p>
           <p className="font-mono">FEITO PARA DOMINAR · INFORMAÇÃO É PODER 🍥</p>
         </div>

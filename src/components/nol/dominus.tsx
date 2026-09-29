@@ -17,6 +17,14 @@ import { ptSkillName } from '@/lib/skillTranslate'
 import { GradeBadge, StateFlow, NinjaFace, LeaderFace } from './ui-bits'
 import Doutrina from './doutrina'
 import ccJson from '@/data/community_comps.json'
+import selftrainJson from '@/data/selftrain.json'
+
+interface Selftrain {
+  updatedAtBrt: string; battles: number; buckets: number; failures: number; saturation: number
+  translation: { desResidualPct: number }
+  champions: { scenario: string; mode: string; leader: string; team: string[]; simScore: number; rounds: number; saturated: boolean }[]
+}
+const SELFTRAIN = selftrainJson as unknown as Selftrain
 
 // COMPS DA COMUNIDADE (set/2026 — ferus9908/tiojeffreybr/Mizutmoon):
 // 3 masmorras × 3 tiers, verificadas em vídeo e MEDIDAS pelo engine na conta do usuário.
@@ -53,7 +61,7 @@ interface EngineData {
 // Cache em nível de módulo: voltar p/ cenário/aba já calculada = instantâneo
 const ENGINE_CACHE = new Map<string, EngineData>()
 const cacheKey = (owned: string[], scenarioId: string, account: DominusAccount, leaderFilter: string, limit: number) =>
-  `${scenarioId}|${leaderFilter}|${limit}|${account.mainLevel}|${account.petId}|${account.petVariant}|${account.farmInfinite ? 'inf' : 'niv'}|${JSON.stringify(account.unlocked)}|${owned.slice().sort().join(',')}`
+  `${scenarioId}|${leaderFilter}|${limit}|${account.mainLevel}|${account.petId}|${account.petVariant}|${(account.ownedPets || []).slice().sort().join('.')}|${account.farmInfinite ? 'inf' : 'niv'}|${JSON.stringify(account.unlocked)}|${owned.slice().sort().join(',')}`
 
 // grupos de cenários — a UI AGRUPA para não virar parede de cartões;
 // o engine continua com os 11 cenários completos (rigor por modo intacto).
@@ -63,6 +71,7 @@ const cacheKey = (owned: string[], scenarioId: string, account: DominusAccount, 
 // VOLTA ao ser derrotado) → RANKING SEMANAL paga CUPONS no reset de segunda.
 const SC_GROUPS: { label: string; cadence: string; ids: ScenarioId[] }[] = [
   { label: 'MASMORRAS DE FARM', cadence: '🐱 ryos · 🐺 comida · 🧩 fragmentos — NÍVEIS 5 turnos · ♾️ Infinito 10 turnos (o boss VOLTA) · ranking semanal → cupons', ids: ['fukuru', 'abWolves', 'phantom'] },
+  { label: 'ORGANIZAÇÃO', cadence: '🏰 chefe semanal da guilda — HP compartilhado, dano acumulado decide a recompensa', ids: ['guildboss'] },
   { label: 'Evento', cadence: 'só quando a janela abre', ids: ['kyuubi1', 'kyuubi2', 'kyuubi3'] },
   { label: 'PvP & progressão', cadence: 'sempre', ids: ['arena', 'exam', 'farm', 'survival', 'beginner'] },
 ]
@@ -453,6 +462,36 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
       )}
 
       <TrustPanel />
+
+      {/* 🤖 TREINO AUTOMÁTICO — o ciclo de 30 min mede campeões reais por bucket */}
+      <details className="rounded-xl border border-cyan-500/25 bg-stone-900/60">
+        <summary className="cursor-pointer select-none px-4 py-3 text-sm font-black text-cyan-300 tracking-widest">
+          🤖 TREINO AUTOMÁTICO — {SELFTRAIN.battles.toLocaleString('pt-BR')} batalhas · {SELFTRAIN.buckets} campeões medidos
+        </summary>
+        <div className="px-4 pb-4 space-y-2">
+          <p className="text-[11px] text-slate-400 leading-relaxed">
+            O ciclo inteligente (3 tasks em sequência, a cada 30 min) varre <b className="text-cyan-300">12 cenários × níveis × modos × pools</b> —
+            {' '}{SELFTRAIN.buckets} combinações simuladas — e grava o campeão real de cada bucket. Cada comp acima já passou pela matriz:
+            SEM CLONE, turnos 5/10 e determinismo verificados em TODAS ({SELFTRAIN.failures === 0 ? '✅ 0 falhas' : `⚠️ ${SELFTRAIN.failures} falhas`}).
+            Tradução das descrições: <b className="text-cyan-300">{(100 - SELFTRAIN.translation.desResidualPct).toFixed(1)}% PT-BR</b> ·
+            buckets com nota no teto: {SELFTRAIN.saturation} (ganho medido pela curva crua).
+          </p>
+          <div className="grid md:grid-cols-2 gap-1.5">
+            {SELFTRAIN.champions?.map((c, i) => (
+              <div key={i} className="rounded-lg border border-stone-700 bg-stone-800/40 px-2.5 py-1.5 flex items-center gap-2">
+                <span className="text-[10px] font-mono font-black text-cyan-300 w-8">{c.simScore.toFixed(1)}</span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-bold text-slate-200 truncate">
+                    {c.scenario === 'fukuru' ? '🐱' : c.scenario === 'abWolves' ? '🐺' : c.scenario === 'phantom' ? '🧩' : c.scenario === 'guildboss' ? '🏰' : '⚡'} {c.team.join(' + ')}
+                  </p>
+                  <p className="text-[9px] text-slate-500">{c.mode === 'infinito' ? '♾️ Infinito · 10 turnos' : '📙 Níveis · 5 turnos'} · {c.rounds} rodadas{c.saturated ? ' · no teto' : ''}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="text-[9px] text-slate-600 font-mono">última varredura: {SELFTRAIN.updatedAtBrt} · determinística: mesma conta → mesmo campeão, sempre</p>
+        </div>
+      </details>
 
       {/* Melhor Main para COMEÇAR (conta nova — até liberar a troca de main) */}
       {leaderFilter === 'auto' && data && data.starter.length > 0 && (

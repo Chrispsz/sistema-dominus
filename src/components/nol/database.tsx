@@ -20,35 +20,51 @@ const TRIGGERS = [
   { id: 'none', label: 'Sem chase' },
 ]
 
-export default function NinjaDatabase() {
+interface Props {
+  ownedIds: string[]
+  setOwned: (ids: string[]) => void
+}
+
+/**
+ * v7.15 — UMA PÁGINA SÓ: ler o kit completo E marcar posse no mesmo lugar
+ * (a antiga grade duplicada do Minha Conta foi unificada aqui).
+ * Clique na carta = abre o kit · ✓ no canto = marca/desmarca na sua conta.
+ */
+export default function NinjaDatabase({ ownedIds, setOwned }: Props) {
   const [search, setSearch] = useState('')
   const [element, setElement] = useState('all')
   const [grade, setGrade] = useState('all')
   const [trigger, setTrigger] = useState('all')
+  const [mineOnly, setMineOnly] = useState(false)
   const [detail, setDetail] = useState<typeof NINJAS[number] | null>(null)
+  const ownedSet = useMemo(() => new Set(ownedIds), [ownedIds])
+
+  const toggleOwned = (id: string) =>
+    setOwned(ownedIds.includes(id) ? ownedIds.filter(x => x !== id) : [...ownedIds, id])
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
     return NINJAS.filter(n => {
+      if (mineOnly && !ownedSet.has(n.id)) return false
       if (element !== 'all' && n.element !== element) return false
       if (grade !== 'all' && n.grade !== grade) return false
       if (trigger === 'none' && n.chases.length > 0) return false
       if (trigger !== 'all' && trigger !== 'none' && !n.chases.some(c => c.triggers.includes(trigger))) return false
       if (q && !n.namePt.toLowerCase().includes(q) && !n.name.includes(q)) {
         const a = ALIAS_BY_ID[n.id]
-        if (!a || !a.alias.toLowerCase().includes(q)) return false
+        if (!a || ![a.alias, ...(a.also || [])].some(x => x.toLowerCase().includes(q))) return false
       }
       return true
     })
-  }, [search, element, grade, trigger])
+  }, [search, element, grade, trigger, mineOnly, ownedSet])
 
   return (
     <div className="space-y-4">
       <Card className="bg-stone-900/70 border-stone-700/60">
         <CardContent className="p-4">
-          <SectionTitle icon="📖" title="Banco de Ninjas" sub={`${NINJAS.length} ninjas com dados oficiais completos — habilidades, perseguições, estados e stats`} />
+          <SectionTitle icon="📖" title="Banco de Ninjas · Minha Conta" sub="UMA página só: clique na carta para LER o kit completo, ✓ no canto para MARCAR como seu — o DOMINUS usa o pool marcado" />
           <div className="flex gap-2 flex-wrap mb-3">
-            <Input placeholder="Buscar por nome (PT ou CN)..." value={search} onChange={e => setSearch(e.target.value)}
+            <Input placeholder="Buscar por nome (PT, CN ou apelido)..." value={search} onChange={e => setSearch(e.target.value)}
               className="bg-stone-800 border-stone-700 text-sm flex-1 min-w-[180px]" />
             <Select value={element} onValueChange={setElement}>
               <SelectTrigger className="bg-stone-800 border-stone-700 w-[135px] text-sm"><SelectValue /></SelectTrigger>
@@ -70,24 +86,39 @@ export default function NinjaDatabase() {
                 {TRIGGERS.map(t => <SelectItem key={t.id} value={t.id}>{t.label}</SelectItem>)}
               </SelectContent>
             </Select>
+            <Button size="sm" variant={mineOnly ? 'default' : 'outline'}
+              className={mineOnly ? 'bg-emerald-500' : 'border-emerald-500/40 text-emerald-300'}
+              onClick={() => setMineOnly(!mineOnly)}>
+              ✓ só meus ({ownedIds.length})
+            </Button>
           </div>
-          <p className="text-xs text-slate-500 mb-2">{filtered.length} ninjas encontrados</p>
+          <p className="text-xs text-slate-500 mb-2">{filtered.length} ninjas · clique = ler o kit · ✓ = marcar posse</p>
           <ScrollArea className="max-h-[560px] pr-2">
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-2">
-              {filtered.map(n => (
-                <button key={n.id} onClick={() => setDetail(n)}
-                  className="flex flex-col items-center p-2 rounded-lg border border-stone-700 bg-stone-800/50 hover:border-emerald-400/60 text-center">
-                  <NinjaFace ninja={n} size={64} />
-                  <p className="text-[11px] font-semibold text-slate-200 mt-1 leading-tight line-clamp-2">{n.namePt}</p>
-                  {ALIAS_BY_ID[n.id] && (
-                    <p className="text-[9px] font-black text-amber-300/90 leading-tight mt-0.5">🔊 “{[ALIAS_BY_ID[n.id].alias, ...(ALIAS_BY_ID[n.id].also || [])].join(' · ')}”</p>
-                  )}
-                  <div className="flex gap-1 items-center mt-1">
-                    <GradeBadge grade={n.grade} />
-                    <ElementChip element={n.element} />
+              {filtered.map(n => {
+                const owned = ownedSet.has(n.id)
+                return (
+                  <div key={n.id}
+                    onClick={() => setDetail(n)}
+                    className={`relative flex flex-col items-center p-2 rounded-lg border text-center cursor-pointer transition-colors ${owned ? 'border-emerald-500/50 bg-emerald-500/5 hover:border-emerald-400/70' : 'border-stone-700 bg-stone-800/50 hover:border-emerald-400/60'}`}>
+                    <button
+                      onClick={e => { e.stopPropagation(); toggleOwned(n.id) }}
+                      title={owned ? 'desmarcar da minha conta' : 'marcar como meu'}
+                      className={`absolute top-1 right-1 w-5 h-5 rounded border flex items-center justify-center text-[10px] font-black ${owned ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-stone-600 bg-stone-900/70 text-transparent hover:text-slate-500'}`}>
+                      ✓
+                    </button>
+                    <NinjaFace ninja={n} size={64} owned={owned} />
+                    <p className="text-[11px] font-semibold text-slate-200 mt-1 leading-tight line-clamp-2">{n.namePt}</p>
+                    {ALIAS_BY_ID[n.id] && (
+                      <p className="text-[9px] font-black text-amber-300/90 leading-tight mt-0.5">🔊 “{[ALIAS_BY_ID[n.id].alias, ...(ALIAS_BY_ID[n.id].also || [])].join(' · ')}”</p>
+                    )}
+                    <div className="flex gap-1 items-center mt-1">
+                      <GradeBadge grade={n.grade} />
+                      <ElementChip element={n.element} />
+                    </div>
                   </div>
-                </button>
-              ))}
+                )
+              })}
             </div>
           </ScrollArea>
         </CardContent>
@@ -122,6 +153,12 @@ export default function NinjaDatabase() {
                       </div>
                     ))}
                   </div>
+                  <Button
+                    size="sm"
+                    className={`mt-2 w-full font-bold ${ownedSet.has(detail.id) ? 'bg-emerald-500 hover:bg-emerald-600 text-white' : 'border border-emerald-500/40 bg-transparent text-emerald-300 hover:bg-emerald-500/10'}`}
+                    onClick={() => toggleOwned(detail.id)}>
+                    {ownedSet.has(detail.id) ? '✓ está na MINHA CONTA — clique para desmarcar' : '+ MARCAR COMO MEU (entra no pool do engine)'}
+                  </Button>
                   {detail.tags.length > 0 && (
                     <div className="flex gap-1 flex-wrap mt-2">
                       {detail.tags.map(t => <Badge key={t} variant="outline" className="text-[9px] border-stone-600 text-slate-400">{t}</Badge>)}

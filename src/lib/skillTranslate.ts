@@ -73,6 +73,71 @@ const VOCAB_CN: Record<string, string> = {
   率: ' taxa ', 有: ' tem ',
   圈圈脸: ' Rosto Espiral ',
   神秘面具男: ' o Homem Mascarado ', 面具男: ' Homem Mascarado ',
+
+  // ---------- v7.15 — cobertura da auditoria de tradução (top tokens residuais) ----------
+  // compostos primeiro (VOCAB_RULES ordena por tamanho, mas evita colisões)
+  水属性: ' elemento Água ', 火属性: ' elemento Fogo ', 风属性: ' elemento Vento ',
+  雷属性: ' elemento Raio ', 土属性: ' elemento Terra ',
+  全场: ' todo o campo ', 存在时: ' em campo ', 以外: ' exceto ',
+  男性: ' homem ', 属性: ' elemento ',
+  开启: ' abre ', 存在: ' existe ', 重启: ' reinicia ', 选中: ' escolhido ',
+  技能: ' jutsu ', 存活: ' de pé ', 前排: ' fileiras da frente ',
+  傀儡: ' marionete ', 觉醒: ' desperta ', 替换: ' substitui ', 剩余: ' restante ',
+  当前: ' atual ', 立即: ' imediatamente ', 效果: ' efeito ', 值: ' valor ',
+  则: ' então ', 倍: '× ', 及: ' e ', 与: ' e ', 非: ' não- ',
+  无: ' sem ', 不: ' não ', 单: ' único ', 当: ' quando ',
+  偶: ' par ', 奇: ' ímpar ', 除: ' exceto ', 之: ' de ', 本: ' esta ',
+  者: ' ', 所: ' ', 己: ' próprio ', 该: ' este ', 若: ' se ',
+  水: ' água ', 火: ' fogo ', 风: ' vento ',
+  小浮空: ' flutuação baixa ', 大浮空: ' flutuação alta ', 击退: ' repulsão ',
+  我方: ' o próprio ', 每当: ' sempre que ', 后触发: ' depois dispara ',
+
+  // v7.15 — rodada 2 da auditoria (medida por frequência residual)
+  整场战斗: ' toda a batalha ', 忍联合军: ' Aliança Shinobi ', 状态: ' estado ',
+  刀技: ' técnica de lâmina ', 血量: ' vida ', 低于: ' abaixo de ', 击败: ' abate ',
+  被打断: ' interrompido ', 总计: ' no total ', 五行: ' Cinco Elementos ',
+  守护: ' protege ', 行动: ' age ', 携带: ' com ', 转化: ' converte ',
+  吸血: ' roubo de vida ', 术: ' jutsu ', 攻: ' ataque ', 影: ' sombra ',
+  在: ' em ', 人: ' ', 一: ' um ', 以: ' a partir de ', 量: ' quantidade ',
+  极: ' extremo ', 将: ' vai ', 他: ' outro ', 雷: ' raio ', 损失: ' perde ',
+  末: ' no fim ', 第: ' nº ', 再: ' novamente ', 全: ' todo ',
+  被: ' é ', 标记: ' marcado ', 进行: ' executa ', 转: ' converte ',
+  纯: ' puro ', 级: ' nível ', 门: ' portão ', 倒地: ' derrubada ',
+
+  // nomes de ninjas citados DENTRO das descrições
+  佐助: ' Sasuke ', 鸣人: ' Naruto ', 卡卡西: ' Kakashi ', 纲手: ' Tsunade ',
+  我爱罗: ' Gaara ', 大蛇丸: ' Orochimaru ', 鼬: ' Itachi ', 小樱: ' Sakura ',
+  雏田: ' Hinata ', 再不斩: ' Zabuza ', 自来也: ' Jiraiya ', 勘九郎: ' Kankurō ',
+  奇拉比: ' Killer Bee ', 佩恩: ' Pain ', 长门: ' Nagato ', 带土: ' Obito ',
+
+  // v7.15 — rodada 3 (final) da auditoria
+  手位靠前: ' posições da frente ', 战斗开始: ' início da batalha ', 竖排: ' coluna vertical ',
+  横排: ' fileira horizontal ', 达到: ' alcança ', 视作: ' conta como ',
+  受击: ' ao ser atingido ', 进入: ' entra ', 提高: ' aumenta ', 形态: ' forma ',
+  宇智波: ' Uchiha ', 心动: ' aciona ', 局战斗: ' batalha ',
+  双: ' duplo ', 变: ' vira ', 破坏: ' quebra ', 角都: ' Kakuzu ',
+  斑: ' Madara ', 艾: ' A ', 李: ' Lee ', 宁: ' Neji ', 秽土: ' Edo ',
+  生: ' Tensei ', 尾兽: ' bijū ', 晓: ' Akatsuki ', 少年: ' jovem ',
+  前: ' à frente ', 抗: ' resiste ', 满: ' cheio ', 外: ' fora ',
+  会: ' vai ', 止: ' para ', 首: ' primeira ', 名: ' nome ', 清: ' limpa ',
+  具: ' ', 飞: ' voador ', 等: ' e outros ', 但: ' mas ',
+  排: ' fileira ', 移: ' move ', 开始: ' início ', 打断: ' interrompe ',
+
+  // v7.15 — rodada 4 (fechamento): nomes próprios + termos finais
+  // (NOTA: '遁' fica FORA do vocabulário — é o HOKU_CN que traduz 水遁/火遁/
+  //  木遁... dentro dos colchetes como 'Estilo Água/Fogo/Madeira')
+  手位靠后: ' posições de trás ', 玖辛奈: ' Kushina ', 赤丸: ' Akamaru ',
+  扉间: ' Tobirama ', 井野: ' Ino ', 丁: ' Chōji ', 天天: ' Tenten ',
+  猿魔: ' Enma ', 兜: ' Kabuto ', 黑炎: ' chamas negras ', 虫沼: ' pântano de insetos ',
+  优先: ' prioriza ', 结印: ' selo de mão ', 磁化: ' magnetiza ', 禁锢: ' aprisiona ',
+  震伤: ' dano de impacto ', 灵感: ' inspiração ', 荷载: ' carga ', 劫脉: ' veia de assalto ',
+  直到: ' até ', 永久: ' permanente ', 命中: ' acerto ', 成功: ' com sucesso ',
+  结算: ' resolve ', 分裂: ' divide ', 切换: ' troca ', 定身: ' imobilização ',
+  暴伤: ' dano crítico ', 带刀: ' portador de lâmina ', 最高: ' máximo ',
+  效: ' efeito ', 中: ' em ', 同: ' mesmo ', 能: ' pode ', 更: ' mais ',
+  位: ' célula ', 段: ' golpe(s) ', 零: ' zero ', 持: ' mantém ',
+  方: ' lado ', 翻: ' vira ', 身: ' corpo ', 分别: ' respectivamente ',
+  月: ' lua ', 场战斗中: ' batalha ',
 }
 
 // ---------- prefixos de elemento em nomes de jutsu ----------
@@ -102,6 +167,12 @@ const JUTSU_CN: Record<string, string> = {
   豪火球: 'Grande Bola de Fogo', 八门遁甲: 'Oito Portões',
   写轮眼: 'Sharingan', 白眼: 'Byakugan', 咒印: 'Selo Amaldiçoado',
   仙法: 'Arte Sábia', 六道: 'Seis Caminhos', 轮回眼: 'Rinnegan',
+  // v7.15 — nomes frequentes nas skills dos 346
+  大螺旋轮虞: 'Grande Rotação Espiral', 通灵: 'Invocação', 秘传: 'Secreta',
+  八咫鸦: 'Yatagarasu', 须佐能乎·: 'Susanoo ·', 天照·: 'Amaterasu ·',
+  加具土命: 'Kagutsuchi', 神罗天征: 'Shinra Tensei', 万象天引: 'Bansho Ten-in',
+  地爆天星: 'Chibaku Tensei', 尾兽化: 'Bijū Mode', 查克拉手术: 'Cirurgia de Chakra',
+  软体改造: 'Corpo Elástico', 水遁·: 'Estilo Água ·', 影缚: 'Prisão de Sombras',
 }
 
 // ---------- regex de descrição, EM ORDEM (específico → genérico) ----------

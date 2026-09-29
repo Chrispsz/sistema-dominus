@@ -1,6 +1,6 @@
 // Teste de fumaça do motor DOMINUS v6 — matemática absoluta + amplificadores
 // Uso: bun scripts/test_engine.ts
-import { NINJAS, SCENARIOS, BASE_CHAR_BY_ID } from '../src/lib/nol'
+import { NINJAS, SCENARIOS, BASE_CHAR_BY_ID, PETS } from '../src/lib/nol'
 import { optimizeDominus, acquisitionVerdicts, DEFAULT_ACCOUNT, unlockedAtLevel, starterMainVerdicts, RUN_STATS } from '../src/lib/dominus'
 
 const all = NINJAS.map(n => n.id)
@@ -116,7 +116,7 @@ for (const sc of SCENARIOS) {
     if (new Set(keys).size !== keys.length) dupBases++
   }
 }
-assert(dupBases === 0, `SEM CLONE: nenhuma comp repete personagem-base (${dupBases} violações em 11 cenários)`)
+assert(dupBases === 0, `SEM CLONE: nenhuma comp repete personagem-base (${dupBases} violações em ${SCENARIOS.length} cenários)`)
 const dupProbe = await optimizeDominus(['170', 'AD0006', '136', '58', '61'], SCENARIOS.find(s => s.id === 'arena')!, 8, 'auto', account)
 assert(dupProbe.every(r => !(r.memberIds.includes('170') && r.memberIds.includes('AD0006'))),
   'SEM CLONE: probe 2× Homem Mascarado (170 + AD0006) nunca aparece junto — o caso do usuário')
@@ -173,6 +173,21 @@ for (const inf of [false, true]) {
   if (inf) assert(eRes.every(r => (r.sim?.rounds ?? 0) <= 10), 'INÍCIO DE CONTA (inf=true): teto de 10 turnos')
   else assert(eRes.every(r => (r.sim?.rounds ?? 0) <= 5), 'INÍCIO DE CONTA (inf=false): teto de 5 turnos')
 }
+
+// v7.15: CHEFE DA GUILDA — cenário da organização com exigências próprias
+// (HP compartilhado ×25, dano acumulado em 10 turnos, imune a controle)
+const gb = SCENARIOS.find(s => s.id === 'guildboss')!
+const gbRes = await optimizeDominus(all, gb, 3, 'auto', account)
+assert(gbRes.length > 0 && gbRes.every(r => r.sim && r.sim.rounds <= 10),
+  `CHEFE DA GUILDA: dano acumulado medido em até 10 turnos (${gbRes[0]?.sim?.rounds ?? '?'} rodadas no topo · SIM ${gbRes[0]?.simScore.toFixed(1)})`)
+assert(gbRes.every(r => new Set(r.memberIds.map(id => BASE_CHAR_BY_ID[id])).size === 3), 'CHEFE DA GUILDA: SEM CLONE mantido')
+
+// v7.15: MULTI-INVOCATIONS — no AUTO o engine testa SOMENTE as marcadas na conta
+const petAcc = { ...DEFAULT_ACCOUNT, mainLevel: 60, unlocked: unlockedAtLevel(60), petId: 'auto', petVariant: -1, ownedPets: ['2'] }
+const petRes = await optimizeDominus(all, SCENARIOS.find(s => s.id === 'exam')!, 4, 'auto', petAcc)
+const pet2Name = PETS.find(p => p.id === '2')?.name
+assert(petRes.every(r => !r.petName || r.petName === pet2Name),
+  `MULTI-INVOCATIONS: AUTO com 1 marcada anexa só ela (${petRes.map(r => r.petName).filter(Boolean).slice(0, 2).join(', ') || 'nenhuma'})`)
 
 console.log(failures === 0 ? '\n🏁 TODOS OS INVARIANTES OK' : `\n💥 ${failures} invariantes violados`)
 process.exit(failures === 0 ? 0 : 1)

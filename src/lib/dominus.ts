@@ -32,8 +32,7 @@ import { ninjaPower, leaderPower, TeamPower } from './power'
 import { SimReport, simulateBattle } from './sim'
 import {
   buildOurs, buildMirror, buildBoss, buildWave, buildAttrition, buildMoneyCat,
-  buildWolfPack, buildPhantomWaves,
-  buildKyuubi, scenarioScore, setFarmInfinite, farmInfiniteActive,
+  buildWolfPack, buildPhantomWaves, buildKyuubi, buildGuildBoss, scenarioScore, setFarmInfinite, farmInfiniteActive,
 } from './scenarios'
 import { parseLeaderKit, UnitKit } from './kit'
 import { kitOfNinjaCache } from './kitcache'
@@ -168,6 +167,10 @@ export interface DominusAccount {
    *  o chefe volta) · false/ausente = NÍVEIS (5 turnos; derrotou, acabou).
    *  Sem automático por nível — o botão é o comando (pedido do jogador). */
   farmInfinite?: boolean
+  /** v7.15 — Invocações QUE A CONTA TEM: o engine testa TODAS as marcadas
+   *  (× variantes) e anexa a que estende a cadeia. Vazio/ausente = AUTO total
+   *  (todas as 12) — comportamento antigo preservado. */
+  ownedPets?: string[]
 }
 
 export const TALENT_LADDER = {
@@ -290,6 +293,8 @@ const DOM_W: Record<string, { power: number; combo: number; cc: number; util: nu
   // real é NÍVEIS → MODO INFINITO (10 turnos) → ranking semanal paga cupons
   abWolves: { power: 0.85, combo: 1.10, cc: 0.50, util: 1.30, minChain: 4 },
   phantom:  { power: 0.90, combo: 1.00, cc: 0.90, util: 1.10, minChain: 4 },
+  // Chefe da Guilda: HP compartilhado da org — dano acumulado + sobrevivência
+  guildboss: { power: 0.95, combo: 1.00, cc: 0.35, util: 1.00, minChain: 4 },
   // Nove-Caudas: a AURA da fase manda — F1 chase-stack, F2 normal-stack, F3 mística
   kyuubi1:  { power: 0.55, combo: 1.60, cc: 0.30, util: 0.60, minChain: 5 },
   kyuubi2:  { power: 0.85, combo: 0.90, cc: 0.40, util: 0.80, minChain: 3 },
@@ -349,6 +354,8 @@ export function simLine(sc: string, r: SimReport): string {
   const inf = farmInfiniteActive()
   if (sc === 'abWolves')
     return `⚔️ SIM: ${6 - r.enemyAlive}/6 lobos abatidos${inf ? ' (a matilha não acaba — 10 turnos de volume)' : ' · nível limpo no teto de 5 turnos'} · ${r.ourAlive}/4 de pé com ${Math.round(100 - r.ourHpLostPct)}% de vida`
+  if (sc === 'guildboss')
+    return `⚔️ SIM: ${Math.round(100 * r.dmgTotal / Math.max(1, r.refHp ?? 1))}% da referência semanal do chefe em ${r.rounds} rodadas · ${r.ourAlive}/4 de pé · margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%`
   if (sc === 'phantom')
     return `⚔️ SIM: onda elite ${r.enemyAlive === 0 ? `limpa em ${r.ttk} turno(s)${inf ? ' · a próxima entra na hora (10 turnos de score)' : ' · teto de 5 turnos'}` : `${r.enemyAlive} de pé`} · ${r.ourAlive === 4 ? '4/4' : `${r.ourAlive}/4`} · margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%`
   if (sc === 'kyuubi1' || sc === 'kyuubi2' || sc === 'kyuubi3') {
@@ -385,6 +392,7 @@ function runScenarioSims(sc: string, side: ReturnType<typeof buildOurs>, avg: Re
   if (sc === 'fukuru') return simulateBattle(side, buildMoneyCat(avg))
   if (sc === 'abWolves') return simulateBattle(side, buildWolfPack(avg))
   if (sc === 'phantom') return simulateBattle(side, buildPhantomWaves(avg))
+  if (sc === 'guildboss') return simulateBattle(side, buildGuildBoss(avg))
   if (sc === 'kyuubi1') return simulateBattle(side, buildKyuubi(avg, 1))
   if (sc === 'kyuubi2') return simulateBattle(side, buildKyuubi(avg, 2))
   if (sc === 'kyuubi3') return simulateBattle(side, buildKyuubi(avg, 3))
@@ -622,8 +630,13 @@ function makeTeam(leaderId: string, memberIds: string[], cfg: LeaderCfg): Team {
 function petCandidates(account: DominusAccount): { petId: string | null; variant: number }[] {
   if (account.petId === 'none') return [{ petId: null, variant: 0 }]
   if (account.petId === 'auto') {
+    // v7.15 — testa TODAS as invocações MARCADAS da conta (× variantes).
+    // Se a conta não marcou nenhuma, mantém o AUTO total (as 12).
+    const owned = account.ownedPets?.length
+      ? PETS.filter(p => account.ownedPets!.includes(p.id))
+      : PETS
     const out: { petId: string; variant: number }[] = []
-    for (const p of PETS) for (let v = 0; v < p.variants.length; v++) out.push({ petId: p.id, variant: v })
+    for (const p of owned) for (let v = 0; v < p.variants.length; v++) out.push({ petId: p.id, variant: v })
     return out
   }
   const p = PETS.find(x => x.id === account.petId)
