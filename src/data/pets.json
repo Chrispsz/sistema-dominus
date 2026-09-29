@@ -1,1 +1,350 @@
-[{"id": "1", "name": "忍猫", "grade": "B", "namePt": "忍猫", "des": "追打[小浮空]，造成[20%]伤害和[倒地]。", "variants": [{"triggers": ["30000054"], "effects": ["30000053"]}, {"triggers": ["30000054"], "effects": ["30000055"]}, {"triggers": ["30000054"], "effects": ["30000056"]}]}, {"id": "2", "name": "蛤蟆吉", "grade": "A", "namePt": "蛤蟆吉", "des": "追打[小浮空]，造成[20%]伤害和[倒地]。", "variants": [{"triggers": ["30000054"], "effects": ["30000053"]}, {"triggers": ["30000054"], "effects": ["30000055"]}, {"triggers": ["30000054"], "effects": ["30000056"]}]}, {"id": "3", "name": "小蛞蝓", "grade": "A", "namePt": "小蛞蝓", "des": "追打[倒地]，造成[20%]伤害和[小浮空]。", "variants": [{"triggers": ["30000053"], "effects": ["30000054"]}, {"triggers": ["30000053"], "effects": ["30000055"]}, {"triggers": ["30000053"], "effects": ["30000056"]}]}, {"id": "4", "name": "蓝蛇", "grade": "A", "namePt": "蓝蛇", "des": "追打[击退]，造成[20%]伤害和[小浮空]。", "variants": [{"triggers": ["30000056"], "effects": ["30000054"]}, {"triggers": ["30000056"], "effects": ["30000055"]}, {"triggers": ["30000056"], "effects": ["30000053"]}]}, {"id": "5", "name": "乌鸦", "grade": "A", "namePt": "乌鸦", "des": "追打[大浮空]，造成[20%]伤害和[小浮空]。", "variants": [{"triggers": ["30000055"], "effects": ["30000054"]}, {"triggers": ["30000055"], "effects": ["30000056"]}, {"triggers": ["30000055"], "effects": ["30000053"]}]}, {"id": "6", "name": "忍犬", "grade": "A", "namePt": "忍犬", "des": "追打[5连击]，造成[20%]伤害。", "variants": [{"triggers": [], "effects": []}]}, {"id": "7", "name": "猿魔", "grade": "S", "namePt": "猿魔", "des": "追打[小浮空]，造成[25%]伤害和[倒地]。", "variants": [{"triggers": ["30000054"], "effects": ["30000053"]}, {"triggers": ["30000054"], "effects": ["30000055"]}, {"triggers": ["30000054"], "effects": ["30000056"]}]}, {"id": "8", "name": "怒鬼", "grade": "S", "namePt": "怒鬼", "des": "追打[倒地]，造成[25%]伤害和[小浮空]。", "variants": [{"triggers": ["30000053"], "effects": ["30000054"]}, {"triggers": ["30000053"], "effects": ["30000055"]}, {"triggers": ["30000053"], "effects": ["30000056"]}]}, {"id": "9", "name": "鲛鲨", "grade": "S", "namePt": "鲛鲨", "des": "追打[击退]，造成[25%]伤害和[小浮空]。", "variants": [{"triggers": ["30000056"], "effects": ["30000054"]}, {"triggers": ["30000056"], "effects": ["30000055"]}, {"triggers": ["30000056"], "effects": ["30000053"]}]}, {"id": "10", "name": "镰鼬", "grade": "S", "namePt": "镰鼬", "des": "追打[大浮空]，造成[25%]伤害和[小浮空]。", "variants": [{"triggers": ["30000055"], "effects": ["30000054"]}, {"triggers": ["30000055"], "effects": ["30000056"]}, {"triggers": ["30000055"], "effects": ["30000053"]}]}, {"id": "11", "name": "蜘蛛", "grade": "S", "namePt": "蜘蛛", "des": "追打[10连击]，对敌方小队[2]体造成[25%]伤害。", "variants": [{"triggers": [], "effects": []}]}, {"id": "12", "name": "山椒鱼", "grade": "S", "namePt": "山椒鱼", "des": "追打[10连击]，对敌方小队[2]体造成[25%]伤害。", "variants": [{"triggers": [], "effects": []}]}]
+[
+ {
+  "id": "1",
+  "name": "忍猫",
+  "grade": "B",
+  "namePt": "Gato Ninja",
+  "des": "追打[小浮空]，造成[20%]伤害和[倒地]。",
+  "variants": [
+   {
+    "triggers": [
+     "30000054"
+    ],
+    "effects": [
+     "30000053"
+    ]
+   },
+   {
+    "triggers": [
+     "30000054"
+    ],
+    "effects": [
+     "30000055"
+    ]
+   },
+   {
+    "triggers": [
+     "30000054"
+    ],
+    "effects": [
+     "30000056"
+    ]
+   }
+  ],
+  "desPt": "Persegue [Pequeno Lançamento], causa [20%] de dano e aplica [Queda]."
+ },
+ {
+  "id": "2",
+  "name": "蛤蟆吉",
+  "grade": "A",
+  "namePt": "Gamakichi",
+  "des": "追打[小浮空]，造成[20%]伤害和[倒地]。",
+  "variants": [
+   {
+    "triggers": [
+     "30000054"
+    ],
+    "effects": [
+     "30000053"
+    ]
+   },
+   {
+    "triggers": [
+     "30000054"
+    ],
+    "effects": [
+     "30000055"
+    ]
+   },
+   {
+    "triggers": [
+     "30000054"
+    ],
+    "effects": [
+     "30000056"
+    ]
+   }
+  ],
+  "desPt": "Persegue [Pequeno Lançamento], causa [20%] de dano e aplica [Queda]."
+ },
+ {
+  "id": "3",
+  "name": "小蛞蝓",
+  "grade": "A",
+  "namePt": "Lesma (Katsuyu)",
+  "des": "追打[倒地]，造成[20%]伤害和[小浮空]。",
+  "variants": [
+   {
+    "triggers": [
+     "30000053"
+    ],
+    "effects": [
+     "30000054"
+    ]
+   },
+   {
+    "triggers": [
+     "30000053"
+    ],
+    "effects": [
+     "30000055"
+    ]
+   },
+   {
+    "triggers": [
+     "30000053"
+    ],
+    "effects": [
+     "30000056"
+    ]
+   }
+  ],
+  "desPt": "Persegue [Queda], causa [20%] de dano e aplica [Pequeno Lançamento]."
+ },
+ {
+  "id": "4",
+  "name": "蓝蛇",
+  "grade": "A",
+  "namePt": "Serpente Azul",
+  "des": "追打[击退]，造成[20%]伤害和[小浮空]。",
+  "variants": [
+   {
+    "triggers": [
+     "30000056"
+    ],
+    "effects": [
+     "30000054"
+    ]
+   },
+   {
+    "triggers": [
+     "30000056"
+    ],
+    "effects": [
+     "30000055"
+    ]
+   },
+   {
+    "triggers": [
+     "30000056"
+    ],
+    "effects": [
+     "30000053"
+    ]
+   }
+  ],
+  "desPt": "Persegue [Repulsão], causa [20%] de dano e aplica [Pequeno Lançamento]."
+ },
+ {
+  "id": "5",
+  "name": "乌鸦",
+  "grade": "A",
+  "namePt": "Corvo",
+  "des": "追打[大浮空]，造成[20%]伤害和[小浮空]。",
+  "variants": [
+   {
+    "triggers": [
+     "30000055"
+    ],
+    "effects": [
+     "30000054"
+    ]
+   },
+   {
+    "triggers": [
+     "30000055"
+    ],
+    "effects": [
+     "30000056"
+    ]
+   },
+   {
+    "triggers": [
+     "30000055"
+    ],
+    "effects": [
+     "30000053"
+    ]
+   }
+  ],
+  "desPt": "Persegue [Grande Lançamento], causa [20%] de dano e aplica [Pequeno Lançamento]."
+ },
+ {
+  "id": "6",
+  "name": "忍犬",
+  "grade": "A",
+  "namePt": "Cão Ninja",
+  "des": "追打[5连击]，造成[20%]伤害。",
+  "variants": [
+   {
+    "triggers": [],
+    "effects": []
+   }
+  ],
+  "desPt": "Persegue com [5 combos], causa [20%] de dano."
+ },
+ {
+  "id": "7",
+  "name": "猿魔",
+  "grade": "S",
+  "namePt": "Enma (Rei Macaco)",
+  "des": "追打[小浮空]，造成[25%]伤害和[倒地]。",
+  "variants": [
+   {
+    "triggers": [
+     "30000054"
+    ],
+    "effects": [
+     "30000053"
+    ]
+   },
+   {
+    "triggers": [
+     "30000054"
+    ],
+    "effects": [
+     "30000055"
+    ]
+   },
+   {
+    "triggers": [
+     "30000054"
+    ],
+    "effects": [
+     "30000056"
+    ]
+   }
+  ],
+  "desPt": "Persegue [Pequeno Lançamento], causa [25%] de dano e aplica [Queda]."
+ },
+ {
+  "id": "8",
+  "name": "怒鬼",
+  "grade": "S",
+  "namePt": "Doki (Oni da Fúria)",
+  "des": "追打[倒地]，造成[25%]伤害和[小浮空]。",
+  "variants": [
+   {
+    "triggers": [
+     "30000053"
+    ],
+    "effects": [
+     "30000054"
+    ]
+   },
+   {
+    "triggers": [
+     "30000053"
+    ],
+    "effects": [
+     "30000055"
+    ]
+   },
+   {
+    "triggers": [
+     "30000053"
+    ],
+    "effects": [
+     "30000056"
+    ]
+   }
+  ],
+  "desPt": "Persegue [Queda], causa [25%] de dano e aplica [Pequeno Lançamento]."
+ },
+ {
+  "id": "9",
+  "name": "鲛鲨",
+  "grade": "S",
+  "namePt": "Tubarão (Same)",
+  "des": "追打[击退]，造成[25%]伤害和[小浮空]。",
+  "variants": [
+   {
+    "triggers": [
+     "30000056"
+    ],
+    "effects": [
+     "30000054"
+    ]
+   },
+   {
+    "triggers": [
+     "30000056"
+    ],
+    "effects": [
+     "30000055"
+    ]
+   },
+   {
+    "triggers": [
+     "30000056"
+    ],
+    "effects": [
+     "30000053"
+    ]
+   }
+  ],
+  "desPt": "Persegue [Repulsão], causa [25%] de dano e aplica [Pequeno Lançamento]."
+ },
+ {
+  "id": "10",
+  "name": "镰鼬",
+  "grade": "S",
+  "namePt": "Kamaitachi",
+  "des": "追打[大浮空]，造成[25%]伤害和[小浮空]。",
+  "variants": [
+   {
+    "triggers": [
+     "30000055"
+    ],
+    "effects": [
+     "30000054"
+    ]
+   },
+   {
+    "triggers": [
+     "30000055"
+    ],
+    "effects": [
+     "30000056"
+    ]
+   },
+   {
+    "triggers": [
+     "30000055"
+    ],
+    "effects": [
+     "30000053"
+    ]
+   }
+  ],
+  "desPt": "Persegue [Grande Lançamento], causa [25%] de dano e aplica [Pequeno Lançamento]."
+ },
+ {
+  "id": "11",
+  "name": "蜘蛛",
+  "grade": "S",
+  "namePt": "Aranha",
+  "des": "追打[10连击]，对敌方小队[2]体造成[25%]伤害。",
+  "variants": [
+   {
+    "triggers": [],
+    "effects": []
+   }
+  ],
+  "desPt": "Persegue com [10 combos], causa [25%] de dano em [2] alvos do esquadrão inimigo."
+ },
+ {
+  "id": "12",
+  "name": "山椒鱼",
+  "grade": "S",
+  "namePt": "Salamandra (Sanshōuo)",
+  "des": "追打[10连击]，对敌方小队[2]体造成[25%]伤害。",
+  "variants": [
+   {
+    "triggers": [],
+    "effects": []
+   }
+  ],
+  "desPt": "Persegue com [10 combos], causa [25%] de dano em [2] alvos do esquadrão inimigo."
+ }
+]

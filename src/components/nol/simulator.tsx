@@ -95,7 +95,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
                   <SelectTrigger className="bg-stone-800 border-stone-700 h-9 text-xs w-full min-w-0 max-w-full [&>span]:truncate [&>span]:block"><SelectValue /></SelectTrigger>
                   <SelectContent className="bg-stone-900 border-stone-700">
                     <SelectItem value="none">Sem invocação</SelectItem>
-                    {PETS.map(p => <SelectItem key={p.id} value={p.id}>{p.name} ({p.grade})</SelectItem>)}
+                    {PETS.map(p => <SelectItem key={p.id} value={p.id}>{p.namePt || p.name} ({p.grade})</SelectItem>)}
                   </SelectContent>
                 </Select>
               </div>

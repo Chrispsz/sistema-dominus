@@ -34,7 +34,7 @@ export interface Leader {
   img: { avatar: string; painting: string }
 }
 export interface PetVariant { triggers: string[]; effects: string[] }
-export interface Pet { id: string; name: string; namePt: string; grade: string; des: string; variants: PetVariant[] }
+export interface Pet { id: string; name: string; namePt: string; grade: string; des: string; desPt?: string; variants: PetVariant[] }
 
 export const NINJAS = ninjasJson as unknown as Ninja[]
 export const LEADERS = leadersJson as unknown as Leader[]

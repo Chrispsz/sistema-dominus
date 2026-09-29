@@ -259,7 +259,7 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
               <p className="text-xs text-slate-400">
                 {ownedIds.length} ninjas no pool · Main lv.{account.mainLevel} ({talentCount(account)} talentos) ·
                 {account.petId === 'auto'
-                  ? (account.ownedPets?.length ? ` invocação AUTO (${account.ownedPets.length} SUAS)` : ' invocações: OFF até marcar as suas')
+                  ? (account.ownedPets?.length ? ` invocação AUTO (${account.ownedPets.length} SUAS)` : ' invocações: AUTO · banco 12 × variantes')
                   : account.petId === 'none' ? ' sem invocação' : ' invocação fixa'} ·
                 TODAS as triplas × posições 3×3 × 5 mains × talentos, tudo simulado
               </p>
@@ -694,10 +694,19 @@ function TrustPanel() {
           comps separadas por 1–3 pontos são equivalentes NA PRÁTICA — a SELEÇÃO do top não muda, a ordem dentro dela pode oscilar.
         </p>
         <p className="text-slate-300">
-          <b className="text-orange-300">🐾 Invocações — regra nova v7.16:</b> só entram as que VOCÊ marcar em Minha Conta (o engine
-          testa todas as suas × variantes e anexa a que estende a cadeia). Nenhuma marcada = batalha SEM invocação — o banco tem
-          12, mas a mecânica real varia por estrela/nível/escolha, então dado não confirmado NÃO é inventado. Mande prints das
-          invocações do jogo para o banco ficar completo e o engine passar a usá-las.
+          <b className="text-orange-300">🐾 Invocações — regra v7.17 (dado oficial confirmado):</b> a mecânica de BATALHA das 12 do
+          banco está COMPLETA e vem da fonte oficial do jogo (estados 30000053-56 do combo.js + modelo de 3 variantes por treino).
+          Então o AUTO testa as 12 × variantes e anexa a que estende a sua cadeia (🐾 no ranking). Se você marcar as SUAS em Minha
+          Conta, elas têm prioridade; ✗ Sem invocação desliga tudo. Falta no banco (não afeta a simulação): FOTOS e nomes
+          estrela-a-estrela — mande prints para completar a apresentação.
+        </p>
+        <p className="text-slate-300">
+          <b className="text-rose-300">⚔️ Como o % de dano é medido — por que a NOTA vale sem conhecer sua força:</b> a batalha roda
+          contra uma RÉGUA DE REFERÊNCIA com vida fixa e conhecida — o número exibido é a FRAÇÃO da régua que a sua comp destruiu.
+          Sua força real de conta (nível, estrelas, equipamento) multiplica o dano de TODAS as comps NA MESMA PROPORÇÃO — e uma
+          multiplicação igual não muda a ordem: quem destrói mais da régua no simulador continua destruindo mais na partida.
+          A escolha ideal é INVARIÁVEL à sua força; o que muda com ela é só o tamanho absoluto do número. Por isso o site otimiza
+          a ORDENAÇÃO (matematicamente exata) e nunca promete valor absoluto de partida.
         </p>
         <p className="text-slate-300">
           <b className="text-emerald-300">📌 Regras de uso:</b> ① use EXATAMENTE os talentos e células indicados (o mov1 abre a cadeia);
@@ -933,7 +942,7 @@ function talentCount(a: DominusAccount): number {
     a.unlocked.mystic.filter(Boolean).length
 }
 
-/** Resolve o id da invocação pelo nome (badge → Simulador). */
+/** Resolve o id da invocação pelo nome (badge → Simulador); aceita PT-BR e CN. */
 function petIdByName(name: string): string | null {
-  return PETS.find(p => p.name === name)?.id ?? null
+  return PETS.find(p => p.namePt === name || p.name === name)?.id ?? null
 }

@@ -167,9 +167,9 @@ export interface DominusAccount {
    *  o chefe volta) · false/ausente = NÍVEIS (5 turnos; derrotou, acabou).
    *  Sem automático por nível — o botão é o comando (pedido do jogador). */
   farmInfinite?: boolean
-  /** v7.16 VERDADE-REAL — Invocações CONFIRMADAS pela conta: o engine testa
-   *  TODAS as marcadas (× variantes) e anexa a que estende a cadeia.
-   *  Vazio/ausente = batalha SEM invocação (dado não confirmado não entra). */
+  /** v7.17 — Invocações MARCADAS pela conta: têm PRIORIDADE no AUTO (o engine
+   *  testa todas as marcadas × variantes). Vazio/ausente = AUTO usa o BANCO
+   *  oficial (12 × variantes — mecânica de batalha completa, fonte combo.js). */
   ownedPets?: string[]
 }
 
@@ -637,16 +637,17 @@ function makeTeam(leaderId: string, memberIds: string[], cfg: LeaderCfg): Team {
 function petCandidates(account: DominusAccount): { petId: string | null; variant: number }[] {
   if (account.petId === 'none') return [{ petId: null, variant: 0 }]
   if (account.petId === 'auto') {
-    // v7.16 VERDADE-REAL: invocação só entra com dado CONFIRMADO pelo jogador
-    // (marcada em Minha Conta). O banco tem 12, mas mecânica real varia por
-    // estrela/nível/escolha de variante — sem dado completo, o engine NÃO
-    // inventa: a batalha roda SEM invocação até o jogador marcar as suas.
+    // v7.17 INVOCACOES-OK (autorização do JOGADOR): a mecânica de BATALHA das 12
+    // do banco está completa e com procedência oficial (estados 30000053-56 do
+    // combo.js do jogo + modelo de 3 variantes do treino/修炼). O engine então
+    // testa o BANCO INTEIRO × variantes. Marcadas em Minha Conta têm prioridade
+    // (dado confirmado pela conta); ✗ Sem invocação desliga tudo.
     const owned = (account.ownedPets || [])
       .map(id => PETS.find(p => p.id === id))
       .filter((p): p is Pet => !!p)
-    if (!owned.length) return [{ petId: null, variant: 0 }]
+    const src = owned.length ? owned : PETS
     const out: { petId: string; variant: number }[] = []
-    for (const p of owned) for (let v = 0; v < p.variants.length; v++) out.push({ petId: p.id, variant: v })
+    for (const p of src) for (let v = 0; v < p.variants.length; v++) out.push({ petId: p.id, variant: v })
     return out
   }
   const p = PETS.find(x => x.id === account.petId)
@@ -1069,7 +1070,7 @@ async function refineFinalists(
       const s = trySim(best.cells, best.leaderCell, best.cfg, cand.petId, cand.variant)
       if (s > best.simScore) {
         const pet = PETS.find(p => p.id === cand.petId)!
-        best = { ...best, simScore: s, petId: cand.petId, petVariant: cand.variant, petName: pet.name }
+        best = { ...best, simScore: s, petId: cand.petId, petVariant: cand.variant, petName: pet.namePt || pet.name }
       }
     }
     const petImproves = best.petId && best.simScore > baseScoreNoPet + 2
@@ -1230,7 +1231,7 @@ export interface AcquisitionVerdict {
   saturated?: boolean // nota já no teto 200 — ganho medido pela curva CRUA (dano/score real)
 }
 
-const ACQ_PET_BY_NAME = new Map(PETS.map(p => [p.name, p]))
+const ACQ_PET_BY_NAME = new Map<string, Pet>(PETS.flatMap(p => [[p.name, p], [p.namePt, p]] as [string, Pet][]))
 
 /**
  * Métrica CRUA do cenário (sem o clamp de nota): quando a nota 0-200 satura

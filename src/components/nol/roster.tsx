@@ -109,12 +109,12 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
             <div className="flex items-center gap-2 flex-wrap mb-2">
               <p className="text-xs font-bold text-slate-200">Invocações (Kuchiyose) — marque TODAS as suas</p>
               <Badge variant="outline" className="text-[9px] border-cyan-500/40 text-cyan-300 font-mono">
-                {ownedPets.length > 0 ? `${ownedPets.length}/12 marcadas` : 'nenhuma marcada = batalha SEM invocação'}
+                {ownedPets.length > 0 ? `${ownedPets.length}/12 marcadas` : 'nenhuma marcada = AUTO usa o banco (12 × variantes)'}
               </Badge>
               <Select value={account.petId === 'auto' || account.petId === 'none' ? account.petId : account.petId} onValueChange={v => setAccount({ ...account, petId: v })}>
                 <SelectTrigger className="bg-stone-800 border-stone-600 text-xs w-fit ml-auto h-7"><SelectValue /></SelectTrigger>
                 <SelectContent className="bg-stone-900 border-stone-700">
-                  <SelectItem value="auto">🤖 AUTO — testa TODAS as minhas</SelectItem>
+                  <SelectItem value="auto">🤖 AUTO — as SUAS marcadas (senão, banco 12)</SelectItem>
                   <SelectItem value="none">✗ Sem invocação</SelectItem>
                   {PETS.filter(p => ownedPets.includes(p.id)).map(p => (
                     <SelectItem key={p.id} value={p.id}>📌 fixar: {p.namePt || p.name}</SelectItem>
@@ -126,7 +126,7 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
               {PETS.map(p => {
                 const has = ownedPets.includes(p.id)
                 return (
-                  <button key={p.id} onClick={() => togglePet(p.id)} title={p.des}
+                  <button key={p.id} onClick={() => togglePet(p.id)} title={p.desPt || p.des}
                     className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg border text-left transition-colors ${has
                       ? 'border-emerald-500/50 bg-emerald-500/10'
                       : 'border-stone-700 bg-stone-900/40 hover:border-emerald-400/40'}`}>
@@ -142,9 +142,10 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
               })}
             </div>
             <p className="text-[10px] text-slate-500 mt-2">
-              No AUTO o engine testa TODAS as invocações MARCADAS × variantes e anexa a que estende a sua cadeia (veja 🐾 no ranking).
-              Fixar uma = só ela entra na conta. Nenhuma marcada = batalha SEM invocação — a mecânica real varia por estrela/nível,
-              então o engine só usa invocação que VOCÊ confirmou aqui. Mande prints do jogo para o banco ficar completo.
+              Regra v7.17: a mecânica de batalha das 12 do banco é COMPLETA (fonte oficial do jogo) — no AUTO o engine testa o banco
+              INTEIRO × variantes e anexa a que estende a sua cadeia (veja 🐾 no ranking). Marcou as SUAS aqui? Elas têm prioridade.
+              Fixar uma = só ela entra na conta. ✗ Sem invocação desliga tudo. Faltam FOTOS e escalas por estrela (não afetam a
+              simulação) — mande prints para completar a apresentação.
             </p>
           </div>
         </CardContent>

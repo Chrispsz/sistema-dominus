@@ -182,19 +182,26 @@ assert(gbRes.length > 0 && gbRes.every(r => r.sim && r.sim.rounds <= 10),
   `CHEFE DA GUILDA: dano acumulado medido em até 10 turnos (${gbRes[0]?.sim?.rounds ?? '?'} rodadas no topo · SIM ${gbRes[0]?.simScore.toFixed(1)})`)
 assert(gbRes.every(r => new Set(r.memberIds.map(id => BASE_CHAR_BY_ID[id])).size === 3), 'CHEFE DA GUILDA: SEM CLONE mantido')
 
-// v7.15: MULTI-INVOCATIONS — no AUTO o engine testa SOMENTE as marcadas na conta
+// v7.15: MULTI-INVOCATIONS — no AUTO as marcadas na conta têm PRIORIDADE sobre o banco
 const petAcc = { ...DEFAULT_ACCOUNT, mainLevel: 60, unlocked: unlockedAtLevel(60), petId: 'auto', petVariant: -1, ownedPets: ['2'] }
 const petRes = await optimizeDominus(all, SCENARIOS.find(s => s.id === 'exam')!, 4, 'auto', petAcc)
-const pet2Name = PETS.find(p => p.id === '2')?.name
+const pet2Name = PETS.find(p => p.id === '2')?.namePt
 assert(petRes.every(r => !r.petName || r.petName === pet2Name),
   `MULTI-INVOCATIONS: AUTO com 1 marcada anexa só ela (${petRes.map(r => r.petName).filter(Boolean).slice(0, 2).join(', ') || 'nenhuma'})`)
 
-// v7.16: VERDADE-REAL — invocação é dado que o JOGADOR confirma; sem marcação,
-// o engine NÃO inventa (o banco tem 12, mas mecânica real varia por estrela/nível)
+// v7.17: AUTO-BANCO — o JOGADOR autorizou o banco (mecânica de batalha completa,
+// fonte oficial combo.js): sem marcação, o engine testa as 12 × variantes e toda
+// invocação anexada pertence ao banco (nomes PT-BR/CN oficiais do pets.json)
+const bankNames = new Set(PETS.flatMap(p => [p.name, p.namePt]))
 const noPetAcc = { ...DEFAULT_ACCOUNT, mainLevel: 60, unlocked: unlockedAtLevel(60), petId: 'auto', petVariant: -1 }
 const noPetRes = await optimizeDominus(all, SCENARIOS.find(s => s.id === 'exam')!, 4, 'auto', noPetAcc)
-assert(noPetRes.every(r => !r.petName),
-  `VERDADE-REAL: sem invocações marcadas → batalha SEM invocação (${noPetRes.filter(r => r.petName).length} comps com pet inventado)`)
+assert(noPetRes.every(r => !r.petName || bankNames.has(r.petName)),
+  `AUTO-BANCO: toda invocação anexada pertence ao banco oficial (${noPetRes.filter(r => r.petName).map(r => r.petName).slice(0, 3).join(', ') || 'nenhuma anexada neste cenário'})`)
+// ✗ Sem invocação continua desligando TUDO (nenhum pet do banco entra)
+const nonePetAcc = { ...DEFAULT_ACCOUNT, mainLevel: 60, unlocked: unlockedAtLevel(60), petId: 'none', petVariant: -1 }
+const nonePetRes = await optimizeDominus(all, SCENARIOS.find(s => s.id === 'exam')!, 4, 'auto', nonePetAcc)
+assert(nonePetRes.every(r => !r.petName),
+  `SEM INVOCAÇÃO: petId 'none' desliga o banco por completo (${nonePetRes.filter(r => r.petName).length} comps com pet)`)
 assert(typeof fkRes[0]!.sim!.healDone === 'number' && fkRes[0]!.sim!.healDone >= 0,
   `VERDADE-REAL: cura aplicada medida no relatório (${Math.round(fkRes[0]!.sim!.healDone)} de cura no topo do Gato)`)
 
