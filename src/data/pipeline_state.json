@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-29T20:03:39.146Z",
+ "updatedAt": "2026-09-29T20:33:46.083Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-28T21:30:09.169Z",
@@ -1009,8 +1009,8 @@
    ]
   },
   "selftask-uiux": {
-   "at": "2026-09-29T20:00:43.300Z",
-   "atBrt": "2026-09-29 17:00 BRT",
+   "at": "2026-09-29T20:30:43.341Z",
+   "atBrt": "2026-09-29 17:30 BRT",
    "status": "ok",
    "attempts": 1,
    "ms": 1642,
@@ -1025,6 +1025,22 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T20:30:43.341Z",
+     "atBrt": "2026-09-29 17:30 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1642,
+     "changes": [
+      "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
+      "✅ 11 apelidos da comunidade, nenhum órfão",
+      "✅ CDN de imagens saudável (amostra de 8, 2 mortas)",
+      "ℹ️ versão na página: v7.24-PET-TRIALS",
+      "📝 textos longos candidatos a resumo/collapse: intel.progressao.invariance (619 chars) · intel.progressao.printCalibration (866 chars)"
+     ],
+     "summary": "uiux: 5 verificações",
+     "error": ""
+    },
     {
      "at": "2026-09-29T20:00:43.300Z",
      "atBrt": "2026-09-29 17:00 BRT",
@@ -1200,31 +1216,15 @@
      ],
      "summary": "uiux: 5 verificações",
      "error": ""
-    },
-    {
-     "at": "2026-09-29T12:30:45.649Z",
-     "atBrt": "2026-09-29 09:30 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 1600,
-     "changes": [
-      "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
-      "✅ 5 apelidos da comunidade, nenhum órfão",
-      "✅ CDN de imagens saudável (amostra de 8, 2 mortas)",
-      "ℹ️ versão na página: v7.17-INVOCACOES-OK",
-      "✅ sem textos-parede acima de 420 chars nos dados da Intel"
-     ],
-     "summary": "uiux: 5 verificações",
-     "error": ""
     }
    ]
   },
   "selftask-audit": {
-   "at": "2026-09-29T20:00:46.049Z",
-   "atBrt": "2026-09-29 17:00 BRT",
+   "at": "2026-09-29T20:30:45.692Z",
+   "atBrt": "2026-09-29 17:30 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 2747,
+   "ms": 2350,
    "changes": [
     "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
     "✅ invocações: 12 com variantes ≥1",
@@ -1239,6 +1239,25 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T20:30:45.692Z",
+     "atBrt": "2026-09-29 17:30 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 2350,
+     "changes": [
+      "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
+      "✅ invocações: 12 com variantes ≥1",
+      "✅ comps da comunidade: SEM CLONE no núcleo :: 0 tiers com base repetida",
+      "✅ comps da comunidade: 0 vagas sem id",
+      "✅ cenários: 12 registrados :: arena,exam,farm,guildboss,survival,beginner,fukuru,abWolves,kyuubi1,kyuubi2,kyuubi3,phantom",
+      "✅ engine: determinismo (2 rodadas idênticas)",
+      "✅ engine: SEM CLONE no spot-check",
+      "✅ engine: teto de 5 turnos nos NÍVEIS (spot-check)"
+     ],
+     "summary": "auditoria: 8 checagens, 0 falhas",
+     "error": ""
+    },
     {
      "at": "2026-09-29T20:00:46.049Z",
      "atBrt": "2026-09-29 17:00 BRT",
@@ -1447,34 +1466,15 @@
      ],
      "summary": "auditoria: 8 checagens, 0 falhas",
      "error": ""
-    },
-    {
-     "at": "2026-09-29T12:30:48.030Z",
-     "atBrt": "2026-09-29 09:30 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 2380,
-     "changes": [
-      "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
-      "✅ invocações: 12 com variantes ≥1",
-      "✅ comps da comunidade: SEM CLONE no núcleo :: 0 tiers com base repetida",
-      "✅ comps da comunidade: 0 vagas sem id",
-      "✅ cenários: 12 registrados :: arena,exam,farm,guildboss,survival,beginner,fukuru,abWolves,kyuubi1,kyuubi2,kyuubi3,phantom",
-      "✅ engine: determinismo (2 rodadas idênticas)",
-      "✅ engine: SEM CLONE no spot-check",
-      "✅ engine: teto de 5 turnos nos NÍVEIS (spot-check)"
-     ],
-     "summary": "auditoria: 8 checagens, 0 falhas",
-     "error": ""
     }
    ]
   },
   "selftask-train": {
-   "at": "2026-09-29T20:03:39.042Z",
-   "atBrt": "2026-09-29 17:03 BRT",
+   "at": "2026-09-29T20:33:46.083Z",
+   "atBrt": "2026-09-29 17:33 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 172991,
+   "ms": 180390,
    "changes": [
     "⚔️ 7.939 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
     "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
@@ -1485,6 +1485,21 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T20:33:46.083Z",
+     "atBrt": "2026-09-29 17:33 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 180390,
+     "changes": [
+      "⚔️ 7.939 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
+      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
+      "📖 tradução das descrições: 96.4% em PT-BR",
+      "🧩 saturação de nota em 18 buckets — acima dela o ganho é medido pela curva crua"
+     ],
+     "summary": "treino: 144 campeões · 7.939 batalhas",
+     "error": ""
+    },
     {
      "at": "2026-09-29T20:03:39.042Z",
      "atBrt": "2026-09-29 17:03 BRT",
@@ -1641,21 +1656,6 @@
      "status": "ok",
      "attempts": 1,
      "ms": 161538,
-     "changes": [
-      "⚔️ 7.939 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
-      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
-      "📖 tradução das descrições: 96.4% em PT-BR",
-      "🧩 saturação de nota em 18 buckets — acima dela o ganho é medido pela curva crua"
-     ],
-     "summary": "treino: 144 campeões · 7.939 batalhas",
-     "error": ""
-    },
-    {
-     "at": "2026-09-29T12:33:45.625Z",
-     "atBrt": "2026-09-29 09:33 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 177594,
      "changes": [
       "⚔️ 7.939 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
       "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
@@ -2378,9 +2378,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-09-29T20:00:41.658Z",
-  "atBrt": "2026-09-29 17:00 BRT",
+  "at": "2026-09-29T20:30:41.699Z",
+  "atBrt": "2026-09-29 17:30 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-29 17:03 BRT"
+ "updatedAtBrt": "2026-09-29 17:33 BRT"
 }

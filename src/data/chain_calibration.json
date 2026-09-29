@@ -1,0 +1,34 @@
+{
+ "titulo": "CALIBRAÇÃO DE CADEIA — tela 追打详情 = verdade do jogo",
+ "fonte": "prints do jogador 29/09/2026 17:15 (conta nível 14, sem invocação, ninjas iniciais) — scripts/chain_calib_v725.mts",
+ "metodo": "A tela 主角天赋 → 追打详情 do JOGO computa a cadeia do time atual: 1 print por composição = ground truth do N追打 (inclui o ataque inicial). O motor (buildChains, espelho do combo.js) prevê a mesma grandeza.",
+ "comps": [
+  {
+   "id": "T1",
+   "time": "Líder Vento + 李[少年篇]#16 + 佐助[少年篇]#2 + 樱[少年篇]#3",
+   "jogoNormalStart": { "lider": 4, "lee": 5, "sasuke": 4, "sakura": 5 },
+   "engineMelhorCfg": [4, 4, 4, 4],
+   "engineCfgDefault": [3, 2, 3, 2],
+   "delta": "jogo = engine +1 nos starts de Lee e Sakura (normal 大浮空)"
+  },
+  {
+   "id": "T2",
+   "time": "Líder Vento + 雏田[少年篇]#14 + 手鞠[少年篇]#35 + 4º (a identificar)",
+   "jogoNormalStart": { "todos": 3 },
+   "engineCfgDefault": [2, 2, 2, 2],
+   "delta": "jogo = engine +1 em TODOS os starts"
+  }
+ ],
+ "diagnostico": [
+  "PRIMÁRIA — relays de CLONE (影分身): os talentos do Vento (影分身之术 / 多重影分身之术) criam clones que ATACAM com normal (大概率 小浮空) e o jogo conta esses golpes como elos da cadeia; o motor só conta os 4 units + pet. Explica o +1 uniforme e o +1 exatamente nos starts que terminam perto de um clone vivo.",
+  "SECUNDÁRIA — talento do líder: o motor usa cfg padrão (1º de cada fileira); a conta do jogador tem escolhas próprias (print mostra 使用中 em místico/normal/追打/2 passivas) — muda estados de partida e relays.",
+  "DESCARTADA para este delta — kit incompleto e 一定概率 (estados probabilísticos) deixariam o jogo MAIS CURTO que o motor; o jogo está MAIS LONGO. (Continuam válidas como causa de divergência em batalhas REAIS vs preview.)",
+  "PET: conta sem invocação (vagas '+' vazias) — o otimizador do site usa petId 'auto'; em conta sem 通灵兽 a cadeia real perde o relay do pet (mais um motivo de delta em contas novas)."
+ ],
+ "usoNoEngine": "enquanto o relay de clone não estiver modelado, o N追打 do motor é o PISO da cadeia real (jogo ≥ engine); ranking de ESCOLHA não inverte (a cadeia maior do jogo só amplia times com relay); a tela 追打详情 é o calibrador por composição",
+ "revisar": [
+  "1 print das fileiras de talento do Vento (místico/normal/追打/2 passivas em '使用中' visíveis) → fixa a cfg real e o relay de clone",
+  "identificar o 4º membro do Time 2",
+  "1 print de 追打详情 de um time COM invocação equipada → mede o relay do pet"
+ ]
+}

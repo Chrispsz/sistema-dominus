@@ -2,7 +2,7 @@
  "gato": {
   "cn": "丰饶之间",
   "pt": "Casa da Abundância — o Gato do Dinheiro (福禄丸)",
-  "fonte": "prints do jogador 29/09/2026 — menu (research/prints/gato_menu/), níveis (gato_37a59/), infinitos (gato_infinito/); dígitos ambíguos ampliados e relidos (scripts/zoom_hp_gato.py)",
+  "fonte": "prints do jogador 29/09/2026 — menu (research/prints/gato_menu/), níveis (gato_37a59/), infinitos (gato_infinito/); dígitos ampliados e relidos (scripts/zoom_hp_gato.py); 59 dourado CONFIRMADO pelo jogador em 29/09 ('59 dourado e 188k')",
   "estrutura": {
    "faixas": [
     { "cn": "37级", "pt": "Faixa 37", "gateConta": 37 },
@@ -15,7 +15,7 @@
     { "cn": "极限", "pt": "Extremo", "cor": "vermelho" }
    ],
    "infinitos": [
-    { "cn": "无限", "pt": "Ilimitado", "regra": "monstros renascem sem fim — derrube o máximo para mais recompensa (engine: 10 turnos)" },
+    { "cn": "无限", "pt": "Ilimitado", "regra": "monstros renascem SEM FIM e cada derrota o faz voltar MAIS FORTE (status escalam a cada abate dentro da janela de 10 turnos — 'se derrotar 10× em 10 turnos, escala 10×') — 220.000 é o HP INICIAL da 1ª vida (confirmação do jogador 29/09)" },
     { "cn": "炼狱", "pt": "Purgatório", "regra": "连击率 +40% (combo +40%) · abater inimigo concede +1 普攻 (ataque normal) extra" }
    ]
   },
@@ -44,37 +44,38 @@
    "47/dificil": 115000,
    "47/extremo": 134000,
    "59/normal": 160000,
-   "59/dificil": 160000,
-   "59/extremo": 188000,
+   "59/dificil": 188000,
+   "59/extremo": null,
    "infinito": 220000,
    "purgatorio": 800000
   },
   "formula": {
    "37": "aritmética limpa: 63.000/72.000/81.000 = 9.000 × (7, 8, 9) — passo de 9.000 por cor",
    "47": "90.000 → +25.000 → +19.000 (sem passo único — valores mão do designer)",
-   "59": "160.000 / ? / 188.000 — 'dourado' chegou idêntico ao roxo (print provavelmente repetido); reavaliar após reconfirmação",
+   "59": "160.000 / 188.000 / ? — RESOLVIDO pelo jogador ('59 dourado e 188k'): o print de 160k era o ROXO repetido e o de 188k era a luta DOURADA; extremo fica pendente (padrão 37/47 sugere ~215k+, NÃO inventar)",
    "infinitos": "无限 220.000 · 炼狱 800.000 — 炼狱/无限 = 3,64×"
   },
-  "revisar": ["59/dificil"],
+  "revisar": ["59/extremo"],
   "observacoes": [
    "37 roxo: barra superior confirmou 63000/63000 (100%) e o gato é nível 40 — o número sobre a barra é o HP MÁXIMO do chefe",
-   "recordes são dano acumulado: 29.642.000 no 无限 ≈ 134 gatos de 220.000 — escala de HP por wave ou acumulação semanal ainda a confirmar (não inventar)",
+   "recordes são dano acumulado — mecanismo do 无限 agora CONFIRMADO (respawn escalando a cada abate): 29.642.000 no 无限 = soma de vidas com HP crescente (fator de escala ainda a medir: 2 prints do HP em waves distantes); top1 6,59B no 炼狱 ≈ 8.238 gatos de 800.000",
+   "59 fechado em 29/09: hpByLevel '59/dificil' 160000→188000 e '59/extremo' 188000→null — o par de prints de 59 tinha 1 luta repetida (roxo) e a dourada mal rotulada; a flag ⚠ migrou para o extremo",
    "uso no engine: as réguas internas do cenário fukuru (HP×4/HP×15) permanecem para a nota relativa — os HP reais são o LADO DO JOGO da calibração; a viabilidade absoluta (turnos até matar) fecha com a âncora de conta (1 tela de status por conta)"
   ]
  },
  "petTrials": {
   "cn": "通灵兽试炼",
   "pt": "Provação das Invocações (treino Kuchiyose)",
-  "fonte": "prints do jogador 29/09/2026 (upload/Screenshot From 2026-09-29 16-23-0X.png)",
-  "formato": "3 provas contra mascotes-boss, 7 rodadas cada (训练7回合), dificuldade selecionável (popups = 等级5), estrelas por contagem, progresso com marcos 25%/50%/75%/100%",
+  "fonte": "prints do jogador 29/09 (upload/Screenshot From 2026-09-29 16-2{2,3}-XX.png) — popups de estrelas nv5 absorvidos",
+  "formato": "3 provas contra mascotes-boss, 7 rodadas cada (训练7回合), dificuldade selecionável (popups = 等级5), estrelas por contagem, progresso com marcos 25%/50%/75%/100%; popups trazem botão 扫荡 (varredura) e 'quanto mais dano/contagem, mais rico o prêmio'",
   "provas": [
    {
     "cn": "体术试炼",
     "pt": "Treino Corporal (taijutsu)",
     "boss": "sapo",
     "metrica": "dano (progresso 60万/1400万)",
-    "estrelas": null,
-    "nota": "popup de estrelas não enviado ainda"
+    "estrelas": { "1": 52000, "2": 108000, "3": 160000 },
+    "nota": "popup 等级5 absorvido 29/09 (52k/108k/160k 点伤害)"
    },
    {
     "cn": "追打试炼",
@@ -90,14 +91,29 @@
     "boss": "lesma",
     "metrica": "contagem de ESTADOS anormais",
     "estrelas": { "1": 70, "2": 150, "3": 220 },
-    "progresso": null
+    "progresso": "137/3.5万 (29/09)"
    }
   ],
   "chave": "perseguições e estados são ESTRUTURAIS (contagem do kit) — o engine pode prever as estrelas dessas 2 provas SEM dado de conta; a prova de dano precisa da âncora",
   "revisar": [
-   "popup de estrelas do 体术试炼 (dano) não enviado",
    "níveis de dificuldade existentes além do 5"
   ]
+ },
+ "summons": {
+  "cn": "通灵兽",
+  "pt": "Invocações (Kuchiyose)",
+  "fonte": "prints do jogador 29/09 16:28-16:29 (grade completa + 深作/小蛞蝓/蛤蟆寅) + API oficial tls_list/list.json",
+  "estruturaTela": "abas 通灵兽 / 尾兽之力 · ordenar por 稀有度(raridade)/追打/造成 · busca · '长按通灵兽查看技能' (a skill só aparece por LONG-PRESS — individual mesmo, limitação do jogo) · fragments S = 0/40 (深作碎片, 蛤蟆寅碎片)",
+  "regraOuro": "每一只通灵兽属性均为全部上阵忍者提供加成 — cada invocação dá bônus a TODOS os ninjas em campo = multiplicador UNIFORME → não muda a ESCOLHA (invariância), entra no k da conta",
+  "baseOficial": "API hyrzol.qq.com/zlkdatasys/tls_list/list.json (JSONP getTlsList) = 12 invocações clássicas (6S/5A/1B) com as 4 skills COMPLETAS cada (3 chases por talento do protagonista + 1 passiva) — salvo em src/data/summons_official.json; resolve a extração habilidade-por-habilidade das clássicas SEM prints",
+  "vistasNaTela": [
+   { "nome": "深作 Fukasaku", "grade": "S", "estrelas": 2, "slots": 6 },
+   { "nome": "蛤蟆寅 Gama-Tora (tigre)", "grade": "S", "estrelas": 2, "slots": 6 },
+   { "nome": "小蛞蝓 Mini-Slug", "grade": "A", "estrelas": 4, "slots": 6 }
+  ],
+  "naoConvocadas": "lista 下列通灵兽尚未召唤: 9 S visíveis (nomes pendentes) — o jogo tem MAIS invocações que as 12 da API (深作/蛤蟆寅/panda etc. não estão na lista oficial); para as NOVAS, print da skill via long-press (1 por invocação)",
+  "contagem": "grid owned ≈15 visíveis + 9 não convocadas — contagem exata pendente",
+  "revisar": ["nomes/grades das 9 não convocadas", "contagem total", "origem dos fragments (来源)"]
  },
  "recruitment": {
   "cn": "忍者招募",
@@ -125,7 +141,8 @@
   "observacoes": [
    "ninja completo = 80 fragmentos (收集80个碎片)",
    "o botão 10x mostrava 18/10 — 10 recrutamentos custam 10 pergaminhos (卷轴)",
-   "o banner LIMITADO do Sasuke encerra no dia 30/09 pela manhã — decisão urgente de gasto (com 3 pergaminhos = 3 fragmentos, não fecha os 80)"
+   "o banner LIMITADO do Sasuke encerra no dia 30/09 pela manhã — decisão urgente de gasto (com 3 pergaminhos = 3 fragmentos, não fecha os 80)",
+   "奖励更换 (29/09 16:24): '选择一项，十连抽必定获得' — no 10-pull você ESCOLHE 1 dos destaques e é GARANTIDO: silhueta '?' + 神秘面男 (Homem Mascarado) + 白 (Haku), ambos com tag 忍者之路 (Road to Ninja); itens de troca sob as cartas (máscara ANBU / protetor de testa)"
   ]
  }
 }
