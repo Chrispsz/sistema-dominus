@@ -1068,7 +1068,7 @@
     },
     {
      "id": "AD0049",
-     "note": "Black Zetsu agora é real no engine (AD0049); Guran segue fora do catálogo",
+     "note": "Ambos reais no engine: Black Zetsu = AD0049 · Guran = Guren (AD0064, estilo cristal) — identidades fechadas (v7.18)",
      "name": "Black Zetsu / Guran",
      "pos": "#6",
      "why": "PvE / completa facção — só quando tudo acima estiver coberto."
@@ -1183,7 +1183,7 @@
     "detail": "Coletar facções inteiras → atributos + estatísticas novas (perfuração de def/res)."
    }
   ],
-  "invariance": "A LÓGICA MATEMÁTICA que importa: TODOS esses sistemas somam na CONTA INTEIRA — multiplicam todas as comps NA MESMA PROPORÇÃO, e multiplicação igual não muda a ORDEM. Por isso o ranking do DOMINUS é válido SEM saber esses números: quem vence na régua continua vencendo com qualquer poder de conta. O que eles mudam é só o tamanho absoluto (60% ou 95% do Gato) — e isso os prints calibram.",
+  "invariance": "A LÓGICA MATEMÁTICA que importa: TODOS esses sistemas somam na CONTA INTEIRA — multiplicam todas as comps NA MESMA PROPORÇÃO, e multiplicação igual não muda a ORDEM. Por isso o ranking do DOMINUS é válido SEM saber esses números: quem vence na régua continua vencendo com qualquer poder de conta. O que muda de conta para conta NÃO é a ESCOLHA — é a VIABILIDADE: quantos % da régua você destrói e em quantos turnos o chefe morre. Os status/CP são multiplicadores iguais (escolha invariante); os prints de progressão ensinam as curvas para o motor estimar a viabilidade absoluta (curvas → fórmulas, zero entrada manual).",
   "printCalibration": "O que cada print de PROGRESSÃO ensina ao motor (2 pontos por curva = fórmula aprendida, zero entrada manual): ① status de um mesmo ninja em 2 níveis → curva por nível; ② HP do chefe em 2 níveis de masmorra → curva da régua; ③ tela de coleção/guilda com números → bônus de conta exato; ④ tela de atributo com crit/iniciativa → calibração de PvP."
  }
 }

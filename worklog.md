@@ -687,3 +687,19 @@ Work Log:
 Stage Summary:
 - v7.19-PROGRESSAO: as 3 lacunas de identidade estão FECHADAS (Menma=AD0006, Fuka=AD0018, Guran=Guren=AD0064, Sasori Jovem=Gênese=#231) — todas por confirmação do jogador sobre a fonte oficial. A matemática da progressão entrou no Intel com a tese central que une tudo: os 13 sistemas de CP multiplicam a conta inteira por igual, a ordem das comps é invariante, e os prints de progressão servirão para APRENDER AS CURVAS (fórmulas determinísticas) — não para entrada manual.
 - Pendências: prints do jogador (progressão + invocações + confirmação visual do Gênese); FOTOS das invocações; nível exato do Infinito; nome in-game do Phantom.
+
+---
+Task ID: genese-jovens-invariancia-v720
+Agent: main (Super Z)
+Task: Jogador (1) confirmou a terminologia: a comunidade chama os personagens GÊNESE de "jovens" (fundação da Akatsuki — eram jovens então); (2) perguntou a tese central: "com os status e lógica que você tem vai servir pra qualquer conta perfeitamente independente dos status, CP e etc? Pois isso só vai servir como multiplicadores?"
+
+Work Log:
+- AUDITORIA (nunca responder de memória): a linha 创生 tem 4 cartas no catálogo oficial — 蝎#231 (alias já v7.19), 迪达拉#238, 角都#240, 飞段#242 — todas com kit COMPLETO e grau S.
+- ninja_aliases.json: +Deidara (Jovem)/+Kakuzu (Jovem)/+Hidan (Jovem) com also ["X Jovem","X Gênese"] (a busca casa alias.includes(q) — por isso as duas formas); nota do #231 estendida com a regra terminológica confirmada pelo jogador (toda a linha 创生 = "jovens").
+- intel.json: nota obsoleta "Guran segue fora do catálogo" (vivia desde antes da v7.18) → morta, substituída por "Ambos reais no engine: Black Zetsu = AD0049 · Guran = Guren (AD0064)"; bloco invariance estendido com a resposta direta ao jogador: status/CP = multiplicadores iguais → ESCOLHA invariante; o que muda de conta p/ conta é a VIABILIDADE (% da régua destruída, turnos até morrer) — exatamente o que os prints de progressão ensinam (curvas → fórmulas).
+- page.tsx: v7.20-GENESE-OK (header + footer).
+- Pipeline: tsc 0 em src/ · eslint limpo · build verde · qa_v720.js 15/15 (buscas das 3 novas aliases com badge 🔊, regressão Sasori Jovem, nota obsoleta fora, invariância/VIABILIDADE, eixos+prints intactos) · screenshot download/qa-v720-genese-ok.png · commit.
+
+Stage Summary:
+- v7.20-GENESE-OK: as 4 cartas Gênese (Sasori/Deidara/Kakuzu/Hidan) agora respondem a "Jovem" no site — terminologia do jogador virou dado. A pergunta sobre multiplicadores foi respondida no Intel (invariance): a ESCOLHA é invariante à conta (matemática exata), a VIABILIDADE é o que os prints de progressão vão calibrar. Última nota obsoleta do catálogo eliminada.
+- Pendências: prints do jogador (progressão + invocações + confirmação visual do Gênese); FOTOS das invocações; nível exato do Infinito; nome in-game do Phantom.
