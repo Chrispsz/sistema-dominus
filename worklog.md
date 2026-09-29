@@ -671,3 +671,19 @@ Work Log:
 
 Stage Summary:
 - v7.18-auditoria: das 3 cartas "ausentes", 2 (Fūka e Guren) estavam no banco o tempo todo — o problema era apelido, não dado (a comunidade diz Fuka/Guran, o servidor diz 不风/红莲). Aliases BR instalados. Resta Sasori (Jovem) aguardando print. A filosofia do jogador (progressão → aprender a lógica) virou o plano oficial de calibração: prints em pares de níveis = curvas aprendidas = fórmulas determinísticas, sem entrada manual.
+
+---
+Task ID: sasori-genese-progressao-v719
+Agent: main (Super Z)
+Task: (1) Jogador confirmou "Sasori jovem creio que seja o gênese"; (2) pediu pesquisar guias atualizados para descobrir padrões de progressão (status por level, ferramentas, lógica matemática) — colou conteúdo do vídeo de CP que explica os SISTEMAS mas sem números.
+
+Work Log:
+- SASORI JOVEM = GÊNESE (蝎["晓"创生] #231): identidade aceita do JOGADOR (mesma autoridade do caso Menma); alias "Sasori (Jovem)"/"Sasori Jovem"/"Sasori Gênese" instalado; comp Phantom do vídeo atualizada 73 (base) → 231 (Gênese, kit COMPLETO: 1 chase + 2 passivas) — aproximação virou carta exata.
+- PESQUISA DE PROGRESSÃO (web CN/BR set/2026): o vídeo do usuário é o COMBAT POWER GUIDE do ferus9908 (JDaah8R5QPo) — transcrição vazia (sem legendas); a descoberta veio das fontes CN: gamersky (eixos do ninja: 等级/觉醒/升星/修行/羁绊, estrelas+treino = CP alto), gouhuo.qq oficial (prioridade 升阶 ATK→DEF→HP→iniciativa→RES, materiais do Exame), 17173 (títulos 下忍/中忍/上忍), 9game+baidu (coleção 图鉴 = bônus de esquadrão INTEIRO e a tela EXIBE o número), tgbus (5 conjuntos de acessórios), taptap (绘卷 por facção + perfuração).
+- PRODUTO (intel.json + intel.tsx): progressao ganha growthAxes (5 eixos) + accountBonus (8 sistemas) + invariance (a lógica matemática: tudo soma na conta inteira → multiplicação igual não muda a ordem → ranking válido SEM esses números) + printCalibration (roteiro: 2 pontos por curva = fórmula; status×nível, HP do chefe×nível de masmorra, tela de coleção com números, crit/iniciativa para PvP).
+- VERIFICAÇÃO: pesquisa cruzada com a régua do motor (invariância de ordenação já provada em v7.17) — nenhum sistema de progressão quebra a escolha de comp; iniciativa por carta específica é o único ponto de atenção futuro (aguarda print).
+- Pipeline: tsc 0 em src/ · eslint limpo · build verde · qa_v719.js 11/11 (eixos, sistemas, invariância, prints, busca "Sasori Jovem"→Gênese com badge 🔊) · regressão qa_v717 verde (só checks de versão divergem) · screenshot download/qa-v719-progressao.png · commit.
+
+Stage Summary:
+- v7.19-PROGRESSAO: as 3 lacunas de identidade estão FECHADAS (Menma=AD0006, Fuka=AD0018, Guran=Guren=AD0064, Sasori Jovem=Gênese=#231) — todas por confirmação do jogador sobre a fonte oficial. A matemática da progressão entrou no Intel com a tese central que une tudo: os 13 sistemas de CP multiplicam a conta inteira por igual, a ordem das comps é invariante, e os prints de progressão servirão para APRENDER AS CURVAS (fórmulas determinísticas) — não para entrada manual.
+- Pendências: prints do jogador (progressão + invocações + confirmação visual do Gênese); FOTOS das invocações; nível exato do Infinito; nome in-game do Phantom.
