@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-29T15:03:43.017Z",
+ "updatedAt": "2026-09-29T17:33:30.539Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-28T21:30:09.169Z",
@@ -1009,11 +1009,11 @@
    ]
   },
   "selftask-uiux": {
-   "at": "2026-09-29T15:00:47.218Z",
-   "atBrt": "2026-09-29 12:00 BRT",
+   "at": "2026-09-29T17:30:41.179Z",
+   "atBrt": "2026-09-29 14:30 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 1700,
+   "ms": 1379,
    "changes": [
     "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
     "✅ 11 apelidos da comunidade, nenhum órfão",
@@ -1025,6 +1025,22 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T17:30:41.179Z",
+     "atBrt": "2026-09-29 14:30 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1379,
+     "changes": [
+      "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
+      "✅ 11 apelidos da comunidade, nenhum órfão",
+      "✅ CDN de imagens saudável (amostra de 8, 2 mortas)",
+      "ℹ️ versão na página: v7.21-PROTOCOLO-PRINTS",
+      "📝 textos longos candidatos a resumo/collapse: intel.progressao.invariance (619 chars) · intel.progressao.printCalibration (866 chars)"
+     ],
+     "summary": "uiux: 5 verificações",
+     "error": ""
+    },
     {
      "at": "2026-09-29T15:00:47.218Z",
      "atBrt": "2026-09-29 12:00 BRT",
@@ -1156,11 +1172,11 @@
    ]
   },
   "selftask-audit": {
-   "at": "2026-09-29T15:00:49.512Z",
-   "atBrt": "2026-09-29 12:00 BRT",
+   "at": "2026-09-29T17:30:43.561Z",
+   "atBrt": "2026-09-29 14:30 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 2293,
+   "ms": 2380,
    "changes": [
     "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
     "✅ invocações: 12 com variantes ≥1",
@@ -1175,6 +1191,25 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T17:30:43.561Z",
+     "atBrt": "2026-09-29 14:30 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 2380,
+     "changes": [
+      "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
+      "✅ invocações: 12 com variantes ≥1",
+      "✅ comps da comunidade: SEM CLONE no núcleo :: 0 tiers com base repetida",
+      "✅ comps da comunidade: 0 vagas sem id",
+      "✅ cenários: 12 registrados :: arena,exam,farm,guildboss,survival,beginner,fukuru,abWolves,kyuubi1,kyuubi2,kyuubi3,phantom",
+      "✅ engine: determinismo (2 rodadas idênticas)",
+      "✅ engine: SEM CLONE no spot-check",
+      "✅ engine: teto de 5 turnos nos NÍVEIS (spot-check)"
+     ],
+     "summary": "auditoria: 8 checagens, 0 falhas",
+     "error": ""
+    },
     {
      "at": "2026-09-29T15:00:49.512Z",
      "atBrt": "2026-09-29 12:00 BRT",
@@ -1330,11 +1365,11 @@
    ]
   },
   "selftask-train": {
-   "at": "2026-09-29T15:03:42.987Z",
-   "atBrt": "2026-09-29 12:03 BRT",
+   "at": "2026-09-29T17:33:30.539Z",
+   "atBrt": "2026-09-29 14:33 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 173473,
+   "ms": 166977,
    "changes": [
     "⚔️ 7.939 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
     "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
@@ -1345,6 +1380,21 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T17:33:30.539Z",
+     "atBrt": "2026-09-29 14:33 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 166977,
+     "changes": [
+      "⚔️ 7.939 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
+      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
+      "📖 tradução das descrições: 96.4% em PT-BR",
+      "🧩 saturação de nota em 18 buckets — acima dela o ganho é medido pela curva crua"
+     ],
+     "summary": "treino: 144 campeões · 7.939 batalhas",
+     "error": ""
+    },
     {
      "at": "2026-09-29T15:03:42.987Z",
      "atBrt": "2026-09-29 12:03 BRT",
@@ -2178,9 +2228,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-09-29T15:00:45.518Z",
-  "atBrt": "2026-09-29 12:00 BRT",
+  "at": "2026-09-29T17:30:39.799Z",
+  "atBrt": "2026-09-29 14:30 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-29 12:03 BRT"
+ "updatedAtBrt": "2026-09-29 14:33 BRT"
 }
