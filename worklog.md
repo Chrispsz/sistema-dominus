@@ -652,3 +652,22 @@ Work Log:
 
 Stage Summary:
 - v7.17-INVOCACOES-OK: com a autorização do jogador e a procedência oficial provada, o banco de invocações voltou ao AUTO (12 × variantes), nomes/descrições em PT-BR, e o site agora EXPLICA a régua de dano — o % é relativo a um alvo de referência fixo e a escolha ótima é invariante à força da conta (multiplicação igual não muda a ordem). Pendências: FOTOS das invocações (prints do jogador) e escalas por estrela; Menma/Sasori (Jovem)/Fuka/Guran fora do catálogo CN; nome in-game do Phantom aguarda print.
+
+---
+Task ID: auditoria-fuka-guran-sasori-v718
+Agent: main (Super Z)
+Task: Jogador perguntou: "Kit completo de Sasori (Jovem), Fuka e Guran — esses personagens não têm seu kit completo no banco de dados? É pra ter né". E reforçou filosofia: pouca entrada manual, nada de dado incerto; vai mandar prints de PROGRESSÃO (séries de telas ao longo de níveis) para o sistema aprender a lógica e aumentar a precisão.
+
+Work Log:
+- AUDITORIA VERIFICADA (lição Menma aplicada de novo — nunca responder de memória):
+  · "Fuka" = 不风 AD0018 [SS] — EXISTE no banco com stats/mística/normal/passivas. O chase AUSENTE é LEGÍTIMO: o detalhe oficial (research/ninja_data_new/11080101.json) não tem 追打 — a reação dela é 受到攻击时 (ao ser atacada), não perseguição de combo.
+  · "Guran" = 红莲 AD0064 Guren [SS] — EXISTE no banco com kit COMPLETO.
+  · "Sasori (Jovem)": NÃO existe no servidor-base CN — lista admin oficial (343) tem só 蝎, 蝎[百机操演], 蝎[秽土转生], 蝎["晓"创生]. A variante "Jovem" aguarda print do jogador para mapear (ou entrada manual se for exclusiva do servidor BR).
+  · Varredura de integridade com chaves CORRETAS (normal/passives/stats aninhado): 312/346 completos · 0 cascas · 34 "parciais" cujo buraco é na quase totalidade chase inexistente no kit oficial (Teuchi, Naruto SM etc. — fiel à fonte).
+- CORREÇÃO DE PENDÊNCIA OBSOLETA: o worklog antigo listava "Fuka/Guran fora do catálogo" — FALSO hoje; as duas estão no catálogo e utilizáveis. Pendência real restante: só Sasori (Jovem).
+- DADOS: ninja_aliases.json +AD0018 (alias Fūka, also Fuka/Fuuka) e +AD0064 (alias Guren, also Guran) — busca da aba 📖 Ninjas e badge 🔊 já consomem; community_comps.json nota do Phantom reescrita (caso exato do usuário).
+- Pipeline: tsc 0 em src/ · build verde · QA v7.17 24/24 (regressão) · commit.
+- RESPONDIDO ao jogador (filosofia da régua): a NOTA já é invariante à força da conta (multiplicação igual não muda a ordem) — por isso não pedimos stats manuais; os prints de PROGRESSÃO (mesma tela em 2+ níveis) permitem APRENDER as curvas de crescimento (HP do chefe por nível da masmorra, status por nível da conta) e transformar variáveis em FÓRMULAS determinísticas: zero entrada manual, precisão absoluta sobe, e o site passa a estimar valor absoluto (ex.: "na sua conta o Gato nv.X morre em Y turnos").
+
+Stage Summary:
+- v7.18-auditoria: das 3 cartas "ausentes", 2 (Fūka e Guren) estavam no banco o tempo todo — o problema era apelido, não dado (a comunidade diz Fuka/Guran, o servidor diz 不风/红莲). Aliases BR instalados. Resta Sasori (Jovem) aguardando print. A filosofia do jogador (progressão → aprender a lógica) virou o plano oficial de calibração: prints em pares de níveis = curvas aprendidas = fórmulas determinísticas, sem entrada manual.
