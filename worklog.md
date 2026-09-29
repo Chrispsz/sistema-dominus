@@ -703,3 +703,19 @@ Work Log:
 Stage Summary:
 - v7.20-GENESE-OK: as 4 cartas Gênese (Sasori/Deidara/Kakuzu/Hidan) agora respondem a "Jovem" no site — terminologia do jogador virou dado. A pergunta sobre multiplicadores foi respondida no Intel (invariance): a ESCOLHA é invariante à conta (matemática exata), a VIABILIDADE é o que os prints de progressão vão calibrar. Última nota obsoleta do catálogo eliminada.
 - Pendências: prints do jogador (progressão + invocações + confirmação visual do Gênese); FOTOS das invocações; nível exato do Infinito; nome in-game do Phantom.
+
+---
+Task ID: protocolo-prints-v721
+Agent: main (Super Z)
+Task: Jogador detalhou o plano do pack: várias contas com leveis/status/sistemas upados diferentes (sem "progressão correta de nível"); 3 contas dariam noção da progressão; tentaria ISOLAR POR SISTEMA (magatamas etc.); mandará a progressão dos CHEFES por nível ("gato nível 30 no arquivo + print da barra de vida"); perguntou: (a) isso é válido ou a matemática atual já bate independente dos status? (b) a curva dos chefes seria útil SEM os multiplicadores gerais da conta?
+
+Work Log:
+- RESPOSTA ESTRUTURADA (3 perguntas): (a) para a ESCOLHA a matemática já é exata para qualquer conta (invariância — multiplicação igual não muda a ordem); prints acrescentam o valor ABSOLUTO (viabilidade); (b) 3 contas valem MUITO, mas isolar por sistema NÃO é necessário — o motor consome o multiplicador COMPOSTO k de cada conta (decompor só serviria para prever o efeito do próximo up = fase 2 opcional); "não ter a progressão correta" não importa: curva se aprende com pontos quaisquer; (c) a curva dos chefes é a metade MAIS útil — é dado do LADO DO JOGO (HP do chefe não depende de conta; 1 conta basta), e as contas extras viram CONTROLE: mesmo nível do Gato em 2 contas com a mesma barra = prova de que o chefe não escala com conta (se variar, aprendemos a segunda curva de graça).
+- EQUAÇÃO COMPLETA registrada: curva dos chefes (lado do jogo) + âncora por conta (1 tela de status de um mesmo ninja com nível da conta visível → k real; de quebra testa uniformidade do multiplicador entre ATK/HP/DEF) → sem âncora o site mostra FAIXA entre as contas; com 1 âncora vira exato ("na SUA conta o Gato nv.X morre em Y turnos").
+- intel.json: printCalibration reescrito como PROTOCOLO DE PRINTS DE PROGRESSÃO (LADO DO JOGO: arquivo 'Gato nv.N + print da barra de vida' 2-3 níveis por masmorra · LADO DA CONTA: âncora k, 3 contas = faixa real · NÃO isolar por sistema · FAIXA → exato) — intel.tsx renderiza texto cru, sem mudança de código.
+- page.tsx: v7.21-PROTOCOLO-PRINTS (header + footer).
+- Pipeline: tsc 0 em src/ · eslint limpo · build verde · qa_v721.js 12/12 (protocolo completo no DOM, regressões invariância/eixos) · screenshot download/qa-v721-protocolo-prints.png · commit.
+
+Stage Summary:
+- v7.21-PROTOCOLO-PRINTS: o plano do jogador virou protocolo oficial de calibração no Intel — lado do JOGO (curva HP×nível por masmorra, independente de conta) + lado da CONTA (âncora k por conta, 3 contas = faixa e teste de uniformidade), com a regra "não isolar sistemas" (multiplicador composto). Await prints.
+- Pendências: prints (chefes + âncoras + invocações + confirmação visual do Gênese); FOTOS das invocações; nome in-game do Phantom.
