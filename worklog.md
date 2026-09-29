@@ -576,3 +576,22 @@ Stage Summary:
 - v7.13-TESTA-TUDO: a pergunta "as builds estão todas perfeitas?" virou auditoria executável — e achou (e consertou) um buraco real de refinamento; a busca livre agora EMPATA OU SUPERA qualquer comp de vídeo nas condições da conta (14-0-2). O Menma "sem dados" tem causa oficial verificada (não existe no servidor-base CN) e o card agora ensina isso.
 - Lição: comparar core-lock vs busca livre é o teste canário de perfeição do engine — virou invariante permanente.
 - Pendências mantidas: Menma/Sasori (Jovem)/Fuka/Guran fora do catálogo CN; nome in-game do Phantom aguarda print; jogador vai mandar prints ao iniciar no jogo.
+
+---
+Task ID: menma-encontrado-inicio-conta-v714
+Agent: main (Super Z)
+Task: Jogador revelou a identidade do "Menma" (que aparecia "✖ sem dados" no card do Lobo): É o Homem Mascarado (Caminho do Ninja) 神秘面具男[忍者之路] = AD0006 — a carta que a comunidade chama de "Genma" (e "Menma"); colou o kit completo como prova. E pediu: "se aperfeicoe ao maximo, pois essas comps no início onde se tem ninjas limitados vão ajudar a farmar recursos desde cedo e de forma mais fácil e até mesmo dar uma segurada de pegar alguns ninjas S e já ir direto nos SS".
+
+Work Log:
+- Identidade confirmada nos dados: AD0006 = 神秘面具男[忍者之路], SS, Vento, stats 90/120/90/110/90 — kit EXATAMENTE igual ao paste (大螺旋轮虞 20 chakra · 九面兽·白玉 · 九面兽·玄 2×/rodada · 九面苏婆诃 + 九面兽·南北三). A v7.13 tinha explicado "面麻 não existe no servidor-base" — a resposta real: o vídeo usa o APELIDO (Menma), não o nome oficial da carta.
+- Dados: ninja_aliases.json AD0006 → alias "Genma" + also ["Menma"] (NinjaAlias.also novo; database.tsx exibe "Genma · Menma"); community_comps.json ×2 (Gato/Lobo Intermediário) id null → AD0006 com nota da identidade + whys reescritos (大螺旋轮虞/南北三 citados); intel.json item "Meio de conta" Menma resolvido.
+- UI: chip vermelho "✖ Menma (sem dados)" SUMIU dos 2 cards — agora "✔ Homem Mascarado [SS]" e "núcleo travado: 3/3" (QA valida o card exato do usuário: Intermediário · Panda · ⚔️ 122.0).
+- 🎯 PRÓXIMAS AQUISIÇÕES (o pedido do "início de conta"): acquisitionVerdicts() em dominus.ts — candidatos S/SS fora do pool SEM colisão de personagem-base (SEM CLONE já na loja), encaixados por troca nos 3 slots das top-12 comps refinadas (herdam célula/talentos/invocação), ganho medido na MESMA simulação determinística; painel no dominus.tsx com top-6 (face, encaixe, base→novo, ⚡ amplificador).
+- BURACO DA NOTA SATURADA fechado: Gato Infinito satura em 200.0 até com pool inicial (dano ~80% × 2.3 estoura o clamp) — aquisição não mostraria ganho nenhum. Fix: quando baseline ≥199.5, o ganho é medido pela CURVA CRUA do cenário (rawScenarioMetric: a mesma fórmula sem clamp — dano/score real que paga ranking no jogo); chip "⤴" âmbar na UI ensina "acima do teto".
+- Auditoria measure_v714.mts: CHECK 0 (Menma=AD0006 nas 2 vagas) + PASS A (conta de teste, Menma TRAVADO) + PASS B (roster 346, Lobo Intermediário) + PASS C NOVO (início de conta: pool de 8 entradas × 3 masmorras × 2 modos + aquisições + determinismo). Placar mantido: DOMINUS 14 × vídeo 0 × empates 2 — Lobo Intermediário do vídeo 118.0/121.0 vs livre 123.0, e o AD0006 está DENTRO das melhores comps do Lobo/Phantom (o mascarado que o engine já elegia).
+- Invariantes test_engine.mts: +AQUISIÇÕES (não-vazio, nenhum já-possuído, ganho>0, sem duplicados, determinismo) +INÍCIO DE CONTA (pool de 8 × Lobo × 2 modos: resultados simulados, SEM CLONE, turnos 5/10) — 🏁 TODOS OK (24.209 batalhas na varredura principal).
+- Pipeline: tsc 0 em src/ · eslint limpo · build verde · qa_v714.js 28/28 (card do usuário resolvido, painel de aquisições, toggle manual intacto, Intel 5/10 intacto, catálogo "Genma · Menma") · screenshots download/qa-v714-menma-resolvido-lobo.png + qa-v714-acquisicoes-lobo.png · commit.
+
+Stage Summary:
+- v7.14-MENMA-ENCONTRADO: a última lacuna "sem dados" das comps de vídeo foi resolvida com a identidade real da carta (Genma = Menma = AD0006) — o card do Lobo Intermediário do usuário agora mede o ninja verdadeiro do vídeo, 3/3 travado. E o início de conta ganhou a ponte concreta pool-limitado → S/SS: o painel 🎯 diz em ordem qual aquisição paga mais, com ganho medido por simulação (e curva crua quando a nota satura).
+- Pendências mantidas: Sasori (Jovem)/Fuka/Guran fora do catálogo CN (nenhum aparece nas comps de vídeo atuais); nome in-game do Phantom aguarda print; jogador vai mandar prints ao iniciar no jogo para calibrar ainda mais.
