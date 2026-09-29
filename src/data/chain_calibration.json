@@ -1,34 +1,29 @@
 {
- "titulo": "CALIBRAÇÃO DE CADEIA — tela 追打详情 = verdade do jogo",
- "fonte": "prints do jogador 29/09/2026 17:15 (conta nível 14, sem invocação, ninjas iniciais) — scripts/chain_calib_v725.mts",
- "metodo": "A tela 主角天赋 → 追打详情 do JOGO computa a cadeia do time atual: 1 print por composição = ground truth do N追打 (inclui o ataque inicial). O motor (buildChains, espelho do combo.js) prevê a mesma grandeza.",
- "comps": [
-  {
-   "id": "T1",
-   "time": "Líder Vento + 李[少年篇]#16 + 佐助[少年篇]#2 + 樱[少年篇]#3",
-   "jogoNormalStart": { "lider": 4, "lee": 5, "sasuke": 4, "sakura": 5 },
-   "engineMelhorCfg": [4, 4, 4, 4],
-   "engineCfgDefault": [3, 2, 3, 2],
-   "delta": "jogo = engine +1 nos starts de Lee e Sakura (normal 大浮空)"
-  },
-  {
-   "id": "T2",
-   "time": "Líder Vento + 雏田[少年篇]#14 + 手鞠[少年篇]#35 + 4º (a identificar)",
-   "jogoNormalStart": { "todos": 3 },
-   "engineCfgDefault": [2, 2, 2, 2],
-   "delta": "jogo = engine +1 em TODOS os starts"
-  }
+ "titulo": "CALIBRAÇÃO DE CADEIA — RESOLVIDA: o motor reproduz o jogo 12/12",
+ "fonte": "prints do jogador 29/09/2026 17:15 e 17:43-17:45 (conta nível 14, sem invocação) — tela 主角天赋 → 追打详情; scripts/chain_rules_v726.mts",
+ "metodo": "O painel 追打详情 do jogo computa a cadeia real do time: N追打 = N blocos (golpe inicial + N-1 perseguições). Cada print traz a cadeia completa (blocos com avatar+skill+estado) E o rodapé com o N追打 de cada ninja quando ELE abre com o próprio normal — 12 contagens independentes.",
+ "regras": [
+  "ORDEM DE CHASE = ORDEM DE AÇÃO (1手位→4手位): a cada estado, o primeiro chase CAPAZ na ordem de ação dispara — não é líder-primeiro. PROVA: img3, estado 小浮空 disputado por {风遁·吹飞 (3手位), 踢飞 (4手位)} — o jogo escolheu o 吹飞 (m3); o motor antigo escolhia o 踢飞 e gerava cadeia de 6 em vez de 3.",
+  "TIMES POR TALENTO é real: 每回合至多触发[2]次 — 雷光奈落剑 do Raio dispara 2× na MESMA cadeia (imgs 1 e 5: bloco 2 e bloco final), 表莲华 do Lee idem. O motor já modelava times; a ordem era que quebrava.",
+  "QUEDA: 击退 (REP) NÃO perseguido → o alvo bate no chão e fica 倒地 (DER), e a cadeia CONTINUA — elo invisível (não conta como golpe, não dá dano). PROVA: img1, bloco 4 = 雷光奈落剑² perseguindo o 倒地 resultante da queda do 击退 do 踢飞.",
+  "AUTO-PERSEGUIÇÃO é permitida: o ninja chaseia o estado que ele mesmo causou (img1: 雷光 persegue o 倒地 do próprio 一闪; img5: 表莲华 do Lee idem).",
+  "NORMAIS DOS JOVENS CORRIGIDOS: 佐助 e 手鞠 causam 倒地 (o texto da wiki dizia 小浮空 — desmentido por 4 rodapés: os starts deles só fecham com DER); 樱/李 = 大浮空 e 雏田 = 倒地 confirmados.",
+  "CHASE DA SAKURA (暴怒一击) NÃO DISPARA na conta nv14: o rodapé dela (5) e a cadeia do Main (4) só fecham sem esse chase — o 击退 foi para a queda, não para ela. Texto oficial existe → marcado inactive no dado até print novo (evolução/ativação) provar o contrário."
  ],
- "diagnostico": [
-  "PRIMÁRIA — relays de CLONE (影分身): os talentos do Vento (影分身之术 / 多重影分身之术) criam clones que ATACAM com normal (大概率 小浮空) e o jogo conta esses golpes como elos da cadeia; o motor só conta os 4 units + pet. Explica o +1 uniforme e o +1 exatamente nos starts que terminam perto de um clone vivo.",
-  "SECUNDÁRIA — talento do líder: o motor usa cfg padrão (1º de cada fileira); a conta do jogador tem escolhas próprias (print mostra 使用中 em místico/normal/追打/2 passivas) — muda estados de partida e relays.",
-  "DESCARTADA para este delta — kit incompleto e 一定概率 (estados probabilísticos) deixariam o jogo MAIS CURTO que o motor; o jogo está MAIS LONGO. (Continuam válidas como causa de divergência em batalhas REAIS vs preview.)",
-  "PET: conta sem invocação (vagas '+' vazias) — o otimizador do site usa petId 'auto'; em conta sem 通灵兽 a cadeia real perde o relay do pet (mais um motivo de delta em contas novas)."
+ "validacao": [
+  "IMG1 [Main Raio(1手), Lee(2手), Sasuke(3手), Sakura(4手)]: jogo 4/5/4/5 — motor 4/5/4/5 ✓",
+  "IMG3 [Main(1手), Hinata(2手), Temari(3手), Sasuke(4手)]: jogo 3/3/3/3 — motor 3/3/3/3 ✓",
+  "IMG5 [Hinata(1手), Sasuke(2手), Main(3手), Lee(4手)]: jogo 5/5/5/6 — motor 5/5/5/6 ✓",
+  "scripts/chain_rules_v726.mts: 12 ok · 0 falhas"
  ],
- "usoNoEngine": "enquanto o relay de clone não estiver modelado, o N追打 do motor é o PISO da cadeia real (jogo ≥ engine); ranking de ESCOLHA não inverte (a cadeia maior do jogo só amplia times com relay); a tela 追打详情 é o calibrador por composição",
+ "diagnosticoAnterior": [
+  "SUBSTITUÍDO — a hipótese primária da v7.25 (relays de CLONE do Vento) não é necessária: os prints de 17:43-45 (com o Main RAIO) mostram que o motor divergia por (a) ordem de chase errada (líder-primeiro em vez de ordem de ação), (b) falta da regra de queda do 击退 e (c) normais de Sasuke/Temari errados no dado. Com as 3 correções, as 12 contagens fecham SEM clones.",
+  "Continua válido: 一定概率 (estados probabilísticos dos normais) e cfg de talento da conta divergem em BATALHA REAL vs preview; pet 'auto' em conta sem invocação."
+ ],
+ "usoNoEngine": "buildChains(team, chaseBudget, actionOrder) — o otimizador passa a mov real (célula 1 age primeiro); sim.ts: relay ordenado por célula + queda do REP + contador de combo ACUMULA NA RODADA (o 'pico 60 combos' antigo acumulava a batalha inteira — conceito sem correspondência no jogo).",
  "revisar": [
-  "1 print das fileiras de talento do Vento (místico/normal/追打/2 passivas em '使用中' visíveis) → fixa a cfg real e o relay de clone",
-  "identificar o 4º membro do Time 2",
-  "1 print de 追打详情 de um time COM invocação equipada → mede o relay do pet"
+  "1 print da descrição do 体术攻击 do Sasuke/Temari no jogo (texto mostra 倒地?) → fecha a correção do dado",
+  "por que o 暴怒一击 da Sakura não dispara (nível/estrelas/ativação) → 1 print da tela de talento dela quando evoluir",
+  "contador de combo do jogo durante a luta real (acumula na rodada?) → 1 print do contador de combo na batalha"
  ]
 }

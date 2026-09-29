@@ -1,13 +1,13 @@
 {
  "version": 2,
- "updatedAt": "2026-09-29T21:03:41.691Z",
+ "updatedAt": "2026-09-29T21:33:58.459Z",
  "runs": {
   "sync-official": {
-   "at": "2026-09-28T21:30:09.169Z",
-   "atBrt": "2026-09-28 18:30 BRT",
+   "at": "2026-09-29T21:30:49.364Z",
+   "atBrt": "2026-09-29 18:30 BRT",
    "status": "ok",
-   "attempts": 1,
-   "ms": 429,
+   "attempts": 2,
+   "ms": 7563,
    "changes": [
     "calendário admin: nenhum ninja novo"
    ],
@@ -15,6 +15,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T21:30:49.364Z",
+     "atBrt": "2026-09-29 18:30 BRT",
+     "status": "ok",
+     "attempts": 2,
+     "ms": 7563,
+     "changes": [
+      "calendário admin: nenhum ninja novo"
+     ],
+     "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
+     "error": ""
+    },
     {
      "at": "2026-09-28T21:30:09.169Z",
      "atBrt": "2026-09-28 18:30 BRT",
@@ -146,38 +158,42 @@
      ],
      "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T17:45:50.033Z",
-     "atBrt": "2026-09-27 14:45 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 157,
-     "changes": [
-      "calendário admin: nenhum ninja novo"
-     ],
-     "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
-     "error": ""
     }
    ]
   },
   "sync-news": {
-   "at": "2026-09-28T21:30:10.907Z",
-   "atBrt": "2026-09-28 18:30 BRT",
+   "at": "2026-09-29T21:30:51.073Z",
+   "atBrt": "2026-09-29 18:30 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 1737,
+   "ms": 1708,
    "changes": [
     "canal 5687: status -2",
     "canal 5688: status -2",
     "canal 18703: status -2",
     "canal 18705: status -2",
-    "nenhuma notícia nova"
+    "+1 notícia(s) nova(s): 《火影忍者：忍者新世代》2026年10月新服开启预告"
    ],
-   "summary": "0 nova(s) notícia(s) em 9 canais",
+   "summary": "1 nova(s) notícia(s) em 9 canais",
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T21:30:51.073Z",
+     "atBrt": "2026-09-29 18:30 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1708,
+     "changes": [
+      "canal 5687: status -2",
+      "canal 5688: status -2",
+      "canal 18703: status -2",
+      "canal 18705: status -2",
+      "+1 notícia(s) nova(s): 《火影忍者：忍者新世代》2026年10月新服开启预告"
+     ],
+     "summary": "1 nova(s) notícia(s) em 9 canais",
+     "error": ""
+    },
     {
      "at": "2026-09-28T21:30:10.907Z",
      "atBrt": "2026-09-28 18:30 BRT",
@@ -353,28 +369,12 @@
      ],
      "summary": "0 nova(s) notícia(s) em 9 canais",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T17:45:45.604Z",
-     "atBrt": "2026-09-27 14:45 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 1502,
-     "changes": [
-      "canal 5687: status -2",
-      "canal 5688: status -2",
-      "canal 18703: status -2",
-      "canal 18705: status -2",
-      "nenhuma notícia nova"
-     ],
-     "summary": "0 nova(s) notícia(s) em 9 canais",
-     "error": ""
     }
    ]
   },
   "sync-codes": {
-   "at": "2026-09-28T21:30:10.909Z",
-   "atBrt": "2026-09-28 18:30 BRT",
+   "at": "2026-09-29T21:30:51.075Z",
+   "atBrt": "2026-09-29 18:30 BRT",
    "status": "ok",
    "attempts": 1,
    "ms": 1,
@@ -385,6 +385,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T21:30:51.075Z",
+     "atBrt": "2026-09-29 18:30 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1,
+     "changes": [
+      "nenhum sinal de código novo no feed"
+     ],
+     "summary": "0 sinal(is), 0 com códigos",
+     "error": ""
+    },
     {
      "at": "2026-09-28T21:30:10.909Z",
      "atBrt": "2026-09-28 18:30 BRT",
@@ -516,27 +528,15 @@
      ],
      "summary": "0 sinal(is), 0 com códigos",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T17:45:45.606Z",
-     "atBrt": "2026-09-27 14:45 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 1,
-     "changes": [
-      "nenhum sinal de código novo no feed"
-     ],
-     "summary": "0 sinal(is), 0 com códigos",
-     "error": ""
     }
    ]
   },
   "qa-tests": {
-   "at": "2026-09-28T21:30:10.919Z",
-   "atBrt": "2026-09-28 18:30 BRT",
+   "at": "2026-09-29T21:30:51.084Z",
+   "atBrt": "2026-09-29 18:30 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 10,
+   "ms": 8,
    "changes": [
     "todos os checks passaram"
    ],
@@ -544,6 +544,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T21:30:51.084Z",
+     "atBrt": "2026-09-29 18:30 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 8,
+     "changes": [
+      "todos os checks passaram"
+     ],
+     "summary": "11 checks · 0 problema(s)",
+     "error": ""
+    },
     {
      "at": "2026-09-28T21:30:10.919Z",
      "atBrt": "2026-09-28 18:30 BRT",
@@ -675,27 +687,15 @@
      ],
      "summary": "11 checks · 0 problema(s)",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T17:48:09.808Z",
-     "atBrt": "2026-09-27 14:48 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 9,
-     "changes": [
-      "todos os checks passaram"
-     ],
-     "summary": "11 checks · 0 problema(s)",
-     "error": ""
     }
    ]
   },
   "translate-audit": {
-   "at": "2026-09-28T21:30:10.928Z",
-   "atBrt": "2026-09-28 18:30 BRT",
+   "at": "2026-09-29T21:30:51.091Z",
+   "atBrt": "2026-09-29 18:30 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 8,
+   "ms": 6,
    "changes": [
     "cobertura de tradução estável"
    ],
@@ -703,6 +703,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T21:30:51.091Z",
+     "atBrt": "2026-09-29 18:30 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 6,
+     "changes": [
+      "cobertura de tradução estável"
+     ],
+     "summary": "nomes 100% · releases 100% · kits 99%",
+     "error": ""
+    },
     {
      "at": "2026-09-28T21:30:10.928Z",
      "atBrt": "2026-09-28 18:30 BRT",
@@ -834,27 +846,15 @@
      ],
      "summary": "nomes 100% · releases 100% · kits 99%",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T17:45:45.626Z",
-     "atBrt": "2026-09-27 14:45 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 11,
-     "changes": [
-      "cobertura de tradução estável"
-     ],
-     "summary": "nomes 100% · releases 100% · kits 99%",
-     "error": ""
     }
    ]
   },
   "completeness-scan": {
-   "at": "2026-09-28T21:30:10.938Z",
-   "atBrt": "2026-09-28 18:30 BRT",
+   "at": "2026-09-29T21:30:51.103Z",
+   "atBrt": "2026-09-29 18:30 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 10,
+   "ms": 11,
    "changes": [
     "checklist da obra: 100/143 presentes no jogo CN"
    ],
@@ -862,6 +862,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T21:30:51.103Z",
+     "atBrt": "2026-09-29 18:30 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 11,
+     "changes": [
+      "checklist da obra: 100/143 presentes no jogo CN"
+     ],
+     "summary": "em jogo: 100 · fora: 43 · maior cobertura: 379 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
+     "error": ""
+    },
     {
      "at": "2026-09-28T21:30:10.938Z",
      "atBrt": "2026-09-28 18:30 BRT",
@@ -993,27 +1005,15 @@
      ],
      "summary": "em jogo: 99 · fora: 44 · maior cobertura: 377 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T17:45:45.637Z",
-     "atBrt": "2026-09-27 14:45 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 11,
-     "changes": [
-      "checklist da obra: 99/143 presentes no jogo CN"
-     ],
-     "summary": "em jogo: 99 · fora: 44 · maior cobertura: 377 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
-     "error": ""
     }
    ]
   },
   "selftask-uiux": {
-   "at": "2026-09-29T21:00:44.662Z",
-   "atBrt": "2026-09-29 18:00 BRT",
+   "at": "2026-09-29T21:30:52.693Z",
+   "atBrt": "2026-09-29 18:30 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 2908,
+   "ms": 1589,
    "changes": [
     "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
     "✅ 11 apelidos da comunidade, nenhum órfão",
@@ -1025,6 +1025,22 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T21:30:52.693Z",
+     "atBrt": "2026-09-29 18:30 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1589,
+     "changes": [
+      "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
+      "✅ 11 apelidos da comunidade, nenhum órfão",
+      "✅ CDN de imagens saudável (amostra de 8, 2 mortas)",
+      "ℹ️ versão na página: v7.25-CADEIA-REAL",
+      "📝 textos longos candidatos a resumo/collapse: intel.progressao.invariance (787 chars) · intel.progressao.printCalibration (1163 chars)"
+     ],
+     "summary": "uiux: 5 verificações",
+     "error": ""
+    },
     {
      "at": "2026-09-29T21:00:44.662Z",
      "atBrt": "2026-09-29 18:00 BRT",
@@ -1200,31 +1216,15 @@
      ],
      "summary": "uiux: 5 verificações",
      "error": ""
-    },
-    {
-     "at": "2026-09-29T13:30:46.369Z",
-     "atBrt": "2026-09-29 10:30 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 1385,
-     "changes": [
-      "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
-      "✅ 8 apelidos da comunidade, nenhum órfão",
-      "✅ CDN de imagens saudável (amostra de 8, 2 mortas)",
-      "ℹ️ versão na página: v7.19-PROGRESSAO",
-      "✅ sem textos-parede acima de 420 chars nos dados da Intel"
-     ],
-     "summary": "uiux: 5 verificações",
-     "error": ""
     }
    ]
   },
   "selftask-audit": {
-   "at": "2026-09-29T21:00:47.258Z",
-   "atBrt": "2026-09-29 18:00 BRT",
+   "at": "2026-09-29T21:30:55.556Z",
+   "atBrt": "2026-09-29 18:30 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 2594,
+   "ms": 2862,
    "changes": [
     "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
     "✅ invocações: 12 com variantes ≥1",
@@ -1239,6 +1239,25 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T21:30:55.556Z",
+     "atBrt": "2026-09-29 18:30 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 2862,
+     "changes": [
+      "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
+      "✅ invocações: 12 com variantes ≥1",
+      "✅ comps da comunidade: SEM CLONE no núcleo :: 0 tiers com base repetida",
+      "✅ comps da comunidade: 0 vagas sem id",
+      "✅ cenários: 12 registrados :: arena,exam,farm,guildboss,survival,beginner,fukuru,abWolves,kyuubi1,kyuubi2,kyuubi3,phantom",
+      "✅ engine: determinismo (2 rodadas idênticas)",
+      "✅ engine: SEM CLONE no spot-check",
+      "✅ engine: teto de 5 turnos nos NÍVEIS (spot-check)"
+     ],
+     "summary": "auditoria: 8 checagens, 0 falhas",
+     "error": ""
+    },
     {
      "at": "2026-09-29T21:00:47.258Z",
      "atBrt": "2026-09-29 18:00 BRT",
@@ -1447,44 +1466,40 @@
      ],
      "summary": "auditoria: 8 checagens, 0 falhas",
      "error": ""
-    },
-    {
-     "at": "2026-09-29T13:30:48.919Z",
-     "atBrt": "2026-09-29 10:30 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 2549,
-     "changes": [
-      "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
-      "✅ invocações: 12 com variantes ≥1",
-      "✅ comps da comunidade: SEM CLONE no núcleo :: 0 tiers com base repetida",
-      "✅ comps da comunidade: 0 vagas sem id",
-      "✅ cenários: 12 registrados :: arena,exam,farm,guildboss,survival,beginner,fukuru,abWolves,kyuubi1,kyuubi2,kyuubi3,phantom",
-      "✅ engine: determinismo (2 rodadas idênticas)",
-      "✅ engine: SEM CLONE no spot-check",
-      "✅ engine: teto de 5 turnos nos NÍVEIS (spot-check)"
-     ],
-     "summary": "auditoria: 8 checagens, 0 falhas",
-     "error": ""
     }
    ]
   },
   "selftask-train": {
-   "at": "2026-09-29T21:03:41.691Z",
-   "atBrt": "2026-09-29 18:03 BRT",
+   "at": "2026-09-29T21:33:58.459Z",
+   "atBrt": "2026-09-29 18:33 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 174432,
+   "ms": 182902,
    "changes": [
-    "⚔️ 7.939 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
+    "⚔️ 7.938 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
     "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
     "📖 tradução das descrições: 96.4% em PT-BR",
     "🧩 saturação de nota em 18 buckets — acima dela o ganho é medido pela curva crua"
    ],
-   "summary": "treino: 144 campeões · 7.939 batalhas",
+   "summary": "treino: 144 campeões · 7.938 batalhas",
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-29T21:33:58.459Z",
+     "atBrt": "2026-09-29 18:33 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 182902,
+     "changes": [
+      "⚔️ 7.938 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
+      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
+      "📖 tradução das descrições: 96.4% em PT-BR",
+      "🧩 saturação de nota em 18 buckets — acima dela o ganho é medido pela curva crua"
+     ],
+     "summary": "treino: 144 campeões · 7.938 batalhas",
+     "error": ""
+    },
     {
      "at": "2026-09-29T21:03:41.691Z",
      "atBrt": "2026-09-29 18:03 BRT",
@@ -1649,27 +1664,22 @@
      ],
      "summary": "treino: 144 campeões · 7.939 batalhas",
      "error": ""
-    },
-    {
-     "at": "2026-09-29T13:33:45.735Z",
-     "atBrt": "2026-09-29 10:33 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 176815,
-     "changes": [
-      "⚔️ 7.939 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
-      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
-      "📖 tradução das descrições: 96.4% em PT-BR",
-      "🧩 saturação de nota em 18 buckets — acima dela o ganho é medido pela curva crua"
-     ],
-     "summary": "treino: 144 campeões · 7.939 batalhas",
-     "error": ""
     }
    ]
   }
  },
  "inbox": {
   "news": [
+   {
+    "id": "18889482",
+    "channel": "5684",
+    "channelPt": "Anúncios oficiais",
+    "title": "《火影忍者：忍者新世代》2026年10月新服开启预告",
+    "hint": "Novo servidor",
+    "date": "2026-09-29 11:00:00",
+    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18889482",
+    "detectedAt": "2026-09-29 18:30 BRT"
+   },
    {
     "id": "18878876",
     "channel": "5684",
@@ -1959,16 +1969,6 @@
     "date": "2022-10-11 16:43:08",
     "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=18125679",
     "detectedAt": "2026-09-27 14:41 BRT"
-   },
-   {
-    "id": "15054054",
-    "channel": "5685",
-    "channelPt": "Notícias / eventos",
-    "title": "《火影忍者：忍者新世代》新服开启预告",
-    "hint": "Novo servidor",
-    "date": "2021-10-08 10:00:00",
-    "url": "https://hyrzol.qq.com/web201811/detail-news.html?news_id=15054054",
-    "detectedAt": "2026-09-27 14:41 BRT"
    }
   ],
   "codes": [],
@@ -1986,7 +1986,7 @@
   "autofixedThisRun": 0
  },
  "qa": {
-  "ranAt": "2026-09-28 18:30 BRT",
+  "ranAt": "2026-09-29 18:30 BRT",
   "total": 11,
   "issues": 0,
   "checks": [
@@ -2049,7 +2049,7 @@
   "topIssues": []
  },
  "completeness": {
-  "ranAt": "2026-09-28 18:30 BRT",
+  "ranAt": "2026-09-29 18:30 BRT",
   "checklistSize": 143,
   "inGame": 100,
   "missing": 43,
@@ -2378,9 +2378,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-09-29T21:00:41.754Z",
-  "atBrt": "2026-09-29 18:00 BRT",
+  "at": "2026-09-29T21:30:41.801Z",
+  "atBrt": "2026-09-29 18:30 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-29 18:03 BRT"
+ "updatedAtBrt": "2026-09-29 18:33 BRT"
 }

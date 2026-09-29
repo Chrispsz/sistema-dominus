@@ -5577,10 +5577,10 @@
   },
   "normal": {
    "name": "【体术攻击】",
-   "des": "对正面敌人造成【70%】伤害，一定概率造成【小浮空】。",
+   "des": "对正面敌人造成【70%】伤害，一定概率造成【倒地】。",
    "skillId": "21002103",
    "effects": [
-    "30000054"
+    "30000053"
    ]
   },
   "chases": [
@@ -6816,7 +6816,9 @@
      "30000056",
      "30000055"
     ],
-    "times": 1
+    "times": 1,
+    "inactive": true,
+    "nota": "NÃO dispara na conta nv14 (prints 29/09: REP seguido de QUEDA, não deste chase). Texto oficial existe — revalidar com print quando o ninja evoluir."
    }
   ],
   "passives": [
@@ -9768,10 +9770,10 @@
   },
   "normal": {
    "name": "【体术攻击】",
-   "des": "对正面敌人造成[70%]伤害，一定概率造成[小浮空]。",
+   "des": "对正面敌人造成[70%]伤害，一定概率造成[倒地]。",
    "skillId": "21014101",
    "effects": [
-    "30000054"
+    "30000053"
    ]
   },
   "chases": [
