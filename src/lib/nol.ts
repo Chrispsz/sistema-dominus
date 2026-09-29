@@ -67,7 +67,7 @@ export const BASE_CHAR_BY_ID: Record<string, string> = Object.fromEntries(
 export const LEADER_BY_ID: Record<string, Leader> = Object.fromEntries(LEADERS.map(l => [l.id, l]))
 // Apelidos da comunidade BR (Genma, Guruguru, Moo, White Zetsu...)
 import aliasesJson from '@/data/ninja_aliases.json'
-export interface NinjaAlias { alias: string; note: string }
+export interface NinjaAlias { alias: string; also?: string[]; note: string }
 export const ALIAS_BY_ID: Record<string, NinjaAlias> = aliasesJson as unknown as Record<string, NinjaAlias>
 
 export const MOVE_STATES = ['30000053', '30000054', '30000055', '30000056']

@@ -1,7 +1,10 @@
 {
  "AD0006": {
   "alias": "Genma",
-  "note": "apelido da comunidade BR para o Homem Mascarado (Caminho do Ninja)"
+  "also": [
+   "Menma"
+  ],
+  "note": "o mascarado da Road to Ninja É o Menma — a comunidade BR chama de Genma ou Menma (mesma carta, 神秘面具男[忍者之路]); identidade confirmada pelo jogador"
  },
  "AD0031": {
   "alias": "Guruguru",

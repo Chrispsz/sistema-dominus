@@ -1,1131 +1,1131 @@
 {
-  "updated": "2026-09-29",
-  "timezone": {
-    "cnOffset": "UTC+8",
-    "brOffset": "UTC-3",
-    "rule": "Horário de Brasília = horário da China − 11 horas",
-    "note": "O Brasil não usa mais horário de verão (abolido em 2019), então a diferença é fixa: −11h o ano todo."
+ "updated": "2026-09-29",
+ "timezone": {
+  "cnOffset": "UTC+8",
+  "brOffset": "UTC-3",
+  "rule": "Horário de Brasília = horário da China − 11 horas",
+  "note": "O Brasil não usa mais horário de verão (abolido em 2019), então a diferença é fixa: −11h o ano todo."
+ },
+ "dailyReset": {
+  "cn": "05:00",
+  "br": "18:00 do dia anterior",
+  "desc": "Reset de energias, missões diárias, lojas diárias e recompensas de login do servidor CN."
+ },
+ "weeklyReset": {
+  "cn": "Segunda 05:00",
+  "br": "Domingo 18:00",
+  "desc": "Reset de recompensas semanais, rank de atividades e lojas com limite semanal."
+ },
+ "events": [
+  {
+   "day": "Seg/Ter/Qui/Sex",
+   "name": "Torneio de Batalha (斗祭战场) — NOVO HORÁRIO",
+   "cn": "18:00–23:00",
+   "br": "07:00–12:00",
+   "conf": "oficial",
+   "tip": "HORÁRIO MUDOU na atualização de 10/09 (era 20h). Challenges não usados acumulam até 10/semana — agora o F2P nunca perde tentativa por falta de tempo."
   },
-  "dailyReset": {
-    "cn": "05:00",
-    "br": "18:00 do dia anterior",
-    "desc": "Reset de energias, missões diárias, lojas diárias e recompensas de login do servidor CN."
+  {
+   "day": "01/10 CN",
+   "name": "Recarga de outubro: cashback + Loja de festival",
+   "cn": "01/10 05:00 → 09/10 05:00",
+   "br": "30/09 18:00 → 08/10 18:00",
+   "conf": "oficial",
+   "tip": "Recarga acumulada dá equipamento limitado + pedras de forja. F2P: ignore, mas anote que os PACOTES de 25/09–02/10 são os únicos com nota C/B aceitável se você já decidiu investir pouco."
   },
-  "weeklyReset": {
-    "cn": "Segunda 05:00",
-    "br": "Domingo 18:00",
-    "desc": "Reset de recompensas semanais, rank de atividades e lojas com limite semanal."
+  {
+   "day": "~29–30/09 CN",
+   "name": "PREVISÃO: novos servidores de outubro (anúncio oficial)",
+   "cn": "padrão mensal: fim do mês ~18:00 CN",
+   "br": "~07:00 (mesmo dia)",
+   "conf": "padrão",
+   "tip": "Toda véspera de mês a Tencent publica o calendário de servidores novos (fonte: feed oficial). Se você quer começar em OUTUBRO, espere o anúncio e entre no DIA 1 do servidor — bônus de abertura valem um S inteiro."
   },
-  "events": [
-    {
-      "day": "Seg/Ter/Qui/Sex",
-      "name": "Torneio de Batalha (斗祭战场) — NOVO HORÁRIO",
-      "cn": "18:00–23:00",
-      "br": "07:00–12:00",
-      "conf": "oficial",
-      "tip": "HORÁRIO MUDOU na atualização de 10/09 (era 20h). Challenges não usados acumulam até 10/semana — agora o F2P nunca perde tentativa por falta de tempo."
-    },
-    {
-      "day": "01/10 CN",
-      "name": "Recarga de outubro: cashback + Loja de festival",
-      "cn": "01/10 05:00 → 09/10 05:00",
-      "br": "30/09 18:00 → 08/10 18:00",
-      "conf": "oficial",
-      "tip": "Recarga acumulada dá equipamento limitado + pedras de forja. F2P: ignore, mas anote que os PACOTES de 25/09–02/10 são os únicos com nota C/B aceitável se você já decidiu investir pouco."
-    },
-    {
-      "day": "~29–30/09 CN",
-      "name": "PREVISÃO: novos servidores de outubro (anúncio oficial)",
-      "cn": "padrão mensal: fim do mês ~18:00 CN",
-      "br": "~07:00 (mesmo dia)",
-      "conf": "padrão",
-      "tip": "Toda véspera de mês a Tencent publica o calendário de servidores novos (fonte: feed oficial). Se você quer começar em OUTUBRO, espere o anúncio e entre no DIA 1 do servidor — bônus de abertura valem um S inteiro."
-    },
-    {
-      "day": "Diário (até 01/10 CN)",
-      "name": "Provação Gêmea 2v2 (双生试炼)",
-      "cn": "10:00–24:00",
-      "br": "23:00–13:00 (véspera)",
-      "conf": "oficial",
-      "tip": "Duo ou match solo, 2v2, nível 50+. Recompensas boas para quem está subindo — jogue com um parceiro fixo da organização."
-    },
-    {
-      "day": "Até 02/10 CN",
-      "name": "Festival do Outono (月满金秋)",
-      "cn": "05:00 abre cada etapa",
-      "br": "18:00 (véspera)",
-      "conf": "oficial",
-      "tip": "Corrida do Tonton e roleta do encontro diária (chance de Shizune [Fada]) até 02/10; bônus de outono: +2 duelos ranqueados, +1 recuperação de sobrevivência, bônus de moeda/exp até 09/10."
-    },
-    {
-      "day": "01/10 CN",
-      "name": "Banner: Hanabi Hyuga [Fada] (S) + tarefas de redução",
-      "cn": "00:00 de 01/10",
-      "br": "13:00 de 30/09",
-      "conf": "oficial",
-      "tip": "Recrutamento limitado 01/10→30/11 CN. Tarefas do festival da Hanabi (01–13/10) trocam adornos/martelos por fragmentos DELA + S aleatório + jade de treino. VEREDITO DA COMUNIDADE: suporte de iniciativa divertida, ok p/ contas novas, NÃO quebra o meta — F2P pode pular e guardar para o próximo Banner do Selo (SS)."
-    },
-    {
-      "day": "Temporada S25",
-      "name": "Expedição Ninja (忍界远征) — SS Teuchi no passe",
-      "cn": "11/09 → 17/12",
-      "br": "10/09 → 16/12",
-      "conf": "oficial",
-      "tip": "Nível 60+. O SS Teuchi vem do passe da expedição. Fases de provisões: 300 até 25/09, 250 até 05/10, 200 até 23/10, 150 até 13/11, 100 até 17/12 — CADA DIA QUE PASSA VALE MENOS, avance cedo."
-    },
-    {
-      "day": "Temporada",
-      "name": "Espaço-Tempo (时空间) — Novo Cross-Server (BO3)",
-      "cn": "iniciou 14/09",
-      "br": "13/09",
-      "conf": "oficial",
-      "tip": "Nível 60+ e 3 mains desbloqueados. Seletivas de 2 semanas em pontos; top 128 vai à Batalha do Pico. Precisa de TRÊS esquadrões fortes — o modo AUTO do DOMINUS prepara os três."
-    },
-    {
-      "day": "Diário",
-      "name": "Reset diário do servidor",
-      "cn": "05:00",
-      "br": "18:00 (véspera)",
-      "conf": "oficial",
-      "tip": "Faça as missões diárias ANTES do reset: 18h de Brasília fecha o dia do servidor chinês."
-    },
-    {
-      "day": "Qui (quando há update grande)",
-      "name": "Manutenção com queda + NOVO código de brinde",
-      "cn": "01:00–08:00",
-      "br": "14:00–21:00 (quarta)",
-      "conf": "oficial",
-      "tip": "Após a queda, ~12:00 CN (01:00 BR), o canal oficial do WeChat (火影忍者忍者新世代) publica o código do lote. É AÍ que nascem os códigos — veja o painel de CDKeys."
-    },
-    {
-      "day": "Qui",
-      "name": "Escolta da Organização (组织护送) — 2ª corrida ampliada",
-      "cn": "2ª: 18:00–19:30",
-      "br": "07:00–08:30",
-      "conf": "oficial",
-      "tip": "Ampliada em +30min na atualização de 10/09. Confirme com o líder da organização."
-    },
-    {
-      "day": "Sáb/Dom",
-      "name": "Grandes eventos de guilda / cross-server",
-      "cn": "~20:00–22:00",
-      "br": "~09:00–11:00",
-      "conf": "padrão",
-      "tip": "Fim de semana é o pico de eventos. Reserve a manhã de sábado/domingo no Brasil."
-    }
-  ],
-  "cdkeys": {
-    "model": [
-      "COMO OS CÓDIGOS NASCEM DE VERDADE (verificado no anúncio oficial de 10/09/2026):",
-      "1. Toda manutenção COM QUEDA de servidor (1h–8h CN) gera um lote de código de brinde (口令码).",
-      "2. O código é publicado SÓ no canal oficial do WeChat [火影忍者忍者新世代], ~12:00 CN (01:00 BR) do mesmo dia — não fica indexado na web aberta.",
-      "3. Validade típica: até o fim do mês do lote (o lote de 10/09 vale até 30/09 23:59 CN = 12:59 BR).",
-      "4. 1 resgate por conta — escolha o servidor CERTO antes de confirmar (não reenviam)."
-    ],
-    "activeWindows": [
-      {
-        "label": "código de brinde — lote da manutenção 10/09",
-        "reward": "Pacote de energia/moedas/material (o valor exato sai junto do código no WeChat)",
-        "validUntilCn": "30/09 23:59",
-        "validUntilBr": "30/09 12:59",
-        "status": "JANELA ATIVA — EXPIRA EM 30/09 23:59 CN (12:59 BR)! ÚLTIMOS DIAS",
-        "where": "canal oficial do WeChat (火影忍者忍者新世代) → post de 10/09 após 12:00 CN"
-      },
-      {
-        "label": "Próximo lote — manutenção provável 08/10 (5ª feira)",
-        "reward": "Novo código de brinde (padrão: pós-manutenção com queda; outubro tem versão nova de Hanabi, chance de lote duplo 01/10 + 08/10)",
-        "validUntilCn": "anunciado junto (padrão: fim do mês)",
-        "validUntilBr": "—",
-        "status": "AGUARDANDO — vigiar canal oficial do WeChat dia 08/10 ~12:00 CN (01:00 BR)",
-        "where": "canal oficial do WeChat (火影忍者忍者新世代) → post pós-manutenção"
-      }
-    ],
-    "howTo": [
-      "DENTRO DO JOGO: Menu Benefícios (福利) → Centro de Trocas (兑换中心) → cole o código.",
-      "FORA DO JOGO: Site oficial (hyrzol.qq.com/cp/a20180807cdk/) ou WeChat → menu CDK → servidor + personagem → cole o código."
-    ],
-    "wechatRoutine": [
-      "Siga o canal oficial do WeChat [火影忍者忍者新世代] no WeChat — é o único canal que publica código de brinde após cada queda.",
-      "Mini-programas do WeChat do jogo: check-in diário e trocas de pontos por recursos sem abrir o jogo.",
-      "Todo 5ª feira pós-manutenção: veja o post do WeChat ANTES de logar — os lotes têm prazo curto.",
-      "Guarde seus códigos resgatados num note — o histórico do jogo some após alguns dias."
-    ],
-    "officialChannels": [
-      {
-        "name": "Notícia oficial: regras do código de brinde (set/2026)",
-        "url": "https://hyrzol.qq.com/web201811/list-news-info.html?newsid=18853636",
-        "desc": "Anúncio de 10/09 com a janela de validade até 30/09 e os dois canais de resgate."
-      },
-      {
-        "name": "Página oficial de CDK (resgate externo)",
-        "url": "https://hyrzol.qq.com/cp/a20180807cdk/index.html",
-        "desc": "Portal oficial de resgate por servidor — cole aqui o código pego no WeChat."
-      },
-      {
-        "name": "Lista de notícias oficiais",
-        "url": "https://hyrzol.qq.com/web201811/list-news.html",
-        "desc": "Todas as atualizações/anúncios — cheque toda 5ª feira."
-      }
-    ]
+  {
+   "day": "Diário (até 01/10 CN)",
+   "name": "Provação Gêmea 2v2 (双生试炼)",
+   "cn": "10:00–24:00",
+   "br": "23:00–13:00 (véspera)",
+   "conf": "oficial",
+   "tip": "Duo ou match solo, 2v2, nível 50+. Recompensas boas para quem está subindo — jogue com um parceiro fixo da organização."
   },
-  "releaseCalendar": {
-    "title": "Calendário oficial de lançamentos 2026 (fonte: estação oficial do jogo)",
-    "note": "Datas CN; subtraia 11h para Brasília. hqfs = método de obtenção.",
-    "entries": [
-      {
-        "date": "01/10/2026",
-        "pt": "Hanabi Hyuga [Fada]",
-        "cn": "日向花火[仙子]",
-        "grade": "S",
-        "how": "Recrutamento Limitado (banner de outubro)",
-        "status": "PRÓXIMO"
-      },
-      {
-        "date": "11/09/2026",
-        "pt": "Teuchi (Ichiraku)",
-        "cn": "手打",
-        "grade": "SS",
-        "how": "Expedição Ninja S25 — passe",
-        "status": "AO VIVO — F2P OBRIGATÓRIO"
-      },
-      {
-        "date": "01/09/2026",
-        "pt": "Hinata [Caminho do Ninja]",
-        "cn": "雏田[忍者之路]",
-        "grade": "S",
-        "how": "Recrutamento de Evento",
-        "status": "AO VIVO"
-      },
-      {
-        "date": "14/08/2026",
-        "pt": "Homem Mascarado [Caminho do Ninja]",
-        "cn": "神秘面具男[忍者之路]",
-        "grade": "SS",
-        "how": "Recrutamento do Selo (50 frags + ciclo)",
-        "status": "encerrado"
-      },
-      {
-        "date": "01/08/2026",
-        "pt": "Sasuke [Caminho do Ninja]",
-        "cn": "佐助[忍者之路]",
-        "grade": "S",
-        "how": "Recrutamento Limitado",
-        "status": "encerrado"
-      },
-      {
-        "date": "24/07/2026",
-        "pt": "Karin [Traje de Banho]",
-        "cn": "香燐[泳装]",
-        "grade": "A",
-        "how": "Pacote Especial",
-        "status": "encerrado"
-      },
-      {
-        "date": "17/07/2026",
-        "pt": "Jiraiya [Saga do Herói]",
-        "cn": "自来也[侠客列传]",
-        "grade": "SS",
-        "how": "Banner de Força",
-        "status": "encerrado"
-      },
-      {
-        "date": "01/07/2026",
-        "pt": "Aburame Ryoma",
-        "cn": "油女龙马",
-        "grade": "S",
-        "how": "Recrutamento de Evento",
-        "status": "encerrado"
-      },
-      {
-        "date": "12/06/2026",
-        "pt": "Minato [Traje de Verão]",
-        "cn": "波风水门[夏装]",
-        "grade": "SS",
-        "how": "Expedição Ninja — passe",
-        "status": "encerrado"
-      },
-      {
-        "date": "15/05/2026",
-        "pt": "Obito [Lança do Pântano]",
-        "cn": "宇智波带土[沼之矛]",
-        "grade": "SS",
-        "how": "Chegada Lendária — baú de pontos",
-        "status": "encerrado"
-      },
-      {
-        "date": "15/05/2026",
-        "pt": "Mū [2º Tsuchikage]",
-        "cn": "无[二代土影]",
-        "grade": "SS",
-        "how": "Recrutamento do Selo",
-        "status": "encerrado"
-      },
-      {
-        "date": "10/04/2026",
-        "pt": "A [3º Raikage]",
-        "cn": "艾[三代雷影]",
-        "grade": "SS",
-        "how": "Banner de Força",
-        "status": "encerrado"
-      },
-      {
-        "date": "13/02/2026",
-        "pt": "Gengetsu Hōzuki [2º Mizukage]",
-        "cn": "鬼灯幻月[二代水影]",
-        "grade": "SS",
-        "how": "Recrutamento do Selo",
-        "status": "encerrado"
-      },
-      {
-        "date": "16/01/2026",
-        "pt": "Tsunade [Guerra Ninja]",
-        "cn": "纲手[忍界大战]",
-        "grade": "SS",
-        "how": "Banner de Força",
-        "status": "encerrado"
-      }
-    ],
-    "pattern": [
-      "PADRÃO CONFIRMADO DO CALENDÁRIO: 1 banner limitado no dia 1º de cada mês (dia 1 = 00:00 CN).",
-      "SS grande a cada ~1–2 meses alternando: Banner de Força (pago/foco) ↔ Banner do Selo (SS) (o caminho F2P dos 50 fragmentos + ciclo de apoio).",
-      "SS via Expedição Ninja chega TODO ano no passe (junho e setembro recentes) — se você é F2P, a expedição é seu gerador de SS.",
-      "O trio do vínculo Caminho Ninja (RTN) (Homem Mascarado + Sasuke RTN + Hinata RTN juntos) formam vínculo de time — economize para fechar o trio."
-    ]
+  {
+   "day": "Até 02/10 CN",
+   "name": "Festival do Outono (月满金秋)",
+   "cn": "05:00 abre cada etapa",
+   "br": "18:00 (véspera)",
+   "conf": "oficial",
+   "tip": "Corrida do Tonton e roleta do encontro diária (chance de Shizune [Fada]) até 02/10; bônus de outono: +2 duelos ranqueados, +1 recuperação de sobrevivência, bônus de moeda/exp até 09/10."
   },
-  "newServers": {
-    "title": "Novos servidores de setembro/2026 (fonte oficial 31/08)",
-    "note": "Horários 10:00 CN = 23:00 BR do dia anterior. Bônus de abertura: ninja A à escolha no login acumulado, Gaara [Shippuden] S GRÁTIS, Boruto no login, caixa do selo 3x e KAKASHI S garantido nas primeiras 20 recrutadas.",
-    "entries": [
-      {
-        "date": "29/09 10:00 CN",
-        "br": "28/09 23:00 BR",
-        "zone": "QQ510区",
-        "name": "潜影多蛇手",
-        "status": "PRÓXIMO"
-      },
-      {
-        "date": "24/09 10:00 CN",
-        "br": "23/09 23:00 BR",
-        "zone": "微信524区",
-        "name": "八岐大蛇 (Yamata)",
-        "status": "MAIS NOVO WECHAT — RECOMENDADO PARA COMEÇAR"
-      },
-      {
-        "date": "22/09 10:00 CN",
-        "br": "21/09 23:00 BR",
-        "zone": "QQ509区",
-        "name": "音之密谋",
-        "status": "aberto"
-      },
-      {
-        "date": "17/09 10:00 CN",
-        "br": "16/09 23:00 BR",
-        "zone": "微信523区",
-        "name": "神之使徒",
-        "status": "aberto"
-      },
-      {
-        "date": "15/09 10:00 CN",
-        "br": "14/09 23:00 BR",
-        "zone": "QQ508区",
-        "name": "镜面袭击",
-        "status": "aberto"
-      },
-      {
-        "date": "10/09 10:00 CN",
-        "br": "09/09 23:00 BR",
-        "zone": "微信522区",
-        "name": "归来四人众",
-        "status": "aberto"
-      },
-      {
-        "date": "08/09 10:00 CN",
-        "br": "07/09 23:00 BR",
-        "zone": "QQ507区",
-        "name": "螺旋丸弹射",
-        "status": "aberto"
-      },
-      {
-        "date": "03/09 10:00 CN",
-        "br": "02/09 23:00 BR",
-        "zone": "微信521区",
-        "name": "雷遁",
-        "status": "aberto"
-      },
-      {
-        "date": "01/09 10:00 CN",
-        "br": "31/08 23:00 BR",
-        "zone": "QQ506区",
-        "name": "秋道秘传",
-        "status": "aberto"
-      }
-    ],
-    "advice": [
-      "Regra de ouro F2P: comece no servidor aberto HÁ POUCOS DIAS (ideal: até 1 semana). Você entra no mesmo ritmo de rank dos chineses e os bônus de abertura pagam seu primeiro S de graça.",
-      "WeChat 524 (八岐大蛇) abriu 24/09: ainda está na janela perfeita — colchetes de rank organizam cedo e os eventos de lançamento estão todos ativos.",
-      "Servidores QQ concentram whales; rank mais duro. WeChat tem população mais F2P e guildas receptivas.",
-      "Fusões de servidor acontecem periodicamente (a última em 21/09) — servidores novos NUNCA são fundidos cedo, outra vantagem de começar fresco."
-    ]
+  {
+   "day": "01/10 CN",
+   "name": "Banner: Hanabi Hyuga [Fada] (S) + tarefas de redução",
+   "cn": "00:00 de 01/10",
+   "br": "13:00 de 30/09",
+   "conf": "oficial",
+   "tip": "Recrutamento limitado 01/10→30/11 CN. Tarefas do festival da Hanabi (01–13/10) trocam adornos/martelos por fragmentos DELA + S aleatório + jade de treino. VEREDITO DA COMUNIDADE: suporte de iniciativa divertida, ok p/ contas novas, NÃO quebra o meta — F2P pode pular e guardar para o próximo Banner do Selo (SS)."
   },
-  "summonsNews": {
-    "title": "Sistema de Invocações (invocação) — o que mudou em setembro",
-    "items": [
-      {
-        "name": "Isobu Filhote (Bijuu de 3 caudas)",
-        "type": "NOVO — invocação de bijuu",
-        "detail": "Aumenta o DANO dos chases e dá ao Main ganho de defesa+resistência quando persegue. Obtida na loja de invocações (loja de invocações) — moeda de troca F2P.",
-        "why": "É a invocação de ENDGAME para times de chase: multiplica o ciclo de chases inteiro."
-      },
-      {
-        "name": "Enma, o Rei Macaco (Enma) — invocação de ORGANIZAÇÃO",
-        "type": "NOVO — invocação de organização",
-        "detail": "Desbloqueia ao levar o Pássaro de 3 Pernas (Pássaro de 3 Pernas) ao nível 120. Em campo: REDUZ taijutsu/ninjutsu inimigo e BUFFA os aliados.",
-        "why": "Debuff de stat em toda a luta = o que separa arena de ponta. Combine com a organização ativa."
-      },
-      {
-        "name": "Rate-up rotativo de invocações (evento 04–09/09)",
-        "type": "padrão recorrente",
-        "detail": "Ordem das janelas: Enma & Gamakichi → Kamaitachi & Corvo → Oni Furioso & Lesminha → Tubarão & Serpente Azul → Aranha & Cão Ninja. Volta nos eventos — cada dia um par com chance alta.",
-        "why": "Guarde pílulas de invocação/pergaminhos para as janelas do par que completa SUA cadeia quebrada (ex.: falta Queda? espere o par Lesminha/Oni Furioso)."
-      },
-      {
-        "name": "Regra de ouro das invocações",
-        "type": "mechanics",
-        "detail": "Cada invocação tem 3 variantes de chase (a 1ª vem de graça; as outras 2 destravam com treinamento). A invocação persegue exatamente como um ninja: [gatilho] → [estado].",
-        "why": "No simulador você escolhe a invocação + variante e a cadeia recalcula — teste qual variante fecha o seu loop infinito."
-      }
-    ]
+  {
+   "day": "Temporada S25",
+   "name": "Expedição Ninja (忍界远征) — SS Teuchi no passe",
+   "cn": "11/09 → 17/12",
+   "br": "10/09 → 16/12",
+   "conf": "oficial",
+   "tip": "Nível 60+. O SS Teuchi vem do passe da expedição. Fases de provisões: 300 até 25/09, 250 até 05/10, 200 até 23/10, 150 até 13/11, 100 até 17/12 — CADA DIA QUE PASSA VALE MENOS, avance cedo."
   },
-  "patchNotes": {
-    "title": "Mudanças de mecânica que afetam seu jogo (10/09 e 17/09/2026)",
-    "items": [
-      "Torneio de Batalha: horário 18:00–23:00 CN (era 20:00); tentativas acumulam até 10/semana em vez de sumir no fim do dia.",
-      "Novos adornos da Expedição: Gato Negro (玄猫) (+10% taijutsu/ninjutsu APÓS CADA chase — escala com times de chase infinito) e Escuridão (幽冥) (controle sofrido vira escudo de 30%, 2x por luta).",
-      "Espaço-Tempo: fase 1 agora pontua pelos seus ninjas VIVOS — sobrevivência vale mais que burst.",
-      "Vínculo novo no dicionário: Caminho Ninja (RTN) (Homem Mascarado + Sasuke RTN + Hinata RTN).",
-      "HarmonyOS: cliente nativo em teste restrito ainda em setembro com cross-play Android—HarmonyOS (iOS fora).",
-      "Loja de ninjas (janelas de fragmentos): Konan[de verão] 690 lingotes, Sakura[de verão] 790 lingotes, Ino[de verão] 980 tickets, Sai[de verão] 980 tickets, Fudo 3 pergaminhos do mundo ninja — troque lingotes só em fragmentos que completam time."
-    ]
+  {
+   "day": "Temporada",
+   "name": "Espaço-Tempo (时空间) — Novo Cross-Server (BO3)",
+   "cn": "iniciou 14/09",
+   "br": "13/09",
+   "conf": "oficial",
+   "tip": "Nível 60+ e 3 mains desbloqueados. Seletivas de 2 semanas em pontos; top 128 vai à Batalha do Pico. Precisa de TRÊS esquadrões fortes — o modo AUTO do DOMINUS prepara os três."
   },
-  "servers": {
-    "zones": [
-      {
-        "name": "Servidores QQ",
-        "desc": "Login por QQ. Concentração de veteranos e whales. Rank mais difícil, economia inflacionada. Setembro abriu QQ506–510.",
-        "verdict": "Recomendado só se você já tem QQ ativo."
-      },
-      {
-        "name": "Servidores WeChat",
-        "desc": "Login por WeChat. População maior de casuais/F2P, guildas receptivas, mini-programas integrados (check-in/códigos sem abrir o jogo). Setembro abriu WeChat 521–524.",
-        "verdict": "Melhor escolha para F2P brasileiro: WeChat-524 八岐大蛇 abriu 24/09 e está na janela perfeita."
-      }
-    ],
-    "loginTips": [
-      "Você precisa de conta QQ ou WeChat chinesa — WeChat aceita número internacional no cadastro.",
-      "Servidores novos dão as maiores recompensas: Gaara S grátis, Boruto, A à escolha, Kakashi S garantido nas 20 primeiras recrutadas.",
-      "Selecione o servidor NO PRIMEIRO LOGIN — depois não dá para trocar o personagem de servidor.",
-      "Fusões de servidor são anunciadas ~2 semanas antes (última: 21/09) — acompanhe a lista de notícias."
-    ]
+  {
+   "day": "Diário",
+   "name": "Reset diário do servidor",
+   "cn": "05:00",
+   "br": "18:00 (véspera)",
+   "conf": "oficial",
+   "tip": "Faça as missões diárias ANTES do reset: 18h de Brasília fecha o dia do servidor chinês."
   },
-  "sources": [
-    {
-      "name": "Notícias oficiais — feed gicp (JSON direto)",
-      "url": "https://hyrzol.qq.com/web201811/list-news.html",
-      "desc": "Todas as atualizações. API bruta: apps.game.qq.com/wmp/v3.1/?p0=102&p1=searchNewsKeywordsList&p2=5684 — a fonte dos anúncios de códigos.",
-      "tag": "OFICIAL"
-    },
-    {
-      "name": "Calendário oficial de lançamentos (JSON)",
-      "url": "https://hyrzol.qq.com/act/a20241212hyol_admin_json/ninja-data/ninja_list.json",
-      "desc": "Data exata de estreia + grau + método de obtenção de cada ninja. O radar de banner mais preciso que existe.",
-      "tag": "DADOS"
-    },
-    {
-      "name": "Site oficial 火影忍者OL",
-      "url": "https://hyrzol.qq.com/",
-      "desc": "Portal da Tencent. Cheque toda 5ª feira pós-manutenção.",
-      "tag": "OFICIAL"
-    },
-    {
-      "name": "Simulador oficial de formações",
-      "url": "https://hyrzol.qq.com/cp/a20181229mnqm/",
-      "desc": "Simulador oficial — a fonte dos dados que este sistema replica e estende.",
-      "tag": "OFICIAL"
-    },
-    {
-      "name": "API oficial de ninjas (JSON)",
-      "url": "https://hyrzol.qq.com/zlkdatasys/ninja_form_list_jp/list.json",
-      "desc": "255 ninjas com skills completos. Detalhe: /zlkdatasys/ninja_detail_v2_jp/{id}.json. Verificado em 27/09: banco local = API oficial (sem novo ninja além do calendário).",
-      "tag": "DADOS"
-    },
-    {
-      "name": "canal oficial do WeChat [火影忍者忍者新世代]",
-      "url": "https://weixin.qq.com/",
-      "desc": "ÚNICO canal que publica os códigos de brinde após cada queda de servidor. Siga antes de tudo.",
-      "tag": "WECHAT"
-    },
-    {
-      "name": "Tieba Baidu — fórum 火影忍者OL吧",
-      "url": "https://tieba.baidu.com/f?kw=%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85ol&ie=utf-8",
-      "desc": "Meta diária, builds e comentários de whales. Tradutor automático.",
-      "tag": "COMUNIDADE"
-    },
-    {
-      "name": "TapTap — página do jogo",
-      "url": "https://www.taptap.cn/",
-      "desc": "Reviews e guias — os ciclos de Banner do Selo (SS) (50+30 fragmentos) e meta de arena estão mapeados nas reviews recentes.",
-      "tag": "COMUNIDADE"
-    },
-    {
-      "name": "Bilibili — vídeos de meta",
-      "url": "https://search.bilibili.com/all?keyword=%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85OL%20%E9%98%B5%E5%AE%B9",
-      "desc": "Gameplay real das formações. Palavra-chave: 火影忍者OL 阵容.",
-      "tag": "COMUNIDADE"
-    },
-    {
-      "name": "Gamersky — hub de guias",
-      "url": "https://www.gamersky.com/",
-      "desc": "Guias longos de eventos. Busque 火影忍者OL 攻略.",
-      "tag": "GUIAS"
-    },
-    {
-      "name": "9game / 4399 — guias em texto",
-      "url": "https://www.9game.cn/",
-      "desc": "Guias em texto fáceis de traduzir, iniciante ao endgame.",
-      "tag": "GUIAS"
-    },
-    {
-      "name": "Simulador da comunidade (yxhhdl)",
-      "url": "https://www.yxhhdl.com/hyrzol/naruto/moniqi.php",
-      "desc": "O simulador clássico — referência que espelhamos com dados oficiais.",
-      "tag": "FERRAMENTA"
-    }
-  ],
-  "searchKeywords": [
-    {
-      "cn": "火影忍者OL 阵容推荐 2026",
-      "pt": "Recomendações de formação 2026"
-    },
-    {
-      "cn": "追打 连击 循环",
-      "pt": "Chases / loop de combos"
-    },
-    {
-      "cn": "平民 阵容 / 零氪",
-      "pt": "Formação F2P / zero-cash"
-    },
-    {
-      "cn": "口令码 公众号",
-      "pt": "Código de voz (nasce no WeChat!)"
-    },
-    {
-      "cn": "新忍者 强度",
-      "pt": "Novo ninja + análise de força"
-    },
-    {
-      "cn": "通灵兽 培养 排名",
-      "pt": "Invocações: treino e ranking"
-    },
-    {
-      "cn": "忍界远征 令状",
-      "pt": "Expedição Ninja — passe/passe"
-    },
-    {
-      "cn": "时空间 阵容",
-      "pt": "Cross-server Espaço-Tempo — formações"
-    },
-    {
-      "cn": "新区 开服",
-      "pt": "Servidor novo / abertura"
-    }
-  ],
-  "mains": [
-    {
-      "id": "66",
-      "namePt": "Mestre da Terra (赤色岩拳)",
-      "verdict": "MELHOR MAIN PARA INICIAR F2P",
-      "overall": 4.2,
-      "f2p": 5,
-      "role": "Tanque / Controlador",
-      "why": "Escudo no início do turno, controle sólido e a formação de Exame Ninja mais barata do jogo (Terra + Iruka + Naruto + Asuma). Carrega conta nova em todo conteúdo PvE — e o servidor novo dá os ninjas desse time de graça.",
-      "signature": "岩拳术·坠 — Derrubado → Flutuação Baixa"
-    },
-    {
-      "id": "63",
-      "namePt": "Mestre do Raio (黑夜之刃)",
-      "verdict": "MELHOR MAIN OVERALL / OVERKILL",
-      "overall": 4.8,
-      "f2p": 3.4,
-      "role": "Assassino / Burst",
-      "why": "O maior dano do jogo: loop de chases ×2 por rodada (雷光奈落剑 + 一闪) executa times inteiros. É o main do meta competitivo — com o adorno 玄猫 (bônus por chase) e a bijuu Isobu Filhote, virou o estandarte do endgame de arena.",
-      "signature": "一闪 — Derrubado direto; 雷光奈落剑 persegue 2×"
-    },
-    {
-      "id": "64",
-      "namePt": "Mestre da Água (碧蓝之牙)",
-      "verdict": "MELHOR MAIN PARA SOBREVIVÊNCIA",
-      "overall": 4,
-      "f2p": 4.4,
-      "role": "Curandeiro / Veneno",
-      "why": "Cura em área + veneno empilhado: domina Prova de Sobrevivência e lutas longas. O novo 时空间 pontua por ninjas vivos — Água subiu de valor na temporada.",
-      "signature": "治活再生术 — cura em área do esquadrão"
-    },
-    {
-      "id": "62",
-      "namePt": "Mestre do Vento (疾风舞者)",
-      "verdict": "MELHOR MAIN PARA FARM",
-      "overall": 4.1,
-      "f2p": 4.5,
-      "role": "Área / Varredura",
-      "why": "Cadeias que varrem ondas inteiras com os iniciais (Tenten, Lee, Neji). Ideal para campanha, elites diários e eventos de horda.",
-      "signature": "Normal que inicia em Flutuação Baixa — abre cadeia todo turno"
-    },
-    {
-      "id": "65",
-      "namePt": "Mestre do Fogo (红莲之瞳)",
-      "verdict": "MAIN DE CONTROLE TÁTICO",
-      "overall": 3.8,
-      "f2p": 3.6,
-      "role": "Área / Ignição",
-      "why": "Jutsus místicos em área com ignição e seleção de alvo. Situacional: forte em PvE de horda e times de marionete (Chiyo/Sasori).",
-      "signature": "Jutsu místico em área com Ignição — pressiona formações agrupadas"
-    }
-  ],
-  "metaReport": {
-    "title": "Estado do Meta — Naruto OL China (setembro/2026)",
-    "summary": [
-      "SETEMBRO 2026 — O jogo segue em manutenções semanais e aquecido: a atualização grande de 10/09 entregou a temporada 25 da Expedição Ninja com o primeiro SS F2P da era atual (Teuchi, o dono do Ichiraku, no passe), a temporada nova do cross-server Espaço-Tempo e duas mecânicas que REDIBENHARAM O META de chase: o adorno Gato Negro (玄猫) (cada chase consecutiva concede +10% de taijutsu/ninjutsu acumulável) e a bijuu invocável Isobu Filhote (amplifica o dano de TODAS as chases). Times de loop infinito de chase estão mais fortes do que nunca — o que valida exatamente o motor de cadeias que este sistema usa.",
-      "O CALENDÁRIO DE SS ESTÁ MAPEADO E CONFIRMADO (fonte: estação oficial de dados): cada SS grande alterna entre Banner de Força (pago), Banner do Selo (SS) (rota F2P dos 50 fragmentos + ciclo de apoio que dá +30 por período) e o passe da Expedição. F2P que planeja: junte selo para o próximo Banner do Selo (SS) (o padrão SS+SS da janela de maio — Mū e Obito — deve repetir) e NUNCA gaste fora de banner com desconto.",
-      "A ROTA F2P DE 2026 EM SERVIDOR NOVO ficou ainda melhor com os pacotes de abertura de setembro: Gaara [Shippuden] S grátis na rota de novato (新忍之路), Boruto no login, ninja A à escolha e Kakashi S GARANTIDO nas primeiras 20 recrutadas. Com o WeChat 524 aberto em 24/09, a janela de começar do zero em pé de igualdade está ABERTA AGORA — depois que o rank do servidor amadurece, os bônus somem.",
-      "O CONTROLE (CC) segue sendo o segundo pilar: Selo de Chakra trava jutsus místicos, Imobilização trava ações e Confusão converte o time inimigo. A mudança do Espaço-Tempo (pontos por sobreviventes) e o adorno Escuridão (幽冥) (escudo anti-controle) mostram a Tencent mexendo o pêndulo entre burst e controle — mantenha 1–2 fontes de CC em qualquer time de arena.",
-      "A economia do WeChat é vantagem estrutural: check-in diário, mini-programas e o código de brinde pós-manutenção (lote de 10/09 válido até 30/09!) entregam recursos grátis toda semana. O código NÃO circula na web aberta — nasce no canal oficial do WeChat e morre no prazo; por isso o painel de CDKeys aqui funciona por JANELA DE TEMPO, não por lista congelada.",
-      "Este sistema cruza tudo com o SEU pool: o otimizador testa triplas × posições × talentos do Main (respeitando os talentos desbloqueados no SEU nível) × as 12 invocações e ranqueia pelos mesmos critérios do meta CN — cadeia máxima, controle, custo e viabilidade F2P. Confie nos números, ajuste o posicionamento e o resto é execução."
-    ]
+  {
+   "day": "Qui (quando há update grande)",
+   "name": "Manutenção com queda + NOVO código de brinde",
+   "cn": "01:00–08:00",
+   "br": "14:00–21:00 (quarta)",
+   "conf": "oficial",
+   "tip": "Após a queda, ~12:00 CN (01:00 BR), o canal oficial do WeChat (火影忍者忍者新世代) publica o código do lote. É AÍ que nascem os códigos — veja o painel de CDKeys."
   },
-  "newNinjas": {
-    "title": "WAVE NOVA MAPEADA — kits completos traduzidos (fonte: estação oficial ninja-data, verificado 28/09)",
-    "note": "Estes ninjas AINDA NÃO estão na API do simulador (zlkdatasys) — este sistema já os tem no banco e no otimizador. Estados novos: 劫脉 = Meridião Tomada, 沐光 = Banho de Luz, 心动 = Palpitação (stack), 封禁 = Banimento.",
-    "ninjas": [
-      {
-        "id": "11020001",
-        "pt": "Teuchi (Ichiraku)",
-        "cn": "Teuchi",
-        "grade": "SS",
-        "element": "Fogo",
-        "how": "Expedição Ninja S25 — passe (F2P!)",
-        "release": "11/09/2026",
-        "verdict": "PRIZE F2P DA TEMPORADA. Healer de elite: cura 30% + Foco + imunidade, corta 50% do dano recebido pelo mais machucado (3 hits), imune a Confusão/estados de chase e quebra 结印 inimigo com -5 chakra. Sem chase — ele SUSTENTA o time que persegue. Se você está fazendo a Expedição, este SS é seu.",
-        "kit": [
-          {
-            "slot": "jutsu místico",
-            "name": "非预制现做美味 (Delícia Feita na Hora)",
-            "des": "[Foco] p/ todo o time: cura 30% da vida de ninjutsu, +30% 五行攻 crescente, imunidade a estados negativos até o fim do turno. Em 必杀: ataques do time com acerto garantido no turno."
-          },
-          {
-            "slot": "ataque normal",
-            "name": "备膳 (Preparo)",
-            "des": "Protege a si e ao aliado com menor vida: -50% de dano nos próximos 3 hits (não acumula). Da 2ª ação normal em diante troca por [及时即食美味]."
-          },
-          {
-            "slot": "被动",
-            "name": "好女儿好帮手 (Boa Filha, Boa Ajudante)",
-            "des": "Time acumula 美味: +5 por normal/chase, +15 por jutsu místico. Aos 100 → libera [看板娘菖蒲 (Ayame)] manualmente. Acumula até 300 e FUNCIONA APÓS MORRER."
-          },
-          {
-            "slot": "被动",
-            "name": "传说的食谱 (Receita Lendária)",
-            "des": "Imune a [Confusão] e [estados de chase]. Após a 1ª jutsu místico do time no turno → dispara [厨忍新赛场]; quando ela some → [代金券发放]."
-          },
-          {
-            "slot": "被动",
-            "name": "擀面杖手里剑 (Rolo-Shuriken)",
-            "des": "Inimigo que 结印 no seu frontal: 1% de dano garantido no último da fila + interrompe + Confusão (1x/turno) e -5 chakra POR 结印 inimigo. Anti-mago natural."
-          }
-        ]
-      },
-      {
-        "id": "11012801",
-        "pt": "Hinata (Caminho do Ninja)",
-        "cn": "雏田[Caminho Ninja (RTN)]",
-        "grade": "S",
-        "element": "Raio",
-        "how": "Recrutamento de Evento (setembro)",
-        "release": "01/09/2026",
-        "verdict": "MURALHA OFENSIVA: 2 jutsu místico por turno com interrupt + Meridião Tomada, esquiva 1x/turno que CONTRA-ATACA com 100% e ainda pune quem tem 劫脉 com acerto garantido + crit alto. Chase DUPLO (Derrubado OU Repulsão) — encaixa em dois loops diferentes. Vínculo Caminho Ninja (RTN) com Sasuke RTN + Homem Mascarado.",
-        "kit": [
-          {
-            "slot": "jutsu místico",
-            "name": "柔步双狮拳 (Punho Duplo Leão)",
-            "des": "2x NO MESMO TURNO: 200% de dano, interrompe, aplica [劫脉] e Repulsão. Recarrega [守护八卦六十四掌]. Em 必杀: +30% dano."
-          },
-          {
-            "slot": "ataque normal",
-            "name": "柔拳法 (Punho Suave)",
-            "des": "100% no frontal, +15% 体忍 crescente pro time, chance de Derrubado + [劫脉]."
-          },
-          {
-            "slot": "chase",
-            "name": "八卦空狮掌 (Palma do Leão Vazio)",
-            "des": "Persegue DERRUBADO e REPULSÃO: 30% + Repulsão + [劫脉]. A chave dos dois loops."
-          },
-          {
-            "slot": "被动",
-            "name": "守护八卦六十四掌 (Guardião 64 Palmas)",
-            "des": "Esquiva 1x/turno. Ao esquivar: 100% de dano no atacante + [劫脉] + 1 normal extra."
-          },
-          {
-            "slot": "被动",
-            "name": "白眼 (Byakugan)",
-            "des": "Contra inimigo com [劫脉]: ataque com acerto garantido + chance altíssima de crítico."
-          }
-        ]
-      },
-      {
-        "id": "11160201",
-        "pt": "Hanabi Hyūga (Fada)",
-        "cn": "日向花火[仙子]",
-        "grade": "S",
-        "element": "Raio",
-        "how": "Recrutamento Limitado 01/10→30/11 (banner de outubro)",
-        "release": "01/10/2026",
-        "verdict": "BANNER DE OUTUBRO. Motor de jutsu místico: devolve chakra do front-liner, corta cooldown, +60% de dano de jutsu místico com crit garantido e ainda dispara 贯月 extra a cada jutsu místico aliada. Comunidade: divertida/boa p/ start, NÃO é meta. Decisão F2P: PULAR e guardar para Banner do Selo (SS) SS.",
-        "kit": [
-          {
-            "slot": "jutsu místico",
-            "name": "花火流·照君 (Iluminação)",
-            "des": "100% em TODO o time inimigo + interrompe o alvo escolhido. Dá [沐光] ao 1º da fila aliada (2 com 必杀)."
-          },
-          {
-            "slot": "ataque normal",
-            "name": "花火流·环月 (Anel da Lua)",
-            "des": "80% em 3–4 alvos + 45% de Confusão + chance de Flutuação Baixa."
-          },
-          {
-            "slot": "chase",
-            "name": "花火流·清辉 (Brilho Puro)",
-            "des": "Persegue DERRUBADO: 30% em 3–4 alvos + 45% Confusão + Flutuação Baixa."
-          },
-          {
-            "slot": "被动",
-            "name": "循光 (Ciclo de Luz)",
-            "des": "Aliado com [沐光] usando jutsu místico: chakra devolvido, cooldown -1, +60% dano de jutsu místico por 2 turnos, acerto garantido + crit alto. Consome o [沐光]."
-          },
-          {
-            "slot": "被动",
-            "name": "圆缺 (Ciclo da Lua)",
-            "des": "Entra com [沐光] e 100 de 必杀值. Após CADA jutsu místico aliada: dispara [花火流·贯月] (1x/turno)."
-          }
-        ]
-      },
-      {
-        "id": "11002111",
-        "pt": "Sasuke (Caminho do Ninja)",
-        "cn": "佐助[Caminho Ninja (RTN)]",
-        "grade": "S",
-        "element": "Raio",
-        "how": "Recrutamento Limitado (agosto — encerrado)",
-        "release": "01/08/2026",
-        "verdict": "STACKER DE 心动: +30% de dano por 5 stacks no alvo (CAP +500%!) e +30% 体忍/crit por ALIADA FEMININA no time — escala com Hinata RTN/Hanabi. Chase por combo de 10 hits que aplica Queimadura. Se fechou ele no agosto, construa em volta das meninas.",
-        "kit": [
-          {
-            "slot": "jutsu místico",
-            "name": "炫技 (Exibição)",
-            "des": "100% em 3–4 alvos + Confusão + 1 [心动]. Time ganha -20% de dano recebido por 1 turno. Em 必杀: +3 [心动] extras."
-          },
-          {
-            "slot": "ataque normal",
-            "name": "薄赠 (Pequeno Presente)",
-            "des": "100% no de MENOR vida + 3 [心动], chance de Derrubado, +8% 体忍 crescente."
-          },
-          {
-            "slot": "chase",
-            "name": "火遁·烬香 (Fogo: Brasa Aromática)",
-            "des": "Persegue COMBO DE 10 HITS: 30% em 3–4 alvos + Queimadura + 1 [心动]; cooldown da jutsu místico -1 e +5% 体忍."
-          },
-          {
-            "slot": "被动",
-            "name": "洒脱 (Descontraído)",
-            "des": "Por 5 stacks de [心动] no alvo: +30% de dano (até +500%). 30 stacks acumulados no frontal → dispara [撩拨] (1x/turno)."
-          },
-          {
-            "slot": "被动",
-            "name": "风情 (Charme)",
-            "des": "Tem [瞬身]. Por ALIADA FEMININA: +30% 体忍 e crítico. Ao ser atacado: +1 [心动] no atacante."
-          }
-        ]
-      },
-      {
-        "id": "11081101",
-        "pt": "Homem Mascarado (Caminho do Ninja)",
-        "cn": "神秘面具男[Caminho Ninja (RTN)]",
-        "grade": "SS",
-        "element": "Vento",
-        "how": "Recrutamento do Selo Banner do Selo (SS) (agosto — rota dos 50 frags)",
-        "release": "14/08/2026",
-        "verdict": "O CHEFE DA WAVE RTN: jutsu místico em 6–8 alvos que ROUBA TODOS os normais do alvo, dispel de escudo no normal, chase que DEVOLVE chakra e acelera cooldown, +1 chase EXTRA pro time e vampirismo de 10%. Alvo clássico do Banner do Selo (SS) F2P — se vai investir frag, é NELE.",
-        "kit": [
-          {
-            "slot": "jutsu místico",
-            "name": "大螺旋轮虞 (Grande Espiral)",
-            "des": "120% em 6–8 inimigos + interrompe o alvo + ROUBA todos os usos de normal. Em 必杀: +30% dano."
-          },
-          {
-            "slot": "ataque normal",
-            "name": "九面兽·白玉 (Nove Faces: Branco)",
-            "des": "80% em 3–4 alvos + DISSIPA ESCUDOS + chance de Flutuação Baixa."
-          },
-          {
-            "slot": "chase",
-            "name": "九面兽·玄 (Nove Faces: Negro)",
-            "des": "Persegue FLUT. BAIXA ou FLUT. ALTA: 30% + Repulsão, +10 chakra e cooldown da própria jutsu místico -1 (2x/turno)."
-          },
-          {
-            "slot": "被动",
-            "name": "九面苏婆诃 (Svāhā das Nove Faces)",
-            "des": "Poder [黑九尾]: time com 10% de vampirismo de ninjutsu; cada chakra gasto = +0,8% ninjutsu/crit (crit até 85%). Turnos pares → [九面兽·朱青空]."
-          },
-          {
-            "slot": "被动",
-            "name": "九面兽·南北三 (Nove Faces: Sul-Norte)",
-            "des": "Após a 1ª jutsu místico INIMIGA do turno: 100% no time inimigo + [南北·封禁] no último a agir + o SEU time ganha 1 chase EXTRA."
-          }
-        ]
-      }
-    ]
+  {
+   "day": "Qui",
+   "name": "Escolta da Organização (组织护送) — 2ª corrida ampliada",
+   "cn": "2ª: 18:00–19:30",
+   "br": "07:00–08:30",
+   "conf": "oficial",
+   "tip": "Ampliada em +30min na atualização de 10/09. Confirme com o líder da organização."
   },
-  "f2pEconomy": {
-    "title": "GESTÃO DE RECURSOS F2P — o plano de 12 meses (baseado no calendário oficial real)",
-    "note": "Lógica: o calendário de SS é REGRA, não sorte. Quem sabe quando cada banner volta gasta só no dia certo e chega nos eventos com estoque cheio. As regras de bolso abaixo somam o que a comunidade BR repete em TODOS os guias de conta (vídeos de set/2026) — 32 mil, 220 pulls, scroll preto no Chōji.",
-    "rules": [
-      {
-        "name": "Regra do dia 1º",
-        "detail": "Todo dia 1º de mês abre um banner mensal de ninja S. Hanabi (01/10) é o de outubro. NUNCA gaste convocações fora do banner que você decidiu fechar — o resto do mês é só farm.",
-        "priority": "crítica"
-      },
-      {
-        "name": "Regra do Banner do Selo (SS premium)",
-        "detail": "SS premium via Selo (50 fragmentos + ciclo de apoio que devolve +30) é a ÚNICA rota que vale juntar fragmento fora de evento. Padrão 2026: 1 Banner do Selo a cada ~2–3 meses (Gengetsu 02 → Mū 05 → Homem Mascarado 08). Espere o próximo perto de nov/2026.",
-        "priority": "crítica"
-      },
-      {
-        "name": "Expedição Ninja = gerador de SS F2P",
-        "detail": "2026 teve DOIS SS no passe: Fuka (03) e Teuchi (09). Cada temporada entrega um ninja de passe. Faça TODAS as temporadas: é 1 SS + adornos (Gato Negro Gato Negro (玄猫) / Escuridão Escuridão (幽冥)) + recursos por ~3 meses de jogo leve.",
-        "priority": "alta"
-      },
-      {
-        "name": "Banner de Força = só com desconto garantido",
-        "detail": "Banner de força (Jiraiya 07, A3 04, Tsunade 01) é caro. Entre só se o evento tiver preço promocional/cumulativo que você ia pagar de qualquer forma. Senão, passe.",
-        "priority": "média"
-      },
-      {
-        "name": "Código de brinde = renda obrigatória",
-        "detail": "2 min por manutenção: pegue o código no canal oficial do WeChat e resgate no jogo. Lote atual EXPIRA 30/09. Próximo: ~08/10. Somado no ano equivale a vários 10-pulls de graça.",
-        "priority": "crítica"
-      },
-      {
-        "name": "Invocações: guarde pílulas para o rate-up",
-        "detail": "As janelas rate-up (pares por dia) voltam todo mês. Só treine invocação no dia do PAR que fecha SEU loop de chase (ex.: falta Queda? espere o par com chase de queda — janelas no bloco de invocações).",
-        "priority": "alta"
-      },
-      {
-        "name": "Marco de 60: expedicionário",
-        "detail": "A Expedição pede nível 60. De servidor novo: chegue no 60 na 1ª semana (dailies + energia comprada 2×/dia) para não perder a fase de provisões 300 (11/09→25/09 padrão de temporada).",
-        "priority": "alta"
-      },
-      {
-        "name": "Fusão de servidor não te derruba",
-        "detail": "Fusões juntam servidores velhos; servidor novo nunca é fundido cedo. Outra razão para começar num servidor de 24–29/09 em vez de um de 2024.",
-        "priority": "média"
-      },
-      {
-        "name": "A regra dos 32 mil cupons",
-        "detail": "Cupom guardado é pull garantido: a comunidade NÃO gasta convocações em banner comum — junta na casa dos 32 MIL e usa de uma vez onde o estoque rende mais (loja do mercador / evento certo). Gastar 10 aqui e 10 ali é a receita para nunca fechar banner nenhum.",
-        "priority": "crítica"
-      },
-      {
-        "name": "Teto de 220 pulls no banner SS",
-        "detail": "F2P nunca passa de 220 convocações num mesmo banner SS: a garantia de fragmentos fecha a conta aí. Bateu o teto sem fechar? Para, guarda o resto e mira no próximo — o contador volta do zero de qualquer jeito.",
-        "priority": "crítica"
-      },
-      {
-        "name": "Fuin primeiro; scroll preto é do Chōji",
-        "detail": "No começo da conta o scroll de selo (Fuin) empurra o progresso. Depois do nível 50, TODO scroll preto vai no Chōji [Shippuden] — ele é requisito de farm no Gato E no Phantom, então não é gasto, é investimento.",
-        "priority": "alta"
-      },
-      {
-        "name": "Scroll amarelo só em banner SS",
-        "detail": "Nunca queime scroll amarelo em banner de S/A. SS novo quase sempre abre em DOIS banners ao mesmo tempo — decida ANTES qual dos dois você fecha e ignore o outro até fechar.",
-        "priority": "alta"
-      },
-      {
-        "name": "Lojas: onde cada moeda rende",
-        "detail": "Loja da Arena (compra SEMANAL) = fragmentos de bestas + material de evolução. Loja da Expedição = PEDRAS DE ATRIBUTO em primeiro lugar, sempre. Mercador = só com o estoque cheio (regra dos 32 mil).",
-        "priority": "alta"
-      },
-      {
-        "name": "Habilidade da Cobra = destino dos cupons",
-        "detail": "Os fragmentos da habilidade da Cobra (invocação de end-game) se compram com cupons na loja — destino melhor do que banner comum, e o farm de fim de conta sente a diferença.",
-        "priority": "média"
-      },
-      {
-        "name": "Duas contas, dois papéis",
-        "detail": "Quem leva a sério roda uma conta de META e uma de DIVERSÃO. F2P que tenta ser as duas coisas na mesma conta não fecha banner nenhum — escolha o papel antes de gastar.",
-        "priority": "média"
-      }
-    ],
-    "weeklyChecklist": [
-      "SEG 18:00 BR (reset semanal CN): gastar as tentativas acumuladas do Torneio de Batalha (até 10/sem).",
-      "Diário: as 3 masmorras de farm até esgotar as tentativas — Gato (ryos) → Lobo (comida) → Ninjas (fragmentos). Nos NÍVEIS (5 turnos), limpe com 3★; no MODO INFINITO (10 turnos), ponha a melhor comp — é ela que decide o RANKING SEMANAL que paga CUPONS no reset de segunda.",
-      "Diário: dailies antes das 18:00 BR + check-in do mini-programa WeChat.",
-      "5ª feira pós-manutenção: ler o anúncio no feed oficial + pegar o código de brinde no canal oficial do WeChat.",
-      "Sáb/Dom: eventos de organização (escolta 2ª corrida 07:00–08:30 BR) e lutas de guilda.",
-      "Todo dia 1º do mês: decidir o banner do mês ANTES de gastar convocações.",
-      "Nove-Caudas 2×/dia enquanto o evento estiver aberto (dano acumulado = ranking) — 1 clear por fase já libera a varredura da fase."
-    ]
-  },
-  "masmorras": {
-    "title": "MASMORRAS DE FARM — ryos, comida e fragmentos (níveis → Infinito → Inferno → cupons)",
-    "note": "A visão da comunidade: só existem 3 masmorras de farm — o GATO paga RYOS (dinheiro), o LOBO paga COMIDA e a dos NINJAS (Phantom) paga FRAGMENTOS. Todas seguem a MESMA cadeia: NÍVEIS (5 TURNOS: derrotou o chefe, acabou — sem score, é limpeza de progresso) → MODO INFINITO (10 TURNOS: o chefe VOLTA ao ser derrotado, então marque o MÁXIMO até o turno 10) → INFERNO (炼狱: o mesmo modo no teto, o HP inflado do ranking dos monstros). A pontuação do Infinito/Inferno decide o RANKING SEMANAL, que paga ~1.000 CUPONS por semana (~4.000/mês) no reset de segunda. No site o modo é um BOTÃO MANUAL (Níveis ↔ Infinito) — o engine otimiza exatamente o modo que você escolheu. Curiosidade que fecha a confusão: no jogo CN o LOBO é a \"prova de EXP\" (经验试炼) — porque COMIDA é o EXP dos ninjas; não existe masmorra de EXP separada.",
-    "order": "Ordem do dia (~15 min): 3 masmorras de farm (Gato → Lobo → Ninjas; nos NÍVEIS limpe rápido nos 5 turnos, no Modo Infinito ponha a melhor comp de 10 turnos) → missões diárias → Nove-Caudas 2× quando abrir. O BORUTO são 3 salas limitadas (2 tentativas/dia) dentro da Sala da Abundância — SÓ DERROTAR, recompensa de progresso, sem ranking: qualquer comp honesta fecha; não gasta tempo de quebra-cabeça.",
-    "resetNote": "⏰ Reset diário 18:00 BR · Reset semanal SEGUNDA 18:00 BR — fecha o RANKING das 3 masmorras e PAGA os cupons (~1.000/semana no conjunto das faixas; a faixa do ranking muda o valor). Perdeu 1 dia de pontuação = ~14% da renda semanal daquela masmorra — pontue desde segunda.",
-    "verdict": "Resposta direta: SS do meta primeiro (classe Gengetsu — carry de PvP E da Masmorra do Lobo), suportes genéricos (Choji etc.) servem ao farm junto. Depois invista nos ninjas de farm anti-bestas (Han/Deidara/Kidomaru/Ringo) para multiplicar a renda do Gato/Lobo/Nove-Caudas. O DOMINUS valida com o SEU pool: rode os cenários e compare.",
-    "modes": [
-      {
-        "icon": "🐺🍖",
-        "name": "Lobo Infinito (Masmorra do Lobo)",
-        "cadence": "NÍVEIS (5 turnos) → MODO INFINITO (10 turnos) → INFERNO",
-        "req": "NÍVEIS: TETO DE 5 TURNOS — derrotou o lobo, acabou (limpeza de progresso, sem score). No MODO INFINITO a matilha não acaba: cada lobo abatido é seguido de outro — mate o MÁXIMO com o time de pé nos 10 turnos (6/6 por rodada = teto). No topo, repita tudo no INFERNO. Suportes primeiro, carry de burst por último.",
-        "gain": "COMIDA: o recurso que sobe os seus ninjas principais + posição no ranking semanal. No jogo CN o modo se chama \"prova de EXP\" (经验试炼) — comida É o EXP dos ninjas.",
-        "weekly": "O ranking é SEMANAL e fecha no reset de segunda — a pontuação paga ~1.000 CUPONS/semana (faixa do ranking muda o valor). Os níveis só liberam o modo: o rank se decide no Infinito/Inferno.",
-        "scenario": "Lobo Infinito",
-        "tip": "Matilha que não acaba: score por LOBOS ABATIDOS com o time de pé — os vídeos falam em \"formatura\" quando fecha o contador da temporada (ex.: 525 lobos). Doutrina BR (Eveline): carry estilo Gengetsu posicionado POR ÚLTIMO recebendo os buffs (Moo/White Zetsu/Choji/Darui); invocação Panda (Cão p/ iniciantes).",
-        "scId": "abWolves",
-        "ccId": "lobo"
-      },
-      {
-        "icon": "🐱💰",
-        "name": "Gato Infinito (Fukurukumaru)",
-        "cadence": "NÍVEIS (5 turnos) → MODO INFINITO (10 turnos) → INFERNO",
-        "req": "NÍVEIS: TETO DE 5 TURNOS — derrotou o gato, acabou (limpeza de progresso, sem score). No MODO INFINITO o gato VOLTA ao ser derrotado — dano TOTAL no chefe de HP gigante (imune a controle) nos 10 turnos; quem fecha o loop de chase infinito domina o score. No topo, o INFERNO com HP inflado pelo ranking.",
-        "gain": "RYOS (dinheiro): cobre/moedas — a moeda que paga equipamento, runas e talismãs (e trava a conta se faltar) + posição no ranking semanal.",
-        "weekly": "O ranking é SEMANAL e fecha no reset de segunda — a pontuação paga ~1.000 CUPONS/semana (faixa do ranking muda o valor). Mais dano em 10 turnos = mais cupons.",
-        "scenario": "Gato Infinito",
-        "tip": "O chefe tem HP gigante, imune a controle — mais dano nos 10 turnos = mais cupons; os vídeos medem formatura por GATOS abatidos (o boss volta). NOS NÍVEIS o teto é 5 turnos: comp de kill rápido cumpre o progresso. Doutrina: combo infinito (autômato fechado) + invocações de limiar + amplificadores de chase.",
-        "scId": "fukuru",
-        "ccId": "gato"
-      },
-      {
-        "icon": "🧩👻",
-        "name": "Masmorra dos Ninjas (Phantom) — fragmentos",
-        "cadence": "NÍVEIS (5 turnos) → MODO INFINITO (10 turnos) → INFERNO",
-        "req": "NÍVEIS: TETO DE 5 TURNOS — derrotou, acabou (limpeza de progresso, sem score). No MODO INFINITO as ondas não param: a próxima entra na hora que a anterior cai — limpe o MÁXIMO nos 10 turnos (ideal: 1 turno por onda). No topo, o INFERNO. Esquadrão elite com chase forte.",
-        "gain": "FRAGMENTOS de ninja: o recurso que soma estrelas dos seus ninjas — quanto maior o score semanal, maior o rendimento.",
-        "weekly": "O ranking é SEMANAL e fecha no reset de segunda — a pontuação paga ~1.000 CUPONS/semana (faixa do ranking muda o valor). Limpar onda por turno é o que separa o topo.",
-        "scenario": "Masmorra dos Ninjas (Phantom)",
-        "tip": "Ondas de elite com chase de verdade: cadeia e interrupt dos dois lados — a comunidade fala em \"formatura\" por ondas fechadas (ex.: 232 ondas). Limpar a onda no 1º turno mantém o score no teto — tempo é pontuação, e pontuação vira cupom no reset.",
-        "scId": "phantom",
-        "ccId": "phantom"
-      },
-      {
-        "icon": "🦊",
-        "name": "Batalha das Nove-Caudas",
-        "cadence": "2×/DIA quando abre",
-        "req": "Dano ACUMULADO bruto em 3 fases com aura diferente: F1 chase +500% · F2 ataque normal +100% (imune a chase) · F3 jutsu místico +1000% (imune a chase).",
-        "gain": "Marcos de dano → cupons/recursos + ranking por dano.",
-        "weekly": "As 2 tentativas do dia não acumulam para depois — dano que você não deu hoje NÃO entra no total. Nunca deixe tentativa morrer.",
-        "scenario": "Nove-Caudas F1/F2/F3",
-        "tip": "2 tentativas/dia. A AURA muda por fase e TROCA o requisito do time: F1 chase +500% · F2 ataque normal +100% e IMUNE a chase · F3 mística +1000% e imune a chase. Cuidado: time de chase em F2/F3 causa ZERO.",
-        "scId": "kyuubi1",
-        "ccId": null
-      },
-      {
-        "icon": "✅",
-        "name": "Missões diárias (atividade)",
-        "cadence": "DIÁRIA",
-        "req": "Completar as missões do dia — as 3 masmorras de farm + duelos já entregam a maior parte da atividade.",
-        "gain": "Cofres de atividade → convocações, energia e recursos.",
-        "weekly": "A barra de atividade SEMANAL paga no topo — dia sem dailies quebra a barra da semana inteira.",
-        "scenario": "—",
-        "scId": null,
-        "ccId": null
-      }
-    ]
-  },
-  "investPriority": {
-    "title": "🎯 QUEM BUSCAR PRIMEIRO — a ordem de investimento da comunidade",
-    "note": "Prioridades que os vídeos da comunidade BR repetem em todo guia de conta nova (set/2026), cruzadas com as exigências das masmorras do card acima. Regra de ouro dos guias: SS do meta PRIMEIRO — time de farm é o segundo passo, não o primeiro.",
-    "stages": [
-      {
-        "icon": "🌱",
-        "label": "Primeiros passos",
-        "items": [
-          {
-            "id": "248",
-            "name": "Hinata",
-            "tag": "1º S obrigatório",
-            "why": "O primeiro S que os guias mandam garantir. O kit dela segura o early game inteiro enquanto o time não fecha — utilidade imediata, sem investimento escondido."
-          },
-          {
-            "id": "112",
-            "name": "Chōji [Shippuden]",
-            "tag": "S obrigatório",
-            "why": "Amplifica o crítico do time e derruba defesa/resistência. Aparece nas comps do Gato, do Lobo E do Phantom — o suporte que mais rende por fragmento gasto."
-          },
-          {
-            "id": "158",
-            "name": "Darui",
-            "tag": "rank-S grátis",
-            "why": "O melhor rank-S que se pega de graça: dano de raio alto + buff forte. Os vídeos tratam como peça obrigatória do início ao meio de conta."
-          }
-        ]
-      },
-      {
-        "icon": "⚔️",
-        "label": "Meio de conta",
-        "items": [
-          {
-            "id": null,
-            "note": "Menma fora do catálogo do engine (346) — o DOMINUS escolhe o melhor substituto do seu pool",
-            "name": "Menma",
-            "tag": "SS do banner standard",
-            "why": "No banner standard os guias pegam MENMA antes do Moo: escala melhor no farm e entra no lugar do Kidōmaru no Gato nível 2."
-          },
-          {
-            "id": "212",
-            "name": "Gengetsu Hōzuki (Edo)",
-            "tag": "carry universal",
-            "why": "Carrega o Gato e o Lobo no nível meta e ainda é carry de PvP — nenhum outro SS serve em tantos lugares. Se for fechar UM banner caro, é esse."
-          },
-          {
-            "id": "136",
-            "name": "Han (5 Caudas)",
-            "tag": "amplificador",
-            "why": "+chase pro time todo round e imunidade a debuff: o suporte que faz o farm render no Gato, no Lobo e nos chefes de guilda."
-          }
-        ]
-      },
-      {
-        "icon": "👑",
-        "label": "Meta (end game)",
-        "items": [
-          {
-            "id": "58",
-            "note": "use a versão limitada mais recente de Jiraiya que tiver — a do engine (58) é a aproximação",
-            "name": "Jiraiya (limitado)",
-            "tag": "SS do momento",
-            "why": "O limitado mais forte do meta atual: dano e suporte no mesmo kit. Domina o Lobo nível 2 e o Phantom nível 2 nos guias."
-          },
-          {
-            "id": null,
-            "note": "Obito Jinchūriki do Jūbi — fora do catálogo do engine",
-            "name": "Juvito",
-            "tag": "deus do PvP",
-            "why": "O PvP de set/2026 gira em TORNO do time de FOGO dele: Juvito é o núcleo absoluto, com Madara, Menma e Tsunade no tier 0. Raikage e Moo ficam de fora do PvP — faltam suportes."
-          },
-          {
-            "id": "90",
-            "name": "Kakuzu",
-            "tag": "o S que sobrevive",
-            "why": "O ÚNICO rank-S que continua útil no meta alto (sobrevivência + passiva). Os outros S viram enfeite — por isso os guias mandam pular S no scroll amarelo."
-          }
-        ]
-      }
-    ],
-    "expedition": {
-      "title": "Ordem do passe da Expedição Ninja — quem fechar primeiro",
-      "order": [
-        {
-          "id": "AD0034",
-          "name": "Kimimaro (Edo)",
-          "pos": "#1",
-          "why": "#1 absoluto dos guias: dano alto, barreira + espinhos e sobrevive no PvP — raro para ninja de passe."
-        },
-        {
-          "id": "61",
-          "name": "Minato (4º Hokage)",
-          "pos": "#2",
-          "why": "Buff + escudo: serve no farm e divide entre vários times — o suporte mais reutilizável do passe."
-        },
-        {
-          "id": "211",
-          "name": "Hashirama (Edo)",
-          "pos": "#3",
-          "why": "SS sólido que fecha vaga de time meta quando não há limitado melhor na conta."
-        },
-        {
-          "id": null,
-          "note": "fora do catálogo (passe 03/2026)",
-          "name": "Fuka",
-          "pos": "#4",
-          "why": "SS da temporada de 03/2026 — pegue se o passe da época ainda estiver aberto."
-        },
-        {
-          "id": "57",
-          "note": "par de ÁGUA com Kushina (195) — liga com o Minato",
-          "name": "Tobirama / Kushina",
-          "pos": "#5",
-          "why": "Time de ÁGUA e liga com o Minato — uso situacional, só com o topo já coberto."
-        },
-        {
-          "id": "AD0049",
-          "note": "Black Zetsu agora é real no engine (AD0049); Guran segue fora do catálogo",
-          "name": "Black Zetsu / Guran",
-          "pos": "#6",
-          "why": "PvE / completa facção — só quando tudo acima estiver coberto."
-        }
-      ]
-    }
-  },
-  "progressao": {
-    "title": "📈 PROGRESSÃO & GUILDA — onde cada recurso vira poder",
-    "note": "O caminho de CP que os guias da comunidade seguem, NA ORDEM, + a receita dos 3 chefes de guilda. CP mal gasto queima o plano de 12 meses inteiro — siga a sequência e só então pule a fila.",
-    "cpPath": [
-      {
-        "step": "1",
-        "name": "Equipamento da Expedição",
-        "detail": "Subir a RARIDADE (roxo → dourado) vale mais que subir o nível do item. Primeiro destino de recurso — antes de qualquer upgrade caro."
-      },
-      {
-        "step": "2",
-        "name": "Talismãs",
-        "detail": "No gacha de cobre: primeiro sobe TUDO até Lv12, só depois começa a rerolar. Rerolar antes do 12 é queimar cobre à toa."
-      },
-      {
-        "step": "3",
-        "name": "Coleções & aniversariantes",
-        "detail": "Ninjas de coleção e convites de aniversário dão buff de velocidade de iniciação — barato e permanente. Kakashi (convite de aniversário) é o da temporada."
-      },
-      {
-        "step": "4",
-        "name": "Facção, dormitório e guilda",
-        "detail": "Bônus passivos de conta: facção > dormitório > contribuição diária da guilda. Nenhum pede grana — pedem rotina."
-      },
-      {
-        "step": "5",
-        "name": "Bestas",
-        "detail": "Fecham o pacote: os fragmentos saem da compra SEMANAL da loja da Arena (regra das lojas no card de recursos)."
-      }
-    ],
-    "sets": "Conjuntos do momento (notícias de set/2026): 🐈‍⬛ GATO PRETO = dano (par do Menma) · 🌸 FLOR VERDE / JASMIM = sobrevivência e escudo.",
-    "guildBosses": [
-      {
-        "boss": "Chefe 1",
-        "goal": "Dano puro (3★)",
-        "team": "seu maior burst + amplificadores",
-        "comp": "Sem pegadinha: é prova de dano total. Leve o carry de maior dano e quem o buffa — o mesmo time que brilha no Gato costuma fechar 3★ aqui."
-      },
-      {
-        "boss": "Chefe 2 (Cobra)",
-        "goal": "Contagem de COMBO",
-        "team": "Kidōmaru (Edo) + MC Vento + Han",
-        "comp": "Pontua por COMBO: cadeia longa de chase é o que vale. O trio clássico empilha chases sem parar — mesmo DNA do farm do Gato."
-      },
-      {
-        "boss": "Chefe 3",
-        "goal": "Estado ACUMULADO",
-        "team": "Han + Konohamaru (Jovem) + rotativos",
-        "comp": "Pontua quem empilha EFEITO DE ESTADO: núcleo com Han e o Jovem Konohamaru, trocando as vagas restantes por ninjas que aplicam estado."
-      }
-    ]
+  {
+   "day": "Sáb/Dom",
+   "name": "Grandes eventos de guilda / cross-server",
+   "cn": "~20:00–22:00",
+   "br": "~09:00–11:00",
+   "conf": "padrão",
+   "tip": "Fim de semana é o pico de eventos. Reserve a manhã de sábado/domingo no Brasil."
   }
+ ],
+ "cdkeys": {
+  "model": [
+   "COMO OS CÓDIGOS NASCEM DE VERDADE (verificado no anúncio oficial de 10/09/2026):",
+   "1. Toda manutenção COM QUEDA de servidor (1h–8h CN) gera um lote de código de brinde (口令码).",
+   "2. O código é publicado SÓ no canal oficial do WeChat [火影忍者忍者新世代], ~12:00 CN (01:00 BR) do mesmo dia — não fica indexado na web aberta.",
+   "3. Validade típica: até o fim do mês do lote (o lote de 10/09 vale até 30/09 23:59 CN = 12:59 BR).",
+   "4. 1 resgate por conta — escolha o servidor CERTO antes de confirmar (não reenviam)."
+  ],
+  "activeWindows": [
+   {
+    "label": "código de brinde — lote da manutenção 10/09",
+    "reward": "Pacote de energia/moedas/material (o valor exato sai junto do código no WeChat)",
+    "validUntilCn": "30/09 23:59",
+    "validUntilBr": "30/09 12:59",
+    "status": "JANELA ATIVA — EXPIRA EM 30/09 23:59 CN (12:59 BR)! ÚLTIMOS DIAS",
+    "where": "canal oficial do WeChat (火影忍者忍者新世代) → post de 10/09 após 12:00 CN"
+   },
+   {
+    "label": "Próximo lote — manutenção provável 08/10 (5ª feira)",
+    "reward": "Novo código de brinde (padrão: pós-manutenção com queda; outubro tem versão nova de Hanabi, chance de lote duplo 01/10 + 08/10)",
+    "validUntilCn": "anunciado junto (padrão: fim do mês)",
+    "validUntilBr": "—",
+    "status": "AGUARDANDO — vigiar canal oficial do WeChat dia 08/10 ~12:00 CN (01:00 BR)",
+    "where": "canal oficial do WeChat (火影忍者忍者新世代) → post pós-manutenção"
+   }
+  ],
+  "howTo": [
+   "DENTRO DO JOGO: Menu Benefícios (福利) → Centro de Trocas (兑换中心) → cole o código.",
+   "FORA DO JOGO: Site oficial (hyrzol.qq.com/cp/a20180807cdk/) ou WeChat → menu CDK → servidor + personagem → cole o código."
+  ],
+  "wechatRoutine": [
+   "Siga o canal oficial do WeChat [火影忍者忍者新世代] no WeChat — é o único canal que publica código de brinde após cada queda.",
+   "Mini-programas do WeChat do jogo: check-in diário e trocas de pontos por recursos sem abrir o jogo.",
+   "Todo 5ª feira pós-manutenção: veja o post do WeChat ANTES de logar — os lotes têm prazo curto.",
+   "Guarde seus códigos resgatados num note — o histórico do jogo some após alguns dias."
+  ],
+  "officialChannels": [
+   {
+    "name": "Notícia oficial: regras do código de brinde (set/2026)",
+    "url": "https://hyrzol.qq.com/web201811/list-news-info.html?newsid=18853636",
+    "desc": "Anúncio de 10/09 com a janela de validade até 30/09 e os dois canais de resgate."
+   },
+   {
+    "name": "Página oficial de CDK (resgate externo)",
+    "url": "https://hyrzol.qq.com/cp/a20180807cdk/index.html",
+    "desc": "Portal oficial de resgate por servidor — cole aqui o código pego no WeChat."
+   },
+   {
+    "name": "Lista de notícias oficiais",
+    "url": "https://hyrzol.qq.com/web201811/list-news.html",
+    "desc": "Todas as atualizações/anúncios — cheque toda 5ª feira."
+   }
+  ]
+ },
+ "releaseCalendar": {
+  "title": "Calendário oficial de lançamentos 2026 (fonte: estação oficial do jogo)",
+  "note": "Datas CN; subtraia 11h para Brasília. hqfs = método de obtenção.",
+  "entries": [
+   {
+    "date": "01/10/2026",
+    "pt": "Hanabi Hyuga [Fada]",
+    "cn": "日向花火[仙子]",
+    "grade": "S",
+    "how": "Recrutamento Limitado (banner de outubro)",
+    "status": "PRÓXIMO"
+   },
+   {
+    "date": "11/09/2026",
+    "pt": "Teuchi (Ichiraku)",
+    "cn": "手打",
+    "grade": "SS",
+    "how": "Expedição Ninja S25 — passe",
+    "status": "AO VIVO — F2P OBRIGATÓRIO"
+   },
+   {
+    "date": "01/09/2026",
+    "pt": "Hinata [Caminho do Ninja]",
+    "cn": "雏田[忍者之路]",
+    "grade": "S",
+    "how": "Recrutamento de Evento",
+    "status": "AO VIVO"
+   },
+   {
+    "date": "14/08/2026",
+    "pt": "Homem Mascarado [Caminho do Ninja]",
+    "cn": "神秘面具男[忍者之路]",
+    "grade": "SS",
+    "how": "Recrutamento do Selo (50 frags + ciclo)",
+    "status": "encerrado"
+   },
+   {
+    "date": "01/08/2026",
+    "pt": "Sasuke [Caminho do Ninja]",
+    "cn": "佐助[忍者之路]",
+    "grade": "S",
+    "how": "Recrutamento Limitado",
+    "status": "encerrado"
+   },
+   {
+    "date": "24/07/2026",
+    "pt": "Karin [Traje de Banho]",
+    "cn": "香燐[泳装]",
+    "grade": "A",
+    "how": "Pacote Especial",
+    "status": "encerrado"
+   },
+   {
+    "date": "17/07/2026",
+    "pt": "Jiraiya [Saga do Herói]",
+    "cn": "自来也[侠客列传]",
+    "grade": "SS",
+    "how": "Banner de Força",
+    "status": "encerrado"
+   },
+   {
+    "date": "01/07/2026",
+    "pt": "Aburame Ryoma",
+    "cn": "油女龙马",
+    "grade": "S",
+    "how": "Recrutamento de Evento",
+    "status": "encerrado"
+   },
+   {
+    "date": "12/06/2026",
+    "pt": "Minato [Traje de Verão]",
+    "cn": "波风水门[夏装]",
+    "grade": "SS",
+    "how": "Expedição Ninja — passe",
+    "status": "encerrado"
+   },
+   {
+    "date": "15/05/2026",
+    "pt": "Obito [Lança do Pântano]",
+    "cn": "宇智波带土[沼之矛]",
+    "grade": "SS",
+    "how": "Chegada Lendária — baú de pontos",
+    "status": "encerrado"
+   },
+   {
+    "date": "15/05/2026",
+    "pt": "Mū [2º Tsuchikage]",
+    "cn": "无[二代土影]",
+    "grade": "SS",
+    "how": "Recrutamento do Selo",
+    "status": "encerrado"
+   },
+   {
+    "date": "10/04/2026",
+    "pt": "A [3º Raikage]",
+    "cn": "艾[三代雷影]",
+    "grade": "SS",
+    "how": "Banner de Força",
+    "status": "encerrado"
+   },
+   {
+    "date": "13/02/2026",
+    "pt": "Gengetsu Hōzuki [2º Mizukage]",
+    "cn": "鬼灯幻月[二代水影]",
+    "grade": "SS",
+    "how": "Recrutamento do Selo",
+    "status": "encerrado"
+   },
+   {
+    "date": "16/01/2026",
+    "pt": "Tsunade [Guerra Ninja]",
+    "cn": "纲手[忍界大战]",
+    "grade": "SS",
+    "how": "Banner de Força",
+    "status": "encerrado"
+   }
+  ],
+  "pattern": [
+   "PADRÃO CONFIRMADO DO CALENDÁRIO: 1 banner limitado no dia 1º de cada mês (dia 1 = 00:00 CN).",
+   "SS grande a cada ~1–2 meses alternando: Banner de Força (pago/foco) ↔ Banner do Selo (SS) (o caminho F2P dos 50 fragmentos + ciclo de apoio).",
+   "SS via Expedição Ninja chega TODO ano no passe (junho e setembro recentes) — se você é F2P, a expedição é seu gerador de SS.",
+   "O trio do vínculo Caminho Ninja (RTN) (Homem Mascarado + Sasuke RTN + Hinata RTN juntos) formam vínculo de time — economize para fechar o trio."
+  ]
+ },
+ "newServers": {
+  "title": "Novos servidores de setembro/2026 (fonte oficial 31/08)",
+  "note": "Horários 10:00 CN = 23:00 BR do dia anterior. Bônus de abertura: ninja A à escolha no login acumulado, Gaara [Shippuden] S GRÁTIS, Boruto no login, caixa do selo 3x e KAKASHI S garantido nas primeiras 20 recrutadas.",
+  "entries": [
+   {
+    "date": "29/09 10:00 CN",
+    "br": "28/09 23:00 BR",
+    "zone": "QQ510区",
+    "name": "潜影多蛇手",
+    "status": "PRÓXIMO"
+   },
+   {
+    "date": "24/09 10:00 CN",
+    "br": "23/09 23:00 BR",
+    "zone": "微信524区",
+    "name": "八岐大蛇 (Yamata)",
+    "status": "MAIS NOVO WECHAT — RECOMENDADO PARA COMEÇAR"
+   },
+   {
+    "date": "22/09 10:00 CN",
+    "br": "21/09 23:00 BR",
+    "zone": "QQ509区",
+    "name": "音之密谋",
+    "status": "aberto"
+   },
+   {
+    "date": "17/09 10:00 CN",
+    "br": "16/09 23:00 BR",
+    "zone": "微信523区",
+    "name": "神之使徒",
+    "status": "aberto"
+   },
+   {
+    "date": "15/09 10:00 CN",
+    "br": "14/09 23:00 BR",
+    "zone": "QQ508区",
+    "name": "镜面袭击",
+    "status": "aberto"
+   },
+   {
+    "date": "10/09 10:00 CN",
+    "br": "09/09 23:00 BR",
+    "zone": "微信522区",
+    "name": "归来四人众",
+    "status": "aberto"
+   },
+   {
+    "date": "08/09 10:00 CN",
+    "br": "07/09 23:00 BR",
+    "zone": "QQ507区",
+    "name": "螺旋丸弹射",
+    "status": "aberto"
+   },
+   {
+    "date": "03/09 10:00 CN",
+    "br": "02/09 23:00 BR",
+    "zone": "微信521区",
+    "name": "雷遁",
+    "status": "aberto"
+   },
+   {
+    "date": "01/09 10:00 CN",
+    "br": "31/08 23:00 BR",
+    "zone": "QQ506区",
+    "name": "秋道秘传",
+    "status": "aberto"
+   }
+  ],
+  "advice": [
+   "Regra de ouro F2P: comece no servidor aberto HÁ POUCOS DIAS (ideal: até 1 semana). Você entra no mesmo ritmo de rank dos chineses e os bônus de abertura pagam seu primeiro S de graça.",
+   "WeChat 524 (八岐大蛇) abriu 24/09: ainda está na janela perfeita — colchetes de rank organizam cedo e os eventos de lançamento estão todos ativos.",
+   "Servidores QQ concentram whales; rank mais duro. WeChat tem população mais F2P e guildas receptivas.",
+   "Fusões de servidor acontecem periodicamente (a última em 21/09) — servidores novos NUNCA são fundidos cedo, outra vantagem de começar fresco."
+  ]
+ },
+ "summonsNews": {
+  "title": "Sistema de Invocações (invocação) — o que mudou em setembro",
+  "items": [
+   {
+    "name": "Isobu Filhote (Bijuu de 3 caudas)",
+    "type": "NOVO — invocação de bijuu",
+    "detail": "Aumenta o DANO dos chases e dá ao Main ganho de defesa+resistência quando persegue. Obtida na loja de invocações (loja de invocações) — moeda de troca F2P.",
+    "why": "É a invocação de ENDGAME para times de chase: multiplica o ciclo de chases inteiro."
+   },
+   {
+    "name": "Enma, o Rei Macaco (Enma) — invocação de ORGANIZAÇÃO",
+    "type": "NOVO — invocação de organização",
+    "detail": "Desbloqueia ao levar o Pássaro de 3 Pernas (Pássaro de 3 Pernas) ao nível 120. Em campo: REDUZ taijutsu/ninjutsu inimigo e BUFFA os aliados.",
+    "why": "Debuff de stat em toda a luta = o que separa arena de ponta. Combine com a organização ativa."
+   },
+   {
+    "name": "Rate-up rotativo de invocações (evento 04–09/09)",
+    "type": "padrão recorrente",
+    "detail": "Ordem das janelas: Enma & Gamakichi → Kamaitachi & Corvo → Oni Furioso & Lesminha → Tubarão & Serpente Azul → Aranha & Cão Ninja. Volta nos eventos — cada dia um par com chance alta.",
+    "why": "Guarde pílulas de invocação/pergaminhos para as janelas do par que completa SUA cadeia quebrada (ex.: falta Queda? espere o par Lesminha/Oni Furioso)."
+   },
+   {
+    "name": "Regra de ouro das invocações",
+    "type": "mechanics",
+    "detail": "Cada invocação tem 3 variantes de chase (a 1ª vem de graça; as outras 2 destravam com treinamento). A invocação persegue exatamente como um ninja: [gatilho] → [estado].",
+    "why": "No simulador você escolhe a invocação + variante e a cadeia recalcula — teste qual variante fecha o seu loop infinito."
+   }
+  ]
+ },
+ "patchNotes": {
+  "title": "Mudanças de mecânica que afetam seu jogo (10/09 e 17/09/2026)",
+  "items": [
+   "Torneio de Batalha: horário 18:00–23:00 CN (era 20:00); tentativas acumulam até 10/semana em vez de sumir no fim do dia.",
+   "Novos adornos da Expedição: Gato Negro (玄猫) (+10% taijutsu/ninjutsu APÓS CADA chase — escala com times de chase infinito) e Escuridão (幽冥) (controle sofrido vira escudo de 30%, 2x por luta).",
+   "Espaço-Tempo: fase 1 agora pontua pelos seus ninjas VIVOS — sobrevivência vale mais que burst.",
+   "Vínculo novo no dicionário: Caminho Ninja (RTN) (Homem Mascarado + Sasuke RTN + Hinata RTN).",
+   "HarmonyOS: cliente nativo em teste restrito ainda em setembro com cross-play Android—HarmonyOS (iOS fora).",
+   "Loja de ninjas (janelas de fragmentos): Konan[de verão] 690 lingotes, Sakura[de verão] 790 lingotes, Ino[de verão] 980 tickets, Sai[de verão] 980 tickets, Fudo 3 pergaminhos do mundo ninja — troque lingotes só em fragmentos que completam time."
+  ]
+ },
+ "servers": {
+  "zones": [
+   {
+    "name": "Servidores QQ",
+    "desc": "Login por QQ. Concentração de veteranos e whales. Rank mais difícil, economia inflacionada. Setembro abriu QQ506–510.",
+    "verdict": "Recomendado só se você já tem QQ ativo."
+   },
+   {
+    "name": "Servidores WeChat",
+    "desc": "Login por WeChat. População maior de casuais/F2P, guildas receptivas, mini-programas integrados (check-in/códigos sem abrir o jogo). Setembro abriu WeChat 521–524.",
+    "verdict": "Melhor escolha para F2P brasileiro: WeChat-524 八岐大蛇 abriu 24/09 e está na janela perfeita."
+   }
+  ],
+  "loginTips": [
+   "Você precisa de conta QQ ou WeChat chinesa — WeChat aceita número internacional no cadastro.",
+   "Servidores novos dão as maiores recompensas: Gaara S grátis, Boruto, A à escolha, Kakashi S garantido nas 20 primeiras recrutadas.",
+   "Selecione o servidor NO PRIMEIRO LOGIN — depois não dá para trocar o personagem de servidor.",
+   "Fusões de servidor são anunciadas ~2 semanas antes (última: 21/09) — acompanhe a lista de notícias."
+  ]
+ },
+ "sources": [
+  {
+   "name": "Notícias oficiais — feed gicp (JSON direto)",
+   "url": "https://hyrzol.qq.com/web201811/list-news.html",
+   "desc": "Todas as atualizações. API bruta: apps.game.qq.com/wmp/v3.1/?p0=102&p1=searchNewsKeywordsList&p2=5684 — a fonte dos anúncios de códigos.",
+   "tag": "OFICIAL"
+  },
+  {
+   "name": "Calendário oficial de lançamentos (JSON)",
+   "url": "https://hyrzol.qq.com/act/a20241212hyol_admin_json/ninja-data/ninja_list.json",
+   "desc": "Data exata de estreia + grau + método de obtenção de cada ninja. O radar de banner mais preciso que existe.",
+   "tag": "DADOS"
+  },
+  {
+   "name": "Site oficial 火影忍者OL",
+   "url": "https://hyrzol.qq.com/",
+   "desc": "Portal da Tencent. Cheque toda 5ª feira pós-manutenção.",
+   "tag": "OFICIAL"
+  },
+  {
+   "name": "Simulador oficial de formações",
+   "url": "https://hyrzol.qq.com/cp/a20181229mnqm/",
+   "desc": "Simulador oficial — a fonte dos dados que este sistema replica e estende.",
+   "tag": "OFICIAL"
+  },
+  {
+   "name": "API oficial de ninjas (JSON)",
+   "url": "https://hyrzol.qq.com/zlkdatasys/ninja_form_list_jp/list.json",
+   "desc": "255 ninjas com skills completos. Detalhe: /zlkdatasys/ninja_detail_v2_jp/{id}.json. Verificado em 27/09: banco local = API oficial (sem novo ninja além do calendário).",
+   "tag": "DADOS"
+  },
+  {
+   "name": "canal oficial do WeChat [火影忍者忍者新世代]",
+   "url": "https://weixin.qq.com/",
+   "desc": "ÚNICO canal que publica os códigos de brinde após cada queda de servidor. Siga antes de tudo.",
+   "tag": "WECHAT"
+  },
+  {
+   "name": "Tieba Baidu — fórum 火影忍者OL吧",
+   "url": "https://tieba.baidu.com/f?kw=%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85ol&ie=utf-8",
+   "desc": "Meta diária, builds e comentários de whales. Tradutor automático.",
+   "tag": "COMUNIDADE"
+  },
+  {
+   "name": "TapTap — página do jogo",
+   "url": "https://www.taptap.cn/",
+   "desc": "Reviews e guias — os ciclos de Banner do Selo (SS) (50+30 fragmentos) e meta de arena estão mapeados nas reviews recentes.",
+   "tag": "COMUNIDADE"
+  },
+  {
+   "name": "Bilibili — vídeos de meta",
+   "url": "https://search.bilibili.com/all?keyword=%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85OL%20%E9%98%B5%E5%AE%B9",
+   "desc": "Gameplay real das formações. Palavra-chave: 火影忍者OL 阵容.",
+   "tag": "COMUNIDADE"
+  },
+  {
+   "name": "Gamersky — hub de guias",
+   "url": "https://www.gamersky.com/",
+   "desc": "Guias longos de eventos. Busque 火影忍者OL 攻略.",
+   "tag": "GUIAS"
+  },
+  {
+   "name": "9game / 4399 — guias em texto",
+   "url": "https://www.9game.cn/",
+   "desc": "Guias em texto fáceis de traduzir, iniciante ao endgame.",
+   "tag": "GUIAS"
+  },
+  {
+   "name": "Simulador da comunidade (yxhhdl)",
+   "url": "https://www.yxhhdl.com/hyrzol/naruto/moniqi.php",
+   "desc": "O simulador clássico — referência que espelhamos com dados oficiais.",
+   "tag": "FERRAMENTA"
+  }
+ ],
+ "searchKeywords": [
+  {
+   "cn": "火影忍者OL 阵容推荐 2026",
+   "pt": "Recomendações de formação 2026"
+  },
+  {
+   "cn": "追打 连击 循环",
+   "pt": "Chases / loop de combos"
+  },
+  {
+   "cn": "平民 阵容 / 零氪",
+   "pt": "Formação F2P / zero-cash"
+  },
+  {
+   "cn": "口令码 公众号",
+   "pt": "Código de voz (nasce no WeChat!)"
+  },
+  {
+   "cn": "新忍者 强度",
+   "pt": "Novo ninja + análise de força"
+  },
+  {
+   "cn": "通灵兽 培养 排名",
+   "pt": "Invocações: treino e ranking"
+  },
+  {
+   "cn": "忍界远征 令状",
+   "pt": "Expedição Ninja — passe/passe"
+  },
+  {
+   "cn": "时空间 阵容",
+   "pt": "Cross-server Espaço-Tempo — formações"
+  },
+  {
+   "cn": "新区 开服",
+   "pt": "Servidor novo / abertura"
+  }
+ ],
+ "mains": [
+  {
+   "id": "66",
+   "namePt": "Mestre da Terra (赤色岩拳)",
+   "verdict": "MELHOR MAIN PARA INICIAR F2P",
+   "overall": 4.2,
+   "f2p": 5,
+   "role": "Tanque / Controlador",
+   "why": "Escudo no início do turno, controle sólido e a formação de Exame Ninja mais barata do jogo (Terra + Iruka + Naruto + Asuma). Carrega conta nova em todo conteúdo PvE — e o servidor novo dá os ninjas desse time de graça.",
+   "signature": "岩拳术·坠 — Derrubado → Flutuação Baixa"
+  },
+  {
+   "id": "63",
+   "namePt": "Mestre do Raio (黑夜之刃)",
+   "verdict": "MELHOR MAIN OVERALL / OVERKILL",
+   "overall": 4.8,
+   "f2p": 3.4,
+   "role": "Assassino / Burst",
+   "why": "O maior dano do jogo: loop de chases ×2 por rodada (雷光奈落剑 + 一闪) executa times inteiros. É o main do meta competitivo — com o adorno 玄猫 (bônus por chase) e a bijuu Isobu Filhote, virou o estandarte do endgame de arena.",
+   "signature": "一闪 — Derrubado direto; 雷光奈落剑 persegue 2×"
+  },
+  {
+   "id": "64",
+   "namePt": "Mestre da Água (碧蓝之牙)",
+   "verdict": "MELHOR MAIN PARA SOBREVIVÊNCIA",
+   "overall": 4,
+   "f2p": 4.4,
+   "role": "Curandeiro / Veneno",
+   "why": "Cura em área + veneno empilhado: domina Prova de Sobrevivência e lutas longas. O novo 时空间 pontua por ninjas vivos — Água subiu de valor na temporada.",
+   "signature": "治活再生术 — cura em área do esquadrão"
+  },
+  {
+   "id": "62",
+   "namePt": "Mestre do Vento (疾风舞者)",
+   "verdict": "MELHOR MAIN PARA FARM",
+   "overall": 4.1,
+   "f2p": 4.5,
+   "role": "Área / Varredura",
+   "why": "Cadeias que varrem ondas inteiras com os iniciais (Tenten, Lee, Neji). Ideal para campanha, elites diários e eventos de horda.",
+   "signature": "Normal que inicia em Flutuação Baixa — abre cadeia todo turno"
+  },
+  {
+   "id": "65",
+   "namePt": "Mestre do Fogo (红莲之瞳)",
+   "verdict": "MAIN DE CONTROLE TÁTICO",
+   "overall": 3.8,
+   "f2p": 3.6,
+   "role": "Área / Ignição",
+   "why": "Jutsus místicos em área com ignição e seleção de alvo. Situacional: forte em PvE de horda e times de marionete (Chiyo/Sasori).",
+   "signature": "Jutsu místico em área com Ignição — pressiona formações agrupadas"
+  }
+ ],
+ "metaReport": {
+  "title": "Estado do Meta — Naruto OL China (setembro/2026)",
+  "summary": [
+   "SETEMBRO 2026 — O jogo segue em manutenções semanais e aquecido: a atualização grande de 10/09 entregou a temporada 25 da Expedição Ninja com o primeiro SS F2P da era atual (Teuchi, o dono do Ichiraku, no passe), a temporada nova do cross-server Espaço-Tempo e duas mecânicas que REDIBENHARAM O META de chase: o adorno Gato Negro (玄猫) (cada chase consecutiva concede +10% de taijutsu/ninjutsu acumulável) e a bijuu invocável Isobu Filhote (amplifica o dano de TODAS as chases). Times de loop infinito de chase estão mais fortes do que nunca — o que valida exatamente o motor de cadeias que este sistema usa.",
+   "O CALENDÁRIO DE SS ESTÁ MAPEADO E CONFIRMADO (fonte: estação oficial de dados): cada SS grande alterna entre Banner de Força (pago), Banner do Selo (SS) (rota F2P dos 50 fragmentos + ciclo de apoio que dá +30 por período) e o passe da Expedição. F2P que planeja: junte selo para o próximo Banner do Selo (SS) (o padrão SS+SS da janela de maio — Mū e Obito — deve repetir) e NUNCA gaste fora de banner com desconto.",
+   "A ROTA F2P DE 2026 EM SERVIDOR NOVO ficou ainda melhor com os pacotes de abertura de setembro: Gaara [Shippuden] S grátis na rota de novato (新忍之路), Boruto no login, ninja A à escolha e Kakashi S GARANTIDO nas primeiras 20 recrutadas. Com o WeChat 524 aberto em 24/09, a janela de começar do zero em pé de igualdade está ABERTA AGORA — depois que o rank do servidor amadurece, os bônus somem.",
+   "O CONTROLE (CC) segue sendo o segundo pilar: Selo de Chakra trava jutsus místicos, Imobilização trava ações e Confusão converte o time inimigo. A mudança do Espaço-Tempo (pontos por sobreviventes) e o adorno Escuridão (幽冥) (escudo anti-controle) mostram a Tencent mexendo o pêndulo entre burst e controle — mantenha 1–2 fontes de CC em qualquer time de arena.",
+   "A economia do WeChat é vantagem estrutural: check-in diário, mini-programas e o código de brinde pós-manutenção (lote de 10/09 válido até 30/09!) entregam recursos grátis toda semana. O código NÃO circula na web aberta — nasce no canal oficial do WeChat e morre no prazo; por isso o painel de CDKeys aqui funciona por JANELA DE TEMPO, não por lista congelada.",
+   "Este sistema cruza tudo com o SEU pool: o otimizador testa triplas × posições × talentos do Main (respeitando os talentos desbloqueados no SEU nível) × as 12 invocações e ranqueia pelos mesmos critérios do meta CN — cadeia máxima, controle, custo e viabilidade F2P. Confie nos números, ajuste o posicionamento e o resto é execução."
+  ]
+ },
+ "newNinjas": {
+  "title": "WAVE NOVA MAPEADA — kits completos traduzidos (fonte: estação oficial ninja-data, verificado 28/09)",
+  "note": "Estes ninjas AINDA NÃO estão na API do simulador (zlkdatasys) — este sistema já os tem no banco e no otimizador. Estados novos: 劫脉 = Meridião Tomada, 沐光 = Banho de Luz, 心动 = Palpitação (stack), 封禁 = Banimento.",
+  "ninjas": [
+   {
+    "id": "11020001",
+    "pt": "Teuchi (Ichiraku)",
+    "cn": "Teuchi",
+    "grade": "SS",
+    "element": "Fogo",
+    "how": "Expedição Ninja S25 — passe (F2P!)",
+    "release": "11/09/2026",
+    "verdict": "PRIZE F2P DA TEMPORADA. Healer de elite: cura 30% + Foco + imunidade, corta 50% do dano recebido pelo mais machucado (3 hits), imune a Confusão/estados de chase e quebra 结印 inimigo com -5 chakra. Sem chase — ele SUSTENTA o time que persegue. Se você está fazendo a Expedição, este SS é seu.",
+    "kit": [
+     {
+      "slot": "jutsu místico",
+      "name": "非预制现做美味 (Delícia Feita na Hora)",
+      "des": "[Foco] p/ todo o time: cura 30% da vida de ninjutsu, +30% 五行攻 crescente, imunidade a estados negativos até o fim do turno. Em 必杀: ataques do time com acerto garantido no turno."
+     },
+     {
+      "slot": "ataque normal",
+      "name": "备膳 (Preparo)",
+      "des": "Protege a si e ao aliado com menor vida: -50% de dano nos próximos 3 hits (não acumula). Da 2ª ação normal em diante troca por [及时即食美味]."
+     },
+     {
+      "slot": "被动",
+      "name": "好女儿好帮手 (Boa Filha, Boa Ajudante)",
+      "des": "Time acumula 美味: +5 por normal/chase, +15 por jutsu místico. Aos 100 → libera [看板娘菖蒲 (Ayame)] manualmente. Acumula até 300 e FUNCIONA APÓS MORRER."
+     },
+     {
+      "slot": "被动",
+      "name": "传说的食谱 (Receita Lendária)",
+      "des": "Imune a [Confusão] e [estados de chase]. Após a 1ª jutsu místico do time no turno → dispara [厨忍新赛场]; quando ela some → [代金券发放]."
+     },
+     {
+      "slot": "被动",
+      "name": "擀面杖手里剑 (Rolo-Shuriken)",
+      "des": "Inimigo que 结印 no seu frontal: 1% de dano garantido no último da fila + interrompe + Confusão (1x/turno) e -5 chakra POR 结印 inimigo. Anti-mago natural."
+     }
+    ]
+   },
+   {
+    "id": "11012801",
+    "pt": "Hinata (Caminho do Ninja)",
+    "cn": "雏田[Caminho Ninja (RTN)]",
+    "grade": "S",
+    "element": "Raio",
+    "how": "Recrutamento de Evento (setembro)",
+    "release": "01/09/2026",
+    "verdict": "MURALHA OFENSIVA: 2 jutsu místico por turno com interrupt + Meridião Tomada, esquiva 1x/turno que CONTRA-ATACA com 100% e ainda pune quem tem 劫脉 com acerto garantido + crit alto. Chase DUPLO (Derrubado OU Repulsão) — encaixa em dois loops diferentes. Vínculo Caminho Ninja (RTN) com Sasuke RTN + Homem Mascarado.",
+    "kit": [
+     {
+      "slot": "jutsu místico",
+      "name": "柔步双狮拳 (Punho Duplo Leão)",
+      "des": "2x NO MESMO TURNO: 200% de dano, interrompe, aplica [劫脉] e Repulsão. Recarrega [守护八卦六十四掌]. Em 必杀: +30% dano."
+     },
+     {
+      "slot": "ataque normal",
+      "name": "柔拳法 (Punho Suave)",
+      "des": "100% no frontal, +15% 体忍 crescente pro time, chance de Derrubado + [劫脉]."
+     },
+     {
+      "slot": "chase",
+      "name": "八卦空狮掌 (Palma do Leão Vazio)",
+      "des": "Persegue DERRUBADO e REPULSÃO: 30% + Repulsão + [劫脉]. A chave dos dois loops."
+     },
+     {
+      "slot": "被动",
+      "name": "守护八卦六十四掌 (Guardião 64 Palmas)",
+      "des": "Esquiva 1x/turno. Ao esquivar: 100% de dano no atacante + [劫脉] + 1 normal extra."
+     },
+     {
+      "slot": "被动",
+      "name": "白眼 (Byakugan)",
+      "des": "Contra inimigo com [劫脉]: ataque com acerto garantido + chance altíssima de crítico."
+     }
+    ]
+   },
+   {
+    "id": "11160201",
+    "pt": "Hanabi Hyūga (Fada)",
+    "cn": "日向花火[仙子]",
+    "grade": "S",
+    "element": "Raio",
+    "how": "Recrutamento Limitado 01/10→30/11 (banner de outubro)",
+    "release": "01/10/2026",
+    "verdict": "BANNER DE OUTUBRO. Motor de jutsu místico: devolve chakra do front-liner, corta cooldown, +60% de dano de jutsu místico com crit garantido e ainda dispara 贯月 extra a cada jutsu místico aliada. Comunidade: divertida/boa p/ start, NÃO é meta. Decisão F2P: PULAR e guardar para Banner do Selo (SS) SS.",
+    "kit": [
+     {
+      "slot": "jutsu místico",
+      "name": "花火流·照君 (Iluminação)",
+      "des": "100% em TODO o time inimigo + interrompe o alvo escolhido. Dá [沐光] ao 1º da fila aliada (2 com 必杀)."
+     },
+     {
+      "slot": "ataque normal",
+      "name": "花火流·环月 (Anel da Lua)",
+      "des": "80% em 3–4 alvos + 45% de Confusão + chance de Flutuação Baixa."
+     },
+     {
+      "slot": "chase",
+      "name": "花火流·清辉 (Brilho Puro)",
+      "des": "Persegue DERRUBADO: 30% em 3–4 alvos + 45% Confusão + Flutuação Baixa."
+     },
+     {
+      "slot": "被动",
+      "name": "循光 (Ciclo de Luz)",
+      "des": "Aliado com [沐光] usando jutsu místico: chakra devolvido, cooldown -1, +60% dano de jutsu místico por 2 turnos, acerto garantido + crit alto. Consome o [沐光]."
+     },
+     {
+      "slot": "被动",
+      "name": "圆缺 (Ciclo da Lua)",
+      "des": "Entra com [沐光] e 100 de 必杀值. Após CADA jutsu místico aliada: dispara [花火流·贯月] (1x/turno)."
+     }
+    ]
+   },
+   {
+    "id": "11002111",
+    "pt": "Sasuke (Caminho do Ninja)",
+    "cn": "佐助[Caminho Ninja (RTN)]",
+    "grade": "S",
+    "element": "Raio",
+    "how": "Recrutamento Limitado (agosto — encerrado)",
+    "release": "01/08/2026",
+    "verdict": "STACKER DE 心动: +30% de dano por 5 stacks no alvo (CAP +500%!) e +30% 体忍/crit por ALIADA FEMININA no time — escala com Hinata RTN/Hanabi. Chase por combo de 10 hits que aplica Queimadura. Se fechou ele no agosto, construa em volta das meninas.",
+    "kit": [
+     {
+      "slot": "jutsu místico",
+      "name": "炫技 (Exibição)",
+      "des": "100% em 3–4 alvos + Confusão + 1 [心动]. Time ganha -20% de dano recebido por 1 turno. Em 必杀: +3 [心动] extras."
+     },
+     {
+      "slot": "ataque normal",
+      "name": "薄赠 (Pequeno Presente)",
+      "des": "100% no de MENOR vida + 3 [心动], chance de Derrubado, +8% 体忍 crescente."
+     },
+     {
+      "slot": "chase",
+      "name": "火遁·烬香 (Fogo: Brasa Aromática)",
+      "des": "Persegue COMBO DE 10 HITS: 30% em 3–4 alvos + Queimadura + 1 [心动]; cooldown da jutsu místico -1 e +5% 体忍."
+     },
+     {
+      "slot": "被动",
+      "name": "洒脱 (Descontraído)",
+      "des": "Por 5 stacks de [心动] no alvo: +30% de dano (até +500%). 30 stacks acumulados no frontal → dispara [撩拨] (1x/turno)."
+     },
+     {
+      "slot": "被动",
+      "name": "风情 (Charme)",
+      "des": "Tem [瞬身]. Por ALIADA FEMININA: +30% 体忍 e crítico. Ao ser atacado: +1 [心动] no atacante."
+     }
+    ]
+   },
+   {
+    "id": "11081101",
+    "pt": "Homem Mascarado (Caminho do Ninja)",
+    "cn": "神秘面具男[Caminho Ninja (RTN)]",
+    "grade": "SS",
+    "element": "Vento",
+    "how": "Recrutamento do Selo Banner do Selo (SS) (agosto — rota dos 50 frags)",
+    "release": "14/08/2026",
+    "verdict": "O CHEFE DA WAVE RTN: jutsu místico em 6–8 alvos que ROUBA TODOS os normais do alvo, dispel de escudo no normal, chase que DEVOLVE chakra e acelera cooldown, +1 chase EXTRA pro time e vampirismo de 10%. Alvo clássico do Banner do Selo (SS) F2P — se vai investir frag, é NELE.",
+    "kit": [
+     {
+      "slot": "jutsu místico",
+      "name": "大螺旋轮虞 (Grande Espiral)",
+      "des": "120% em 6–8 inimigos + interrompe o alvo + ROUBA todos os usos de normal. Em 必杀: +30% dano."
+     },
+     {
+      "slot": "ataque normal",
+      "name": "九面兽·白玉 (Nove Faces: Branco)",
+      "des": "80% em 3–4 alvos + DISSIPA ESCUDOS + chance de Flutuação Baixa."
+     },
+     {
+      "slot": "chase",
+      "name": "九面兽·玄 (Nove Faces: Negro)",
+      "des": "Persegue FLUT. BAIXA ou FLUT. ALTA: 30% + Repulsão, +10 chakra e cooldown da própria jutsu místico -1 (2x/turno)."
+     },
+     {
+      "slot": "被动",
+      "name": "九面苏婆诃 (Svāhā das Nove Faces)",
+      "des": "Poder [黑九尾]: time com 10% de vampirismo de ninjutsu; cada chakra gasto = +0,8% ninjutsu/crit (crit até 85%). Turnos pares → [九面兽·朱青空]."
+     },
+     {
+      "slot": "被动",
+      "name": "九面兽·南北三 (Nove Faces: Sul-Norte)",
+      "des": "Após a 1ª jutsu místico INIMIGA do turno: 100% no time inimigo + [南北·封禁] no último a agir + o SEU time ganha 1 chase EXTRA."
+     }
+    ]
+   }
+  ]
+ },
+ "f2pEconomy": {
+  "title": "GESTÃO DE RECURSOS F2P — o plano de 12 meses (baseado no calendário oficial real)",
+  "note": "Lógica: o calendário de SS é REGRA, não sorte. Quem sabe quando cada banner volta gasta só no dia certo e chega nos eventos com estoque cheio. As regras de bolso abaixo somam o que a comunidade BR repete em TODOS os guias de conta (vídeos de set/2026) — 32 mil, 220 pulls, scroll preto no Chōji.",
+  "rules": [
+   {
+    "name": "Regra do dia 1º",
+    "detail": "Todo dia 1º de mês abre um banner mensal de ninja S. Hanabi (01/10) é o de outubro. NUNCA gaste convocações fora do banner que você decidiu fechar — o resto do mês é só farm.",
+    "priority": "crítica"
+   },
+   {
+    "name": "Regra do Banner do Selo (SS premium)",
+    "detail": "SS premium via Selo (50 fragmentos + ciclo de apoio que devolve +30) é a ÚNICA rota que vale juntar fragmento fora de evento. Padrão 2026: 1 Banner do Selo a cada ~2–3 meses (Gengetsu 02 → Mū 05 → Homem Mascarado 08). Espere o próximo perto de nov/2026.",
+    "priority": "crítica"
+   },
+   {
+    "name": "Expedição Ninja = gerador de SS F2P",
+    "detail": "2026 teve DOIS SS no passe: Fuka (03) e Teuchi (09). Cada temporada entrega um ninja de passe. Faça TODAS as temporadas: é 1 SS + adornos (Gato Negro Gato Negro (玄猫) / Escuridão Escuridão (幽冥)) + recursos por ~3 meses de jogo leve.",
+    "priority": "alta"
+   },
+   {
+    "name": "Banner de Força = só com desconto garantido",
+    "detail": "Banner de força (Jiraiya 07, A3 04, Tsunade 01) é caro. Entre só se o evento tiver preço promocional/cumulativo que você ia pagar de qualquer forma. Senão, passe.",
+    "priority": "média"
+   },
+   {
+    "name": "Código de brinde = renda obrigatória",
+    "detail": "2 min por manutenção: pegue o código no canal oficial do WeChat e resgate no jogo. Lote atual EXPIRA 30/09. Próximo: ~08/10. Somado no ano equivale a vários 10-pulls de graça.",
+    "priority": "crítica"
+   },
+   {
+    "name": "Invocações: guarde pílulas para o rate-up",
+    "detail": "As janelas rate-up (pares por dia) voltam todo mês. Só treine invocação no dia do PAR que fecha SEU loop de chase (ex.: falta Queda? espere o par com chase de queda — janelas no bloco de invocações).",
+    "priority": "alta"
+   },
+   {
+    "name": "Marco de 60: expedicionário",
+    "detail": "A Expedição pede nível 60. De servidor novo: chegue no 60 na 1ª semana (dailies + energia comprada 2×/dia) para não perder a fase de provisões 300 (11/09→25/09 padrão de temporada).",
+    "priority": "alta"
+   },
+   {
+    "name": "Fusão de servidor não te derruba",
+    "detail": "Fusões juntam servidores velhos; servidor novo nunca é fundido cedo. Outra razão para começar num servidor de 24–29/09 em vez de um de 2024.",
+    "priority": "média"
+   },
+   {
+    "name": "A regra dos 32 mil cupons",
+    "detail": "Cupom guardado é pull garantido: a comunidade NÃO gasta convocações em banner comum — junta na casa dos 32 MIL e usa de uma vez onde o estoque rende mais (loja do mercador / evento certo). Gastar 10 aqui e 10 ali é a receita para nunca fechar banner nenhum.",
+    "priority": "crítica"
+   },
+   {
+    "name": "Teto de 220 pulls no banner SS",
+    "detail": "F2P nunca passa de 220 convocações num mesmo banner SS: a garantia de fragmentos fecha a conta aí. Bateu o teto sem fechar? Para, guarda o resto e mira no próximo — o contador volta do zero de qualquer jeito.",
+    "priority": "crítica"
+   },
+   {
+    "name": "Fuin primeiro; scroll preto é do Chōji",
+    "detail": "No começo da conta o scroll de selo (Fuin) empurra o progresso. Depois do nível 50, TODO scroll preto vai no Chōji [Shippuden] — ele é requisito de farm no Gato E no Phantom, então não é gasto, é investimento.",
+    "priority": "alta"
+   },
+   {
+    "name": "Scroll amarelo só em banner SS",
+    "detail": "Nunca queime scroll amarelo em banner de S/A. SS novo quase sempre abre em DOIS banners ao mesmo tempo — decida ANTES qual dos dois você fecha e ignore o outro até fechar.",
+    "priority": "alta"
+   },
+   {
+    "name": "Lojas: onde cada moeda rende",
+    "detail": "Loja da Arena (compra SEMANAL) = fragmentos de bestas + material de evolução. Loja da Expedição = PEDRAS DE ATRIBUTO em primeiro lugar, sempre. Mercador = só com o estoque cheio (regra dos 32 mil).",
+    "priority": "alta"
+   },
+   {
+    "name": "Habilidade da Cobra = destino dos cupons",
+    "detail": "Os fragmentos da habilidade da Cobra (invocação de end-game) se compram com cupons na loja — destino melhor do que banner comum, e o farm de fim de conta sente a diferença.",
+    "priority": "média"
+   },
+   {
+    "name": "Duas contas, dois papéis",
+    "detail": "Quem leva a sério roda uma conta de META e uma de DIVERSÃO. F2P que tenta ser as duas coisas na mesma conta não fecha banner nenhum — escolha o papel antes de gastar.",
+    "priority": "média"
+   }
+  ],
+  "weeklyChecklist": [
+   "SEG 18:00 BR (reset semanal CN): gastar as tentativas acumuladas do Torneio de Batalha (até 10/sem).",
+   "Diário: as 3 masmorras de farm até esgotar as tentativas — Gato (ryos) → Lobo (comida) → Ninjas (fragmentos). Nos NÍVEIS (5 turnos), limpe com 3★; no MODO INFINITO (10 turnos), ponha a melhor comp — é ela que decide o RANKING SEMANAL que paga CUPONS no reset de segunda.",
+   "Diário: dailies antes das 18:00 BR + check-in do mini-programa WeChat.",
+   "5ª feira pós-manutenção: ler o anúncio no feed oficial + pegar o código de brinde no canal oficial do WeChat.",
+   "Sáb/Dom: eventos de organização (escolta 2ª corrida 07:00–08:30 BR) e lutas de guilda.",
+   "Todo dia 1º do mês: decidir o banner do mês ANTES de gastar convocações.",
+   "Nove-Caudas 2×/dia enquanto o evento estiver aberto (dano acumulado = ranking) — 1 clear por fase já libera a varredura da fase."
+  ]
+ },
+ "masmorras": {
+  "title": "MASMORRAS DE FARM — ryos, comida e fragmentos (níveis → Infinito → Inferno → cupons)",
+  "note": "A visão da comunidade: só existem 3 masmorras de farm — o GATO paga RYOS (dinheiro), o LOBO paga COMIDA e a dos NINJAS (Phantom) paga FRAGMENTOS. Todas seguem a MESMA cadeia: NÍVEIS (5 TURNOS: derrotou o chefe, acabou — sem score, é limpeza de progresso) → MODO INFINITO (10 TURNOS: o chefe VOLTA ao ser derrotado, então marque o MÁXIMO até o turno 10) → INFERNO (炼狱: o mesmo modo no teto, o HP inflado do ranking dos monstros). A pontuação do Infinito/Inferno decide o RANKING SEMANAL, que paga ~1.000 CUPONS por semana (~4.000/mês) no reset de segunda. No site o modo é um BOTÃO MANUAL (Níveis ↔ Infinito) — o engine otimiza exatamente o modo que você escolheu. Curiosidade que fecha a confusão: no jogo CN o LOBO é a \"prova de EXP\" (经验试炼) — porque COMIDA é o EXP dos ninjas; não existe masmorra de EXP separada.",
+  "order": "Ordem do dia (~15 min): 3 masmorras de farm (Gato → Lobo → Ninjas; nos NÍVEIS limpe rápido nos 5 turnos, no Modo Infinito ponha a melhor comp de 10 turnos) → missões diárias → Nove-Caudas 2× quando abrir. O BORUTO são 3 salas limitadas (2 tentativas/dia) dentro da Sala da Abundância — SÓ DERROTAR, recompensa de progresso, sem ranking: qualquer comp honesta fecha; não gasta tempo de quebra-cabeça.",
+  "resetNote": "⏰ Reset diário 18:00 BR · Reset semanal SEGUNDA 18:00 BR — fecha o RANKING das 3 masmorras e PAGA os cupons (~1.000/semana no conjunto das faixas; a faixa do ranking muda o valor). Perdeu 1 dia de pontuação = ~14% da renda semanal daquela masmorra — pontue desde segunda.",
+  "verdict": "Resposta direta: SS do meta primeiro (classe Gengetsu — carry de PvP E da Masmorra do Lobo), suportes genéricos (Choji etc.) servem ao farm junto. Depois invista nos ninjas de farm anti-bestas (Han/Deidara/Kidomaru/Ringo) para multiplicar a renda do Gato/Lobo/Nove-Caudas. O DOMINUS valida com o SEU pool: rode os cenários e compare.",
+  "modes": [
+   {
+    "icon": "🐺🍖",
+    "name": "Lobo Infinito (Masmorra do Lobo)",
+    "cadence": "NÍVEIS (5 turnos) → MODO INFINITO (10 turnos) → INFERNO",
+    "req": "NÍVEIS: TETO DE 5 TURNOS — derrotou o lobo, acabou (limpeza de progresso, sem score). No MODO INFINITO a matilha não acaba: cada lobo abatido é seguido de outro — mate o MÁXIMO com o time de pé nos 10 turnos (6/6 por rodada = teto). No topo, repita tudo no INFERNO. Suportes primeiro, carry de burst por último.",
+    "gain": "COMIDA: o recurso que sobe os seus ninjas principais + posição no ranking semanal. No jogo CN o modo se chama \"prova de EXP\" (经验试炼) — comida É o EXP dos ninjas.",
+    "weekly": "O ranking é SEMANAL e fecha no reset de segunda — a pontuação paga ~1.000 CUPONS/semana (faixa do ranking muda o valor). Os níveis só liberam o modo: o rank se decide no Infinito/Inferno.",
+    "scenario": "Lobo Infinito",
+    "tip": "Matilha que não acaba: score por LOBOS ABATIDOS com o time de pé — os vídeos falam em \"formatura\" quando fecha o contador da temporada (ex.: 525 lobos). Doutrina BR (Eveline): carry estilo Gengetsu posicionado POR ÚLTIMO recebendo os buffs (Moo/White Zetsu/Choji/Darui); invocação Panda (Cão p/ iniciantes).",
+    "scId": "abWolves",
+    "ccId": "lobo"
+   },
+   {
+    "icon": "🐱💰",
+    "name": "Gato Infinito (Fukurukumaru)",
+    "cadence": "NÍVEIS (5 turnos) → MODO INFINITO (10 turnos) → INFERNO",
+    "req": "NÍVEIS: TETO DE 5 TURNOS — derrotou o gato, acabou (limpeza de progresso, sem score). No MODO INFINITO o gato VOLTA ao ser derrotado — dano TOTAL no chefe de HP gigante (imune a controle) nos 10 turnos; quem fecha o loop de chase infinito domina o score. No topo, o INFERNO com HP inflado pelo ranking.",
+    "gain": "RYOS (dinheiro): cobre/moedas — a moeda que paga equipamento, runas e talismãs (e trava a conta se faltar) + posição no ranking semanal.",
+    "weekly": "O ranking é SEMANAL e fecha no reset de segunda — a pontuação paga ~1.000 CUPONS/semana (faixa do ranking muda o valor). Mais dano em 10 turnos = mais cupons.",
+    "scenario": "Gato Infinito",
+    "tip": "O chefe tem HP gigante, imune a controle — mais dano nos 10 turnos = mais cupons; os vídeos medem formatura por GATOS abatidos (o boss volta). NOS NÍVEIS o teto é 5 turnos: comp de kill rápido cumpre o progresso. Doutrina: combo infinito (autômato fechado) + invocações de limiar + amplificadores de chase.",
+    "scId": "fukuru",
+    "ccId": "gato"
+   },
+   {
+    "icon": "🧩👻",
+    "name": "Masmorra dos Ninjas (Phantom) — fragmentos",
+    "cadence": "NÍVEIS (5 turnos) → MODO INFINITO (10 turnos) → INFERNO",
+    "req": "NÍVEIS: TETO DE 5 TURNOS — derrotou, acabou (limpeza de progresso, sem score). No MODO INFINITO as ondas não param: a próxima entra na hora que a anterior cai — limpe o MÁXIMO nos 10 turnos (ideal: 1 turno por onda). No topo, o INFERNO. Esquadrão elite com chase forte.",
+    "gain": "FRAGMENTOS de ninja: o recurso que soma estrelas dos seus ninjas — quanto maior o score semanal, maior o rendimento.",
+    "weekly": "O ranking é SEMANAL e fecha no reset de segunda — a pontuação paga ~1.000 CUPONS/semana (faixa do ranking muda o valor). Limpar onda por turno é o que separa o topo.",
+    "scenario": "Masmorra dos Ninjas (Phantom)",
+    "tip": "Ondas de elite com chase de verdade: cadeia e interrupt dos dois lados — a comunidade fala em \"formatura\" por ondas fechadas (ex.: 232 ondas). Limpar a onda no 1º turno mantém o score no teto — tempo é pontuação, e pontuação vira cupom no reset.",
+    "scId": "phantom",
+    "ccId": "phantom"
+   },
+   {
+    "icon": "🦊",
+    "name": "Batalha das Nove-Caudas",
+    "cadence": "2×/DIA quando abre",
+    "req": "Dano ACUMULADO bruto em 3 fases com aura diferente: F1 chase +500% · F2 ataque normal +100% (imune a chase) · F3 jutsu místico +1000% (imune a chase).",
+    "gain": "Marcos de dano → cupons/recursos + ranking por dano.",
+    "weekly": "As 2 tentativas do dia não acumulam para depois — dano que você não deu hoje NÃO entra no total. Nunca deixe tentativa morrer.",
+    "scenario": "Nove-Caudas F1/F2/F3",
+    "tip": "2 tentativas/dia. A AURA muda por fase e TROCA o requisito do time: F1 chase +500% · F2 ataque normal +100% e IMUNE a chase · F3 mística +1000% e imune a chase. Cuidado: time de chase em F2/F3 causa ZERO.",
+    "scId": "kyuubi1",
+    "ccId": null
+   },
+   {
+    "icon": "✅",
+    "name": "Missões diárias (atividade)",
+    "cadence": "DIÁRIA",
+    "req": "Completar as missões do dia — as 3 masmorras de farm + duelos já entregam a maior parte da atividade.",
+    "gain": "Cofres de atividade → convocações, energia e recursos.",
+    "weekly": "A barra de atividade SEMANAL paga no topo — dia sem dailies quebra a barra da semana inteira.",
+    "scenario": "—",
+    "scId": null,
+    "ccId": null
+   }
+  ]
+ },
+ "investPriority": {
+  "title": "🎯 QUEM BUSCAR PRIMEIRO — a ordem de investimento da comunidade",
+  "note": "Prioridades que os vídeos da comunidade BR repetem em todo guia de conta nova (set/2026), cruzadas com as exigências das masmorras do card acima. Regra de ouro dos guias: SS do meta PRIMEIRO — time de farm é o segundo passo, não o primeiro.",
+  "stages": [
+   {
+    "icon": "🌱",
+    "label": "Primeiros passos",
+    "items": [
+     {
+      "id": "248",
+      "name": "Hinata",
+      "tag": "1º S obrigatório",
+      "why": "O primeiro S que os guias mandam garantir. O kit dela segura o early game inteiro enquanto o time não fecha — utilidade imediata, sem investimento escondido."
+     },
+     {
+      "id": "112",
+      "name": "Chōji [Shippuden]",
+      "tag": "S obrigatório",
+      "why": "Amplifica o crítico do time e derruba defesa/resistência. Aparece nas comps do Gato, do Lobo E do Phantom — o suporte que mais rende por fragmento gasto."
+     },
+     {
+      "id": "158",
+      "name": "Darui",
+      "tag": "rank-S grátis",
+      "why": "O melhor rank-S que se pega de graça: dano de raio alto + buff forte. Os vídeos tratam como peça obrigatória do início ao meio de conta."
+     }
+    ]
+   },
+   {
+    "icon": "⚔️",
+    "label": "Meio de conta",
+    "items": [
+     {
+      "id": "AD0006",
+      "note": "Menma = Homem Mascarado (Caminho do Ninja) (AD0006) — identidade confirmada pelo jogador; kit completo no catálogo",
+      "name": "Menma (Homem Mascarado · Caminho do Ninja)",
+      "tag": "SS do banner standard",
+      "why": "No banner standard os guias pegam MENMA antes do Moo: escala melhor no farm e entra no lugar do Kidōmaru no Gato nível 2. É o Homem Mascarado (Caminho do Ninja) — o mascarado da Road to Ninja; a comunidade chama de Genma ou Menma."
+     },
+     {
+      "id": "212",
+      "name": "Gengetsu Hōzuki (Edo)",
+      "tag": "carry universal",
+      "why": "Carrega o Gato e o Lobo no nível meta e ainda é carry de PvP — nenhum outro SS serve em tantos lugares. Se for fechar UM banner caro, é esse."
+     },
+     {
+      "id": "136",
+      "name": "Han (5 Caudas)",
+      "tag": "amplificador",
+      "why": "+chase pro time todo round e imunidade a debuff: o suporte que faz o farm render no Gato, no Lobo e nos chefes de guilda."
+     }
+    ]
+   },
+   {
+    "icon": "👑",
+    "label": "Meta (end game)",
+    "items": [
+     {
+      "id": "58",
+      "note": "use a versão limitada mais recente de Jiraiya que tiver — a do engine (58) é a aproximação",
+      "name": "Jiraiya (limitado)",
+      "tag": "SS do momento",
+      "why": "O limitado mais forte do meta atual: dano e suporte no mesmo kit. Domina o Lobo nível 2 e o Phantom nível 2 nos guias."
+     },
+     {
+      "id": null,
+      "note": "Obito Jinchūriki do Jūbi — fora do catálogo do engine",
+      "name": "Juvito",
+      "tag": "deus do PvP",
+      "why": "O PvP de set/2026 gira em TORNO do time de FOGO dele: Juvito é o núcleo absoluto, com Madara, Menma e Tsunade no tier 0. Raikage e Moo ficam de fora do PvP — faltam suportes."
+     },
+     {
+      "id": "90",
+      "name": "Kakuzu",
+      "tag": "o S que sobrevive",
+      "why": "O ÚNICO rank-S que continua útil no meta alto (sobrevivência + passiva). Os outros S viram enfeite — por isso os guias mandam pular S no scroll amarelo."
+     }
+    ]
+   }
+  ],
+  "expedition": {
+   "title": "Ordem do passe da Expedição Ninja — quem fechar primeiro",
+   "order": [
+    {
+     "id": "AD0034",
+     "name": "Kimimaro (Edo)",
+     "pos": "#1",
+     "why": "#1 absoluto dos guias: dano alto, barreira + espinhos e sobrevive no PvP — raro para ninja de passe."
+    },
+    {
+     "id": "61",
+     "name": "Minato (4º Hokage)",
+     "pos": "#2",
+     "why": "Buff + escudo: serve no farm e divide entre vários times — o suporte mais reutilizável do passe."
+    },
+    {
+     "id": "211",
+     "name": "Hashirama (Edo)",
+     "pos": "#3",
+     "why": "SS sólido que fecha vaga de time meta quando não há limitado melhor na conta."
+    },
+    {
+     "id": null,
+     "note": "fora do catálogo (passe 03/2026)",
+     "name": "Fuka",
+     "pos": "#4",
+     "why": "SS da temporada de 03/2026 — pegue se o passe da época ainda estiver aberto."
+    },
+    {
+     "id": "57",
+     "note": "par de ÁGUA com Kushina (195) — liga com o Minato",
+     "name": "Tobirama / Kushina",
+     "pos": "#5",
+     "why": "Time de ÁGUA e liga com o Minato — uso situacional, só com o topo já coberto."
+    },
+    {
+     "id": "AD0049",
+     "note": "Black Zetsu agora é real no engine (AD0049); Guran segue fora do catálogo",
+     "name": "Black Zetsu / Guran",
+     "pos": "#6",
+     "why": "PvE / completa facção — só quando tudo acima estiver coberto."
+    }
+   ]
+  }
+ },
+ "progressao": {
+  "title": "📈 PROGRESSÃO & GUILDA — onde cada recurso vira poder",
+  "note": "O caminho de CP que os guias da comunidade seguem, NA ORDEM, + a receita dos 3 chefes de guilda. CP mal gasto queima o plano de 12 meses inteiro — siga a sequência e só então pule a fila.",
+  "cpPath": [
+   {
+    "step": "1",
+    "name": "Equipamento da Expedição",
+    "detail": "Subir a RARIDADE (roxo → dourado) vale mais que subir o nível do item. Primeiro destino de recurso — antes de qualquer upgrade caro."
+   },
+   {
+    "step": "2",
+    "name": "Talismãs",
+    "detail": "No gacha de cobre: primeiro sobe TUDO até Lv12, só depois começa a rerolar. Rerolar antes do 12 é queimar cobre à toa."
+   },
+   {
+    "step": "3",
+    "name": "Coleções & aniversariantes",
+    "detail": "Ninjas de coleção e convites de aniversário dão buff de velocidade de iniciação — barato e permanente. Kakashi (convite de aniversário) é o da temporada."
+   },
+   {
+    "step": "4",
+    "name": "Facção, dormitório e guilda",
+    "detail": "Bônus passivos de conta: facção > dormitório > contribuição diária da guilda. Nenhum pede grana — pedem rotina."
+   },
+   {
+    "step": "5",
+    "name": "Bestas",
+    "detail": "Fecham o pacote: os fragmentos saem da compra SEMANAL da loja da Arena (regra das lojas no card de recursos)."
+   }
+  ],
+  "sets": "Conjuntos do momento (notícias de set/2026): 🐈‍⬛ GATO PRETO = dano (par do Menma) · 🌸 FLOR VERDE / JASMIM = sobrevivência e escudo.",
+  "guildBosses": [
+   {
+    "boss": "Chefe 1",
+    "goal": "Dano puro (3★)",
+    "team": "seu maior burst + amplificadores",
+    "comp": "Sem pegadinha: é prova de dano total. Leve o carry de maior dano e quem o buffa — o mesmo time que brilha no Gato costuma fechar 3★ aqui."
+   },
+   {
+    "boss": "Chefe 2 (Cobra)",
+    "goal": "Contagem de COMBO",
+    "team": "Kidōmaru (Edo) + MC Vento + Han",
+    "comp": "Pontua por COMBO: cadeia longa de chase é o que vale. O trio clássico empilha chases sem parar — mesmo DNA do farm do Gato."
+   },
+   {
+    "boss": "Chefe 3",
+    "goal": "Estado ACUMULADO",
+    "team": "Han + Konohamaru (Jovem) + rotativos",
+    "comp": "Pontua quem empilha EFEITO DE ESTADO: núcleo com Han e o Jovem Konohamaru, trocando as vagas restantes por ninjas que aplicam estado."
+   }
+  ]
+ }
 }

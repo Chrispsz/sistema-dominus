@@ -24,7 +24,7 @@
 //   inicial (conta nova, talento slot 1).
 // ============================================================
 import {
-  NINJA_BY_ID, LEADERS, PETS, buildChains, teamMetrics,
+  NINJA_BY_ID, NINJAS, LEADERS, PETS, buildChains, teamMetrics,
   Team, TeamMetrics, Chain, LeaderCfg, DEFAULT_LEADER_CFG, Scenario, MOVE_SET, Leader, Ninja,
   SCENARIOS, BASE_CHAR_BY_ID,
 } from './nol'
@@ -1192,6 +1192,130 @@ export async function bestMainVerdicts(
       powerAvg: Math.round(top.reduce((a, r) => a + r.powerAvg, 0) / Math.max(1, top.length)),
     }
   }).sort((a, b) => b.bestScore - a.bestScore)
+}
+
+// ---------------- 🎯 PRÓXIMAS AQUISIÇÕES (o farm paga a próxima vaga) ----------------
+export interface AcquisitionVerdict {
+  id: string
+  name: string
+  grade: string
+  gain: number        // Δ de SIM sobre a melhor comp do pool ATUAL (mesma conta)
+  baseScore: number   // nota da melhor comp sem o reforço
+  bestScore: number   // nota com o reforço no melhor encaixe medido
+  via: string[]       // nomes do trio que recebeu o reforço
+  amplifier: boolean  // amplificador de equipe (+chase/dano de campo)?
+  saturated?: boolean // nota já no teto 200 — ganho medido pela curva CRUA (dano/score real)
+}
+
+const ACQ_PET_BY_NAME = new Map(PETS.map(p => [p.name, p]))
+
+/**
+ * Métrica CRUA do cenário (sem o clamp de nota): quando a nota 0-200 satura
+ * (ex.: Gato Infinito com dano ≥75%), o ganho de uma aquisição some da escala —
+ * mas no jogo real mais dano = mais score do ranking. A curva crua mantém a
+ * medição honesta acima do teto da nota.
+ */
+function rawScenarioMetric(sc: string, r: SimReport): number {
+  const inf = farmInfiniteActive()
+  const killSpeed = (rep: SimReport) =>
+    rep.enemyAlive === 0 ? 1000 - 100 * rep.ttk - rep.ourHpLostPct : rep.enemyHpLostPct - 0.5 * rep.ourHpLostPct
+  if (sc === 'fukuru') {
+    return inf
+      ? 2.3 * r.enemyHpLostPct + 4 * Math.min(r.petTriggers, 4) + 0.35 * Math.min(r.comboPeak, 60)
+      : killSpeed(r)
+  }
+  if (sc === 'abWolves') return (6 - r.enemyAlive) * 100 + (100 - r.ourHpLostPct) + 0.3 * (6 - r.enemyAlive) * (100 - r.ourHpLostPct)
+  if (sc === 'phantom' || sc === 'exam' || sc === 'farm') return killSpeed(r)
+  return r.enemyHpLostPct - r.ourHpLostPct + (r.enemyAlive === 0 ? 100 : 0)
+}
+
+/**
+ * v7.14 · INÍCIO DE CONTA — "essas comps no início onde se tem ninjas limitados
+ * vão ajudar a farmar recursos desde cedo e dar uma segurada de pegar alguns
+ * ninjas S e já ir direto nos SS".
+ *
+ * Para cada candidato S/SS fora do pool (que não clone personagem-base já
+ * possuído), mede na SIMULAÇÃO o ganho real de encaixá-lo nas melhores comps
+ * atuais (troca por cada um dos 3 membros, herdando célula/talentos/invocação
+ * do refinamento). Ranqueia por ganho: a lista diz ONDE gastar o farm primeiro.
+ * Determinístico: mesmo pool → mesma ordem, sempre.
+ */
+export async function acquisitionVerdicts(
+  ownedIds: string[], scenario: Scenario, account: DominusAccount,
+  baseline: DominusResult[], limit = 6, maxCandidates = 48, maxBaselines = 12,
+): Promise<AcquisitionVerdict[]> {
+  if (baseline.length === 0) return []
+  const owned = new Set(ownedIds)
+  const ownedBases = new Set(ownedIds.map(id => BASE_CHAR_BY_ID[id]).filter(Boolean))
+
+  // candidatos: S/SS fora do pool · SEM CLONE já na loja — não adianta comprar
+  // um 2º personagem-base repetido (o jogo proíbe escalar o mesmo personagem)
+  let cands = NINJAS.filter(n => !owned.has(n.id) &&
+    (n.grade === 'S' || n.grade === 'SS') &&
+    !ownedBases.has(BASE_CHAR_BY_ID[n.id]))
+  if (scenario.gradeCap) cands = cands.filter(n => scenario.gradeCap!.includes(n.grade))
+  const ranked = [...cands].sort((a, b) => {
+    const amp = (isAmplifier(b) ? 1 : 0) - (isAmplifier(a) ? 1 : 0)
+    if (amp !== 0) return amp
+    return ninjaPower(b).total - ninjaPower(a).total
+  }).slice(0, maxCandidates)
+  if (!ranked.length) return []
+
+  // média de stats igual à da busca (referência do adversário idêntica)
+  const topPool = [...NINJAS.filter(n => owned.has(n.id))]
+    .sort((a, b) => ninjaPower(b).total - ninjaPower(a).total)
+    .slice(0, Math.min(24, Math.max(1, owned.size)))
+  const avg = avgStatsOf(topPool)
+
+  const best: Map<string, AcquisitionVerdict> = new Map()
+  for (const r of baseline.slice(0, maxBaselines)) {
+    const leader = LEADERS.find(l => l.id === r.leaderId)
+    if (!leader || !r.sim) continue
+    const pet = r.petName ? ACQ_PET_BY_NAME.get(r.petName) || null : null
+    const petVariant = r.petVariantIdx ?? 0
+    const memberCells = r.memberIds.map(id => r.plan.find(p => p.id === id)?.cell || 5)
+    // nota saturada no teto 200 → mede o ganho pela curva CRUA (dano/score real,
+    // que no jogo continua pagando ranking mesmo com a nota interna no teto)
+    const saturated = r.simScore >= 199.5
+    const baseRaw = rawScenarioMetric(scenario.id, r.sim)
+    for (const cand of ranked) {
+      const candBase = BASE_CHAR_BY_ID[cand.id]
+      for (let slot = 0; slot < 3; slot++) {
+        const others = r.memberIds.filter((_, i) => i !== slot)
+        // SEM CLONE: o candidato não pode repetir personagem-base dos demais
+        if (others.some(id => BASE_CHAR_BY_ID[id] === candBase)) continue
+        const members = others.slice(0, slot).map(id => NINJA_BY_ID[id] || null)
+        members.push(cand)
+        others.slice(slot).forEach(id => members.push(NINJA_BY_ID[id] || null))
+        if (members.some(m => !m)) continue
+        const cells = [...memberCells]
+        const side = buildOurs({
+          leader, cfg: r.cfg, members, cells, leaderCell: r.leaderCell,
+          mainLevel: account.mainLevel, pet, petVariant,
+        })
+        const { report, score } = scenarioVerdict(scenario.id, side, avg)
+        const gain = saturated ? rawScenarioMetric(scenario.id, report) - baseRaw : score - r.simScore
+        const prev = best.get(cand.id)
+        if (!prev || gain > prev.gain) {
+          best.set(cand.id, {
+            id: cand.id,
+            name: cand.namePt,
+            grade: cand.grade,
+            gain,
+            baseScore: r.simScore,
+            bestScore: score,
+            via: r.memberIds.map(id => NINJA_BY_ID[id]?.namePt.split(' (')[0] || id),
+            amplifier: isAmplifier(cand),
+            saturated,
+          })
+        }
+      }
+    }
+  }
+  return [...best.values()]
+    .filter(v => v.gain > 0.5)
+    .sort((a, b) => b.gain - a.gain || (a.name < b.name ? -1 : 1))
+    .slice(0, limit)
 }
 
 // ---------------- Melhor Main PARA COMEÇAR (conta nova, talento slot 1) ----------------

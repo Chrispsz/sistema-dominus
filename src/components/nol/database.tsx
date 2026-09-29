@@ -80,7 +80,7 @@ export default function NinjaDatabase() {
                   <NinjaFace ninja={n} size={64} />
                   <p className="text-[11px] font-semibold text-slate-200 mt-1 leading-tight line-clamp-2">{n.namePt}</p>
                   {ALIAS_BY_ID[n.id] && (
-                    <p className="text-[9px] font-black text-amber-300/90 leading-tight mt-0.5">🔊 “{ALIAS_BY_ID[n.id].alias}”</p>
+                    <p className="text-[9px] font-black text-amber-300/90 leading-tight mt-0.5">🔊 “{[ALIAS_BY_ID[n.id].alias, ...(ALIAS_BY_ID[n.id].also || [])].join(' · ')}”</p>
                   )}
                   <div className="flex gap-1 items-center mt-1">
                     <GradeBadge grade={n.grade} />
@@ -102,7 +102,7 @@ export default function NinjaDatabase() {
                   <GradeBadge grade={detail.grade} />
                   {detail.namePt}
                   {ALIAS_BY_ID[detail.id] && (
-                    <Badge className="text-[10px] bg-amber-500/15 text-amber-300 border-amber-500/40">🔊 “{ALIAS_BY_ID[detail.id].alias}” na comunidade</Badge>
+                    <Badge className="text-[10px] bg-amber-500/15 text-amber-300 border-amber-500/40">🔊 “{[ALIAS_BY_ID[detail.id].alias, ...(ALIAS_BY_ID[detail.id].also || [])].join(' · ')}” na comunidade</Badge>
                   )}
                   <span className="text-sm text-slate-500 font-normal">{detail.name}</span>
                   <ElementChip element={detail.element} />

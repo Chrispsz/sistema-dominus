@@ -1,7 +1,7 @@
 // Teste de fumaça do motor DOMINUS v6 — matemática absoluta + amplificadores
 // Uso: bun scripts/test_engine.ts
 import { NINJAS, SCENARIOS, BASE_CHAR_BY_ID } from '../src/lib/nol'
-import { optimizeDominus, DEFAULT_ACCOUNT, unlockedAtLevel, starterMainVerdicts, RUN_STATS } from '../src/lib/dominus'
+import { optimizeDominus, acquisitionVerdicts, DEFAULT_ACCOUNT, unlockedAtLevel, starterMainVerdicts, RUN_STATS } from '../src/lib/dominus'
 
 const all = NINJAS.map(n => n.id)
 // v7.12: o toggle do Modo Infinito é 100% MANUAL — a conta do teste liga o
@@ -146,6 +146,33 @@ const fkInfFree = await optimizeDominus(qaPool, fk, 3, 'auto', qaAcc)
 const fkInfCore = await optimizeDominus(qaPool, fk, 1, 'auto', qaAcc, undefined, { coreIds: ['136', '158'], leaderId: '65' })
 assert(fkInfFree[0]!.simScore >= fkInfCore[0]!.simScore - 0.01,
   `FINALISTAS×SIM: busca livre (${fkInfFree[0]!.simScore.toFixed(1)}) alcança/supera o core-lock (${fkInfCore[0]!.simScore.toFixed(1)}) na mesma conta`)
+
+// v7.14: PRÓXIMAS AQUISIÇÕES — a ponte do pool limitado para os primeiros S/SS.
+// Ganho medido na simulação na MESMA conta; quando a nota satura no teto 200
+// (Gato Infinito), a medição cai para a curva CRUA do cenário (dano/score real).
+const acqAcc = { ...DEFAULT_ACCOUNT, mainLevel: 40, unlocked: unlockedAtLevel(40), petId: 'auto', petVariant: -1, farmInfinite: true }
+const acqBase = await optimizeDominus(qaPool, fk, 3, 'auto', acqAcc)
+const acq1 = await acquisitionVerdicts(qaPool, fk, acqAcc, acqBase)
+assert(acq1.length > 0, `AQUISIÇÕES: lista não vazia no Gato Infinito (${acq1.length} alvos medidos)`)
+assert(acq1.every(a => !qaPool.includes(a.id)), 'AQUISIÇÕES: nenhum alvo já possuído aparece na lista')
+assert(acq1.every(a => a.gain > 0), 'AQUISIÇÕES: ganhos estritamente positivos')
+assert(acq1.every(a => !acq1.some(b => b !== a && b.id === a.id)), 'AQUISIÇÕES: sem alvos duplicados')
+const acq2 = await acquisitionVerdicts(qaPool, fk, acqAcc, acqBase)
+assert(JSON.stringify(acq1) === JSON.stringify(acq2), 'AQUISIÇÕES: determinismo (mesma entrada → mesma ordem)')
+console.log(`   🎯 topo das aquisições (pool QA × Gato Infinito): ${acq1.slice(0, 3).map(a => `${a.name.split(' (')[0]} +${a.gain.toFixed(1)}${a.saturated ? ' ⤴' : ''}`).join(' · ')}`)
+
+// v7.14: INÍCIO DE CONTA — pool de 8 ninjas de entrada ainda gera comps ótimas
+// nos DOIS modos (é a fase que o jogador descreveu: ninjas limitados farmando
+// recursos desde cedo até alcançar os primeiros S e os SS)
+const earlyPool = [...new Set(['1', '2', '3', 'AD0060', '15', '27', '243', '112'])]
+for (const inf of [false, true]) {
+  const eAcc = { ...DEFAULT_ACCOUNT, mainLevel: 25, unlocked: unlockedAtLevel(25), petId: 'auto', petVariant: -1, farmInfinite: inf }
+  const eRes = await optimizeDominus(earlyPool, SCENARIOS.find(s => s.id === 'abWolves')!, 3, 'auto', eAcc)
+  assert(eRes.length > 0 && eRes.every(r => r.sim), `INÍCIO DE CONTA (inf=${inf}): Lobo gera comps simuladas com pool de ${earlyPool.length}`)
+  assert(eRes.every(r => new Set(r.memberIds.map(id => BASE_CHAR_BY_ID[id])).size === 3), `INÍCIO DE CONTA (inf=${inf}): SEM CLONE mantido`)
+  if (inf) assert(eRes.every(r => (r.sim?.rounds ?? 0) <= 10), 'INÍCIO DE CONTA (inf=true): teto de 10 turnos')
+  else assert(eRes.every(r => (r.sim?.rounds ?? 0) <= 5), 'INÍCIO DE CONTA (inf=false): teto de 5 turnos')
+}
 
 console.log(failures === 0 ? '\n🏁 TODOS OS INVARIANTES OK' : `\n💥 ${failures} invariantes violados`)
 process.exit(failures === 0 ? 0 : 1)

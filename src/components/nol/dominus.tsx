@@ -8,8 +8,8 @@ import {
   LeaderCfg,
 } from '@/lib/nol'
 import {
-  optimizeDominus, bestMainVerdicts, starterMainVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit, DominusAccount,
-  RUN_STATS, EngineProgress, StarterVerdict,
+  optimizeDominus, bestMainVerdicts, starterMainVerdicts, acquisitionVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit, DominusAccount,
+  RUN_STATS, EngineProgress, StarterVerdict, AcquisitionVerdict,
 } from '@/lib/dominus'
 import { CURATED_FORMATIONS } from '@/lib/nol'
 import { rankGap, whyThisComp } from '@/lib/explain'
@@ -47,6 +47,7 @@ interface EngineData {
   stats: EngineStats
   ms: number
   cc?: CCRun[]
+  acq?: AcquisitionVerdict[]
 }
 
 // Cache em nível de módulo: voltar p/ cenário/aba já calculada = instantâneo
@@ -168,6 +169,14 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
             }
           }
           const ed: EngineData = { results, verdicts, starter, stats, ms: stats.msElapsed, cc: ccRuns }
+          // 🎯 PRÓXIMAS AQUISIÇÕES (v7.14 — início de conta): qual S/SS contratar
+          // primeiro com o farm — ganho real medido na simulação, por conta.
+          if (alive()) {
+            try {
+              ed.acq = await acquisitionVerdicts(ownedIds, sc, account, results)
+            } catch { ed.acq = [] }
+          }
+          if (!alive()) return
           ENGINE_CACHE.set(key, ed)
           setData(ed); setProgress(null)
         } catch {
@@ -396,6 +405,47 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
           )}
         </CardContent>
       </Card>
+
+      {/* 🎯 PRÓXIMAS AQUISIÇÕES — o farm de hoje paga a próxima vaga do time */}
+      {data?.acq && data.acq.length > 0 && (
+        <Card className="bg-stone-900/70 border-cyan-500/30">
+          <CardContent className="p-4">
+            <h3 className="font-black text-cyan-300 tracking-widest text-sm mb-1">🎯 PRÓXIMAS AQUISIÇÕES — {sc.name.toUpperCase()}</h3>
+            <p className="text-[11px] text-slate-400 mb-3">
+              Farme as masmorras com as comps acima → cupons/fragmentos → contrate NESTA ORDEM. Cada alvo foi encaixado
+              nas suas melhores comps e medido na MESMA simulação: o ganho é real para a SUA conta, não é hype de banner.
+              Personagem-base que você já possui não entra (o jogo proíbe 2× o mesmo personagem) — é a ponte do pool limitado
+              para os primeiros S e direto nos SS.
+            </p>
+            <div className="grid md:grid-cols-2 gap-2">
+              {data.acq.map((a, i) => {
+                const n = NINJA_BY_ID[a.id]
+                if (!n) return null
+                return (
+                  <div key={a.id} className="rounded-lg border border-stone-700 bg-stone-800/40 p-2.5 flex items-center gap-2">
+                    <span className={`w-6 h-6 rounded-full font-black text-xs flex items-center justify-center shrink-0 ${i === 0 ? 'bg-cyan-400 text-black' : 'bg-stone-700 text-slate-300'}`}>{i + 1}</span>
+                    <NinjaFace ninja={n} size={34} />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[11px] font-bold text-slate-100 truncate">{a.name.split(' (')[0]}</p>
+                      <p className="text-[9px] text-slate-500 truncate">encaixe medido: {a.via.join(' + ')}{a.amplifier ? ' · ⚡ amplificador' : ''}</p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p className={`text-[11px] font-mono font-black ${a.saturated ? 'text-amber-300' : 'text-cyan-300'}`}
+                        title={a.saturated
+                          ? 'nota já no TETO 200 — ganho medido pela curva crua (dano/score real, que continua pagando ranking no jogo)'
+                          : 'ganho na nota da simulação determinística'}>
+                        +{a.gain.toFixed(1)}{a.saturated ? ' ⤴' : ''}
+                      </p>
+                      <p className="text-[9px] font-mono text-slate-500">{a.baseScore.toFixed(1)} → {a.bestScore.toFixed(1)}</p>
+                    </div>
+                    <GradeBadge grade={a.grade} />
+                  </div>
+                )
+              })}
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* ⚔️ VS COMUNIDADE — as comps verificadas em vídeo, medidas na SUA conta */}
       {ccDungeon && data?.cc && data.cc.length > 0 && (
