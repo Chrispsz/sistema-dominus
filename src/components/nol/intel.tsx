@@ -77,6 +77,10 @@ export default function Intel({ ownedIds, goToDominus }: {
       title: string; note: string; sets: string
       cpPath: { step: string; name: string; detail: string }[]
       guildBosses: { boss: string; goal: string; team: string; comp: string }[]
+      growthAxes?: { axis: string; detail: string }[]
+      accountBonus?: { sys: string; detail: string }[]
+      invariance?: string
+      printCalibration?: string
     }
   }
 
@@ -439,6 +443,38 @@ export default function Intel({ ownedIds, goToDominus }: {
             ))}
           </div>
           <p className="text-[11px] text-fuchsia-200/90 rounded border border-fuchsia-500/25 bg-fuchsia-500/5 p-2 mb-3">{meta.progressao.sets}</p>
+          {meta.progressao.growthAxes && meta.progressao.growthAxes.length > 0 && (
+            <>
+              <p className="text-[11px] font-black text-slate-200 mb-1.5">🧬 OS 5 EIXOS DE CRESCIMENTO DE CADA CARTA (fontes CN oficiais)</p>
+              <div className="grid md:grid-cols-2 gap-1.5 mb-3">
+                {meta.progressao.growthAxes.map((g, i) => (
+                  <div key={i} className="rounded border border-stone-800 bg-stone-900/50 px-2.5 py-1.5">
+                    <p className="text-xs font-bold text-sky-200">{g.axis}</p>
+                    <p className="text-[11px] text-slate-400">{g.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {meta.progressao.accountBonus && meta.progressao.accountBonus.length > 0 && (
+            <>
+              <p className="text-[11px] font-black text-slate-200 mb-1.5">🏦 BÔNUS DE CONTA — somam no esquadrão INTEIRO (8 sistemas)</p>
+              <div className="grid md:grid-cols-2 gap-1.5 mb-3">
+                {meta.progressao.accountBonus.map((s, i) => (
+                  <div key={i} className="rounded border border-stone-800 bg-stone-900/50 px-2.5 py-1.5">
+                    <p className="text-xs font-bold text-amber-200">{s.sys}</p>
+                    <p className="text-[11px] text-slate-400">{s.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {meta.progressao.invariance && (
+            <p className="text-[11px] text-emerald-200 rounded border border-emerald-500/30 bg-emerald-500/10 p-2.5 mb-2">🧮 {meta.progressao.invariance}</p>
+          )}
+          {meta.progressao.printCalibration && (
+            <p className="text-[11px] text-cyan-200/90 rounded border border-cyan-500/25 bg-cyan-500/5 p-2.5 mb-3">📸 {meta.progressao.printCalibration}</p>
+          )}
           <p className="text-[11px] font-black text-slate-200 mb-1.5">🐉 CHEFES DE GUILDA — cada um pontua diferente</p>
           <div className="grid md:grid-cols-3 gap-2">
             {meta.progressao.guildBosses.map((b, i) => (
