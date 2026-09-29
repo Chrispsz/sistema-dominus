@@ -1,0 +1,3786 @@
+{
+ "version": "v7.15",
+ "updatedAt": "2026-09-29T01:00:22.886Z",
+ "updatedAtBrt": "2026-09-28 22:00 BRT",
+ "battles": 6453,
+ "ms": 146866,
+ "failures": 0,
+ "buckets": 144,
+ "saturation": 29,
+ "translation": {
+  "desResidualPct": 3.6,
+  "desTotalChars": 74438
+ },
+ "champions": [
+  {
+   "scenario": "arena",
+   "mode": "niveis",
+   "leader": "63",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato (4º Hokage)"
+   ],
+   "simScore": 200,
+   "rounds": 3,
+   "saturated": true
+  },
+  {
+   "scenario": "arena",
+   "mode": "infinito",
+   "leader": "63",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato (4º Hokage)"
+   ],
+   "simScore": 200,
+   "rounds": 3,
+   "saturated": true
+  },
+  {
+   "scenario": "exam",
+   "mode": "niveis",
+   "leader": "63",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato (4º Hokage)"
+   ],
+   "simScore": 94,
+   "rounds": 4,
+   "saturated": false
+  },
+  {
+   "scenario": "exam",
+   "mode": "infinito",
+   "leader": "63",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato (4º Hokage)"
+   ],
+   "simScore": 94,
+   "rounds": 4,
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "mode": "niveis",
+   "leader": "63",
+   "team": [
+    "Gengetsu Hōzuki [Edo Tensei]",
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "simScore": 165,
+   "rounds": 2,
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "mode": "infinito",
+   "leader": "63",
+   "team": [
+    "Gengetsu Hōzuki [Edo Tensei]",
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "simScore": 165,
+   "rounds": 2,
+   "saturated": false
+  },
+  {
+   "scenario": "guildboss",
+   "mode": "niveis",
+   "leader": "63",
+   "team": [
+    "Rosto Espiral (Guerra Ninja)",
+    "Homem Mascarado (Caminho do Ninja)",
+    "Jiraiya"
+   ],
+   "simScore": 200,
+   "rounds": 10,
+   "saturated": true
+  },
+  {
+   "scenario": "guildboss",
+   "mode": "infinito",
+   "leader": "63",
+   "team": [
+    "Rosto Espiral (Guerra Ninja)",
+    "Homem Mascarado (Caminho do Ninja)",
+    "Jiraiya"
+   ],
+   "simScore": 200,
+   "rounds": 10,
+   "saturated": true
+  },
+  {
+   "scenario": "survival",
+   "mode": "niveis",
+   "leader": "66",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato (4º Hokage)"
+   ],
+   "simScore": 160,
+   "rounds": 6,
+   "saturated": false
+  },
+  {
+   "scenario": "survival",
+   "mode": "infinito",
+   "leader": "66",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato (4º Hokage)"
+   ],
+   "simScore": 160,
+   "rounds": 6,
+   "saturated": false
+  },
+  {
+   "scenario": "beginner",
+   "mode": "niveis",
+   "leader": "63",
+   "team": [
+    "Rosto Espiral (Guerra Ninja)",
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "simScore": 200,
+   "rounds": 3,
+   "saturated": true
+  },
+  {
+   "scenario": "beginner",
+   "mode": "infinito",
+   "leader": "63",
+   "team": [
+    "Rosto Espiral (Guerra Ninja)",
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "simScore": 200,
+   "rounds": 3,
+   "saturated": true
+  },
+  {
+   "scenario": "fukuru",
+   "mode": "niveis",
+   "leader": "66",
+   "team": [
+    "Rosto Espiral (Guerra Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato (4º Hokage)"
+   ],
+   "simScore": 200,
+   "rounds": 5,
+   "saturated": true
+  },
+  {
+   "scenario": "fukuru",
+   "mode": "infinito",
+   "leader": "62",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Jiraiya"
+   ],
+   "simScore": 200,
+   "rounds": 10,
+   "saturated": true
+  },
+  {
+   "scenario": "abWolves",
+   "mode": "niveis",
+   "leader": "66",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato (4º Hokage)"
+   ],
+   "simScore": 123,
+   "rounds": 2,
+   "saturated": false
+  },
+  {
+   "scenario": "abWolves",
+   "mode": "infinito",
+   "leader": "66",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato (4º Hokage)"
+   ],
+   "simScore": 123,
+   "rounds": 2,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "mode": "niveis",
+   "leader": "63",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato (4º Hokage)"
+   ],
+   "simScore": 152,
+   "rounds": 8,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "mode": "infinito",
+   "leader": "63",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato (4º Hokage)"
+   ],
+   "simScore": 152,
+   "rounds": 8,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "mode": "niveis",
+   "leader": "65",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Darui",
+    "Jiraiya"
+   ],
+   "simScore": 164,
+   "rounds": 8,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "mode": "infinito",
+   "leader": "65",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Darui",
+    "Jiraiya"
+   ],
+   "simScore": 164,
+   "rounds": 8,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "mode": "niveis",
+   "leader": "62",
+   "team": [
+    "Rosto Espiral (Guerra Ninja)",
+    "Homem Mascarado (Caminho do Ninja)",
+    "Darui"
+   ],
+   "simScore": 168,
+   "rounds": 8,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "mode": "infinito",
+   "leader": "62",
+   "team": [
+    "Rosto Espiral (Guerra Ninja)",
+    "Homem Mascarado (Caminho do Ninja)",
+    "Darui"
+   ],
+   "simScore": 168,
+   "rounds": 8,
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "mode": "niveis",
+   "leader": "65",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Darui"
+   ],
+   "simScore": 154,
+   "rounds": 3,
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "mode": "infinito",
+   "leader": "65",
+   "team": [
+    "Homem Mascarado (Caminho do Ninja)",
+    "Han [Jinchūriki 5 Caudas]",
+    "Darui"
+   ],
+   "simScore": 154,
+   "rounds": 3,
+   "saturated": false
+  }
+ ],
+ "all": [
+  {
+   "scenario": "arena",
+   "scenarioName": "Duelo (PvP)",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 224,
+   "simScore": 200,
+   "rounds": 3,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "arena",
+   "scenarioName": "Duelo (PvP)",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Itachi [Jovem]"
+   ],
+   "score": 157,
+   "simScore": 175,
+   "rounds": 5,
+   "pet": "猿魔",
+   "saturated": false
+  },
+  {
+   "scenario": "arena",
+   "scenarioName": "Duelo (PvP)",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 224,
+   "simScore": 200,
+   "rounds": 3,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "arena",
+   "scenarioName": "Duelo (PvP)",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Itachi [Jovem]"
+   ],
+   "score": 158,
+   "simScore": 176,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "arena",
+   "scenarioName": "Duelo (PvP)",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 224,
+   "simScore": 200,
+   "rounds": 3,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "arena",
+   "scenarioName": "Duelo (PvP)",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Itachi [Jovem]"
+   ],
+   "score": 157,
+   "simScore": 177,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "arena",
+   "scenarioName": "Duelo (PvP)",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 224,
+   "simScore": 200,
+   "rounds": 3,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "arena",
+   "scenarioName": "Duelo (PvP)",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Itachi [Jovem]"
+   ],
+   "score": 157,
+   "simScore": 175,
+   "rounds": 5,
+   "pet": "猿魔",
+   "saturated": false
+  },
+  {
+   "scenario": "arena",
+   "scenarioName": "Duelo (PvP)",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 224,
+   "simScore": 200,
+   "rounds": 3,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "arena",
+   "scenarioName": "Duelo (PvP)",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Itachi [Jovem]"
+   ],
+   "score": 158,
+   "simScore": 176,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "arena",
+   "scenarioName": "Duelo (PvP)",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 224,
+   "simScore": 200,
+   "rounds": 3,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "arena",
+   "scenarioName": "Duelo (PvP)",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Itachi [Jovem]"
+   ],
+   "score": 157,
+   "simScore": 177,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "exam",
+   "scenarioName": "Exame Ninja / Chefe",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 157,
+   "simScore": 93,
+   "rounds": 4,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "exam",
+   "scenarioName": "Exame Ninja / Chefe",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "AD0060",
+    "27"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Boruto Uzumaki"
+   ],
+   "score": 93,
+   "simScore": 79,
+   "rounds": 5,
+   "pet": "小蛞蝓",
+   "saturated": false
+  },
+  {
+   "scenario": "exam",
+   "scenarioName": "Exame Ninja / Chefe",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 159,
+   "simScore": 94,
+   "rounds": 4,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "exam",
+   "scenarioName": "Exame Ninja / Chefe",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "3",
+    "15"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Neji"
+   ],
+   "score": 92,
+   "simScore": 80,
+   "rounds": 5,
+   "pet": "猿魔",
+   "saturated": false
+  },
+  {
+   "scenario": "exam",
+   "scenarioName": "Exame Ninja / Chefe",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 158,
+   "simScore": 94,
+   "rounds": 4,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "exam",
+   "scenarioName": "Exame Ninja / Chefe",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "1",
+    "2",
+    "AD0060"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Hanabi Hyūga"
+   ],
+   "score": 95,
+   "simScore": 80,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "exam",
+   "scenarioName": "Exame Ninja / Chefe",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 157,
+   "simScore": 93,
+   "rounds": 4,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "exam",
+   "scenarioName": "Exame Ninja / Chefe",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "AD0060",
+    "27"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Boruto Uzumaki"
+   ],
+   "score": 93,
+   "simScore": 79,
+   "rounds": 5,
+   "pet": "小蛞蝓",
+   "saturated": false
+  },
+  {
+   "scenario": "exam",
+   "scenarioName": "Exame Ninja / Chefe",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 159,
+   "simScore": 94,
+   "rounds": 4,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "exam",
+   "scenarioName": "Exame Ninja / Chefe",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "3",
+    "15"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Neji"
+   ],
+   "score": 92,
+   "simScore": 80,
+   "rounds": 5,
+   "pet": "猿魔",
+   "saturated": false
+  },
+  {
+   "scenario": "exam",
+   "scenarioName": "Exame Ninja / Chefe",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 158,
+   "simScore": 94,
+   "rounds": 4,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "exam",
+   "scenarioName": "Exame Ninja / Chefe",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "1",
+    "2",
+    "AD0060"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Hanabi Hyūga"
+   ],
+   "score": 95,
+   "simScore": 80,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "scenarioName": "PvE / Eventos",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "64",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 198,
+   "simScore": 165,
+   "rounds": 2,
+   "pet": "小蛞蝓",
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "scenarioName": "PvE / Eventos",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 141,
+   "simScore": 151,
+   "rounds": 4,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "scenarioName": "PvE / Eventos",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "212",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Gengetsu Hōzuki [Edo Tensei]",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 196,
+   "simScore": 165,
+   "rounds": 2,
+   "pet": "小蛞蝓",
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "scenarioName": "PvE / Eventos",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 143,
+   "simScore": 153,
+   "rounds": 4,
+   "pet": "猿魔",
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "scenarioName": "PvE / Eventos",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 195,
+   "simScore": 165,
+   "rounds": 2,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "scenarioName": "PvE / Eventos",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "62",
+   "members": [
+    "1",
+    "2",
+    "3"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Sakura"
+   ],
+   "score": 143,
+   "simScore": 151,
+   "rounds": 5,
+   "pet": "镰鼬",
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "scenarioName": "PvE / Eventos",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "64",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 198,
+   "simScore": 165,
+   "rounds": 2,
+   "pet": "小蛞蝓",
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "scenarioName": "PvE / Eventos",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 141,
+   "simScore": 151,
+   "rounds": 4,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "scenarioName": "PvE / Eventos",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "212",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Gengetsu Hōzuki [Edo Tensei]",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 196,
+   "simScore": 165,
+   "rounds": 2,
+   "pet": "小蛞蝓",
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "scenarioName": "PvE / Eventos",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 143,
+   "simScore": 153,
+   "rounds": 4,
+   "pet": "猿魔",
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "scenarioName": "PvE / Eventos",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 195,
+   "simScore": 165,
+   "rounds": 2,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "farm",
+   "scenarioName": "PvE / Eventos",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "62",
+   "members": [
+    "1",
+    "2",
+    "3"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Sakura"
+   ],
+   "score": 143,
+   "simScore": 151,
+   "rounds": 5,
+   "pet": "镰鼬",
+   "saturated": false
+  },
+  {
+   "scenario": "guildboss",
+   "scenarioName": "Chefe da Guilda",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "62",
+   "members": [
+    "AD0006",
+    "136",
+    "58"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Jiraiya"
+   ],
+   "score": 218,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "guildboss",
+   "scenarioName": "Chefe da Guilda",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "AD0060",
+    "15"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Neji"
+   ],
+   "score": 166,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "guildboss",
+   "scenarioName": "Chefe da Guilda",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "58"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Jiraiya"
+   ],
+   "score": 219,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "guildboss",
+   "scenarioName": "Chefe da Guilda",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "AD0060",
+    "15"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Neji"
+   ],
+   "score": 166,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "guildboss",
+   "scenarioName": "Chefe da Guilda",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "58"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Jiraiya"
+   ],
+   "score": 219,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "guildboss",
+   "scenarioName": "Chefe da Guilda",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Itachi [Jovem]"
+   ],
+   "score": 167,
+   "simScore": 190,
+   "rounds": 10,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "guildboss",
+   "scenarioName": "Chefe da Guilda",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "62",
+   "members": [
+    "AD0006",
+    "136",
+    "58"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Jiraiya"
+   ],
+   "score": 218,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "guildboss",
+   "scenarioName": "Chefe da Guilda",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "AD0060",
+    "15"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Neji"
+   ],
+   "score": 166,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "guildboss",
+   "scenarioName": "Chefe da Guilda",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "58"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Jiraiya"
+   ],
+   "score": 219,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "guildboss",
+   "scenarioName": "Chefe da Guilda",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "AD0060",
+    "15"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Neji"
+   ],
+   "score": 166,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "guildboss",
+   "scenarioName": "Chefe da Guilda",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "58"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Jiraiya"
+   ],
+   "score": 219,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "guildboss",
+   "scenarioName": "Chefe da Guilda",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Itachi [Jovem]"
+   ],
+   "score": 167,
+   "simScore": 190,
+   "rounds": 10,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "survival",
+   "scenarioName": "Sobrevivência",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 188,
+   "simScore": 151,
+   "rounds": 6,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "survival",
+   "scenarioName": "Sobrevivência",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Itachi [Jovem]"
+   ],
+   "score": 125,
+   "simScore": 114,
+   "rounds": 6,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "survival",
+   "scenarioName": "Sobrevivência",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "66",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 189,
+   "simScore": 160,
+   "rounds": 6,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "survival",
+   "scenarioName": "Sobrevivência",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 124,
+   "simScore": 122,
+   "rounds": 6,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "survival",
+   "scenarioName": "Sobrevivência",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "66",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 189,
+   "simScore": 160,
+   "rounds": 6,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "survival",
+   "scenarioName": "Sobrevivência",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "243",
+    "27"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Itachi [Jovem]",
+    "Boruto Uzumaki"
+   ],
+   "score": 126,
+   "simScore": 125,
+   "rounds": 6,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "survival",
+   "scenarioName": "Sobrevivência",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 188,
+   "simScore": 151,
+   "rounds": 6,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "survival",
+   "scenarioName": "Sobrevivência",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Itachi [Jovem]"
+   ],
+   "score": 125,
+   "simScore": 114,
+   "rounds": 6,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "survival",
+   "scenarioName": "Sobrevivência",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "66",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 189,
+   "simScore": 160,
+   "rounds": 6,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "survival",
+   "scenarioName": "Sobrevivência",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 124,
+   "simScore": 122,
+   "rounds": 6,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "survival",
+   "scenarioName": "Sobrevivência",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "66",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 189,
+   "simScore": 160,
+   "rounds": 6,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "survival",
+   "scenarioName": "Sobrevivência",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "243",
+    "27"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Itachi [Jovem]",
+    "Boruto Uzumaki"
+   ],
+   "score": 126,
+   "simScore": 125,
+   "rounds": 6,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "beginner",
+   "scenarioName": "Conta Nova",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 222,
+   "simScore": 200,
+   "rounds": 3,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "beginner",
+   "scenarioName": "Conta Nova",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 158,
+   "simScore": 178,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "beginner",
+   "scenarioName": "Conta Nova",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 222,
+   "simScore": 200,
+   "rounds": 3,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "beginner",
+   "scenarioName": "Conta Nova",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 159,
+   "simScore": 179,
+   "rounds": 5,
+   "pet": "猿魔",
+   "saturated": false
+  },
+  {
+   "scenario": "beginner",
+   "scenarioName": "Conta Nova",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "66",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 223,
+   "simScore": 200,
+   "rounds": 3,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "beginner",
+   "scenarioName": "Conta Nova",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "243",
+    "22"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Itachi [Jovem]",
+    "Naruto"
+   ],
+   "score": 159,
+   "simScore": 180,
+   "rounds": 5,
+   "pet": "蓝蛇",
+   "saturated": false
+  },
+  {
+   "scenario": "beginner",
+   "scenarioName": "Conta Nova",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 222,
+   "simScore": 200,
+   "rounds": 3,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "beginner",
+   "scenarioName": "Conta Nova",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 158,
+   "simScore": 178,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "beginner",
+   "scenarioName": "Conta Nova",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 222,
+   "simScore": 200,
+   "rounds": 3,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "beginner",
+   "scenarioName": "Conta Nova",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 159,
+   "simScore": 179,
+   "rounds": 5,
+   "pet": "猿魔",
+   "saturated": false
+  },
+  {
+   "scenario": "beginner",
+   "scenarioName": "Conta Nova",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "66",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 223,
+   "simScore": 200,
+   "rounds": 3,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "beginner",
+   "scenarioName": "Conta Nova",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "243",
+    "22"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Itachi [Jovem]",
+    "Naruto"
+   ],
+   "score": 159,
+   "simScore": 180,
+   "rounds": 5,
+   "pet": "蓝蛇",
+   "saturated": false
+  },
+  {
+   "scenario": "fukuru",
+   "scenarioName": "Masmorra do Gato (Fukurukumaru)",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "209",
+    "AD0006",
+    "61"
+   ],
+   "memberNames": [
+    "Mū [Edo Tensei]",
+    "Homem Mascarado",
+    "Minato"
+   ],
+   "score": 213,
+   "simScore": 199,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "fukuru",
+   "scenarioName": "Masmorra do Gato (Fukurukumaru)",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "3",
+    "27"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Boruto Uzumaki"
+   ],
+   "score": 176,
+   "simScore": 198,
+   "rounds": 5,
+   "pet": "怒鬼",
+   "saturated": false
+  },
+  {
+   "scenario": "fukuru",
+   "scenarioName": "Masmorra do Gato (Fukurukumaru)",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "66",
+   "members": [
+    "AD0031",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 213,
+   "simScore": 200,
+   "rounds": 5,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "fukuru",
+   "scenarioName": "Masmorra do Gato (Fukurukumaru)",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "1",
+    "2",
+    "AD0060"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Hanabi Hyūga"
+   ],
+   "score": 177,
+   "simScore": 198,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "fukuru",
+   "scenarioName": "Masmorra do Gato (Fukurukumaru)",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "66",
+   "members": [
+    "AD0031",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 215,
+   "simScore": 199,
+   "rounds": 5,
+   "pet": "乌鸦",
+   "saturated": false
+  },
+  {
+   "scenario": "fukuru",
+   "scenarioName": "Masmorra do Gato (Fukurukumaru)",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "15",
+    "27"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Neji",
+    "Boruto Uzumaki"
+   ],
+   "score": 170,
+   "simScore": 189,
+   "rounds": 5,
+   "pet": "怒鬼",
+   "saturated": false
+  },
+  {
+   "scenario": "fukuru",
+   "scenarioName": "Masmorra do Gato (Fukurukumaru)",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "62",
+   "members": [
+    "AD0006",
+    "136",
+    "58"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Jiraiya"
+   ],
+   "score": 211,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "fukuru",
+   "scenarioName": "Masmorra do Gato (Fukurukumaru)",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "27"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Boruto Uzumaki"
+   ],
+   "score": 177,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": "忍猫",
+   "saturated": true
+  },
+  {
+   "scenario": "fukuru",
+   "scenarioName": "Masmorra do Gato (Fukurukumaru)",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "62",
+   "members": [
+    "AD0006",
+    "136",
+    "58"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Jiraiya"
+   ],
+   "score": 212,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "fukuru",
+   "scenarioName": "Masmorra do Gato (Fukurukumaru)",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "15"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Neji"
+   ],
+   "score": 178,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": "忍猫",
+   "saturated": true
+  },
+  {
+   "scenario": "fukuru",
+   "scenarioName": "Masmorra do Gato (Fukurukumaru)",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "62",
+   "members": [
+    "AD0006",
+    "136",
+    "58"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Jiraiya"
+   ],
+   "score": 212,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": null,
+   "saturated": true
+  },
+  {
+   "scenario": "fukuru",
+   "scenarioName": "Masmorra do Gato (Fukurukumaru)",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "AD0060"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Hanabi Hyūga"
+   ],
+   "score": 179,
+   "simScore": 200,
+   "rounds": 10,
+   "pet": "忍猫",
+   "saturated": true
+  },
+  {
+   "scenario": "abWolves",
+   "scenarioName": "Masmorra do Lobo (Infinito)",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 171,
+   "simScore": 124,
+   "rounds": 2,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "abWolves",
+   "scenarioName": "Masmorra do Lobo (Infinito)",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "15"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Neji"
+   ],
+   "score": 118,
+   "simScore": 110,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "abWolves",
+   "scenarioName": "Masmorra do Lobo (Infinito)",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "66",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 171,
+   "simScore": 123,
+   "rounds": 2,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "abWolves",
+   "scenarioName": "Masmorra do Lobo (Infinito)",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "27"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Boruto Uzumaki"
+   ],
+   "score": 121,
+   "simScore": 111,
+   "rounds": 5,
+   "pet": "乌鸦",
+   "saturated": false
+  },
+  {
+   "scenario": "abWolves",
+   "scenarioName": "Masmorra do Lobo (Infinito)",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "66",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 171,
+   "simScore": 123,
+   "rounds": 2,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "abWolves",
+   "scenarioName": "Masmorra do Lobo (Infinito)",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Itachi [Jovem]"
+   ],
+   "score": 122,
+   "simScore": 114,
+   "rounds": 5,
+   "pet": "猿魔",
+   "saturated": false
+  },
+  {
+   "scenario": "abWolves",
+   "scenarioName": "Masmorra do Lobo (Infinito)",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 171,
+   "simScore": 124,
+   "rounds": 2,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "abWolves",
+   "scenarioName": "Masmorra do Lobo (Infinito)",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "3"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Sakura"
+   ],
+   "score": 120,
+   "simScore": 116,
+   "rounds": 5,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "abWolves",
+   "scenarioName": "Masmorra do Lobo (Infinito)",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "66",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 171,
+   "simScore": 123,
+   "rounds": 2,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "abWolves",
+   "scenarioName": "Masmorra do Lobo (Infinito)",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "3"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Sakura"
+   ],
+   "score": 123,
+   "simScore": 117,
+   "rounds": 5,
+   "pet": "小蛞蝓",
+   "saturated": false
+  },
+  {
+   "scenario": "abWolves",
+   "scenarioName": "Masmorra do Lobo (Infinito)",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "66",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 171,
+   "simScore": 123,
+   "rounds": 2,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "abWolves",
+   "scenarioName": "Masmorra do Lobo (Infinito)",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 121,
+   "simScore": 118,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "scenarioName": "Nove-Caudas · Fase 1",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 182,
+   "simScore": 153,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "scenarioName": "Nove-Caudas · Fase 1",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "3",
+    "27"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Boruto Uzumaki"
+   ],
+   "score": 147,
+   "simScore": 157,
+   "rounds": 8,
+   "pet": "怒鬼",
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "scenarioName": "Nove-Caudas · Fase 1",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 182,
+   "simScore": 152,
+   "rounds": 8,
+   "pet": "忍犬",
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "scenarioName": "Nove-Caudas · Fase 1",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "3",
+    "27"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Boruto Uzumaki"
+   ],
+   "score": 148,
+   "simScore": 159,
+   "rounds": 8,
+   "pet": "怒鬼",
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "scenarioName": "Nove-Caudas · Fase 1",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 182,
+   "simScore": 153,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "scenarioName": "Nove-Caudas · Fase 1",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "15"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Neji"
+   ],
+   "score": 148,
+   "simScore": 154,
+   "rounds": 8,
+   "pet": "猿魔",
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "scenarioName": "Nove-Caudas · Fase 1",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 182,
+   "simScore": 153,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "scenarioName": "Nove-Caudas · Fase 1",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "3",
+    "27"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Boruto Uzumaki"
+   ],
+   "score": 147,
+   "simScore": 157,
+   "rounds": 8,
+   "pet": "怒鬼",
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "scenarioName": "Nove-Caudas · Fase 1",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 182,
+   "simScore": 152,
+   "rounds": 8,
+   "pet": "忍犬",
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "scenarioName": "Nove-Caudas · Fase 1",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "3",
+    "27"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Boruto Uzumaki"
+   ],
+   "score": 148,
+   "simScore": 159,
+   "rounds": 8,
+   "pet": "怒鬼",
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "scenarioName": "Nove-Caudas · Fase 1",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "136",
+    "61"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Minato"
+   ],
+   "score": 182,
+   "simScore": 153,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi1",
+   "scenarioName": "Nove-Caudas · Fase 1",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "3",
+    "15"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Neji"
+   ],
+   "score": 148,
+   "simScore": 154,
+   "rounds": 8,
+   "pet": "猿魔",
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "scenarioName": "Nove-Caudas · Fase 2",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "AD0006",
+    "158",
+    "58"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Darui",
+    "Jiraiya"
+   ],
+   "score": 177,
+   "simScore": 163,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "scenarioName": "Nove-Caudas · Fase 2",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "AD0060",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Itachi [Jovem]"
+   ],
+   "score": 128,
+   "simScore": 148,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "scenarioName": "Nove-Caudas · Fase 2",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "AD0006",
+    "158",
+    "58"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Darui",
+    "Jiraiya"
+   ],
+   "score": 178,
+   "simScore": 164,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "scenarioName": "Nove-Caudas · Fase 2",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "243",
+    "27"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Itachi [Jovem]",
+    "Boruto Uzumaki"
+   ],
+   "score": 129,
+   "simScore": 154,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "scenarioName": "Nove-Caudas · Fase 2",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "158",
+    "58"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Darui",
+    "Jiraiya"
+   ],
+   "score": 173,
+   "simScore": 153,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "scenarioName": "Nove-Caudas · Fase 2",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "3",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Itachi [Jovem]"
+   ],
+   "score": 128,
+   "simScore": 148,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "scenarioName": "Nove-Caudas · Fase 2",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "AD0006",
+    "158",
+    "58"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Darui",
+    "Jiraiya"
+   ],
+   "score": 177,
+   "simScore": 163,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "scenarioName": "Nove-Caudas · Fase 2",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "AD0060",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Itachi [Jovem]"
+   ],
+   "score": 128,
+   "simScore": 148,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "scenarioName": "Nove-Caudas · Fase 2",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "AD0006",
+    "158",
+    "58"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Darui",
+    "Jiraiya"
+   ],
+   "score": 178,
+   "simScore": 164,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "scenarioName": "Nove-Caudas · Fase 2",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "243",
+    "27"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Itachi [Jovem]",
+    "Boruto Uzumaki"
+   ],
+   "score": 129,
+   "simScore": 154,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "scenarioName": "Nove-Caudas · Fase 2",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0006",
+    "158",
+    "58"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Darui",
+    "Jiraiya"
+   ],
+   "score": 173,
+   "simScore": 153,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi2",
+   "scenarioName": "Nove-Caudas · Fase 2",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "3",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Sakura",
+    "Itachi [Jovem]"
+   ],
+   "score": 128,
+   "simScore": 148,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "scenarioName": "Nove-Caudas · Fase 3",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "62",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "158"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Darui"
+   ],
+   "score": 186,
+   "simScore": 167,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "scenarioName": "Nove-Caudas · Fase 3",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "AD0060",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Itachi [Jovem]"
+   ],
+   "score": 140,
+   "simScore": 164,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "scenarioName": "Nove-Caudas · Fase 3",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "62",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "158"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Darui"
+   ],
+   "score": 186,
+   "simScore": 168,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "scenarioName": "Nove-Caudas · Fase 3",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "62",
+   "members": [
+    "2",
+    "AD0060",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Itachi [Jovem]"
+   ],
+   "score": 140,
+   "simScore": 164,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "scenarioName": "Nove-Caudas · Fase 3",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "158"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Darui"
+   ],
+   "score": 187,
+   "simScore": 168,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "scenarioName": "Nove-Caudas · Fase 3",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "AD0060",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Itachi [Jovem]"
+   ],
+   "score": 140,
+   "simScore": 164,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "scenarioName": "Nove-Caudas · Fase 3",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "62",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "158"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Darui"
+   ],
+   "score": 186,
+   "simScore": 167,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "scenarioName": "Nove-Caudas · Fase 3",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "AD0060",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Itachi [Jovem]"
+   ],
+   "score": 140,
+   "simScore": 164,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "scenarioName": "Nove-Caudas · Fase 3",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "62",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "158"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Darui"
+   ],
+   "score": 186,
+   "simScore": 168,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "scenarioName": "Nove-Caudas · Fase 3",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "62",
+   "members": [
+    "2",
+    "AD0060",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Itachi [Jovem]"
+   ],
+   "score": 140,
+   "simScore": 164,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "scenarioName": "Nove-Caudas · Fase 3",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "158"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Darui"
+   ],
+   "score": 187,
+   "simScore": 168,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "kyuubi3",
+   "scenarioName": "Nove-Caudas · Fase 3",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "2",
+    "AD0060",
+    "243"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Hanabi Hyūga",
+    "Itachi [Jovem]"
+   ],
+   "score": 140,
+   "simScore": 164,
+   "rounds": 8,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "scenarioName": "Masmorra dos Ninjas (Phantom)",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 187,
+   "simScore": 148,
+   "rounds": 3,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "scenarioName": "Masmorra dos Ninjas (Phantom)",
+   "mode": "niveis",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 86,
+   "simScore": 70,
+   "rounds": 5,
+   "pet": "猿魔",
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "scenarioName": "Masmorra dos Ninjas (Phantom)",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "AD0006",
+    "136",
+    "158"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Darui"
+   ],
+   "score": 188,
+   "simScore": 154,
+   "rounds": 3,
+   "pet": "怒鬼",
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "scenarioName": "Masmorra dos Ninjas (Phantom)",
+   "mode": "niveis",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 87,
+   "simScore": 72,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "scenarioName": "Masmorra dos Ninjas (Phantom)",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 187,
+   "simScore": 149,
+   "rounds": 3,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "scenarioName": "Masmorra dos Ninjas (Phantom)",
+   "mode": "niveis",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 88,
+   "simScore": 75,
+   "rounds": 5,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "scenarioName": "Masmorra dos Ninjas (Phantom)",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 187,
+   "simScore": 148,
+   "rounds": 3,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "scenarioName": "Masmorra dos Ninjas (Phantom)",
+   "mode": "infinito",
+   "level": 20,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 109,
+   "simScore": 103,
+   "rounds": 6,
+   "pet": "忍猫",
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "scenarioName": "Masmorra dos Ninjas (Phantom)",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "65",
+   "members": [
+    "AD0006",
+    "136",
+    "158"
+   ],
+   "memberNames": [
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]",
+    "Darui"
+   ],
+   "score": 188,
+   "simScore": 154,
+   "rounds": 3,
+   "pet": "怒鬼",
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "scenarioName": "Masmorra dos Ninjas (Phantom)",
+   "mode": "infinito",
+   "level": 40,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "2",
+    "243",
+    "22"
+   ],
+   "memberNames": [
+    "Sasuke",
+    "Itachi [Jovem]",
+    "Naruto"
+   ],
+   "score": 105,
+   "simScore": 105,
+   "rounds": 6,
+   "pet": "蜘蛛",
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "scenarioName": "Masmorra dos Ninjas (Phantom)",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "qa16",
+   "poolLabel": "conta em desenvolvimento (16 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "AD0031",
+    "AD0006",
+    "136"
+   ],
+   "memberNames": [
+    "Rosto Espiral",
+    "Homem Mascarado",
+    "Han [Jinchūriki 5 Caudas]"
+   ],
+   "score": 187,
+   "simScore": 149,
+   "rounds": 3,
+   "pet": null,
+   "saturated": false
+  },
+  {
+   "scenario": "phantom",
+   "scenarioName": "Masmorra dos Ninjas (Phantom)",
+   "mode": "infinito",
+   "level": 60,
+   "pool": "early8",
+   "poolLabel": "início de conta (8 ninjas)",
+   "leaderId": "63",
+   "members": [
+    "1",
+    "2",
+    "243"
+   ],
+   "memberNames": [
+    "Naruto",
+    "Sasuke",
+    "Itachi [Jovem]"
+   ],
+   "score": 111,
+   "simScore": 106,
+   "rounds": 6,
+   "pet": "忍猫",
+   "saturated": false
+  }
+ ]
+}

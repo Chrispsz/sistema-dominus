@@ -31,6 +31,8 @@ function dueNow(job) {
   if (job.localSkip) return false; // meta-study: tarefa exclusiva de longtask LLM
   const { day, hhmm, weekday } = brtStamp();
   if (lastFired[job.job] === `${day} ${hhmm}`) return false; // já disparou neste minuto
+  // v7.15: cadência fixa em minutos (selftask-30min = 3 tasks em sequência a cada 30min)
+  if (job.intervalMin) return (new Date(Date.now() - 3 * 3600_000).getUTCMinutes() % job.intervalMin) === 0;
   for (const t of job.timesBrt) {
     if (t.startsWith('dom ')) { if (weekday === 0 && hhmm === t.slice(4)) return true; }
     else if (t === hhmm) return true;
@@ -46,7 +48,9 @@ function fire(job) {
     ? ['scripts/pipeline/run.mjs', '--watchdog', '--attempts=5']
     : job.job === 'varredura'
       ? ['scripts/pipeline/run.mjs', '--only=completeness-scan', '--attempts=5']
-      : ['scripts/pipeline/run.mjs', '--attempts=5'];
+      : job.job === 'selftask-30min'
+        ? ['scripts/pipeline/run.mjs', '--only=selftask-uiux,selftask-audit,selftask-train', '--attempts=2']
+        : ['scripts/pipeline/run.mjs', '--attempts=5'];
   log(`⏰ job ${job.job} venceu (${job.timesBrt.join('/')} BRT) → node ${args.join(' ')}`);
   busy = true;
   const out = fs.openSync(LOG, 'a');

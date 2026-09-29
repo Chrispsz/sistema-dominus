@@ -12,6 +12,7 @@ import { spawnSync } from 'child_process';
 import { loadState, saveState, recordRun, brtNow, PIPE } from './lib.mjs';
 import { syncOfficial, syncNews, syncCodes } from './agents_data.mjs';
 import { qaTests, translateAudit, completenessScan } from './agents_qa.mjs';
+import { selftaskUiux, selftaskAudit, selftaskTrain } from './agents_self.mjs';
 
 export const AGENTS = {
   'sync-official': { fn: syncOfficial, role: 'alimentação', desc: 'Fontes oficiais: calendário admin, API do simulador, invocações' },
@@ -20,6 +21,10 @@ export const AGENTS = {
   'qa-tests': { fn: qaTests, role: 'polimento', desc: 'QA diário: schemas, grafo de chases, consistência, datas' },
   'translate-audit': { fn: translateAudit, role: 'polimento', desc: 'Cobertura CN→PT-BR + autopreenchimento conservador' },
   'completeness-scan': { fn: completenessScan, role: 'varredura', desc: 'Checklist da obra Naruto vs banco do jogo' },
+  // v7.15 — CICLO DE AUTO-APRIMORAMENTO (3 tasks EM SEQUÊNCIA a cada 30 min)
+  'selftask-uiux': { fn: selftaskUiux, role: 'auto-aprimoramento', desc: 'UI/UX perfeita: fotos×elemento dos mains, aliases órfãos, AUTOFIX de vagas nas comps, CDN de imagens, bloat de texto' },
+  'selftask-audit': { fn: selftaskAudit, role: 'auto-aprimoramento', desc: 'Auditoria de verdade: SEM CLONE, integridade do banco, determinismo do engine, turnos 5/10' },
+  'selftask-train': { fn: selftaskTrain, role: 'auto-aprimoramento', desc: 'AUTO-TREINO: matriz quântica (144 buckets) medindo campeões reais → selftrain.json → o site exibe' },
 };
 
 // Divisão oficial dos longtasks (fuso BRT, tz America/Sao_Paulo) — fonte única de verdade.
@@ -56,6 +61,14 @@ export const SCHEDULE = [
     timesBrt: ['20:30'], cronBrt: ['30 20 * * *'], engine: 'sandbox-longtask', localSkip: true,
     why: 'Minera comps da comunidade por modo REAL (斗祭/丰饶打猫/组织战/忍考/通灵兽/eventos) → meta_comps.json; o motor aprende padrões e se aprimora.',
   },
+  // v7.15 — CICLO DE AUTO-APRIMORAMENTO: 3 tasks EM SEQUÊNCIA a cada 30 minutos.
+  // UI/UX → auditoria → auto-treino: o site se audita, se corrige e se re-treina
+  // com a matriz quântica (144 buckets), gravando os campeões em selftrain.json.
+  {
+    job: 'selftask-30min', agents: ['selftask-uiux', 'selftask-audit', 'selftask-train'], role: 'AUTO-APRIMORAMENTO',
+    intervalMin: 30, timesBrt: ['*/30 a cada 30min'], cronBrt: ['*/30 * * * *'], engine: 'in-process',
+    why: 'Ciclo inteligente v7.15: aperfeiçoa UI/UX, se audita/corrige e se auto-treina com TODOS os dados para aprimorar simulações e comps — precisão de relógio quântico.',
+  },
 ];
 
 const args = process.argv.slice(2);
@@ -90,7 +103,7 @@ async function main() {
   state.heartbeat = { at: new Date().toISOString(), atBrt: brtNow(), host: 'local' };
 
   let ids = Object.keys(AGENTS);
-  if (ONLY) ids = ids.filter((i) => i === ONLY);
+  if (ONLY) ids = ids.filter((i) => ONLY.split(',').includes(i));
   if (WATCHDOG) {
     const failed = ids.filter((i) => (state.runs[i]?.consecutiveFails || 0) > 0);
     ids = failed;
