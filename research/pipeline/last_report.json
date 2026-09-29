@@ -1,50 +1,8 @@
 {
- "ranAt": "2026-09-29T21:33:58.606Z",
- "ranAtBrt": "2026-09-29 18:33 BRT",
+ "ranAt": "2026-09-29T22:03:45.682Z",
+ "ranAtBrt": "2026-09-29 19:03 BRT",
  "mode": "full",
  "agents": [
-  {
-   "id": "sync-official",
-   "ok": true,
-   "attempts": 2,
-   "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
-   "error": ""
-  },
-  {
-   "id": "sync-news",
-   "ok": true,
-   "attempts": 1,
-   "summary": "1 nova(s) notícia(s) em 9 canais",
-   "error": ""
-  },
-  {
-   "id": "sync-codes",
-   "ok": true,
-   "attempts": 1,
-   "summary": "0 sinal(is), 0 com códigos",
-   "error": ""
-  },
-  {
-   "id": "qa-tests",
-   "ok": true,
-   "attempts": 1,
-   "summary": "11 checks · 0 problema(s)",
-   "error": ""
-  },
-  {
-   "id": "translate-audit",
-   "ok": true,
-   "attempts": 1,
-   "summary": "nomes 100% · releases 100% · kits 99%",
-   "error": ""
-  },
-  {
-   "id": "completeness-scan",
-   "ok": true,
-   "attempts": 1,
-   "summary": "em jogo: 100 · fora: 43 · maior cobertura: 379 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
-   "error": ""
-  },
   {
    "id": "selftask-uiux",
    "ok": true,
