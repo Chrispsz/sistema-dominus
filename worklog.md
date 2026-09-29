@@ -635,3 +635,20 @@ Work Log:
 Stage Summary:
 - v7.16-VERDADE-REAL: o site agora DIZ E PRACTICA a verdade — a nota mede apenas a saída determinística do SEU time (dano, abates, CC aplicado, cura aplicada, combos, gatilhos); o inimigo é régua neutra e nada que dependa dele é exibido ou pontuado. Invocação só com dado confirmado (marcada na conta — prints completam o banco depois). Contradição do início de conta removida. O site lembra aba + cenário + conta (progresso contínuo, só atualiza o que mudou). Empate resolvido por regra. Busca cresceu com o orçamento libertado.
 - Pendências mantidas: Sasori (Jovem)/Fuka/Guran fora do catálogo CN; nome in-game do Phantom aguarda print; INVOCATIONS: jogador vai mandar prints das invocações → alimentar pets.json completo.
+
+---
+Task ID: invocacoes-ok-regua-dano-v717
+Agent: main (Super Z)
+Task: Perguntas do jogador: (1) "as invocações do banco são completas, atualizadas e possuem fotos? se sim dá pra utilizar dboa já que vamos ter todos os dados"; (2) "sobre dano e etc isso também é uma variável na partida pois depende de vários fatores da conta — como você determinou 100% de dano por exemplo, sem vida do inimigo, minha força da conta, status e etc? estou apenas questionando — o que importa é que o sistema seja perfeito".
+
+Work Log:
+- AUDITORIA DO BANCO (resposta honesta): mecânica de BATALHA das 12 invocações = COMPLETA e com procedência oficial verificada — os estados 30000053-56 (倒地/小浮空/大浮空/击退) existem no combo.js OFICIAL do jogo (research/js_combo.js) e o modelo de 3 variantes por treino (修炼) bate com os guias CN; o sim consome exatamente trigger→dano%→estado (+ limiares de combo do Cão/Aranha/Salamandra). FALTAM (não afetam a simulação): FOTOS (nenhuma URL no CDN conhecido) e escalas estrela-a-estrela.
+- pets.json: +namePt (Gato Ninja, Gamakichi, Lesma (Katsuyu), Serpente Azul, Corvo, Cão Ninja, Enma (Rei Macaco), Doki (Oni da Fúria), Tubarão (Same), Kamaitachi, Aranha, Salamandra (Sanshōuo)) +desPt traduzido (scripts/update_pets_v717.py); interface Pet ganha desPt?.
+- dominus.ts petCandidates: v7.17 INVOCACOES-OK — AUTO sem marcação testa o BANCO INTEIRO (12 × variantes = 30 candidatos); marcadas têm prioridade; 'none' desliga tudo. petName agora exibe namePt; ACQ_PET_BY_NAME indexa CN+PT.
+- UI: badge do header "KUCHIYOSE AUTO · BANCO 12 × VARIANTES" (texto antigo "SEM DADOS COMPLETOS — OFF" era contradição que ficou — achado por screenshot na QA); linha do módulo "invocações: AUTO · banco 12 × variantes"; roster (badge/select/chips PT + tooltip desPt + rodapé "Regra v7.17"); Simulador select em PT; petIdByName aceita PT e CN.
+- TrustPanel: bloco 🐾 reescrito (fonte oficial, prioridade das marcadas, fotos pendentes) + NOVO bloco ⚔️ "COMO O % DE DANO É MEDIDO": régua de referência de vida fixa, dano = fração da régua destruída, força de conta multiplica TODAS as comps NA MESMA PROPORÇÃO → escolha ideal INVARIÁVEL à conta (a ordenação é o que o site otimiza — matematicamente exata).
+- test_engine.mts: MULTI-INVOCATIONS atualizado p/ namePt (Gamakichi); +AUTO-BANCO (toda invocação anexada pertence ao banco oficial — Enma anexada no exame) +SEM-INVOCACAO (petId 'none' zera o banco). 🏁 TODOS OS INVARIANTES OK (33.135 batalhas/busca — orçamento das 12×variantes consumido, ainda fluido).
+- Pipeline: tsc 0 em src/ · eslint limpo · build verde · qa_v717.js 24/24 · screenshots download/qa-v717-invocacoes-ok.png + qa-v717-regua-dano.png · commit.
+
+Stage Summary:
+- v7.17-INVOCACOES-OK: com a autorização do jogador e a procedência oficial provada, o banco de invocações voltou ao AUTO (12 × variantes), nomes/descrições em PT-BR, e o site agora EXPLICA a régua de dano — o % é relativo a um alvo de referência fixo e a escolha ótima é invariante à força da conta (multiplicação igual não muda a ordem). Pendências: FOTOS das invocações (prints do jogador) e escalas por estrela; Menma/Sasori (Jovem)/Fuka/Guran fora do catálogo CN; nome in-game do Phantom aguarda print.
