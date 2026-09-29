@@ -11,6 +11,10 @@ import statesJson from '@/data/states.json'
 export interface ChaseSkill {
   skillId: string; name: string; des: string
   triggers: string[]; effects: string[]; allEffects: string[]; times: number
+  /** v7.26 — chase observado NÃO ATIVO na conta (rodapés 追打详情 29/09): sai do
+   *  cálculo até um print novo provar o contrário (evolução/ativação). */
+  inactive?: boolean
+  nota?: string
 }
 export interface SkillInfo {
   name: string; des: string; skillId: string; effects: string[]
@@ -131,18 +135,28 @@ export function leaderChases(team: Team): ChaseSkill[] {
   return base
 }
 
-export function buildChains(team: Team, extraChaseBudget = 0): Chain[] {
-  // extraChaseBudget: 追打次数+1 do esquadrão (汉[五尾] etc.) — cada perseguição
-  // do time dispara 1× a mais por rodada enquanto o buff estiver ativo.
-  // Perseguições disponíveis por membro
-  const memberChases: CombatChase[][] = []
-  leaderChases(team).forEach((c, k) =>
-    memberChases.push([{ ...c, memberIdx: 0, key: `L${k}` }]))
-  team.members.forEach((m, i) => {
-    const list: CombatChase[] = (m?.chases || []).map((c, k) => ({ ...c, memberIdx: i + 1, key: `${m?.id ?? 'x'}-${k}` }))
-    memberChases.push(list)
-  })
-  const all: CombatChase[] = memberChases.flat()
+export const STATE_KD = '30000053' // 倒地 DER
+export const STATE_KB = '30000056' // 击退 REP
+
+/**
+ * v7.26-CADEIA-VERDADE — regras decifradas dos rodapés 追打详情 (prints 29/09, 12
+ * contagens verificadas): a ordem de chase é a ORDEM DE AÇÃO do esquadrão
+ * (1手位→4手位), cada talento dispara até `times`× por cadeia (每回合至多触发[2]次 do
+ * 雷光奈落剑/表莲华), e 击退 NÃO perseguido faz o alvo CAIR: vira 倒地 e a cadeia
+ * continua (elo invisível — sem golpe, sem dano). A cadeia termina quando a
+ * varredura completa pela ordem de ação não acha chase para o estado atual.
+ * @param actionOrder memberIdx (0=líder, 1..3=membros) na ordem de ação; default
+ *        [0,1,2,3] = líder primeiro (comportamento antigo, quando a mov é desconhecida).
+ */
+export function buildChains(team: Team, extraChaseBudget = 0, actionOrder: number[] = [0, 1, 2, 3]): Chain[] {
+  const chasesOf = (idx: number): CombatChase[] => {
+    if (idx === 0) return leaderChases(team).map((c, k) => ({ ...c, memberIdx: 0, key: `L${k}` }))
+    const m = team.members[idx - 1]
+    return (m?.chases || []).filter(c => !c.inactive)
+      .map((c, k) => ({ ...c, memberIdx: idx, key: `${m?.id ?? 'x'}-${k}` }))
+  }
+  const all: CombatChase[] = (actionOrder.length === team.members.length + 1 ? actionOrder : [0, 1, 2, 3])
+    .flatMap(idx => chasesOf(idx))
 
   const startStates: { memberIdx: number; kind: 'mystic' | 'normal'; name: string; states: string[] }[] = []
   const lm = team.leader.mystics[team.cfg.mystic]
@@ -162,7 +176,8 @@ export function buildChains(team: Team, extraChaseBudget = 0): Chain[] {
       const steps: ChainStep[] = []
       let cur = start
       let guard = 0
-      while (MOVE_SET.has(cur) && guard < 14) {
+      let drops = 0
+      while (MOVE_SET.has(cur) && guard < 24) {
         guard++
         let fired = false
         for (const ch of all) {
@@ -176,7 +191,11 @@ export function buildChains(team: Team, extraChaseBudget = 0): Chain[] {
           fired = true
           break
         }
-        if (!fired) break
+        if (!fired) {
+          // QUEDA: 击退 sem perseguidor → o alvo bate no chão e fica 倒地 (elo invisível).
+          if (cur === STATE_KB && drops < 3) { cur = STATE_KD; drops++; continue }
+          break
+        }
       }
       if (steps.length > 0) {
         chains.push({ memberIdx: ss.memberIdx, kind: ss.kind, skillName: ss.name, startState: start, steps, length: steps.length + 1 })

@@ -363,7 +363,9 @@ function parsePassiveLayer(
 export function parseNinjaKit(n: Ninja): UnitKit {
   const mystic = n.mystic ? parseMysticSkill(n.mystic) : emptyKit()
   const normal = n.normal ? parseNormalSkill(n.normal) : emptyKit()
-  const chases = (n.chases || []).map(c => parseChaseSkill(c))
+  // v7.26: chases marcados inactive (observados NÃO ativos na conta — rodapés 追打详情)
+  // ficam fora do kit inteiro: não entram em relay, cadeia nem detalhe.
+  const chases = (n.chases || []).filter(c => !c.inactive).map(c => parseChaseSkill(c))
   const pas = parsePassiveLayer(n.passives || [])
   const flags = [mystic, normal, ...chases].flatMap(s => s.flags).concat(pas.flags)
   return {

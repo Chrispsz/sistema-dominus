@@ -22,6 +22,7 @@
 // não a ORDENAÇÃO (todos os times passam pela mesma função).
 // ============================================================
 import { KitSkill, UnitKit, relayChases } from './kit'
+import { STATE_KB, STATE_KD } from './nol'
 
 export interface SimUnit {
   id: string; name: string; row: 0 | 1 | 2 // 0=FRENTE 1=MEIO 2=FUNDO
@@ -118,11 +119,14 @@ interface LiveState {
   taken?: { chase?: number; normal?: number; mystic?: number } // aura do lado DEFENSOR (chefe de fase)
 }
 
-interface PendingState { target: number; state: string }
+interface PendingState { target: number; state: string; /** v7.26: quedas acumuladas deste elo (REP→DER) */ __drops?: number }
 
 interface Tally {
   dmg: number; combo: number; chainHits: number; petTriggers: number
   campReleases: number; chaseBonusRounds: number
+  /** v7.26: pico do contador de combo DENTRO de uma rodada (o contador do jogo
+   *  acumula na rodada e zera na próxima — não acumula a batalha inteira). */
+  comboPeak: number
   heal: number // v7.16: cura aplicada pelo lado DONO deste tally
   dmgByRound: number[]
   dmgTypes: { chase: number; normal: number; mystic: number }
@@ -212,8 +216,13 @@ function mysticHasEffect(m: KitSkill): boolean {
 }
 
 export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
+  // v7.26: o relay segue a ORDEM DE AÇÃO (célula 1 age primeiro) — regra do jogo
+  // decifrada nos rodapés 追打详情: o chase resolve no 1手位→4手位, não líder-primeiro.
   const mkRelay = (units: SimUnit[]): RelChase[] =>
-    units.flatMap((u, oi) => relayChases([u.kit]).map(c => ({ ...c, _used: 0, _owner: oi })))
+    units
+      .map((u, oi) => ({ u, oi }))
+      .sort((a, b) => (a.u.cell - b.u.cell) || (a.u.isLeader ? 0 : 1) - (b.u.isLeader ? 0 : 1))
+      .flatMap(({ u, oi }) => relayChases([u.kit]).map(c => ({ ...c, _used: 0, _owner: oi })))
   const ourChases = mkRelay(ours.units)
   const enemyChases = mkRelay(enemy.units)
   const ourLive = ours.units.map(u => newLive(u))
@@ -232,8 +241,8 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       ? Math.max(...units.map(u => u.kit.onEnemyMysticChaseBonus || 0))
       : 0
 
-  const ourTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, heal: 0, dmgByRound: [], dmgTypes: { chase: 0, normal: 0, mystic: 0 } }
-  const enemyTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, heal: 0, dmgByRound: [], dmgTypes: { chase: 0, normal: 0, mystic: 0 } }
+  const ourTally: Tally = { dmg: 0, combo: 0, comboPeak: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, heal: 0, dmgByRound: [], dmgTypes: { chase: 0, normal: 0, mystic: 0 } }
+  const enemyTally: Tally = { dmg: 0, combo: 0, comboPeak: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, heal: 0, dmgByRound: [], dmgTypes: { chase: 0, normal: 0, mystic: 0 } }
   let ourCcRounds = 0
   let enemyCcRounds = 0
   let mysticsCast = 0
@@ -346,6 +355,12 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         break // um estado → uma chase por vez
       }
       if (!fired) {
+        // v7.26 REGRA DO JOGO: 击退 (REP) não perseguido → o alvo CAI e fica 倒地
+        // (DER) e a cadeia continua — elo invisível (sem golpe, sem dano, sem combo).
+        if (p.state === STATE_KB) {
+          const drops = p.__drops || 0
+          if (drops < 3) { pending.unshift({ target: p.target, state: STATE_KD, __drops: drops + 1 }); continue }
+        }
         fireThresholds(selfRelay, comboBefore, tally, foeUnits, foeLive, p.target, ccImmuneFoe)
       }
     }
@@ -473,6 +488,12 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     const enemyChakra = { v: Math.min(CHAKRA_CAP, CHAKRA_START + round * CHAKRA_REGEN + (leaderFoe?.kit.leaderPassive?.chakraPerRound || 0) * 1) }
     ourChases.forEach(c => { c._used = 0 })
     enemyChases.forEach(c => { c._used = 0 })
+    // v7.26: o contador de combo do jogo ACUMULA NA RODADA e zera na próxima —
+    // o "pico 60" antigo acumulava a batalha inteira (conceito sem correspondência).
+    ourTally.comboPeak = Math.max(ourTally.comboPeak, ourTally.combo)
+    enemyTally.comboPeak = Math.max(enemyTally.comboPeak, enemyTally.combo)
+    ourTally.combo = 0
+    enemyTally.combo = 0
     ourLive.forEach(ls => { ls.campReleased = 0 })
     enemyLive.forEach(ls => { ls.campReleased = 0 })
     const dmgBefore = ourTally.dmg
@@ -573,7 +594,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     dmgByRound: ourTally.dmgByRound,
     dmgTypes: ourTally.dmgTypes,
     refHp: enemy.refHp || enemyMaxHp,
-    comboPeak: ourTally.combo,
+    comboPeak: ourTally.comboPeak,
     chainHits: ourTally.chainHits,
     petTriggers: ourTally.petTriggers,
     campReleases: ourTally.campReleases,

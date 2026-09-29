@@ -89,7 +89,7 @@ export default function Intel({ ownedIds, goToDominus }: {
   const gatoCurve = (bossProgressionJson as { gato?: Record<string, unknown>; petTrials?: Record<string, unknown>; summons?: Record<string, unknown> }).gato
   const petTrials = (bossProgressionJson as { petTrials?: Record<string, unknown> }).petTrials
   const summonsInfo = (bossProgressionJson as { summons?: Record<string, unknown> }).summons
-  const chainCalib = chainCalibJson as unknown as { titulo: string; comps: { id: string; time: string; jogoNormalStart: Record<string, number>; engineMelhorCfg?: number[]; engineCfgDefault: number[]; delta: string }[]; diagnostico: string[]; revisar: string[] }
+  const chainCalib = chainCalibJson as unknown as { titulo: string; regras: string[]; validacao: string[]; diagnosticoAnterior: string[]; revisar: string[] }
   const gatoHp = ((gatoCurve?.hpByLevel ?? {}) as Record<string, number>)
   const gatoRevisar = ((gatoCurve?.revisar ?? []) as string[])
   const GATO_HP_ORDEM = ['37/normal', '37/dificil', '37/extremo', '47/normal', '47/dificil', '47/extremo', '59/normal', '59/dificil', '59/extremo']
@@ -534,12 +534,15 @@ export default function Intel({ ownedIds, goToDominus }: {
             </div>
           )}
           {chainCalib && (
-            <div className="rounded-lg border border-rose-500/30 bg-rose-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-black text-rose-200 mb-1">🧪 CALIBRAÇÃO DE CADEIA — tela 追打详情 = verdade do jogo (conta nv.14, sem invocação)</p>
-              {chainCalib.comps.map((c, i) => (
-                <p key={i} className="text-[11px] text-rose-100/85 leading-relaxed">{c.id} · {c.time} — JOGO: {Object.values(c.jogoNormalStart).join('/')} × engine default: {c.engineCfgDefault.join('/')}{c.engineMelhorCfg ? ` · melhor cfg: ${c.engineMelhorCfg.join('/')}` : ''} → {c.delta}</p>
+            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 mb-3">
+              <p className="text-[11px] font-black text-emerald-200 mb-1">🧪 CALIBRAÇÃO DE CADEIA — RESOLVIDA: o motor reproduz o jogo 12/12 (rodapés 追打详情 29/09)</p>
+              {chainCalib.regras.map((r, i) => (
+                <p key={i} className="text-[11px] text-emerald-100/85 leading-relaxed">⚙️ {r}</p>
               ))}
-              <p className="text-[11px] text-amber-200/90 leading-relaxed mt-1">💡 {chainCalib.diagnostico[0]}</p>
+              {chainCalib.validacao.map((v, i) => (
+                <p key={i} className="text-[11px] text-emerald-200/90 leading-relaxed">✓ {v}</p>
+              ))}
+              <p className="text-[11px] text-amber-200/90 leading-relaxed mt-1">💡 Hipótese do clone (v7.25) substituída: a divergência era ordem de chase + queda do 击退 + normais de Sasuke/Temari — sem clones. {chainCalib.diagnosticoAnterior[1]}</p>
               <p className="text-[10px] text-rose-100/60 leading-relaxed">⏳ {chainCalib.revisar.join(' · ')}.</p>
             </div>
           )}

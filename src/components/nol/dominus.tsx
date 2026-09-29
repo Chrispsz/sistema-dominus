@@ -845,7 +845,7 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
                 {r.bestChain.steps.map((s, i) => (
                   <span key={i} className="inline-flex items-center gap-1">
                     <span className="text-emerald-400">→</span>
-                    <GradeBadge grade={NINJA_BY_ID[r.memberIds[s.memberIdx - 1]]?.grade || 'A'} />
+                    {s.memberIdx > 0 && <GradeBadge grade={NINJA_BY_ID[r.memberIds[s.memberIdx - 1]]?.grade || 'A'} />}
                     <span className="text-xs text-slate-300">{s.chase.name.replace(/[【】]/g, '')}</span>
                     <StateFlow from={s.trigger} to={s.caused} />
                   </span>

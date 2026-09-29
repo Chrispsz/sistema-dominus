@@ -834,12 +834,17 @@ export async function optimizeDominus(
       const formation = solveFormation(leader, s.combo)
       if (!formation.plan.length) continue
       const chaseBonus = hasChaseTeamBonus(leader, s.combo.map(id => NINJA_BY_ID[id] || null))
+      // v7.26: ordem de chase = ordem de ação (mov por célula) — regra dos rodapés 追打详情
+      const actionOrder = [
+        { idx: 0, mov: formation.leaderMov },
+        ...s.combo.map((id, i) => ({ idx: i + 1, mov: formation.plan.find(p => p.id === id)?.mov ?? 9 })),
+      ].sort((a, b) => a.mov - b.mov).map(o => o.idx)
       let bestForTrio: DominusResult | null = null
       for (const mi of mysticIdx) for (const ci of chaseIdx) for (const ni of normalIdx) {
         RUN_STATS.configsSwept++
         const cfg: LeaderCfg = { mystic: mi, normal: ni, chase: ci, passA: 0, passB: 0 }
         const team = makeTeam(leader.id, s.combo, cfg)
-        const chains = buildChains(team, chaseBonus)
+        const chains = buildChains(team, chaseBonus, actionOrder)
         if (!chains.length) continue
         const metrics = teamMetrics(team, chains)
         const breakdown = makeBreak(w, s.tp, metrics, chains.length, formation.quality, 0)
@@ -1088,7 +1093,12 @@ async function refineFinalists(
       const pet = best.petId ? PETS.find(p => p.id === best.petId)! : null
       const team: Team = { leader, cfg: best.cfg, members, pet, petVariant: best.petVariant }
       const chaseBonus = hasChaseTeamBonus(leader, members)
-      const chains = buildChains(team, chaseBonus)
+      // v7.26: ordem de chase = ordem de ação pela célula (célula 1 age primeiro)
+      const actionOrder = [
+        { idx: 0, cell: best.leaderCell },
+        ...members.map((m, i) => ({ idx: i + 1, cell: best.cells[i] || 5 })),
+      ].sort((a, b) => a.cell - b.cell).map(o => o.idx)
+      const chains = buildChains(team, chaseBonus, actionOrder)
       const metrics = chains.length ? teamMetrics(team, chains) : r.metrics
       const formation: FormationPlan = {
         plan: members.map((m, i) => {
