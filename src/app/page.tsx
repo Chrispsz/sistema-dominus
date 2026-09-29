@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
 import Simulator from '@/components/nol/simulator'
@@ -13,6 +13,7 @@ import { DominusAccount, DEFAULT_ACCOUNT, unlockedAtLevel } from '@/lib/dominus'
 
 const OWNED_KEY = 'nol-owned-v1'
 const ACCOUNT_KEY = 'nol-account-v1'
+const UI_KEY = 'nol-ui-v1'
 
 function makeTeam(
   leaderId: string,
@@ -39,6 +40,7 @@ export default function Home() {
   const [ownedIds, setOwnedIds] = useState<string[]>([])
   const [account, setAccount] = useState<DominusAccount>(DEFAULT_ACCOUNT)
   const [loaded, setLoaded] = useState(false)
+  const uiHydratedRef = useRef(false)
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -55,7 +57,15 @@ export default function Home() {
             setAccount({ ...parsed, farmInfinite: inf })
           }
         }
+        // 💾 PROGRESSO: restaura a ÚLTIMA ABA usada — o site é um progresso
+        // contínuo, você só atualiza o que mudou na conta.
+        const ui = localStorage.getItem(UI_KEY)
+        if (ui) {
+          const parsed = JSON.parse(ui) as { tab?: string }
+          if (parsed?.tab) setTab(parsed.tab)
+        }
       } catch { /* ignore */ }
+      uiHydratedRef.current = true
       setLoaded(true)
     }, 0)
     return () => clearTimeout(t)
@@ -68,6 +78,12 @@ export default function Home() {
   useEffect(() => {
     if (loaded) localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account))
   }, [account, loaded])
+
+  useEffect(() => {
+    if (uiHydratedRef.current) {
+      try { localStorage.setItem(UI_KEY, JSON.stringify({ tab })) } catch { /* ignore */ }
+    }
+  }, [tab])
 
   const setMainLevel = (lv: number) => {
     setAccount(a => ({ ...a, mainLevel: lv, unlocked: unlockedAtLevel(lv) }))
@@ -102,7 +118,7 @@ export default function Home() {
                 SISTEMA <span className="text-emerald-400 dominus-glow">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.15-PERFEICAO-TOTAL
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.16-VERDADE-REAL
               </p>
             </div>
           </div>
@@ -115,9 +131,15 @@ export default function Home() {
                 POOL: {ownedIds.length}
               </Badge>
             )}
+            {loaded && ownedIds.length > 0 && (
+              <Badge variant="outline" className="border-lime-500/40 text-lime-300 text-[10px] font-mono"
+                title="Seu progresso está salvo neste navegador: pool, nível do Main, talentos, invocações e a última tela usada. Só atualize o que mudou na conta.">
+                💾 PROGRESSO SALVO
+              </Badge>
+            )}
             <Badge variant="outline" className="border-amber-500/40 text-amber-300 text-[10px] font-mono">
               MAIN LV.{account.mainLevel} {account.petId === 'auto'
-                ? `· KUCHIYOSE AUTO${account.ownedPets?.length ? ` (${account.ownedPets.length}/12 SUAS)` : ''}`
+                ? `· KUCHIYOSE AUTO${account.ownedPets?.length ? ` (${account.ownedPets.length}/12 SUAS)` : ' · SEM DADOS COMPLETOS — OFF'}`
                 : account.petId === 'none' ? '· SEM INVOCACAO' : `· ${PETS.find(p => p.id === account.petId)?.namePt || ''}`}
             </Badge>
           </div>
@@ -138,7 +160,7 @@ export default function Home() {
 
           <TabsContent value="dominus">
             <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; O engine testa TODAS as triplas × posições × talentos × invocações e SIMULA cada batalha — a simulação domina a nota.
+              &gt; O engine testa TODAS as triplas × posições × talentos × invocações e SIMULA cada batalha — a nota mede só o que o SEU time produz (dado real).
             </p>
             <Dominus ownedIds={ownedIds} account={account} setAccount={setAccount} onLoadTeam={loadTeam} goToRoster={() => setTab('roster')} />
           </TabsContent>
@@ -175,7 +197,7 @@ export default function Home() {
       <footer className="mt-auto border-t border-stone-700/60 bg-stone-950/90">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 justify-between text-[11px] text-slate-500">
           <p className="font-mono">
-            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.15 · 12 cenários · comps da comunidade
+            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.16 · 12 cenários · nota VERDADE-REAL
           </p>
           <p className="font-mono">FEITO PARA DOMINAR · INFORMAÇÃO É PODER 🍥</p>
         </div>

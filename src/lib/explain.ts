@@ -71,13 +71,13 @@ export function whyThisComp(r: DominusResult, scId: string): string[] {
           : `chefe ainda a ${Math.round(100 - s.enemyHpLostPct)}% de vida no fim do limite`)
         break
       case 'survival':
-        out.push(`${s.ourAlive}/4 de pé após ${s.rounds} rodadas de desgaste`)
+        out.push(`${s.ourAlive}/4 sobrevivem ao desgaste da régua · ${Math.round(s.healDone)} de cura aplicada pelo kit`)
         break
       case 'fukuru':
-        out.push(`${Math.round(s.enemyHpLostPct)}% do HP do Gato · ${s.petTriggers} gatilho(s) de invocação · pico ${s.comboPeak} combos`)
+        out.push(`${Math.round(s.enemyHpLostPct)}% de dano no Gato de referência · ${s.petTriggers} gatilho(s) de invocação · pico ${s.comboPeak} combos`)
         break
       case 'abWolves':
-        out.push(`${6 - s.enemyAlive}/6 lobos abatidos com ${s.ourAlive}/4 de pé — quem AGUENTA a matilha pontua no ranking`)
+        out.push(`${6 - s.enemyAlive}/6 lobos abatidos — volume de abate é o que pontua no ranking semanal`)
         break
       case 'kyuubi1':
       case 'kyuubi2':
@@ -100,14 +100,12 @@ export function whyThisComp(r: DominusResult, scId: string): string[] {
           : `${s.enemyAlive} ninja(s) de elite sobrevivem — a pontuação do turno fica abaixo do teto`)
         break
       default:
-        out.push(`margem de ${Math.round(s.enemyHpLostPct - s.ourHpLostPct)}% contra o espelho do meta (iniciativa média ida e volta)`)
+        out.push(`pico ${s.comboPeak} combos · ${s.mysticsCast} místicos lançados contra o espelho do meta (iniciativa média ida e volta)`)
     }
-    // 2) sobrevivência (o outro lado da moeda)
+    // 2) custo REAL medido (não depende do inimigo: quem CAIU é evento)
     if (['farm', 'exam', 'fukuru', 'abWolves', 'phantom', 'kyuubi1', 'kyuubi2', 'kyuubi3'].includes(scId)) {
-      if (s.ourAlive === 4 && s.ourHpLostPct < 40) {
-        out.push(`os 4 terminam de pé com ${Math.round(100 - s.ourHpLostPct)}% de vida — margem para erros e lutas seguidas`)
-      } else if (s.ourAlive < 4) {
-        out.push(`${s.ourAlive}/4 sobrevivem — vitória real, mas com custo`)
+      if (s.ourAlive < 4) {
+        out.push(`${s.ourAlive}/4 sobrevivem à régua — vitória com custo real`)
       }
     }
     // 3) forma do dano: quanto cai na 1ª rodada

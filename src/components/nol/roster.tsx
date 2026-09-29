@@ -109,7 +109,7 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
             <div className="flex items-center gap-2 flex-wrap mb-2">
               <p className="text-xs font-bold text-slate-200">Invocações (Kuchiyose) — marque TODAS as suas</p>
               <Badge variant="outline" className="text-[9px] border-cyan-500/40 text-cyan-300 font-mono">
-                {ownedPets.length > 0 ? `${ownedPets.length}/12 marcadas` : 'nenhuma marcada = AUTO total'}
+                {ownedPets.length > 0 ? `${ownedPets.length}/12 marcadas` : 'nenhuma marcada = batalha SEM invocação'}
               </Badge>
               <Select value={account.petId === 'auto' || account.petId === 'none' ? account.petId : account.petId} onValueChange={v => setAccount({ ...account, petId: v })}>
                 <SelectTrigger className="bg-stone-800 border-stone-600 text-xs w-fit ml-auto h-7"><SelectValue /></SelectTrigger>
@@ -142,8 +142,9 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
               })}
             </div>
             <p className="text-[10px] text-slate-500 mt-2">
-              No AUTO o engine testa TODAS as invocações marcadas × variantes e anexa a que estende a sua cadeia (veja 🐾 no ranking).
-              Fixar uma = só ela entra na conta. Não marcou nenhuma? AUTO usa as 12 (comportamento antigo).
+              No AUTO o engine testa TODAS as invocações MARCADAS × variantes e anexa a que estende a sua cadeia (veja 🐾 no ranking).
+              Fixar uma = só ela entra na conta. Nenhuma marcada = batalha SEM invocação — a mecânica real varia por estrela/nível,
+              então o engine só usa invocação que VOCÊ confirmou aqui. Mande prints do jogo para o banco ficar completo.
             </p>
           </div>
         </CardContent>

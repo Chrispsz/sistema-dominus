@@ -70,6 +70,10 @@ export interface SimReport {
   ourCcRounds: number
   enemyCcRounds: number
   mysticsCast: number
+  /** v7.16 VERDADE-REAL: cura TOTAL aplicada pelo NOSSO lado (dado REAL do
+   *  nosso kit — substitui "X% de vida" nas notas, que dependia do dano
+   *  do inimigo = dado que não possuímos). */
+  healDone: number
 }
 
 // ---------------- Escalas calibradas ----------------
@@ -119,6 +123,7 @@ interface PendingState { target: number; state: string }
 interface Tally {
   dmg: number; combo: number; chainHits: number; petTriggers: number
   campReleases: number; chaseBonusRounds: number
+  heal: number // v7.16: cura aplicada pelo lado DONO deste tally
   dmgByRound: number[]
   dmgTypes: { chase: number; normal: number; mystic: number }
 }
@@ -227,8 +232,8 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       ? Math.max(...units.map(u => u.kit.onEnemyMysticChaseBonus || 0))
       : 0
 
-  const ourTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, dmgByRound: [], dmgTypes: { chase: 0, normal: 0, mystic: 0 } }
-  const enemyTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, dmgByRound: [], dmgTypes: { chase: 0, normal: 0, mystic: 0 } }
+  const ourTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, heal: 0, dmgByRound: [], dmgTypes: { chase: 0, normal: 0, mystic: 0 } }
+  const enemyTally: Tally = { dmg: 0, combo: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, heal: 0, dmgByRound: [], dmgTypes: { chase: 0, normal: 0, mystic: 0 } }
   let ourCcRounds = 0
   let enemyCcRounds = 0
   let mysticsCast = 0
@@ -394,7 +399,14 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
           .filter(x => selfUnits[x.k].hpMax > 0 && x.ls.hp > 0)
           .sort((a, b) => (a.ls.hp / selfUnits[a.k].hpMax) - (b.ls.hp / selfUnits[b.k].hpMax))
         const n = m.targets >= 999 ? wounded.length : 1
-        wounded.slice(0, n).forEach(x => { x.ls.hp = Math.min(selfUnits[x.k].hpMax, x.ls.hp + healVal) })
+        // v7.16: cura REAL aplicada entra no tally do lado que curou
+        let healed = 0
+        wounded.slice(0, n).forEach(x => {
+          const before = x.ls.hp
+          x.ls.hp = Math.min(selfUnits[x.k].hpMax, x.ls.hp + healVal)
+          healed += x.ls.hp - before
+        })
+        tally.heal += healed
       }
       if (m.dmg > 0) {
         const pow = (m.ninjutsuBased ? u.nin : u.atk) * (1 + st.growth / 100) *
@@ -569,5 +581,6 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     ourCcRounds,
     enemyCcRounds,
     mysticsCast,
+    healDone: ourTally.heal,
   }
 }

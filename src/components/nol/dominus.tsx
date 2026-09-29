@@ -8,8 +8,8 @@ import {
   LeaderCfg,
 } from '@/lib/nol'
 import {
-  optimizeDominus, bestMainVerdicts, starterMainVerdicts, acquisitionVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit, DominusAccount,
-  RUN_STATS, EngineProgress, StarterVerdict, AcquisitionVerdict,
+  optimizeDominus, bestMainVerdicts, acquisitionVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit, DominusAccount,
+  RUN_STATS, EngineProgress, AcquisitionVerdict,
 } from '@/lib/dominus'
 import { CURATED_FORMATIONS } from '@/lib/nol'
 import { rankGap, whyThisComp } from '@/lib/explain'
@@ -51,7 +51,6 @@ interface EngineStats {
 interface EngineData {
   results: DominusResult[]
   verdicts: MainVerdict[]
-  starter: StarterVerdict[]
   stats: EngineStats
   ms: number
   cc?: CCRun[]
@@ -93,6 +92,9 @@ function todayFocus(mainLevel: number): { ids: ScenarioId[]; note: string } {
   return { ids, note: parts.join(' · ') }
 }
 
+const SCENARIO_KEY = 'nol-scenario-v1'
+const VALID_SCENARIOS = new Set<string>(SCN.map(s => s.id))
+
 export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goToRoster }: Props) {
   const [scenario, setScenario] = useState<ScenarioId>('arena')
   const [leaderFilter, setLeaderFilter] = useState<string>('auto')
@@ -101,6 +103,7 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
   const [err, setErr] = useState('')
   const [today, setToday] = useState<{ ids: ScenarioId[]; note: string } | null>(null)
   const autoSetRef = useRef<ScenarioId | null>(null)
+  const uiHydratedRef = useRef(false) // só persiste DEPOIS de restaurar o progresso
 
   // ♾️ MODO DAS MASMORRAS — TOGGLE 100% MANUAL (sem automático por nível):
   // LIGADO = Infinito (10 turnos, o boss volta) · DESLIGADO = Níveis (5 turnos).
@@ -110,19 +113,34 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
 
   const sc = SCENARIOS.find(s => s.id === scenario)!
 
+  // 💾 PROGRESSO: o site LEMBRA o cenário onde você parou (só atualiza quando
+  // VOCÊ muda — nada de preencher de novo a cada visita).
+  useEffect(() => {
+    if (uiHydratedRef.current) {
+      try { localStorage.setItem(SCENARIO_KEY, scenario) } catch { /* ignore */ }
+    }
+  }, [scenario])
+
   // 🎯 O que importa HOJE: prioridade por dia da semana + nível da conta.
-  // Se o usuário ainda não escolheu outro cenário, acompanha a prioridade.
+  // Se o usuário já usou o site, o cenário SALVO vence a prioridade do dia.
   useEffect(() => {
     const t = setTimeout(() => {
       const f = todayFocus(account.mainLevel)
       setToday(f)
+      let restored: ScenarioId | null = null
+      try {
+        const saved = localStorage.getItem(SCENARIO_KEY)
+        if (saved && VALID_SCENARIOS.has(saved)) restored = saved as ScenarioId
+      } catch { /* ignore */ }
+      const initial = restored || f.ids[0]
       setScenario(cur => {
         if (autoSetRef.current === null || cur === autoSetRef.current) {
-          autoSetRef.current = f.ids[0]
-          return f.ids[0]
+          autoSetRef.current = initial
+          return initial
         }
         return cur
       })
+      uiHydratedRef.current = true
     }, 0)
     return () => clearTimeout(t)
   }, [account.mainLevel])
@@ -150,8 +168,6 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
           const verdicts = leaderFilter === 'auto' && results.length > 0
             ? await bestMainVerdicts(ownedIds, sc, account, results)
             : []
-          // Main inicial por último (reseta RUN_STATS) — stats já capturados
-          const starter = leaderFilter === 'auto' ? await starterMainVerdicts(ownedIds) : []
           if (!alive()) return
           // ⚔️ VS COMUNIDADE: mede o núcleo de cada tier da comunidade NA CONTA
           // (core travado + lacunas do pool) — mesma simulação determinística.
@@ -177,7 +193,7 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
               ccRuns.push({ dungeonId: ccD.id, tierIdx: ti, tier, result: cRes[0] || null, missing, locked })
             }
           }
-          const ed: EngineData = { results, verdicts, starter, stats, ms: stats.msElapsed, cc: ccRuns }
+          const ed: EngineData = { results, verdicts, stats, ms: stats.msElapsed, cc: ccRuns }
           // 🎯 PRÓXIMAS AQUISIÇÕES (v7.14 — início de conta): qual S/SS contratar
           // primeiro com o farm — ganho real medido na simulação, por conta.
           if (alive()) {
@@ -242,7 +258,9 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
               <h3 className="font-black text-emerald-300 tracking-widest text-sm">MÓDULO DOMINUS · MEGA QUEBRA-CABEÇA v7</h3>
               <p className="text-xs text-slate-400">
                 {ownedIds.length} ninjas no pool · Main lv.{account.mainLevel} ({talentCount(account)} talentos) ·
-                {account.petId === 'auto' ? ' invocação AUTO' : account.petId === 'none' ? ' sem invocação' : ' invocação fixa'} ·
+                {account.petId === 'auto'
+                  ? (account.ownedPets?.length ? ` invocação AUTO (${account.ownedPets.length} SUAS)` : ' invocações: OFF até marcar as suas')
+                  : account.petId === 'none' ? ' sem invocação' : ' invocação fixa'} ·
                 TODAS as triplas × posições 3×3 × 5 mains × talentos, tudo simulado
               </p>
             </div>
@@ -493,11 +511,6 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
         </div>
       </details>
 
-      {/* Melhor Main para COMEÇAR (conta nova — até liberar a troca de main) */}
-      {leaderFilter === 'auto' && data && data.starter.length > 0 && (
-        <StarterPanel starter={data.starter} />
-      )}
-
       {/* DOUTRINA — a matemática e a filosofia dos metas */}
       <Doutrina />
 
@@ -651,31 +664,45 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
   )
 }
 
-/** POR QUÊ CONFIAR — o que o engine garante e onde o jogo real varia. */
+/** 🛡️ COMO A SIMULAÇÃO FUNCIONA — o que é GARANTIDO, o que ENTRA e o que fica FORA por honestidade. */
 function TrustPanel() {
   return (
     <details className="rounded-xl border border-cyan-500/25 bg-stone-900/60">
       <summary className="cursor-pointer select-none px-4 py-3 text-sm font-black text-cyan-300 tracking-widest">
-        🛡️ POSSO USAR ESSAS COMPS NA PRÁTICA COM CERTEZA?
+        🛡️ COMO A SIMULAÇÃO FUNCIONA — O QUE É GARANTIDO E O QUE FICA FORA
       </summary>
       <div className="px-4 pb-4 space-y-2 text-[11px] leading-relaxed">
         <p className="text-slate-300">
           <b className="text-emerald-300">✅ O que é GARANTIDO:</b> a busca testou TODAS as triplas do seu pool × todos os mains ×
           todas as posições do grid oficial × todos os talentos desbloqueados × invocações × pares de passivas — e cada finalista
-          passou por batalha SIMULADA determinística (zero RNG) com os dados oficiais do jogo. Mesma conta → mesmo ranking, SEMPRE.
-          Os talentos, células (Nº1-9) e a ordem de ação já vêm resolvidos: é copiar exatamente como está no card.
+          passou por batalha SIMULADA determinística (zero RNG) com os dados oficiais do jogo. Mesma conta → mesmo ranking, SEMPRE
+          (até EMPATE tem desempate por regra explícita: sim → cadeia → aberturas → poder → trio).
         </p>
         <p className="text-slate-300">
-          <b className="text-amber-300">⚠️ O que pode variar no jogo real:</b> combo/acerto têm RNG (o simulador usa a expectativa
-          matemática exata), iniciativa em PvP oscila (o engine já mede os DOIS sentidos), e o level/equipamento do inimigo real
-          difere da referência. Efeito prático: comps separadas por 1–3 pontos são equivalentes NA PRÁTICA — a ORDEM do top 3 pode
-          oscilar numa luta específica, mas a SELEÇÃO (quem entra no top 8) não muda.
+          <b className="text-sky-300">📥 O que ENTRA na conta (só dado REAL do seu lado):</b> kits oficiais das 346 cartas (custo de
+          chakra, cooldown, entrada, efeitos, estados de movimento), economia de chakra (20 + 20/rodada, teto 100), ordem oficial
+          das células 1-9, autômato de perseguições com orçamento dinâmico (+chase), ritmo de Interrupção, auras do esquadrão,
+          DoT/cura/crescimento, evolução por nível do Main — e a pergunta que o ranking responde: <b>dadas TODAS as regras de cada
+          modo, qual comp produz a MELHOR SAÍDA?</b> A nota só mede o que o SEU time produz: dano causado, abates, CC aplicado,
+          cura aplicada, combos, gatilhos. O que o inimigo faria na batalha <u>não existe nos nossos dados</u> — então não é
+          exibido nem pontuado (v7.16: % de sobrevivência e &quot;margem&quot; saíram do site).
         </p>
         <p className="text-slate-300">
-          <b className="text-sky-300">📌 Regras de uso:</b> ① use EXATAMENTE os talentos e células indicados (o mov1 abre a cadeia);
-          ② trocou 1 ninja, invocação ou subiu de nível → recalcule (o botão ajustar Main/invocação re-roda tudo);
-          ③ a comp é a melhor PARA SUA CONTA (pool + nível + invocação), não um meta global de servidor;
-          ④ prefira a Nº1–Nº3 pela margem — as demais são sidegrades por estilo (ex.: Nº4 com jutsu místico toda rodada é mais divertida).
+          <b className="text-amber-300">⚠️ O que fica FORA por honestidade:</b> ① kit/dano/IA do inimigo real — o adversário da
+          simulação é uma RÉGUA NEUTRA (mesma régua para todas as comps), não uma previsão da luta real; ② RNG do jogo (acerto/
+          crítico) — o simulador usa a expectativa matemática exata; ③ nível/equipamento do inimigo variável. Efeito prático:
+          comps separadas por 1–3 pontos são equivalentes NA PRÁTICA — a SELEÇÃO do top não muda, a ordem dentro dela pode oscilar.
+        </p>
+        <p className="text-slate-300">
+          <b className="text-orange-300">🐾 Invocações — regra nova v7.16:</b> só entram as que VOCÊ marcar em Minha Conta (o engine
+          testa todas as suas × variantes e anexa a que estende a cadeia). Nenhuma marcada = batalha SEM invocação — o banco tem
+          12, mas a mecânica real varia por estrela/nível/escolha, então dado não confirmado NÃO é inventado. Mande prints das
+          invocações do jogo para o banco ficar completo e o engine passar a usá-las.
+        </p>
+        <p className="text-slate-300">
+          <b className="text-emerald-300">📌 Regras de uso:</b> ① use EXATAMENTE os talentos e células indicados (o mov1 abre a cadeia);
+          ② trocou 1 ninja ou subiu de nível → recalcule (o cache re-roda sozinho); ③ a comp é a melhor PARA SUA CONTA (pool + nível +
+          talentos), não um meta global de servidor; ④ prefira a Nº1–Nº3 pela margem — as demais são sidegrades por estilo.
         </p>
       </div>
     </details>
@@ -896,53 +923,6 @@ function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
         </span>
       </div>
     </div>
-  )
-}
-
-/** MELHOR MAIN PARA COMEÇAR: conta nova (lv 20, talento slot 1) — o caminho até liberar a troca de main. */
-function StarterPanel({ starter }: { starter: StarterVerdict[] }) {
-  if (!starter.length) return null
-  const top = starter[0]
-  const l = LEADER_BY_ID[top.leaderId]
-  if (!l) return null
-  return (
-    <Card className="bg-stone-900/70 border-lime-500/25">
-      <CardContent className="p-4">
-        <h3 className="font-black text-lime-300 tracking-widest text-sm mb-1">🌱 MELHOR MAIN PARA COMEÇAR</h3>
-        <p className="text-[10px] text-slate-500 mb-3">
-          Simulado com conta nova (lv 20, só os primeiros talentos) · cada 5 níveis libera o próximo Main (guia oficial CN) —
-          este é o caminho até poder trocar de Main.
-        </p>
-        <div className="flex items-start gap-3 flex-wrap">
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="text-2xl">🥇</span>
-            <LeaderFace leader={l} size={52} />
-            <div>
-              <p className="text-sm font-black text-lime-300">{l.elementIcon} {l.namePt.split(' (')[0]}</p>
-              <p className="text-[10px] text-slate-500 font-mono">score {top.score} · cadeia {top.maxChain} golpes</p>
-            </div>
-          </div>
-          <div className="flex gap-1.5 flex-wrap min-w-[200px] flex-1">
-            {top.notes.map((n, i) => (
-              <Badge key={i} variant="outline" className="text-[10px] border-lime-500/40 text-lime-200/90 whitespace-normal h-auto py-0.5">✦ {n}</Badge>
-            ))}
-          </div>
-        </div>
-        {top.bestTrioNames.length > 0 && (
-          <p className="text-[10px] text-slate-500 mt-2 font-mono">
-            melhor trio simulado: {top.bestTrioNames.join(' + ')}
-          </p>
-        )}
-        {starter.length > 1 && (
-          <p className="text-[10px] text-slate-500 mt-1 font-mono">
-            alternativas: {starter.slice(1, 3).map((s, i) => {
-              const alt = LEADER_BY_ID[s.leaderId]
-              return `${i + 2}º ${alt?.elementIcon || ''} ${alt?.namePt.split(' (')[0] || '?'} (score ${s.score})`
-            }).join(' · ')}
-          </p>
-        )}
-      </CardContent>
-    </Card>
   )
 }
 

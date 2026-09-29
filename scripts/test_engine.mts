@@ -1,7 +1,7 @@
 // Teste de fumaça do motor DOMINUS v6 — matemática absoluta + amplificadores
 // Uso: bun scripts/test_engine.ts
 import { NINJAS, SCENARIOS, BASE_CHAR_BY_ID, PETS } from '../src/lib/nol'
-import { optimizeDominus, acquisitionVerdicts, DEFAULT_ACCOUNT, unlockedAtLevel, starterMainVerdicts, RUN_STATS } from '../src/lib/dominus'
+import { optimizeDominus, acquisitionVerdicts, DEFAULT_ACCOUNT, unlockedAtLevel, starterMainVerdicts, cmpDominusResult, RUN_STATS } from '../src/lib/dominus'
 
 const all = NINJAS.map(n => n.id)
 // v7.12: o toggle do Modo Infinito é 100% MANUAL — a conta do teste liga o
@@ -188,6 +188,27 @@ const petRes = await optimizeDominus(all, SCENARIOS.find(s => s.id === 'exam')!,
 const pet2Name = PETS.find(p => p.id === '2')?.name
 assert(petRes.every(r => !r.petName || r.petName === pet2Name),
   `MULTI-INVOCATIONS: AUTO com 1 marcada anexa só ela (${petRes.map(r => r.petName).filter(Boolean).slice(0, 2).join(', ') || 'nenhuma'})`)
+
+// v7.16: VERDADE-REAL — invocação é dado que o JOGADOR confirma; sem marcação,
+// o engine NÃO inventa (o banco tem 12, mas mecânica real varia por estrela/nível)
+const noPetAcc = { ...DEFAULT_ACCOUNT, mainLevel: 60, unlocked: unlockedAtLevel(60), petId: 'auto', petVariant: -1 }
+const noPetRes = await optimizeDominus(all, SCENARIOS.find(s => s.id === 'exam')!, 4, 'auto', noPetAcc)
+assert(noPetRes.every(r => !r.petName),
+  `VERDADE-REAL: sem invocações marcadas → batalha SEM invocação (${noPetRes.filter(r => r.petName).length} comps com pet inventado)`)
+assert(typeof fkRes[0]!.sim!.healDone === 'number' && fkRes[0]!.sim!.healDone >= 0,
+  `VERDADE-REAL: cura aplicada medida no relatório (${Math.round(fkRes[0]!.sim!.healDone)} de cura no topo do Gato)`)
+
+// v7.16: DESPATE TOTAL — duas comps com nota idêntica NUNCA dependem do sort do
+// motor JS: score → sim → cadeia → aberturas → poder → trio (ordem estável)
+const tieA = await optimizeDominus(all, SCENARIOS[0], 10, 'auto', account)
+const tieB = await optimizeDominus(all, SCENARIOS[0], 10, 'auto', account)
+const tieKey = (rs: typeof tieA) => rs.map(r => `${r.score}|${r.simScore}|${[...r.memberIds].sort().join('+')}`).join(';')
+assert(tieKey(tieA) === tieKey(tieB), 'DESEMPATE TOTAL: ranking com empates é estável entre execuções')
+// a lista final já vem em ORDEM CANÔNICA (cmpDominusResult) — reordenar não muda nada
+const canon = [...tieA].sort(cmpDominusResult)
+assert(canon.map(r => `${r.leaderId}|${[...r.memberIds].sort().join('+')}|${r.score}|${r.simScore}`).join(';') ===
+  tieA.map(r => `${r.leaderId}|${[...r.memberIds].sort().join('+')}|${r.score}|${r.simScore}`).join(';'),
+  'DESEMPATE TOTAL: lista final já está em ordem canônica (re-sort é identidade)')
 
 console.log(failures === 0 ? '\n🏁 TODOS OS INVARIANTES OK' : `\n💥 ${failures} invariantes violados`)
 process.exit(failures === 0 ? 0 : 1)

@@ -26,7 +26,7 @@
 import {
   NINJA_BY_ID, NINJAS, LEADERS, PETS, buildChains, teamMetrics,
   Team, TeamMetrics, Chain, LeaderCfg, DEFAULT_LEADER_CFG, Scenario, MOVE_SET, Leader, Ninja,
-  SCENARIOS, BASE_CHAR_BY_ID,
+  SCENARIOS, BASE_CHAR_BY_ID, Pet,
 } from './nol'
 import { ninjaPower, leaderPower, TeamPower } from './power'
 import { SimReport, simulateBattle } from './sim'
@@ -167,9 +167,9 @@ export interface DominusAccount {
    *  o chefe volta) · false/ausente = NÍVEIS (5 turnos; derrotou, acabou).
    *  Sem automático por nível — o botão é o comando (pedido do jogador). */
   farmInfinite?: boolean
-  /** v7.15 — Invocações QUE A CONTA TEM: o engine testa TODAS as marcadas
-   *  (× variantes) e anexa a que estende a cadeia. Vazio/ausente = AUTO total
-   *  (todas as 12) — comportamento antigo preservado. */
+  /** v7.16 VERDADE-REAL — Invocações CONFIRMADAS pela conta: o engine testa
+   *  TODAS as marcadas (× variantes) e anexa a que estende a cadeia.
+   *  Vazio/ausente = batalha SEM invocação (dado não confirmado não entra). */
   ownedPets?: string[]
 }
 
@@ -329,12 +329,14 @@ const sumBreak = (b: ScoreBreakdown) =>
   b.sim + b.power + b.combo + b.cc + b.utility + b.position + b.chakra + b.pet
 
 // ---------------- Estágio 3: SIMULAÇÃO (a verdade final) ----------------
-// O simulador roda ~9.000 batalhas/s (benchmark M10). v7.12: SIM_CAP 30.000
-// (dezenas de milhares de batalhas por busca) — a dedução SEM CLONE removeu
-// triplas redundantes, então a busca cresceu dentro do mesmo orçamento.
+// O simulador roda ~9.000 batalhas/s (benchmark M10). v7.16: com a invocação
+// não confirmada fora da batalha (VERDADE-REAL), o orçamento de sim que as
+// 12 pets consumiam foi REINVESTIDO na busca — mais trios sobrevivem, mais
+// finalistas recebem refinamento de posição/passiva (teste ainda mais
+// possibilidades, pedido permanente do jogador).
 const SIM_CAP = 30000           // teto p/ dispositivos fracos (worker não bloqueia a UI)
-const FINALIST_CAP = 144        // quem recebe permutação de posição + invocação + passivas
-const SURVIVOR_CAP = 1200       // por Main, entrada do Estágio 2
+const FINALIST_CAP = 180        // quem recebe permutação de posição + invocação + passivas
+const SURVIVOR_CAP = 1800       // por Main, entrada do Estágio 2
 
 function avgStatsOf(pool: Ninja[]): { life: number; attack: number; defense: number; ninjutsu: number; resistance: number } {
   if (!pool.length) return { life: 80, attack: 80, defense: 80, ninjutsu: 80, resistance: 80 }
@@ -352,12 +354,15 @@ function avgStatsOf(pool: Ninja[]): { life: number; attack: number; defense: num
 
 export function simLine(sc: string, r: SimReport): string {
   const inf = farmInfiniteActive()
+  // v7.16 VERDADE-REAL: toda frase mede SAÍDA NOSSA (dano/abates/CC/cura/combos
+  // aplicados na régua de referência) — zero "% de vida" ou margem, que dependem
+  // do dano do inimigo (dado que não possuímos).
   if (sc === 'abWolves')
-    return `⚔️ SIM: ${6 - r.enemyAlive}/6 lobos abatidos${inf ? ' (a matilha não acaba — 10 turnos de volume)' : ' · nível limpo no teto de 5 turnos'} · ${r.ourAlive}/4 de pé com ${Math.round(100 - r.ourHpLostPct)}% de vida`
+    return `⚔️ SIM: ${6 - r.enemyAlive}/6 lobos abatidos${inf ? ' · a matilha não acaba — 10 turnos de volume' : ' · nível limpo no teto de 5 turnos'} · pico ${r.comboPeak} combos · ${r.mysticsCast} místicos lançados`
   if (sc === 'guildboss')
-    return `⚔️ SIM: ${Math.round(100 * r.dmgTotal / Math.max(1, r.refHp ?? 1))}% da referência semanal do chefe em ${r.rounds} rodadas · ${r.ourAlive}/4 de pé · margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%`
+    return `⚔️ SIM: ${Math.round(100 * r.dmgTotal / Math.max(1, r.refHp ?? 1))}% da referência semanal do chefe em ${r.rounds} rodadas · ${r.chainHits} golpes de cadeia · ${Math.round(r.healDone)} de cura aplicada`
   if (sc === 'phantom')
-    return `⚔️ SIM: onda elite ${r.enemyAlive === 0 ? `limpa em ${r.ttk} turno(s)${inf ? ' · a próxima entra na hora (10 turnos de score)' : ' · teto de 5 turnos'}` : `${r.enemyAlive} de pé`} · ${r.ourAlive === 4 ? '4/4' : `${r.ourAlive}/4`} · margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%`
+    return `⚔️ SIM: onda elite ${r.enemyAlive === 0 ? `limpa em ${r.ttk} turno(s)${inf ? ' · a próxima entra na hora (10 turnos de score)' : ' · teto de 5 turnos'}` : `${r.enemyAlive} de pé`} · pico ${r.comboPeak} combos · ${r.chainHits} golpes de cadeia`
   if (sc === 'kyuubi1' || sc === 'kyuubi2' || sc === 'kyuubi3') {
     const t = r.dmgTypes
     const tot = Math.max(1, t.chase + t.normal + t.mystic)
@@ -368,19 +373,21 @@ export function simLine(sc: string, r: SimReport): string {
   }
   if (sc === 'fukuru')
     return inf
-      ? `⚔️ SIM: ${Math.round(r.enemyHpLostPct)}% do Gato em ${r.rounds}/10 turnos · ${r.petTriggers} gatilhos de invocação · pico ${r.comboPeak} combos${r.campReleases > 0 ? ` · campo ×${r.campReleases}` : ''}${r.chaseBonusRounds > 0 ? ` · chase+1 em ${r.chaseBonusRounds} rodadas` : ''}`
+      ? `⚔️ SIM: ${Math.round(r.enemyHpLostPct)}% de dano no Gato de referência em ${r.rounds}/10 turnos · ${r.petTriggers} gatilhos de invocação · pico ${r.comboPeak} combos${r.campReleases > 0 ? ` · campo ×${r.campReleases}` : ''}${r.chaseBonusRounds > 0 ? ` · chase+1 em ${r.chaseBonusRounds} rodadas` : ''}`
       : r.enemyAlive === 0
-        ? `⚔️ SIM: gato do nível derrotado em ${r.ttk}/5 turnos · ${Math.round(100 - r.ourHpLostPct)}% da vida preservada`
-        : `⚔️ SIM: gato do nível a ${Math.round(100 - r.enemyHpLostPct)}% de vida após os 5 turnos`
+        ? `⚔️ SIM: gato do nível derrotado em ${r.ttk}/5 turnos · pico ${r.comboPeak} combos · ${r.mysticsCast} místicos lançados`
+        : `⚔️ SIM: ${Math.round(r.enemyHpLostPct)}% de dano no gato do nível após os 5 turnos`
   if (sc === 'exam')
     return r.enemyAlive > 0
       ? `⚔️ SIM: chefe a ${Math.round(100 - r.enemyHpLostPct)}% de vida após ${r.rounds} rodadas`
-      : `⚔️ SIM: chefe morto em ${r.ttk} rodadas · ${Math.round(100 - r.ourHpLostPct)}% da vida preservada`
+      : `⚔️ SIM: chefe morto em ${r.ttk} rodadas · ${r.chainHits} golpes de cadeia · ${Math.round(r.healDone)} de cura aplicada`
   if (sc === 'farm')
     return `⚔️ SIM: onda limpa em ${r.ttk} rodadas · ${r.enemyAlive === 0 ? 'varredura total' : `${r.enemyAlive} inimigos de pé`}`
   if (sc === 'survival')
-    return `⚔️ SIM: ${Math.round(100 - r.ourHpLostPct)}% da vida após ${r.rounds} rodadas · ${r.ourAlive}/4 de pé`
-  return `⚔️ SIM: margem ${Math.round(r.enemyHpLostPct - r.ourHpLostPct)}%${r.enemyAlive === 0 ? ` · vitória em ${r.ttk} rodadas` : ''}`
+    return `⚔️ SIM: ${Math.round(r.healDone)} de cura aplicada em ${r.rounds} rodadas · CC aplicado em ${r.enemyCcRounds} rodada(s) · ${r.ourAlive}/4 de pé`
+  return r.enemyAlive === 0
+    ? `⚔️ SIM: vitória em ${r.ttk} rodadas · pico ${r.comboPeak} combos · ${r.mysticsCast} místicos lançados`
+    : `⚔️ SIM: espelho não caiu em ${r.rounds} rodadas · pico ${r.comboPeak} combos · ${r.enemyCcRounds} rodada(s) de CC aplicado`
 }
 
 /** Roda a batalha determinística do cenário contra o adversário de referência. */
@@ -630,11 +637,14 @@ function makeTeam(leaderId: string, memberIds: string[], cfg: LeaderCfg): Team {
 function petCandidates(account: DominusAccount): { petId: string | null; variant: number }[] {
   if (account.petId === 'none') return [{ petId: null, variant: 0 }]
   if (account.petId === 'auto') {
-    // v7.15 — testa TODAS as invocações MARCADAS da conta (× variantes).
-    // Se a conta não marcou nenhuma, mantém o AUTO total (as 12).
-    const owned = account.ownedPets?.length
-      ? PETS.filter(p => account.ownedPets!.includes(p.id))
-      : PETS
+    // v7.16 VERDADE-REAL: invocação só entra com dado CONFIRMADO pelo jogador
+    // (marcada em Minha Conta). O banco tem 12, mas mecânica real varia por
+    // estrela/nível/escolha de variante — sem dado completo, o engine NÃO
+    // inventa: a batalha roda SEM invocação até o jogador marcar as suas.
+    const owned = (account.ownedPets || [])
+      .map(id => PETS.find(p => p.id === id))
+      .filter((p): p is Pet => !!p)
+    if (!owned.length) return [{ petId: null, variant: 0 }]
     const out: { petId: string; variant: number }[] = []
     for (const p of owned) for (let v = 0; v < p.variants.length; v++) out.push({ petId: p.id, variant: v })
     return out
@@ -864,7 +874,7 @@ export async function optimizeDominus(
     }
   }
 
-  results.sort((a, b) => b.score - a.score)
+  results.sort(cmpDominusResult)
   await tick(2, 'talentos varridos — montando shortlist da simulação', 53)
 
   // ---- ESTÁGIO 3: SIMULAÇÃO DE TODOS OS SOBREVIVENTES (a verdade final) ----
@@ -910,7 +920,7 @@ export async function optimizeDominus(
     })
   }
   head.forEach(h => { h.score = sumBreak(h.breakdown) })
-  head.sort((a, b) => b.score - a.score)
+  head.sort(cmpDominusResult)
 
   // ---- ESTÁGIO 4: FINALISTAS — posições × invocações × passivas POR SIMULAÇÃO ----
   // v7.13: quem entra no refinamento agora é escolhido por DUAS filas — a nota
@@ -941,7 +951,7 @@ export async function optimizeDominus(
   await tick(4, 'refinando finalistas: posições × invocações × passivas', 92)
   await refineFinalists(finalists, scenario, account, avg, finalists.length, async (i, n) =>
     tick(4, `refinando finalista ${i + 1}/${n} (posições × invocações × passivas)`, 92 + ((i + 1) / n) * 7))
-  head.sort((a, b) => b.score - a.score)
+  head.sort(cmpDominusResult)
 
   // Diversidade: máx. 3 por main, trio único
   const perLeader: Record<string, number> = {}
@@ -1124,7 +1134,7 @@ async function refineFinalists(
       r.score = sumBreak(breakdown)
     }
   }
-  head.sort((a, b) => b.score - a.score)
+  head.sort(cmpDominusResult)
 }
 
 /** Motivos de AMPLIFICADOR (v3): o que o poder individual nunca mostrou. */
@@ -1388,6 +1398,27 @@ function kCombinations(ids: string[], k: number): string[][] {
   }
   rec(0, [])
   return res
+}
+
+/**
+ * v7.16 — ORDEM TOTAL determinística (desempate matemático completo):
+ * score → simScore → cadeia máxima → aberturas → poder → trio (lexicográfico).
+ * Comps com nota IDÊNTICA nunca mais dependem da estabilidade do sort do
+ * motor JS: mesma conta → mesma ordem, sempre (precisão absurda = até o
+ * EMPATE é resolvido por regra explícita, não por acaso).
+ */
+export function cmpDominusResult(a: DominusResult, b: DominusResult): number {
+  if (b.score !== a.score) return b.score - a.score
+  const sa = a.simScore || 0
+  const sb = b.simScore || 0
+  if (sb !== sa) return sb - sa
+  if (b.metrics.maxChain !== a.metrics.maxChain) return b.metrics.maxChain - a.metrics.maxChain
+  if (b.chainCount !== a.chainCount) return b.chainCount - a.chainCount
+  if (b.powerAvg !== a.powerAvg) return b.powerAvg - a.powerAvg
+  const ka = [...a.memberIds].sort().join('+')
+  const kb = [...b.memberIds].sort().join('+')
+  if (ka !== kb) return ka < kb ? -1 : 1
+  return a.leaderId < b.leaderId ? -1 : a.leaderId > b.leaderId ? 1 : 0
 }
 
 export const DEFAULT_CFG = DEFAULT_LEADER_CFG

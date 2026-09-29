@@ -1,17 +1,16 @@
 // ============================================================
-// SISTEMA DOMINUS — ADVERSÁRIOS DE REFERÊNCIA + PONTUAÇÃO v5
-// "O melhor possível" só existe CONTRA algo. Aqui definimos os
-// oponentes padrão calibrados pelo próprio meta (stats médios do
-// top do pool) e a conversão matemática dos relatórios de batalha
-// em nota 0..200 por cenário REAL do jogo:
+// SISTEMA DOMINUS — ADVERSÁRIOS DE REFERÊNCIA + PONTUAÇÃO v5.2 (VERDADE-REAL)
+// "O melhor possível" só existe CONTRA algo — mas a NOTA só mede o que é
+// DADO REAL NOSSO (v7.16): dano que CAUSAMOS, abates, CC que APLICAMOS,
+// cura que APLICAMOS, combos, gatilhos — saída determinística do nosso kit.
+// O que o INIMIGO nos causa (HP perdido, CC recebido) depende de dados que
+// NÃO possuímos (kit/dano/IA do inimigo real) — saiu da nota e das frases.
+// O adversário aqui é RÉGUA NEUTRA: mesmo input, mesma régua, sempre.
 //   arena    → espelho do meta (ida e volta de iniciativa)
-//   exam     → chefe (HP×8, def×1.2, imune a CC)
+//   exam     → chefe (HP×4, def×1.1, imune a CC)
 //   farm     → esquadrão de onda (stats×0.75)
 //   survival → desgaste (místicas de DoT, 6 rodadas)
-//   fukuru   → GATO DO DINHEIRO 福禄丸 (HP×15, def×1.35, imune
-//              a CC, rodadas limitadas) = dano máximo + gatilhos
-//              de invocação + pico de combo (doutrina do
-//              combo infinito).
+//   fukuru   → GATO DO DINHEIRO 福禄丸 (HP×15 infinito / ×4 níveis)
 // ============================================================
 import { SimUnit, SimSide, EnemySpec, SimReport, scaleStats, HP_SCALE } from './sim'
 import { UnitKit, parseLeaderKit, parseNinjaKit, petChaseKit } from './kit'
@@ -189,6 +188,7 @@ export function buildWolfPack(avg: typeof STAT0): EnemySpec {
   const inf = FARM_INFINITE
   const wolfKit = kitOf({ dmg: 45, targets: 1, cooldown: 3 }, [])
   const f = 0.7
+  // Score = lobos abatidos × CC/combo aplicados — volume medido, sem dado do inimigo
   return {
     name: 'Matilha', ccImmune: false, weFirst: true, maxRounds: inf ? 10 : 5, mode: 'kill', interruptRhythm: 0,
     units: [
@@ -271,25 +271,29 @@ export function scenarioScore(sc: string, r: SimReport): number {
   switch (sc) {
     case 'arena':
     case 'beginner': {
-      const margin = r.enemyHpLostPct - r.ourHpLostPct
-      let s = 100 + 0.9 * margin - 5 * r.ourCcRounds + 0.5 * r.enemyCcRounds
+      // VERDADE-REAL: dano e CC que NÓS aplicamos no espelho. O que o
+      // espelho nos causa não entra (dado do inimigo — variável e sem fonte).
+      let s = 100 + 0.45 * r.enemyHpLostPct + 0.5 * r.enemyCcRounds
       if (r.enemyAlive === 0) s += 25 - 4 * Math.max(0, r.ttk - 3)
       if (r.ourAlive === 0) s -= 35
       return clamp200(s)
     }
     case 'exam': {
-      let s = 120 - 12 * r.ttk + 0.25 * (100 - r.ourHpLostPct)
+      // Matar o chefe rápido rege; cura aplicada = sustain real do kit.
+      let s = 120 - 12 * r.ttk + 0.15 * Math.min(200, r.healDone)
       if (r.enemyAlive > 0) s -= 30
       return clamp200(s)
     }
     case 'farm': {
-      let s = 70 + 0.8 * (r.enemyHpLostPct - r.ourHpLostPct)
+      let s = 70 + 0.8 * r.enemyHpLostPct
       if (r.enemyAlive === 0) s += 20 - 3 * Math.max(0, r.ttk - 2)
       else s -= 10
       return clamp200(s)
     }
     case 'survival': {
-      let s = 40 + 1.15 * (100 - r.ourHpLostPct)
+      // Sustain REAL: cura aplicada pelo kit + CC que aplicamos. Mortes
+      // à régua seguem como sinal binário (wipe = falha catastrófica).
+      let s = 45 + 0.25 * Math.min(240, r.healDone) + 1.5 * Math.min(12, r.enemyCcRounds)
       if (r.ourAlive === 4) s += 15
       if (r.ourAlive === 0) s -= 30
       return clamp200(s)
@@ -301,25 +305,26 @@ export function scenarioScore(sc: string, r: SimReport): number {
       if (farmInfiniteActive()) {
         return clamp200(2.3 * r.enemyHpLostPct + 4 * Math.min(r.petTriggers, 4) + 0.35 * Math.min(r.comboPeak, 60))
       }
-      // NÍVEIS: derrotou o gato (HP×4), acabou — limpar RÁPIDO vale mais.
-      if (r.enemyAlive === 0) return clamp200(120 - 8 * Math.max(0, r.ttk - 1) + 0.15 * (100 - r.ourHpLostPct))
+      // NÍVEIS: derrotou o gato (HP×4), acabou — limpar RÁPIDO vale mais;
+      // volume de combo real complementa (autômato que não trava).
+      if (r.enemyAlive === 0) return clamp200(120 - 8 * Math.max(0, r.ttk - 1) + 0.3 * Math.min(60, r.comboPeak))
       return clamp200(40 + 1.6 * r.enemyHpLostPct)
     }
     case 'abWolves': {
-      // Matilha: score por VOLUME — lobos abatidos (de 6) × nossa
-      // sobrevivência × vida preservada. Doutrina dos guias: AOE + aguentar
-      // o bando > matar 1 lobo rápido. No INFINITO a matilha volta (10 turnos
-      // de volume); nos NÍVEIS, matar tudo RÁPIDO dá bônus extra.
+      // Matilha: score por VOLUME — lobos abatidos (de 6) × CC aplicado ×
+      // volume de combo. Doutrina dos guias: AOE limpa o bando. No INFINITO
+      // a matilha volta (10 turnos de volume); nos NÍVEIS, matar tudo RÁPIDO
+      // dá bônus extra. Mortes à régua = sinal binário (wipe).
       const killed = 6 - r.enemyAlive
-      let s = 8 * killed + 0.5 * (100 - r.ourHpLostPct) + 6 * (r.ourAlive - 2)
+      let s = 8 * killed + 1.5 * Math.min(12, r.enemyCcRounds) + 6 * (r.ourAlive - 2) + 0.1 * Math.min(100, r.comboPeak)
       if (killed === 6) s += farmInfiniteActive() ? 18 : 18 - 3 * Math.max(0, r.ttk - 3)
       return clamp200(s)
     }
     case 'phantom': {
       // Masmorra dos Ninjas (Phantom): ondas de elite — limpar rápido
       // (ttk baixo) mantém o score no teto (no INFINITO a onda seguinte
-      // entra na hora; nos NÍVEIS é a última onda); 4 de pé preserva a semana.
-      let s = 55 + 0.8 * (r.enemyHpLostPct - r.ourHpLostPct)
+      // entra na hora; nos NÍVEIS é a última onda).
+      let s = 55 + 0.8 * r.enemyHpLostPct
       if (r.enemyAlive === 0) s += 22 - 4 * Math.max(0, r.ttk - 2)
       else s -= 18
       if (r.ourAlive === 4) s += 10
@@ -336,10 +341,10 @@ export function scenarioScore(sc: string, r: SimReport): number {
     }
     case 'guildboss': {
       // Chefe da guilda: HP COMPARTILHADO da org — o que vale é o dano acumulado
-      // do time na janela semanal + sobreviver (time morto cessa a contribuição).
-      return clamp200(90 * r.dmgTotal / Math.max(1, r.refHp) + 0.35 * (100 - r.ourHpLostPct) + 4 * r.ourAlive)
+      // do time na janela semanal + sustain real aplicado (cura do kit).
+      return clamp200(90 * r.dmgTotal / Math.max(1, r.refHp) + 0.1 * Math.min(200, r.healDone) + 4 * r.ourAlive)
     }
     default:
-      return clamp200(100 + 0.9 * (r.enemyHpLostPct - r.ourHpLostPct))
+      return clamp200(100 + 0.45 * r.enemyHpLostPct)
   }
 }
