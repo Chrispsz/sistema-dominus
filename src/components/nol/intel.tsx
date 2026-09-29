@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import intelJson from '@/data/intel.json'
 import bossProgressionJson from '@/data/boss_progression.json'
+import chainCalibJson from '@/data/chain_calibration.json'
 import ccJson from '@/data/community_comps.json'
 import { leaderAvatarUrl, LEADER_BY_ID, NINJA_BY_ID } from '@/lib/nol'
 import { NinjaFace } from './ui-bits'
@@ -85,8 +86,10 @@ export default function Intel({ ownedIds, goToDominus }: {
     }
   }
 
-  const gatoCurve = (bossProgressionJson as { gato?: Record<string, unknown>; petTrials?: Record<string, unknown> }).gato
+  const gatoCurve = (bossProgressionJson as { gato?: Record<string, unknown>; petTrials?: Record<string, unknown>; summons?: Record<string, unknown> }).gato
   const petTrials = (bossProgressionJson as { petTrials?: Record<string, unknown> }).petTrials
+  const summonsInfo = (bossProgressionJson as { summons?: Record<string, unknown> }).summons
+  const chainCalib = chainCalibJson as unknown as { titulo: string; comps: { id: string; time: string; jogoNormalStart: Record<string, number>; engineMelhorCfg?: number[]; engineCfgDefault: number[]; delta: string }[]; diagnostico: string[]; revisar: string[] }
   const gatoHp = ((gatoCurve?.hpByLevel ?? {}) as Record<string, number>)
   const gatoRevisar = ((gatoCurve?.revisar ?? []) as string[])
   const GATO_HP_ORDEM = ['37/normal', '37/dificil', '37/extremo', '47/normal', '47/dificil', '47/extremo', '59/normal', '59/dificil', '59/extremo']
@@ -509,7 +512,7 @@ export default function Intel({ ownedIds, goToDominus }: {
                   </span>
                 ))}
               </div>
-              <p className="text-[10px] text-amber-100/60 leading-relaxed">37 é aritmética limpa (9.000 × 7/8/9) · 47 sem passo único · ⚠ 59 dourado chegou idêntico ao roxo (print repetido?) — reconfirmar quando puder.</p>
+              <p className="text-[10px] text-amber-100/60 leading-relaxed">37 é aritmética limpa (9.000 × 7/8/9) · 47 sem passo único · ✅ 59 Dourado = 188.000 confirmado pelo jogador (o print de 160k era o roxo repetido) · ⚠ migrou para o 59 EXTREMO (padrão sugere ~215k+, não inventar) · ∞ 无限: renasce MAIS FORTE a cada abate (220k = HP inicial).</p>
               <p className="text-[11px] text-amber-100/85 leading-relaxed">⚖️ Escala absoluta: top1 do servidor no 炼狱 = 65.9亿 · seus recordes: 炼狱 9487.3万 · 无限 2964.2万.</p>
               <p className="text-[11px] text-amber-100/60 leading-relaxed">⏳ FALTA: âncora de conta (1 tela de status por conta) → HP real × âncora = viabilidade absoluta (turnos até matar).</p>
             </div>
@@ -517,9 +520,27 @@ export default function Intel({ ownedIds, goToDominus }: {
           {petTrials && (
             <div className="rounded-lg border border-sky-500/30 bg-sky-500/5 p-2.5 mb-3">
               <p className="text-[11px] font-black text-sky-200 mb-1">🐾 PROVAÇÃO DAS INVOCAÇÕES (通灵兽试炼) — ESTRUTURA ABSORVIDA</p>
-              <p className="text-[11px] text-sky-100/85 leading-relaxed">3 provas de 7 rodadas: 🐸 体术 dano · 🐍 追打 PERSEGUIÇÕES (estrelas nv5: 60/120/180) · 🐌 异常 ESTADOS (nv5: 70/150/220) — dificuldade selecionável, progresso com marcos 25/50/75/100%.</p>
+              <p className="text-[11px] text-sky-100/85 leading-relaxed">3 provas de 7 rodadas: 🐸 体术 dano (estrelas nv5: 52k/108k/160k — popup absorvido 29/09) · 🐍 追打 PERSEGUIÇÕES (60/120/180) · 🐌 异常 ESTADOS (70/150/220) — dificuldade selecionável, marcos 25/50/75/100%, botão 扫荡 nos popups.</p>
               <p className="text-[11px] text-emerald-200/90 leading-relaxed">💡 Perseguições e estados são ESTRUTURAIS (contagem do kit) — o engine pode prever essas estrelas SEM dado de conta; a prova de dano espera a âncora.</p>
-              <p className="text-[10px] text-sky-100/60 leading-relaxed">⏳ falta: popup de estrelas do 体术 (dano) + níveis de dificuldade além do 5.</p>
+              <p className="text-[10px] text-sky-100/60 leading-relaxed">⏳ falta: níveis de dificuldade além do 5.</p>
+            </div>
+          )}
+          {summonsInfo && (
+            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 mb-3">
+              <p className="text-[11px] font-black text-emerald-200 mb-1">🔮 INVOCAÇÕES (通灵兽) — BASE OFICIAL NO ENGINE + TELA ABSORVIDA</p>
+              <p className="text-[11px] text-emerald-100/85 leading-relaxed">✅ DOR RESOLVIDA: a API oficial (tls_list/list.json) traz as 12 clássicas (6S/5A/1B) com as 4 skills COMPLETAS cada — salvas em summons_official.json; NÃO precisa mais print habilidade por habilidade para as clássicas. As NOVAS (深作, 蛤蟆寅, panda…) não estão na API → 1 print de long-press por invocação nova.</p>
+              <p className="text-[11px] text-emerald-100/85 leading-relaxed">🎮 Tela (29/09): ordenar por raridade/追打/造成 · skills só por LONG-PRESS (limitação do jogo) · fragments S 0/40 · 9 S ainda não convocadas · 深作 2★, 蛤蟆寅 2★, 小蛞蝓 4★ de 6.</p>
+              <p className="text-[11px] text-amber-200/90 leading-relaxed">⚖️ REGRA DE OURO confirmada pela tela: &lsquo;cada invocação dá bônus a TODOS os ninjas em campo&rsquo; = multiplicador UNIFORME → não muda a ESCOLHA (invariância), entra no k da conta.</p>
+            </div>
+          )}
+          {chainCalib && (
+            <div className="rounded-lg border border-rose-500/30 bg-rose-500/5 p-2.5 mb-3">
+              <p className="text-[11px] font-black text-rose-200 mb-1">🧪 CALIBRAÇÃO DE CADEIA — tela 追打详情 = verdade do jogo (conta nv.14, sem invocação)</p>
+              {chainCalib.comps.map((c, i) => (
+                <p key={i} className="text-[11px] text-rose-100/85 leading-relaxed">{c.id} · {c.time} — JOGO: {Object.values(c.jogoNormalStart).join('/')} × engine default: {c.engineCfgDefault.join('/')}{c.engineMelhorCfg ? ` · melhor cfg: ${c.engineMelhorCfg.join('/')}` : ''} → {c.delta}</p>
+              ))}
+              <p className="text-[11px] text-amber-200/90 leading-relaxed mt-1">💡 {chainCalib.diagnostico[0]}</p>
+              <p className="text-[10px] text-rose-100/60 leading-relaxed">⏳ {chainCalib.revisar.join(' · ')}.</p>
             </div>
           )}
           <p className="text-[11px] font-black text-slate-200 mb-1.5">🐉 CHEFES DE GUILDA — cada um pontua diferente</p>

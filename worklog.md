@@ -769,3 +769,25 @@ Work Log:
 
 Stage Summary:
 - v7.24-PET-TRIALS: o sistema de treino das invocações entrou como dado — e com a descoberta de que 2 das 3 provas são previsíveis por estrutura pura (sem conta, sem âncora). Pendências: popup de estrelas do 体术, dificuldades além do 5, 59 dourado a reconfirmar, âncoras de conta.
+
+---
+Task ID: cadeia-real-invocacoes-v725
+Agent: main (Super Z)
+Task: (1) Jogador reportou DIVERGÊNCIA simulador×jogo ao testar comps na conta nível 14 (sem invocação, ninjas iniciais) e mandou 2 prints da tela 主角天赋→追打详情; (2) pack pendente da v7.25: regra do modo infinito + confirmação '59 dourado = 188k' + gacha (奖励更换) + fotos da grade de invocações + queixa 'só dá para extrair habilidade por habilidade'.
+
+Work Log:
+- PRINTS DA TELA 追打详情 = OURO DE CALIBRAÇÃO: o JOGO computa a cadeia do time atual — Time1 (Vento+Lee16+Sasuke2+Sakura3): 4/5/4/5 por start; Time2 (Vento+Hinata14+Temari35+4º?): 3 em todos.
+- scripts/chain_calib_v725.mts: computou com o engine (buildChains, espelho combo.js) as duas comps varrendo as 27 cfgs de talento do líder → engine default [3,2,3,2]/[2,2,2,2], melhor cfg [4,4,4,4] — o JOGO está 1 elo ACIMA do motor (não abaixo).
+- DIAGNÓSTICO registrado em src/data/chain_calibration.json (novo): PRIMÁRIA = relays de CLONE (影分身 do Vento atacam com normal 小浮空 e o jogo conta como elo; o motor não modela clones); descartadas para este delta: kit incompleto e 一定概率 (deixariam o jogo mais CURTO); pet 'auto' do otimizador vs conta sem invocação = outro delta em contas novas. Conclusão honesta: N追打 do motor = PISO (jogo ≥ motor); escolha não inverte.
+- DOR DAS INVOCAÇÕES RESOLVIDA: API oficial hyrzol.qq.com/zlkdatasys/tls_list/list.json (JSONP getTlsList) tem as 12 clássicas (6S/5A/1B) com 4 skills COMPLETAS cada (48 descrições) → src/data/summons_official.json (scripts/save_summons_official_v725.py); NOVAS (深作/蛤蟆寅/panda…) NÃO estão na API → 1 print de long-press por invocação nova.
+- Tela de invocações absorvida (boss_progression.json.summons): abas/sort/long-press/fragments 0/40/9 S não convocadas/深作 2★·蛤蟆寅 2★·小蛞蝓 4★ de 6 + REGRA DE OURO 'cada invocação dá bônus a TODOS os ninjas' = multiplicador uniforme (invariância, entra no k).
+- Gato: hpByLevel 59/dificil 160000→188000 (confirmação do jogador; print de 160k era o roxo repetido e o de 188k a luta dourada), 59/extremo→null (⚠ migrou); formula.59 reescrito; 无限 = respawn ESCALANDO a cada abate (220k = HP inicial) — recorde 29.642.000 agora tem mecanismo.
+- Provações: 体术 estrelas nv5 {52k/108k/160k} (popup absorvido — pendência morta), 异常 progresso 137/3.5万, 扫荡 nos popups.
+- Gacha: 奖励更换 = escolhe 1 destaque e é GARANTIDO no 10-pull ('?' + 神秘面男 + 白, tag 忍者之路).
+- intel.json: invariance += CONFIRMAÇÃO 29/09 (bônus uniforme das invocações); printCalibration += método 追打详情 (1 print por comp = verdade da cadeia; motor = piso em conta iniciante).
+- intel.tsx: footnote do Gato atualizado (59 fechado/⚠ migrado/无限 escalando) + bloco 🐾 atualizado + NOVOS blocos 🔮 INVOCÇÕES e 🧪 CALIBRAÇÃO DE CADEIA (renderizam os JSONs).
+- page.tsx v7.25-CADEIA-REAL. Pipeline: tsc 0 em src/ · eslint limpo · build verde · qa_v725.js 21/21 · screenshot download/qa-v725-cadeia-real.png · commit.
+
+Stage Summary:
+- v7.25-CADEIA-REAL: (a) a divergência simulador×jogo do jogador virou CALIBRAÇÃO oficial — 2 comps de verdade do jogo absorvidas, hipótese primária (relays de clone) registrada, motor declarado PISO; (b) a extração de invocações clássicas ficou RESOLVIDA via API oficial (12 com skills completas) — a queixa 'habilidade por habilidade' morreu para as clássicas; (c) 59 dourado fechado (188k), ⚠ migrado para o 59 extremo; (d) 无无限 tem regra de escala por abate; (e) estrelas do 体术 fecham o sistema de provas.
+- Pendências: print das fileiras de talento do Vento (cfg real + relay de clone), 4º membro do Time 2, 1 comp COM invocação (relay de pet), 59 EXTREMO (1 print), fator de escala do 无限, bosses da guilda (NÃO chegaram no pack de 29/09 — só provações/gacha/invocações), nomes das 9 S não convocadas, âncoras de conta.
