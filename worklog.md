@@ -791,3 +791,20 @@ Work Log:
 Stage Summary:
 - v7.25-CADEIA-REAL: (a) a divergência simulador×jogo do jogador virou CALIBRAÇÃO oficial — 2 comps de verdade do jogo absorvidas, hipótese primária (relays de clone) registrada, motor declarado PISO; (b) a extração de invocações clássicas ficou RESOLVIDA via API oficial (12 com skills completas) — a queixa 'habilidade por habilidade' morreu para as clássicas; (c) 59 dourado fechado (188k), ⚠ migrado para o 59 extremo; (d) 无无限 tem regra de escala por abate; (e) estrelas do 体术 fecham o sistema de provas.
 - Pendências: print das fileiras de talento do Vento (cfg real + relay de clone), 4º membro do Time 2, 1 comp COM invocação (relay de pet), 59 EXTREMO (1 print), fator de escala do 无限, bosses da guilda (NÃO chegaram no pack de 29/09 — só provações/gacha/invocações), nomes das 9 S não convocadas, âncoras de conta.
+
+---
+Task ID: cadeia-verdade-v726
+Agent: main (Super Z)
+Task: Jogador comparou o simulador com o jogo e o motor estava errado ("o combo chega a ser ridículo"): prints 29/09 17:43-17:45 = 3 telas 主角天赋→追打详情 do Main RAIO (cadeias em blocos: avatar+skill+estado) + 3 rankings do simulador. Auditoria completa do engine de cadeias e da simulação.
+
+Work Log:
+- ZOOM forense nos prints (scripts/zoom_chain_v726.py, zoom_blocks_v726.py → research/prints/chain_v726/): identificadas as skills de cada bloco (一闪=espada elétrica · 雷光奈落剑=espada na bainha · 踢飞=chute · 柔拳=palma · 吹飞=esfera) e os 12 rodapés (N追打 por ninja).
+- REGRAS DECIFRADAS (12 contagens fecham 100%): (1) ordem de chase = ORDEM DE AÇÃO 1手位→4手位 (prova img3: FLB disputado por {吹飞 m3, 踢飞 m4} → jogo escolhe m3); (2) times por talento é real (雷光奈落剑 2×, 表莲华 2× — 每回合至多触发[2]次); (3) QUEDA: 击退 não perseguido → vira 倒地 e a cadeia continua (elo invisível — prova img1 bloco 4); (4) auto-perseguição permitida; (5) N追打 = blocos totais (inicial + chases).
+- DADOS CORRIGIDOS (scripts/fix_ninja_data_v726.py): Sasuke e Temari normais = 倒地 (wiki dizia 小浮空 — desmentido por 4 rodapés); Sakura chase 暴怒一击 = inactive:true (rodapé dela fecha sem ele; texto oficial existe — revalidar quando evoluir).
+- ENGINE (nol.ts): buildChains(team, budget, actionOrder) — ordem de ação explícita (otimizador passa mov por célula), filtro inactive, queda com cap de 3 elos. kit.ts: chases inactive fora do kit. sim.ts: relay ordenado por célula + queda no autômato + COMBO ACUMULA NA RODADA (comboPeak novo; o "pico 60 combos" acumulava a batalha inteira — conceito sem correspondência no jogo).
+- dominus.tsx: badge de grade do Main nas cadeias removido (memberIdx 0 caía em 'A' por fallback de memberIds[-1]).
+- chain_calibration.json reescrito (regras/validação/diagnóstico substituído: hipótese do clone da v7.25 NÃO é necessária) + intel.json printCalibration + intel.tsx bloco 🧪 verde "RESOLVIDA 12/12" + page.tsx v7.26-CADEIA-VERDADE.
+- scripts/chain_rules_v726.mts: 12 asserções dos rodapés — 12 ok · 0 falhas (IMG1 4/5/4/5 · IMG3 3/3/3/3 · IMG5 5/5/5/6). Pipeline: tsc 0 em src/ · eslint limpo · build verde · qa_v726.js 21/21 · screenshot download/qa-v726-cadeia-verdade.png · commit.
+
+Stage Summary:
+- v7.26-CADEIA-VERDADE: a divergência simulador×jogo MORREU — o motor agora reproduz EXATAMENTE as cadeias que o jogador viu no jogo (mesma ordem, mesmo reuso do times:2, mesma queda do 击退). Os combos do ranking voltaram à realidade (Combo máx 6-10 no veredito; "pico 60" era contador acumulado da batalha inteira, agora é por rodada). Pendências para o jogador: 1 print da descrição do 体术攻击 do Sasuke/Temari (confirma 倒地 no texto), 1 print do contador de combo em batalha real (confirma reset por rodada), 1 print da tela de talento da Sakura quando evoluir (por que o 暴怒一击 não dispara). Calibração de DANO absoluto continua esperando a âncora k (1 tela de status da conta).
