@@ -85,7 +85,8 @@ export default function Intel({ ownedIds, goToDominus }: {
     }
   }
 
-  const gatoCurve = (bossProgressionJson as { gato?: Record<string, unknown> }).gato
+  const gatoCurve = (bossProgressionJson as { gato?: Record<string, unknown>; petTrials?: Record<string, unknown> }).gato
+  const petTrials = (bossProgressionJson as { petTrials?: Record<string, unknown> }).petTrials
   const gatoHp = ((gatoCurve?.hpByLevel ?? {}) as Record<string, number>)
   const gatoRevisar = ((gatoCurve?.revisar ?? []) as string[])
   const GATO_HP_ORDEM = ['37/normal', '37/dificil', '37/extremo', '47/normal', '47/dificil', '47/extremo', '59/normal', '59/dificil', '59/extremo']
@@ -511,6 +512,14 @@ export default function Intel({ ownedIds, goToDominus }: {
               <p className="text-[10px] text-amber-100/60 leading-relaxed">37 é aritmética limpa (9.000 × 7/8/9) · 47 sem passo único · ⚠ 59 dourado chegou idêntico ao roxo (print repetido?) — reconfirmar quando puder.</p>
               <p className="text-[11px] text-amber-100/85 leading-relaxed">⚖️ Escala absoluta: top1 do servidor no 炼狱 = 65.9亿 · seus recordes: 炼狱 9487.3万 · 无限 2964.2万.</p>
               <p className="text-[11px] text-amber-100/60 leading-relaxed">⏳ FALTA: âncora de conta (1 tela de status por conta) → HP real × âncora = viabilidade absoluta (turnos até matar).</p>
+            </div>
+          )}
+          {petTrials && (
+            <div className="rounded-lg border border-sky-500/30 bg-sky-500/5 p-2.5 mb-3">
+              <p className="text-[11px] font-black text-sky-200 mb-1">🐾 PROVAÇÃO DAS INVOCAÇÕES (通灵兽试炼) — ESTRUTURA ABSORVIDA</p>
+              <p className="text-[11px] text-sky-100/85 leading-relaxed">3 provas de 7 rodadas: 🐸 体术 dano · 🐍 追打 PERSEGUIÇÕES (estrelas nv5: 60/120/180) · 🐌 异常 ESTADOS (nv5: 70/150/220) — dificuldade selecionável, progresso com marcos 25/50/75/100%.</p>
+              <p className="text-[11px] text-emerald-200/90 leading-relaxed">💡 Perseguições e estados são ESTRUTURAIS (contagem do kit) — o engine pode prever essas estrelas SEM dado de conta; a prova de dano espera a âncora.</p>
+              <p className="text-[10px] text-sky-100/60 leading-relaxed">⏳ falta: popup de estrelas do 体术 (dano) + níveis de dificuldade além do 5.</p>
             </div>
           )}
           <p className="text-[11px] font-black text-slate-200 mb-1.5">🐉 CHEFES DE GUILDA — cada um pontua diferente</p>

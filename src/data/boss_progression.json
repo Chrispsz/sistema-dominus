@@ -61,5 +61,42 @@
    "recordes são dano acumulado: 29.642.000 no 无限 ≈ 134 gatos de 220.000 — escala de HP por wave ou acumulação semanal ainda a confirmar (não inventar)",
    "uso no engine: as réguas internas do cenário fukuru (HP×4/HP×15) permanecem para a nota relativa — os HP reais são o LADO DO JOGO da calibração; a viabilidade absoluta (turnos até matar) fecha com a âncora de conta (1 tela de status por conta)"
   ]
+ },
+ "petTrials": {
+  "cn": "通灵兽试炼",
+  "pt": "Provação das Invocações (treino Kuchiyose)",
+  "fonte": "prints do jogador 29/09/2026 (upload/Screenshot From 2026-09-29 16-23-0X.png)",
+  "formato": "3 provas contra mascotes-boss, 7 rodadas cada (训练7回合), dificuldade selecionável (popups = 等级5), estrelas por contagem, progresso com marcos 25%/50%/75%/100%",
+  "provas": [
+   {
+    "cn": "体术试炼",
+    "pt": "Treino Corporal (taijutsu)",
+    "boss": "sapo",
+    "metrica": "dano (progresso 60万/1400万)",
+    "estrelas": null,
+    "nota": "popup de estrelas não enviado ainda"
+   },
+   {
+    "cn": "追打试炼",
+    "pt": "Treino de Perseguição (chase)",
+    "boss": "serpente",
+    "metrica": "contagem de PERSEGUIÇÕES",
+    "estrelas": { "1": 60, "2": 120, "3": 180 },
+    "progresso": "578/2.4万"
+   },
+   {
+    "cn": "异常试炼",
+    "pt": "Treino de Anomalia (estados)",
+    "boss": "lesma",
+    "metrica": "contagem de ESTADOS anormais",
+    "estrelas": { "1": 70, "2": 150, "3": 220 },
+    "progresso": null
+   }
+  ],
+  "chave": "perseguições e estados são ESTRUTURAIS (contagem do kit) — o engine pode prever as estrelas dessas 2 provas SEM dado de conta; a prova de dano precisa da âncora",
+  "revisar": [
+   "popup de estrelas do 体术试炼 (dano) não enviado",
+   "níveis de dificuldade existentes além do 5"
+  ]
  }
 }

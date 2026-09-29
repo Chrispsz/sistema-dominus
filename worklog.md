@@ -755,3 +755,17 @@ Work Log:
 
 Stage Summary:
 - v7.23-HP-GATO: a CURVA DO GATO é agora dado oficial no engine (9 níveis + 2 infinitos, dígitos verificados por zoom) — o lado do JOGO da equação está fechado para a primeira masmorra. Faltam: reconfirmação do 59 dourado (1 print), âncoras de conta (lado do jogador) e as outras masmorras. Zero dado inventado: o que não fechou em fórmula foi registrado como observação honesta.
+
+---
+Task ID: pet-trials-v724
+Agent: main (Super Z)
+Task: Durante o commit do v7.23 chegaram 2 prints novas: a Provação das Invocações (通灵兽试炼) — popups de estrelas do 追打试炼 (perseguições) e 异常试炼 (estados) no nível 5.
+
+Work Log:
+- Estrutura decifrada: 3 provas de 7 rodadas (训练7回合) contra mascotes-boss — 体术试炼 (sapo, dano, progresso 60万/1400万 com marcos 25/50/75/100%) · 追打试炼 (serpente, PERSEGUIÇÕES: estrelas 60/120/180 no nv5, progresso 578/2.4万) · 异常试炼 (lesma, ESTADOS: 70/150/220 no nv5); dificuldade selecionável; 排行榜/进度奖励/个人奖励.
+- INSIGHT DE ENGINE (registrado como "chave"): perseguições e estados são contagens ESTRUTURAIS do kit — o engine pode prever as estrelas dessas 2 provas SEM dado de conta (invariância de grau maior: nem precisam de âncora); a prova de dano (体术) espera a âncora de conta. Candidato natural a 13º cenário (próxima rodada).
+- boss_progression.json: +seção petTrials (provas/estrelas/progressos/revisar[]); intel.tsx: +bloco 🐾 no progressao; page.tsx v7.24-PET-TRIALS.
+- Pipeline: tsc 0 em src/ · eslint limpo · build verde · qa_v724.js 11/11 · screenshot download/qa-v724-pet-trials.png · commit.
+
+Stage Summary:
+- v7.24-PET-TRIALS: o sistema de treino das invocações entrou como dado — e com a descoberta de que 2 das 3 provas são previsíveis por estrutura pura (sem conta, sem âncora). Pendências: popup de estrelas do 体术, dificuldades além do 5, 59 dourado a reconfirmar, âncoras de conta.
