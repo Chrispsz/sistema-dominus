@@ -1,0 +1,52 @@
+{
+ "gato": {
+  "cn": "丰饶之间",
+  "pt": "Casa da Abundância — o Gato do Dinheiro (福禄丸)",
+  "fonte": "prints do jogador 29/09/2026 — menu completo (research/prints/gato_menu/)",
+  "estrutura": {
+   "faixas": [
+    { "cn": "37级", "pt": "Faixa 37", "gateConta": 37 },
+    { "cn": "47级", "pt": "Faixa 47", "gateConta": 47 },
+    { "cn": "59级", "pt": "Faixa 59", "gateConta": 59 }
+   ],
+   "cores": [
+    { "cn": "普通", "pt": "Normal", "cor": "roxo" },
+    { "cn": "困难", "pt": "Difícil", "cor": "dourado" },
+    { "cn": "极限", "pt": "Extremo", "cor": "vermelho" }
+   ],
+   "infinitos": [
+    { "cn": "无限", "pt": "Ilimitado", "regra": "monstros renascem sem fim — derrube o máximo para mais recompensa (engine: 10 turnos)" },
+    { "cn": "炼狱", "pt": "Purgatório", "regra": "连击率 +40% (combo +40%) · abater inimigo concede +1 普攻 (ataque normal) extra" }
+   ]
+  },
+  "regras": {
+   "entradasPorDia": 2,
+   "buffAtivo": "追打伤害提升 1000% — dano de PERSEGUIÇÃO amplificado na masmorra (regra da masmorra/evento, vale para todas as contas — confirmado por print 29/09/2026)",
+   "recompensa": "东珠 (esferas) ×7 com +20% de fase e +100% de evento; moedas; ranking semanal paga cupons (top3: 500/450/400)",
+   "placar": "扫荡记录 = dano registrado por varredura no modo"
+  },
+  "amostras": {
+   "rankingServidor434_purgatorio": [
+    { "pos": 1, "player": "海と华方", "dano": "65.9亿", "danoNum": 6590000000, "premio": 500 },
+    { "pos": 2, "player": "五条悟", "dano": "60.4亿", "danoNum": 6040000000, "premio": 450 },
+    { "pos": 3, "player": "天捷星-···", "dano": "55.3亿", "danoNum": 5530000000, "premio": 400 }
+   ],
+   "recordesJogador": [
+    { "modo": "炼狱 Purgatório", "dano": "9487.3万", "danoNum": 94873000 },
+    { "modo": "无限 Ilimitado", "dano": "2964.2万", "danoNum": 29642000 }
+   ]
+  },
+  "hpByLevel": {
+   "37/normal": null,
+   "37/dificil": null,
+   "37/extremo": null,
+   "47/normal": null,
+   "47/dificil": null,
+   "47/extremo": null,
+   "59/normal": null,
+   "59/dificil": null,
+   "59/extremo": null,
+   "nota": "aguardando pack 2 do jogador — print da barra de vida do gato em cada faixa × cor (9 valores)"
+  }
+ }
+}

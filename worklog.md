@@ -719,3 +719,21 @@ Work Log:
 Stage Summary:
 - v7.21-PROTOCOLO-PRINTS: o plano do jogador virou protocolo oficial de calibração no Intel — lado do JOGO (curva HP×nível por masmorra, independente de conta) + lado da CONTA (âncora k por conta, 3 contas = faixa e teste de uniformidade), com a regra "não isolar sistemas" (multiplicador composto). Await prints.
 - Pendências: prints (chefes + âncoras + invocações + confirmação visual do Gênese); FOTOS das invocações; nome in-game do Phantom.
+
+---
+Task ID: menu-gato-pack1-v722
+Agent: main (Super Z)
+Task: Jogador enviou o pack 1 do protocolo v7.21: gatomenu.zip com 5 prints do MENU do Gato — "todos os levels menos o penúltimo e último que são infinitos, vai de roxo, dourado e vermelho". Em seguida mandará a vida do gato em cada level e cor (pack 2).
+
+Work Log:
+- 5 prints lidas visualmente (research/prints/gato_menu/): masmorra 丰饶之间 (Casa da Abundância — o Gato 福禄丸), com 5 abas: 37级 / 47级 / 59级 / 无限 / 炼狱. DECIFRADO: os "levels roxo/dourado/vermelho" = as 3 dificuldades DENTRO de cada faixa — 普通 Normal (roxo) · 困难 Difícil (dourado) · 极限 Extremo (vermelho) → 9 níveis com HP fixo (3 faixas × 3 cores). Penúltimo/último = os 2 infinitos: 无限 (respawn contínuo) e 炼狱 (combo +40% · abate concede +1 普攻).
+- OURO extra extraído dos prints: ranking do servidor 434 no 炼狱 com dano ABSOLUTO (top1 海と华方 65.9亿 · top2 五条悟 60.4亿 · top3 天捷星 55.3亿, prêmios 500/450/400); recordes do JOGADOR (扫荡记录): 炼狱 9487.3万 · 无限 2964.2万; regras: 2 entradas/dia, buff ativo 追打伤害提升 1000% (dano de PERSEGUIÇÃO amplificado — regra da masmorra, vale para todas as contas), recompensa 东珠 ×7 +20% fase / +100% evento.
+- Cruzamento com o engine: Gato já modelado como fukuru (Níveis HP×4 5t / Infinito HP×15 10t, réguas internas) — os HP reais do pack 2 substituirão as réguas por faixa × cor; a regra 追打+1000% e o combo+40% do 炼狱 ficam registrados para o rebuild do cenário quando o HP chegar (uma mudança coerente, não duas).
+- DADOS: src/data/boss_progression.json novo — estrutura completa (faixas/cores/infinitos/regras/amostras) + hpByLevel com 9 slots nulos aguardando pack 2.
+- UI: intel.tsx — novo bloco 📊 CURVA DOS CHEFES — COLETA EM ANDAMENTO no progressao (menu absorvido + escala absoluta + pendência), renderizado de boss_progression.json.
+- page.tsx: v7.22-MENU-GATO (header + footer).
+- Pipeline: tsc 0 em src/ · eslint limpo · build verde · qa_v722.js 13/13 · screenshot download/qa-v722-menu-gato.png · commit.
+
+Stage Summary:
+- v7.22-MENU-GATO: pack 1 absorvido — a estrutura do menu do Gato virou dado oficial do jogo no engine (9 níveis faixa×cor + 2 infinitos com regras + escala absoluta do servidor 434). O motor espera o pack 2 (HP por faixa × cor) para substituir as réguas internas HP×4/HP×15 pelos HP reais e calibrar viabilidade absoluta.
+- Pendências: pack 2 do Gato (9 HPs); demais masmorras (Panda/Cobra...) no mesmo formato; âncoras de conta (1 status por conta); invocações (fotos); confirmação visual do Gênese; nome in-game do Phantom.

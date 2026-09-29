@@ -10,6 +10,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import intelJson from '@/data/intel.json'
+import bossProgressionJson from '@/data/boss_progression.json'
 import ccJson from '@/data/community_comps.json'
 import { leaderAvatarUrl, LEADER_BY_ID, NINJA_BY_ID } from '@/lib/nol'
 import { NinjaFace } from './ui-bits'
@@ -83,6 +84,8 @@ export default function Intel({ ownedIds, goToDominus }: {
       printCalibration?: string
     }
   }
+
+  const gatoCurve = (bossProgressionJson as { gato?: Record<string, unknown> }).gato
 
   return (
     <div className="space-y-4">
@@ -474,6 +477,14 @@ export default function Intel({ ownedIds, goToDominus }: {
           )}
           {meta.progressao.printCalibration && (
             <p className="text-[11px] text-cyan-200/90 rounded border border-cyan-500/25 bg-cyan-500/5 p-2.5 mb-3">📸 {meta.progressao.printCalibration}</p>
+          )}
+          {gatoCurve && (
+            <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-2.5 mb-3">
+              <p className="text-[11px] font-black text-amber-200 mb-1">📊 CURVA DOS CHEFES — COLETA EM ANDAMENTO</p>
+              <p className="text-[11px] text-amber-100/85 leading-relaxed">🐱 GATO · menu absorvido (29/09): 3 faixas de conta (37 / 47 / 59) × 3 dificuldades (普通 Normal · 困难 Dourado · 极限 Extremo) + 2 infinitos (无限 respawn contínuo · 炼狱 combo +40% e abate = +1 普攻) · regras: 2 entradas/dia · perseguição +1000% · 东珠 +20%/+100%.</p>
+              <p className="text-[11px] text-amber-100/85 leading-relaxed">📈 Escala absoluta já colhida: top1 do servidor no 炼狱 = 65.9亿 · seus recordes: 炼狱 9487.3万 · 无限 2964.2万 — viram âncoras quando o HP real chegar.</p>
+              <p className="text-[11px] text-amber-100/60 leading-relaxed">⏳ FALTA: HP do gato por faixa × cor (9 valores) — pack 2 (barra de vida em cada nível).</p>
+            </div>
           )}
           <p className="text-[11px] font-black text-slate-200 mb-1.5">🐉 CHEFES DE GUILDA — cada um pontua diferente</p>
           <div className="grid md:grid-cols-3 gap-2">
