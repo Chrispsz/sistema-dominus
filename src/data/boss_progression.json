@@ -98,5 +98,34 @@
    "popup de estrelas do 体术试炼 (dano) não enviado",
    "níveis de dificuldade existentes além do 5"
   ]
+ },
+ "recruitment": {
+  "cn": "忍者招募",
+  "pt": "Recrutamento de Ninjas (gacha)",
+  "fonte": "prints do jogador 29/09/2026 16:25 local (upload/Screenshot From 2026-09-29 16-25-0X.png)",
+  "abas": ["忍者招募 (ninja)", "封印招募 (selo)", "活动招募 (evento)", "限定招募 (limitado)", "羁绊招募 (vínculo)", "忍具召唤 (ferramentas)", "通灵 (kuchiyose)"],
+  "banners": [
+   {
+    "tipo": "活动招募 (evento)",
+    "ninja": "日向雏田 Hinata — 忍者之器",
+    "janela": "32d 08h a partir de 29/09 16:25 → encerra ~01/11 local",
+    "rateUp": true,
+    "pity": "再招募10次可获得完整忍者 — faltam 10 recrutamentos para o ninja COMPLETO",
+    "scrollsNaConta": 18,
+    "custo10x": 10
+   },
+   {
+    "tipo": "限定招募 (limitado)",
+    "ninja": "宇智波佐助 Sasuke — 忍者之器",
+    "janela": "20h34min a partir de 29/09 16:25 → encerra ~30/09 13:00 local",
+    "pity": "收集80个碎片，可招募忍者 — sistema de 80 fragmentos",
+    "scrollsNaConta": 3
+   }
+  ],
+  "observacoes": [
+   "ninja completo = 80 fragmentos (收集80个碎片)",
+   "o botão 10x mostrava 18/10 — 10 recrutamentos custam 10 pergaminhos (卷轴)",
+   "o banner LIMITADO do Sasuke encerra no dia 30/09 pela manhã — decisão urgente de gasto (com 3 pergaminhos = 3 fragmentos, não fecha os 80)"
+  ]
  }
 }
