@@ -2,7 +2,7 @@
  "gato": {
   "cn": "丰饶之间",
   "pt": "Casa da Abundância — o Gato do Dinheiro (福禄丸)",
-  "fonte": "prints do jogador 29/09/2026 — menu completo (research/prints/gato_menu/)",
+  "fonte": "prints do jogador 29/09/2026 — menu (research/prints/gato_menu/), níveis (gato_37a59/), infinitos (gato_infinito/); dígitos ambíguos ampliados e relidos (scripts/zoom_hp_gato.py)",
   "estrutura": {
    "faixas": [
     { "cn": "37级", "pt": "Faixa 37", "gateConta": 37 },
@@ -37,16 +37,29 @@
    ]
   },
   "hpByLevel": {
-   "37/normal": null,
-   "37/dificil": null,
-   "37/extremo": null,
-   "47/normal": null,
-   "47/dificil": null,
-   "47/extremo": null,
-   "59/normal": null,
-   "59/dificil": null,
-   "59/extremo": null,
-   "nota": "aguardando pack 2 do jogador — print da barra de vida do gato em cada faixa × cor (9 valores)"
-  }
+   "37/normal": 63000,
+   "37/dificil": 72000,
+   "37/extremo": 81000,
+   "47/normal": 90000,
+   "47/dificil": 115000,
+   "47/extremo": 134000,
+   "59/normal": 160000,
+   "59/dificil": 160000,
+   "59/extremo": 188000,
+   "infinito": 220000,
+   "purgatorio": 800000
+  },
+  "formula": {
+   "37": "aritmética limpa: 63.000/72.000/81.000 = 9.000 × (7, 8, 9) — passo de 9.000 por cor",
+   "47": "90.000 → +25.000 → +19.000 (sem passo único — valores mão do designer)",
+   "59": "160.000 / ? / 188.000 — 'dourado' chegou idêntico ao roxo (print provavelmente repetido); reavaliar após reconfirmação",
+   "infinitos": "无限 220.000 · 炼狱 800.000 — 炼狱/无限 = 3,64×"
+  },
+  "revisar": ["59/dificil"],
+  "observacoes": [
+   "37 roxo: barra superior confirmou 63000/63000 (100%) e o gato é nível 40 — o número sobre a barra é o HP MÁXIMO do chefe",
+   "recordes são dano acumulado: 29.642.000 no 无限 ≈ 134 gatos de 220.000 — escala de HP por wave ou acumulação semanal ainda a confirmar (não inventar)",
+   "uso no engine: as réguas internas do cenário fukuru (HP×4/HP×15) permanecem para a nota relativa — os HP reais são o LADO DO JOGO da calibração; a viabilidade absoluta (turnos até matar) fecha com a âncora de conta (1 tela de status por conta)"
+  ]
  }
 }

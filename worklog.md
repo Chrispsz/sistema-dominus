@@ -737,3 +737,21 @@ Work Log:
 Stage Summary:
 - v7.22-MENU-GATO: pack 1 absorvido — a estrutura do menu do Gato virou dado oficial do jogo no engine (9 níveis faixa×cor + 2 infinitos com regras + escala absoluta do servidor 434). O motor espera o pack 2 (HP por faixa × cor) para substituir as réguas internas HP×4/HP×15 pelos HP reais e calibrar viabilidade absoluta.
 - Pendências: pack 2 do Gato (9 HPs); demais masmorras (Panda/Cobra...) no mesmo formato; âncoras de conta (1 status por conta); invocações (fotos); confirmação visual do Gênese; nome in-game do Phantom.
+
+---
+Task ID: hp-gato-pack2-v723
+Agent: main (Super Z)
+Task: Jogador enviou o pack 2 completo junto com o pack 1: gato37a59.zip (9 prints — HP do gato em cada faixa × cor) e gatoinfinito.zip (penúltimo.jpg + último.jpg — os 2 modos infinitos).
+
+Work Log:
+- 9 prints de níveis lidas + 2 de infinitos: HP real do Gato (福禄丸) — 37: 63.000/72.000/81.000 · 47: 90.000/115.000/134.000 · 59: 160.000/160.000?/188.000 · 无限: 220.000 · 炼狱: 800.000.
+- VERIFICAÇÃO DE DÍGITOS (fotos de tela, ângulo/blur): scripts/zoom_hp_gato.py (PIL, recorte por proporção + LANCZOS 4×) — 47 dourado CONFIRMADO 115.000 · 47 vermelho CONFIRMADO 134.000 · 59 dourado CONFIRMADO 160.000 (= roxo!). Como 37/47 sobem com a cor, "59 dourado = 59 roxo" é quase certamente print repetido da mesma luta → registrado em revisar[] com flag ⚠ na UI; pedida reconfirmação (1 print).
+- ANÁLISE DE FÓRMULA (honesta): 37 é aritmética limpa 9.000 × (7,8,9); 47 é +25.000/+19.000 (sem passo único — hand-set); 59 incompleto até reconfirmar; 炼狱/无限 = 3,64×. Nada inventado — formula{} registra o que é limpo e o que não é.
+- 37 roxo: barra superior mostra 63000/63000 (100%) e o gato é nível 40 — confirmado que o número sobre a barra é o HP MÁXIMO.
+- Observação registrada (sem inventar): recordes acumulados — jogador 29.642.000 no 无限 ≈ 134 gatos de 220k; top1 6,59B no 炼狱 ≈ 8.238 gatos de 800k → HP por wave ou acumulação semanal ainda a esclarecer.
+- DECISÃO DE ENGINE: réguas internas do fukuru (HP×4/HP×15) PERMANECEM na nota relativa (trocar por HP real sem âncora de conta produziria % enganosos); os HP reais são o LADO DO JOGO da calibração — a viabilidade absoluta fecha com a âncora de conta (1 tela de status por conta).
+- boss_progression.json: hpByLevel completo (11 valores) + formula{} + revisar[] + observacoes[]; intel.tsx: chips de HP real renderizados do JSON (cores por dificuldade + ⚠ no suspeito) + bloco renomeado "GATO ABSORVIDO"; pendência no Intel agora é a âncora de conta.
+- page.tsx: v7.23-HP-GATO. Pipeline: tsc 0 em src/ · eslint limpo · build verde · qa_v723.js 14/14 · screenshot download/qa-v723-hp-gato.png · commit.
+
+Stage Summary:
+- v7.23-HP-GATO: a CURVA DO GATO é agora dado oficial no engine (9 níveis + 2 infinitos, dígitos verificados por zoom) — o lado do JOGO da equação está fechado para a primeira masmorra. Faltam: reconfirmação do 59 dourado (1 print), âncoras de conta (lado do jogador) e as outras masmorras. Zero dado inventado: o que não fechou em fórmula foi registrado como observação honesta.

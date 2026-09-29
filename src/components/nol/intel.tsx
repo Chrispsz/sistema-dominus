@@ -86,6 +86,15 @@ export default function Intel({ ownedIds, goToDominus }: {
   }
 
   const gatoCurve = (bossProgressionJson as { gato?: Record<string, unknown> }).gato
+  const gatoHp = ((gatoCurve?.hpByLevel ?? {}) as Record<string, number>)
+  const gatoRevisar = ((gatoCurve?.revisar ?? []) as string[])
+  const GATO_HP_ORDEM = ['37/normal', '37/dificil', '37/extremo', '47/normal', '47/dificil', '47/extremo', '59/normal', '59/dificil', '59/extremo']
+  const GATO_COR_PT: Record<string, string> = { normal: 'Normal', dificil: 'Difícil', extremo: 'Extremo' }
+  const GATO_COR_CLS: Record<string, string> = {
+    normal: 'text-purple-300 border-purple-400/40',
+    dificil: 'text-amber-300 border-amber-400/40',
+    extremo: 'text-red-300 border-red-400/40',
+  }
 
   return (
     <div className="space-y-4">
@@ -480,10 +489,28 @@ export default function Intel({ ownedIds, goToDominus }: {
           )}
           {gatoCurve && (
             <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-black text-amber-200 mb-1">📊 CURVA DOS CHEFES — COLETA EM ANDAMENTO</p>
-              <p className="text-[11px] text-amber-100/85 leading-relaxed">🐱 GATO · menu absorvido (29/09): 3 faixas de conta (37 / 47 / 59) × 3 dificuldades (普通 Normal · 困难 Dourado · 极限 Extremo) + 2 infinitos (无限 respawn contínuo · 炼狱 combo +40% e abate = +1 普攻) · regras: 2 entradas/dia · perseguição +1000% · 东珠 +20%/+100%.</p>
-              <p className="text-[11px] text-amber-100/85 leading-relaxed">📈 Escala absoluta já colhida: top1 do servidor no 炼狱 = 65.9亿 · seus recordes: 炼狱 9487.3万 · 无限 2964.2万 — viram âncoras quando o HP real chegar.</p>
-              <p className="text-[11px] text-amber-100/60 leading-relaxed">⏳ FALTA: HP do gato por faixa × cor (9 valores) — pack 2 (barra de vida em cada nível).</p>
+              <p className="text-[11px] font-black text-amber-200 mb-1">📊 CURVA DOS CHEFES — GATO ABSORVIDO</p>
+              <p className="text-[11px] text-amber-100/85 leading-relaxed">🐱 Menu (29/09): 3 faixas de conta (37 / 47 / 59) × 3 dificuldades (普通 Normal · 困难 Dourado · 极限 Extremo) + 2 infinitos (无限 respawn · 炼狱 combo +40% e abate = +1 普攻) · 2 entradas/dia · perseguição +1000% · 东珠 +20%/+100%.</p>
+              <p className="text-[11px] text-amber-100/85 leading-relaxed mt-1 mb-1">📈 HP REAL (pack 2, 29/09) — o alvo da régua:</p>
+              <div className="flex flex-wrap gap-1.5 mb-1.5">
+                {GATO_HP_ORDEM.filter(k => typeof gatoHp[k] === 'number').map(k => {
+                  const [tier, cor] = k.split('/')
+                  const flag = gatoRevisar.includes(k) ? ' ⚠' : ''
+                  return (
+                    <span key={k} className={`text-[10px] font-mono rounded px-1.5 py-0.5 border ${GATO_COR_CLS[cor] ?? 'text-slate-300 border-stone-600'}`}>
+                      {tier} {GATO_COR_PT[cor] ?? cor} · {(gatoHp[k] as number).toLocaleString('pt-BR')}{flag}
+                    </span>
+                  )
+                })}
+                {['infinito', 'purgatorio'].filter(k => typeof gatoHp[k] === 'number').map(k => (
+                  <span key={k} className="text-[10px] font-mono rounded px-1.5 py-0.5 border text-orange-300 border-orange-500/40">
+                    {k === 'infinito' ? '无限' : '炼狱'} · {(gatoHp[k] as number).toLocaleString('pt-BR')}
+                  </span>
+                ))}
+              </div>
+              <p className="text-[10px] text-amber-100/60 leading-relaxed">37 é aritmética limpa (9.000 × 7/8/9) · 47 sem passo único · ⚠ 59 dourado chegou idêntico ao roxo (print repetido?) — reconfirmar quando puder.</p>
+              <p className="text-[11px] text-amber-100/85 leading-relaxed">⚖️ Escala absoluta: top1 do servidor no 炼狱 = 65.9亿 · seus recordes: 炼狱 9487.3万 · 无限 2964.2万.</p>
+              <p className="text-[11px] text-amber-100/60 leading-relaxed">⏳ FALTA: âncora de conta (1 tela de status por conta) → HP real × âncora = viabilidade absoluta (turnos até matar).</p>
             </div>
           )}
           <p className="text-[11px] font-black text-slate-200 mb-1.5">🐉 CHEFES DE GUILDA — cada um pontua diferente</p>
