@@ -595,3 +595,23 @@ Work Log:
 Stage Summary:
 - v7.14-MENMA-ENCONTRADO: a última lacuna "sem dados" das comps de vídeo foi resolvida com a identidade real da carta (Genma = Menma = AD0006) — o card do Lobo Intermediário do usuário agora mede o ninja verdadeiro do vídeo, 3/3 travado. E o início de conta ganhou a ponte concreta pool-limitado → S/SS: o painel 🎯 diz em ordem qual aquisição paga mais, com ganho medido por simulação (e curva crua quando a nota satura).
 - Pendências mantidas: Sasori (Jovem)/Fuka/Guran fora do catálogo CN (nenhum aparece nas comps de vídeo atuais); nome in-game do Phantom aguarda print; jogador vai mandar prints ao iniciar no jogo para calibrar ainda mais.
+
+---
+Task ID: perfeicao-total-v715
+Agent: main (Super Z)
+Task: "audita todo o site e deixa tudo perfeito" — mains com fotos/elementos trocados; perfeição para TODAS as situações da conta; multi-seleção de invocações; unificação das abas de ninjas; tradução completa; menos texto redundante; chefe da guilda; 3 tasks inteligentes a cada 30 min que melhorem UI/UX, se auditem e se auto-treinem.
+
+Work Log:
+- BUG DOS MAINS (o principal): baixei as 5 fotos do CDN e VERIFIQUEI VISUALMENTE — os sufixos person-img-* são iniciais PINYIN do elemento (f=Fēng/风 garota do LEQUE · l=Léi/雷 espadachim · s=Shuǐ/水 azul · h=Huǒ/火 kunai · t=Tǔ/土 punhos). O mapa antigo trocava 3: Vento mostrava a foto da Terra, Fogo a da Vento, Terra a do Fogo. Corrigido em nol.ts (leaderAvatarUrl) e em leaders.json (img.painting). O avatar.png oficial (a2018ninjaresource/{62-66}) foi conferido foto a foto e está correto.
+- MULTI-INVOCATIONS: DominusAccount.ownedPets?: string[]; petCandidates no AUTO testa TODAS as marcadas × variantes (vazio = AUTO total, retrocompatível); UI de chips multi-seleção no Minha Conta com fixar-uma opcional; cacheKey inclui ownedPets; invariante no test_engine.
+- UNIFICAÇÃO: 📖 Ninjas agora é 'Banco de Ninjas · Minha Conta' — clique lê o kit completo, ✓ no canto marca posse, filtro 'só meus', busca por apelido (Menma → AD0006). A grade duplicada do Minha Conta foi REMOVIDA (aba slim: Main/talentos/invocações/stats).
+- TRADUÇÃO: 4 rodadas guiadas pela medida de frequência residual (scripts/probe_translate_cov.mts): 9.7% → 3.6% de CN nas descrições (96.4% PT-BR). Estados fora de colchetes, compostos (水属性...), e nomes de ninjas citados nos kits (佐助→Sasuke, 角都→Kakuzu, 斑→Madara...). Nomes de jutsu ficam CN como referência do jogo (padrão do site).
+- 🏰 CHEFE DA GUILDA: 12º cenário — HP×25 compartilhado pela organização, dano acumulado em 10 turnos, imune a CC; buildGuildBoss + score + DOM_W + simLine + grupo ORGANIZAÇÃO na UI + 2 invariantes.
+- 🤖 CICLO INTELIGENTE (3 tasks a cada 30 min, EM SEQUÊNCIA): agents_self.mjs com selftask-uiux (fotos×elemento, aliases órfãos, AUTOFIX de vagas nas comps da comunidade pelo nome/apelido, CDN de imagens, bloat de texto), selftask-audit (8 checagens: integridade 346, SEM CLONE nos núcleos, determinismo, turnos), selftask-train (MATRIZ QUÂNTICA: scripts/selftrain_matrix.mts → 144 buckets = 12 cenários × níveis 20/40/60 × modos × 2 pools, cada um com SEM CLONE/turnos verificados → src/data/selftrain.json). Scheduler: intervalMin:30 no job selftask-30min (in-process, fire com --only lista). Painel 🤖 TREINO AUTOMÁTICO no DOMINUS exibe campeões + cobertura.
+- Ciclo rodado de ponta a ponta: 3/3 agentes ok (6.453 batalhas na matriz, 0 falhas, AUTOFIX verificado).
+- Textos-parede encurtados: intel.masmorras.note 814→375 chars, metaReport.summary 607→289 (mantendo NÍVEIS (5 TURNOS) em caixa alta).
+- Pipeline: tsc 0 em src/ (2 chaves duplicadas no glossário corrigidas) · eslint limpo · build verde · 🏁 TODOS OS INVARIANTES OK (incl. CHEFE DA GUILDA SIM 200.0 e MULTI-INVOCATIONS) · qa_v715.js 29/29 (fotos conferidas no DOM por elemento, multi-seleção + persistência, unificação, guildboss, painel, Intel) · screenshots download/qa-v715-*.png · commit.
+
+Stage Summary:
+- v7.15-PERFEICAO-TOTAL: as 5 fotos dos mains agora batem com o elemento (provado visualmente), o pool de invocações é multi-seleção e o AUTO testa TODAS as suas, as 346 cartas vivem em UMA página (ler + marcar), as descrições estão 96.4% em PT-BR, o Chefe da Guilda tem cenário próprio, e o ciclo inteligente de 30 min (UI/UX → auditoria → matriz quântica de treino) mantém o sistema se auto-aperfeiçoando com precisão determinística.
+- Pendências: Sasori (Jovem)/Fuka/Guran seguem fora do catálogo CN (o ciclo AUTOFIX resolve sozinho se entrarem); calibração fina do Chefe da Guilda com prints do jogo real; nome in-game do Phantom aguarda print.
