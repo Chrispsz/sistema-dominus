@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-30T09:30:18.136Z",
+ "updatedAt": "2026-09-30T09:34:37.983Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-30T09:30:11.684Z",
@@ -1470,11 +1470,11 @@
    ]
   },
   "selftask-train": {
-   "at": "2026-09-30T09:03:07.760Z",
-   "atBrt": "2026-09-30 06:03 BRT",
+   "at": "2026-09-30T09:34:37.983Z",
+   "atBrt": "2026-09-30 06:34 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 172241,
+   "ms": 259846,
    "changes": [
     "⚔️ 7.938 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
     "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
@@ -1485,6 +1485,21 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T09:34:37.983Z",
+     "atBrt": "2026-09-30 06:34 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 259846,
+     "changes": [
+      "⚔️ 7.938 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
+      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
+      "📖 tradução das descrições: 96.4% em PT-BR",
+      "🧩 saturação de nota em 20 buckets — acima dela o ganho é medido pela curva crua"
+     ],
+     "summary": "treino: 144 campeões · 7.938 batalhas",
+     "error": ""
+    },
     {
      "at": "2026-09-30T09:03:07.760Z",
      "atBrt": "2026-09-30 06:03 BRT",
@@ -1641,21 +1656,6 @@
      "status": "ok",
      "attempts": 1,
      "ms": 166977,
-     "changes": [
-      "⚔️ 7.939 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
-      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
-      "📖 tradução das descrições: 96.4% em PT-BR",
-      "🧩 saturação de nota em 18 buckets — acima dela o ganho é medido pela curva crua"
-     ],
-     "summary": "treino: 144 campeões · 7.939 batalhas",
-     "error": ""
-    },
-    {
-     "at": "2026-09-29T15:03:42.987Z",
-     "atBrt": "2026-09-29 12:03 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 173473,
      "changes": [
       "⚔️ 7.939 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
       "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
@@ -2382,5 +2382,5 @@
   "atBrt": "2026-09-30 06:30 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-30 06:30 BRT"
+ "updatedAtBrt": "2026-09-30 06:34 BRT"
 }
