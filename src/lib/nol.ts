@@ -429,7 +429,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'beginner', name: 'Conta Nova', icon: '🌱',
-    desc: 'Melhor formação possível com o pool restrito do começo (unidades B/A que a conta já tem).',
+    desc: 'Melhor formação com o pool restrito do começo (B/A que a conta já tem). O teste é a ARENA de iniciante: espelho do meta com iniciativa ida e volta — NÃO a onda de PVE. Para campanha/story, use a aba PvE / Eventos.',
     modes: ['Primeiros dias', 'Conta nova', 'Poucos ninjas'],
     tips: ['O engine escolhe o ABSOLUTO melhor dentro do que a conta possui', 'Time 7 (Naruto/Sasuke/Sakura) é a base perfeita de partida', 'Foque em 1 líder e evolua os talentos dele'],
     weights: { chain: 2.2, hits: 1.0, control: 6, dot: 3, aoe: 5, heal: 6, chakra: 0.3, power: 1 },

@@ -34,6 +34,24 @@ interface CCDungeon { id: string; icon: string; pt: string; scenarioHint: string
 const CC_DUNGEONS = ccJson as unknown as { updatedAt: string; sourceLabel: string; note: string; dungeons: CCDungeon[] }
 const CC_DUNGEON_LIST = CC_DUNGEONS.dungeons
 const CC_BY_SCENARIO = new Map<string, CCDungeon>(CC_DUNGEON_LIST.map(d => [d.scenarioHint, d]))
+
+// Adversário de referência de cada aba (a "régua") — cada cenário simula um
+// oponente DIFERENTE, então a nota de abas distintas NÃO comparam entre si.
+// Fonte: src/lib/scenarios.ts (buildWave/buildMirror/buildBoss/...).
+const ENEMY_OF: Record<string, string> = {
+  arena: 'Espelho do Meta · iniciativa ida e volta',
+  beginner: 'Espelho do Meta · pool B/A (arena de iniciante)',
+  farm: 'Onda fraca ×0.75 · sem controle',
+  exam: 'Chefe HP×4 · imune a controle',
+  survival: 'Esquadrão de desgaste (DoT)',
+  fukuru: 'Gato do Dinheiro · imune a controle',
+  abWolves: 'Matilha de 6 lobos',
+  phantom: 'Ondas de elite · interrupt real',
+  kyuubi1: 'Nove-Caudas F1 · chase +500%',
+  kyuubi2: 'Nove-Caudas F2 · imune a chase',
+  kyuubi3: 'Nove-Caudas F3 · mística +1000%',
+  guildboss: 'Chefe da org · HP×25 compartilhado',
+}
 interface CCRun { dungeonId: string; tierIdx: number; tier: CCTier; result: DominusResult | null; missing: { pt: string; reason: string }[]; locked: string[] }
 
 interface Props {
@@ -396,6 +414,11 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
               score = ⚔️ SIMULAÇÃO (domina) + poder + cadeia + CC + utilidade
             </Badge>
           </div>
+          {ENEMY_OF[scenario] && (
+            <p className="text-[10px] font-mono text-slate-400 mb-3">
+              vs {ENEMY_OF[scenario]} · régua própria desta aba — notas NÃO comparam entre abas
+            </p>
+          )}
           {/* Progresso ao vivo (worker) ou estatística da última busca */}
           {progress && (
             <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/5 px-3 py-2 mb-3">

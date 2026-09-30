@@ -949,3 +949,18 @@ Work Log:
 
 Stage Summary:
 - v7.35-WORKER-LONGRUN: a campanha de polimento agora É uma tarefa de longa duração — nasce rodando (rodada imediata), encadeia as próximas sem depender de marca de relógio, lê a agenda do disco a cada rodada e sobrevive a boots via instrumentation. Zero restart do dev server; prova mecânica segue embutida em toda rodada.
+
+---
+Task ID: conta-nova-vs-pve
+Agent: main (Super Z)
+Task: Jogador perguntou por que "Conta Nova" e "PvE/Eventos" deram a MESMA equipe com POSIÇÕES diferentes (e a conta nova "parecia inferior"), e se valeria a pena manter a aba já que o início do jogo é praticamente PVE.
+
+Work Log:
+- INVESTIGAÇÃO (src/lib/scenarios.ts + dominus.ts + nol.ts): os dois cenários simulam ADVERSÁRIOS DIFERENTES. farm = buildWave (4 unidades ×0.75, sem controle, nós sempre primeiro; nota = 70 + 0.8·dano% + bônus de varrer rápido). beginner = buildMirror (Espelho do Meta: stats cheios, mística AOE com CC + interrupt, chase real) com iniciativa testada NOS DOIS SENTIDOS (média de 2 batalhas) e gradeCap B/A — é a ARENA de iniciante, não PVE.
+- Por isso as posições divergem com a mesma equipe: contra onda fraca o otimizador põe o Main (Mestre do Raio) NA FRENTE abrindo no mov1 (nada pune — 38% do dano na rodada 1, varre em 4); contra o espelho o Main no centro (célula 5) sobrevive ao foco/interrupt e a Temari abre (吹飞) — luta de 5 rodadas, pico 15 combos, 6 místicos. 154 vs 144 são fórmulas e réguas diferentes — "inferior" era ilusão de comparação entre abas.
+- UI (dominus.tsx): mapa ENEMY_OF com o adversário de cada aba + linha "vs {régua} · notas NÃO comparam entre abas" sob o título do ranking (text-[10px] = piso do detox; slate = família da paleta).
+- nol.ts: desc do cenário beginner agora explica que o teste é a arena de iniciante e aponta campanha para a aba PvE / Eventos.
+- GATE: tsconfig.pipeline.json 0 erros · página HTTP 200.
+
+Stage Summary:
+- Decisão fundamentada: MANTER a aba Conta Nova (ela responde a única pergunta que a aba PVE não responde — "e contra adversário que revida, com pool B/A?"); a diferença de posições é o plano de batalha do motor por adversário, agora explícito na UI.
