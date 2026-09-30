@@ -1059,3 +1059,18 @@ Work Log:
 
 Stage Summary:
 - Mecânica da loja fechada e provada pelos prints do jogador: contagem 12/32 amarelos por S, plano total 352 amarelos + 10 pretos até o Menma (572 com Mū). Regra de bolso: tier 3📜 = verde automático (7/7 medições), tier 8📜 = só Kakuzu e Ino [Fada].
+
+---
+Task ID: mapa-moedas-final-v736
+Agent: main (Super Z)
+Task: Jogador corrigiu o mapa de moedas da loja: tier 3/compra = 12 SELOS PRETOS por S · tier 8/compra = 32 SELOS AMARELOS por S; A's custam cupons/lingotes; "cada amarelo fora do Menma atrasa ele, mas os de farm dão mais cupons — quero a estratégia perfeita".
+
+Work Log:
+- REMAPEAMENTO: verdes (Fudō/Kari/Jūzō/Neji/Pakura/Dan) = PRETOS 12/ninja → NÃO tocam o fundo do Menma. Amarelos (Kakuzu/Ino/Sakura/Kosuke/Fuen/Shin) = 32/ninja → competem com Hinata/Menma/Mū. A's = cupons (Chōji 1960 = Σ 1 → NÃO) / lingotes.
+- Eficiência em PRETOS: Hanabi ~5.7/preto (Σ57/~10) > Fudō 4.92 > Kari 4.58 > Jūzō 4.17 > Neji 3.75 > Pakura 3.67 > Dan 3.50. Han se girar a 12 pretos = 6.5/preto — melhor gasto preto já medido → compra imediata em qualquer tier (a 32 amarelos = 2.44 Σ/selo, melhor amarelo também). Guy [Portão] = compra em ambos os tiers (4.17/preto · 1.56/selo).
+- Feedback loop quantificado: Kakuzu+Ino (64 amarelos) = Σ 102 com farm +26 combinado — MESMO ganho de farm do Menma (Σ 96, farm +26) por menos de 1/3 dos selos → confirma a lógica do jogador (farm → mais cupons → acelera o fundo).
+- ESTRATÉGIA FINAL: PRETOS = Hanabi (após festival, até 30/11) → verdes 12 na ordem de eficiência, rotina de 4 dias/ninja. AMARELOS = Hinata 60 agora → Kakuzu 32 → Ino 32 → Menma 220 → Mū 220 (desvio sancionado: Menma antes de Kakuzu/Ino custa pouco — preferência, não erro). CUPONS/LINGOTES = poupança total agora.
+- Total: 82 pretos (10 Hanabi + 72 verdes) · 344 amarelos até o Menma (564 com Mū) · ~24 dias de rotina verde. Ressalva: conferir o ÍCONE do selo no card na hora da compra (preto vs amarelo por card).
+
+Stage Summary:
+- Estratégia perfeita fechada como função de prioridade por moeda: pretos→farm (não toca Menma), amarelos→fila por Σ/selo com Menma como âncora, cupons→poupança. Han/Guy = compra instantânea em qualquer tier. Todos os números derivados de medições persistidas (loja_selos/loja_rotativa/loja_novos + referências anteriores).
