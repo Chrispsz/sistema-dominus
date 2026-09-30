@@ -4,13 +4,13 @@
 //    independente R1-R10b) a CADA ciclo de 30 min. Se UMA asserção falhar,
 //    o pipeline fica vermelho e o watchdog resgata — "0 falhas" deixa de
 //    ser promessa e passa a ser verificação contínua.
-// Fonte da verdade: scripts/proof_v731.mts (11.111.926 asserções · 0 falhas).
+// Fonte da verdade: scripts/proof_v732.mts (11.115.457 asserções · 0 falhas · banco 346/346).
 // ============================================================
 import fs from 'fs';
 import { spawnSync } from 'child_process';
 import { PIPE } from './lib.mjs';
 
-const PROOF_SCRIPT = 'scripts/proof_v731.mts';
+const PROOF_SCRIPT = 'scripts/proof_v732.mts';
 // Piso de sanidade: abaixo disso o espaço enumerado encolheu = regressão silenciosa.
 const FLOOR_ASSERTIONS = 11_000_000;
 
@@ -36,8 +36,9 @@ export async function proofEngine(state) {
   const mTotal = out.match(/total de asserções:\s*([\d.]+)\s*·\s*falhas:\s*(\d+)/);
   const mBuilds = out.match(/FASES A\/B\/C:\s*([\d.]+)\s*builds enumeradas/);
   const mCombo = out.match(/FASE F:\s*([\d.]+)\s*builds com ninjas de combo\s*·\s*(\d+)\s*ninjas/);
+  const mH = out.match(/FASE H:\s*([\d.]+)\s*builds\s*·\s*(\d+)\s*ninjas do banco\s*·\s*chases ativos (\d+)\s*·\s*dispararam (\d+)/);
   const mTop1 = out.match(/D:\s*top1=(.+?)\s*·\s*globalMax=(\d+)/);
-  const complete = out.includes('PROVA MECÂNICA v7.31 COMPLETA');
+  const complete = out.includes('PROVA MECÂNICA v7.32 COMPLETA');
 
   if (!mTotal) {
     return {
@@ -68,6 +69,7 @@ export async function proofEngine(state) {
   const changes = [
     `motor ≡ referência independente (R1-R10b): ${assertions.toLocaleString('pt-BR')} asserções · ${fails} falhas`,
     `${builds} builds enumeradas + ${comboBuilds} do pool de combo (${comboNinjas} ninjas)`,
+    mH ? `BANCO ${mH[2]}/346 kits: ${mH[4]}/${mH[3]} chases ativos disparam em ${mH[1]} builds de cobertura` : 'cobertura do banco indisponível',
     `top1 = ${top1} · cadeia ${globalMax} = máximo do espaço ✓`,
   ];
 
