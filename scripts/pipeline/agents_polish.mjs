@@ -19,6 +19,8 @@ import { brtNow, brief, PIPE, ROOT, loadLive, writeJson, readJson } from './lib.
 
 const UI_PATTERNS = ['src/components/nol/*', 'src/app/page.tsx'];
 
+const readDef = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
+
 function expandFiles(patterns) {
   const out = new Set();
   for (const p of patterns) {
@@ -46,7 +48,7 @@ function runTsc() {
 
 // ---- codemods: troca de string EXATA + gate tsc + revert ----
 function applyCodemods(task) {
-  const cods = readJson(`${ROOT}/scripts/pipeline/ui_codemods.json`, []).filter((c) => c.task === task);
+  const cods = readDef(`${ROOT}/scripts/pipeline/ui_codemods.json`, []).filter((c) => c.task === task);
   const applied = [];
   const originals = new Map();
   for (const c of cods) {
@@ -101,7 +103,7 @@ export async function selftaskDetox(state) {
     const res = applyCodemods('detox');
     if (res.reverted) return codemodFail(res, t0);
     const m = uiMetrics();
-    const prev = readJson(`${PIPE}/ui_health.json`, null);
+    const prev = readDef(`${PIPE}/ui_health.json`, null);
     writeJson(`${PIPE}/ui_health.json`, { atBrt: brtNow(), ...m });
     const problems = trendProblems(prev && prev.atBrt ? prev : null, m);
     const changes = [

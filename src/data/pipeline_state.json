@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-30T12:36:35.025Z",
+ "updatedAt": "2026-09-30T12:37:28.411Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-30T11:22:58.618Z",
@@ -1786,16 +1786,32 @@
    ]
   },
   "selftask-detox": {
-   "at": "2026-09-30T12:36:03.935Z",
-   "atBrt": "2026-09-30 09:36 BRT",
-   "status": "falha",
-   "attempts": 2,
-   "ms": 4,
-   "changes": [],
-   "summary": "",
-   "error": "ENOENT: no such file or directory, open '/home/z/my-project/research/pipeline/ui_health.json'",
-   "consecutiveFails": 1,
+   "at": "2026-09-30T12:37:05.442Z",
+   "atBrt": "2026-09-30 09:37 BRT",
+   "status": "ok",
+   "attempts": 1,
+   "ms": 10,
+   "changes": [
+    "sem codemods pendentes (idempotente — já aplicados)",
+    "📊 poluição: 0 fontes <10px · 8 famílias de cor [amber,cyan,emerald,purple,red,sky,slate,yellow] · 335 emojis · 2 textos-parede"
+   ],
+   "summary": "detox: 8 famílias de cor · 0 fontes ilegíveis · 0 autofix",
+   "error": "",
+   "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T12:37:05.442Z",
+     "atBrt": "2026-09-30 09:37 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 10,
+     "changes": [
+      "sem codemods pendentes (idempotente — já aplicados)",
+      "📊 poluição: 0 fontes <10px · 8 famílias de cor [amber,cyan,emerald,purple,red,sky,slate,yellow] · 335 emojis · 2 textos-parede"
+     ],
+     "summary": "detox: 8 famílias de cor · 0 fontes ilegíveis · 0 autofix",
+     "error": ""
+    },
     {
      "at": "2026-09-30T12:36:03.935Z",
      "atBrt": "2026-09-30 09:36 BRT",
@@ -1848,20 +1864,34 @@
    ]
   },
   "selftask-polish": {
-   "at": "2026-09-30T12:36:35.025Z",
-   "atBrt": "2026-09-30 09:36 BRT",
+   "at": "2026-09-30T12:37:28.411Z",
+   "atBrt": "2026-09-30 09:37 BRT",
    "status": "falha",
    "attempts": 2,
-   "ms": 7456,
+   "ms": 7519,
    "changes": [
     "✅ tsc --noEmit: 0 erros",
     "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
     "✅ âncoras: 0 href=\"#…\" com destino válido"
    ],
    "summary": "",
-   "error": "agentes com falha consecutiva: selftask-detox",
-   "consecutiveFails": 1,
+   "error": "agentes com falha consecutiva: selftask-polish",
+   "consecutiveFails": 2,
    "history": [
+    {
+     "at": "2026-09-30T12:37:28.411Z",
+     "atBrt": "2026-09-30 09:37 BRT",
+     "status": "falha",
+     "attempts": 2,
+     "ms": 7519,
+     "changes": [
+      "✅ tsc --noEmit: 0 erros",
+      "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
+      "✅ âncoras: 0 href=\"#…\" com destino válido"
+     ],
+     "summary": "",
+     "error": "agentes com falha consecutiva: selftask-polish"
+    },
     {
      "at": "2026-09-30T12:36:35.025Z",
      "atBrt": "2026-09-30 09:36 BRT",
@@ -2590,9 +2620,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-09-30T12:35:29.286Z",
-  "atBrt": "2026-09-30 09:35 BRT",
+  "at": "2026-09-30T12:37:05.431Z",
+  "atBrt": "2026-09-30 09:37 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-30 09:36 BRT"
+ "updatedAtBrt": "2026-09-30 09:37 BRT"
 }

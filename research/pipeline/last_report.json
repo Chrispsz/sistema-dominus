@@ -1,6 +1,6 @@
 {
- "ranAt": "2026-09-30T12:34:27.056Z",
- "ranAtBrt": "2026-09-30 09:34 BRT",
+ "ranAt": "2026-09-30T12:36:35.173Z",
+ "ranAtBrt": "2026-09-30 09:36 BRT",
  "mode": "full",
  "agents": [
   {
@@ -11,26 +11,29 @@
    "error": ""
   },
   {
-   "id": "selftask-uiux",
+   "id": "selftask-detox",
+   "ok": false,
+   "attempts": 2,
+   "summary": "",
+   "error": "ENOENT: no such file or directory, open '/home/z/my-project/research/pipeline/ui_health.json'"
+  },
+  {
+   "id": "selftask-redesign",
    "ok": true,
    "attempts": 1,
-   "summary": "uiux: 5 verificações",
+   "summary": "redesign: paleta 8 famílias · 16 trocas",
    "error": ""
   },
   {
-   "id": "selftask-audit",
-   "ok": true,
-   "attempts": 1,
-   "summary": "auditoria: 8 checagens, 0 falhas",
-   "error": ""
-  },
-  {
-   "id": "selftask-train",
-   "ok": true,
-   "attempts": 1,
-   "summary": "treino: 144 campeões · 7.935 batalhas",
-   "error": ""
+   "id": "selftask-polish",
+   "ok": false,
+   "attempts": 2,
+   "summary": "",
+   "error": "agentes com falha consecutiva: selftask-detox"
   }
  ],
- "failed": []
+ "failed": [
+  "selftask-detox",
+  "selftask-polish"
+ ]
 }
