@@ -1,16 +1,10 @@
 {
- "intervalMin": 15,
+ "intervalMin": 30,
  "agents": [
   "proof-engine",
-  "selftask-detox",
-  "selftask-redesign",
-  "selftask-polish"
+  "selftask-uiux",
+  "selftask-audit",
+  "selftask-train"
  ],
- "campaign": {
-  "of": 20,
-  "left": 1,
-  "startedAtBrt": "30/09 09:25 BRT",
-  "why": "Campanha de polimento: 20 rodadas × 15 min (prova mecânica + detox anti-poluição + redesign minimalista + caça a erros). Ao terminar, o ciclo padrão de 30 min volta sozinho.",
-  "firesDone": 19
- }
+ "campaign": null
 }
