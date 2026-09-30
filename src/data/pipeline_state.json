@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-30T22:31:50.391Z",
+ "updatedAt": "2026-09-30T23:01:44.039Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-30T11:22:58.618Z",
@@ -1009,11 +1009,11 @@
    ]
   },
   "selftask-uiux": {
-   "at": "2026-09-30T22:28:04.605Z",
-   "atBrt": "2026-09-30 19:28 BRT",
+   "at": "2026-09-30T22:58:05.070Z",
+   "atBrt": "2026-09-30 19:58 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 1600,
+   "ms": 1689,
    "changes": [
     "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
     "✅ 11 apelidos da comunidade, nenhum órfão",
@@ -1025,6 +1025,22 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T22:58:05.070Z",
+     "atBrt": "2026-09-30 19:58 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1689,
+     "changes": [
+      "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
+      "✅ 11 apelidos da comunidade, nenhum órfão",
+      "✅ CDN de imagens saudável (amostra de 8, 2 mortas)",
+      "ℹ️ versão na página: v7.34-CAMPANHA-POLIMENTO",
+      "📝 textos longos candidatos a resumo/collapse: intel.progressao.invariance (787 chars) · intel.progressao.printCalibration (1382 chars)"
+     ],
+     "summary": "uiux: 5 verificações",
+     "error": ""
+    },
     {
      "at": "2026-09-30T22:28:04.605Z",
      "atBrt": "2026-09-30 19:28 BRT",
@@ -1200,31 +1216,15 @@
      ],
      "summary": "uiux: 5 verificações",
      "error": ""
-    },
-    {
-     "at": "2026-09-30T11:23:25.495Z",
-     "atBrt": "2026-09-30 08:23 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 6492,
-     "changes": [
-      "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
-      "✅ 11 apelidos da comunidade, nenhum órfão",
-      "✅ CDN de imagens saudável (amostra de 8, 2 mortas)",
-      "ℹ️ versão na página: v7.31-SIM-REF",
-      "📝 textos longos candidatos a resumo/collapse: intel.progressao.invariance (787 chars) · intel.progressao.printCalibration (1382 chars)"
-     ],
-     "summary": "uiux: 5 verificações",
-     "error": ""
     }
    ]
   },
   "selftask-audit": {
-   "at": "2026-09-30T22:28:07.300Z",
-   "atBrt": "2026-09-30 19:28 BRT",
+   "at": "2026-09-30T22:58:07.757Z",
+   "atBrt": "2026-09-30 19:58 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 2693,
+   "ms": 2685,
    "changes": [
     "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
     "✅ invocações: 12 com variantes ≥1",
@@ -1239,6 +1239,25 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T22:58:07.757Z",
+     "atBrt": "2026-09-30 19:58 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 2685,
+     "changes": [
+      "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
+      "✅ invocações: 12 com variantes ≥1",
+      "✅ comps da comunidade: SEM CLONE no núcleo :: 0 tiers com base repetida",
+      "✅ comps da comunidade: 0 vagas sem id",
+      "✅ cenários: 12 registrados :: arena,exam,farm,guildboss,survival,beginner,fukuru,abWolves,kyuubi1,kyuubi2,kyuubi3,phantom",
+      "✅ engine: determinismo (2 rodadas idênticas)",
+      "✅ engine: SEM CLONE no spot-check",
+      "✅ engine: teto de 5 turnos nos NÍVEIS (spot-check)"
+     ],
+     "summary": "auditoria: 8 checagens, 0 falhas",
+     "error": ""
+    },
     {
      "at": "2026-09-30T22:28:07.300Z",
      "atBrt": "2026-09-30 19:28 BRT",
@@ -1447,34 +1466,15 @@
      ],
      "summary": "auditoria: 8 checagens, 0 falhas",
      "error": ""
-    },
-    {
-     "at": "2026-09-30T11:23:28.540Z",
-     "atBrt": "2026-09-30 08:23 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 3043,
-     "changes": [
-      "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
-      "✅ invocações: 12 com variantes ≥1",
-      "✅ comps da comunidade: SEM CLONE no núcleo :: 0 tiers com base repetida",
-      "✅ comps da comunidade: 0 vagas sem id",
-      "✅ cenários: 12 registrados :: arena,exam,farm,guildboss,survival,beginner,fukuru,abWolves,kyuubi1,kyuubi2,kyuubi3,phantom",
-      "✅ engine: determinismo (2 rodadas idênticas)",
-      "✅ engine: SEM CLONE no spot-check",
-      "✅ engine: teto de 5 turnos nos NÍVEIS (spot-check)"
-     ],
-     "summary": "auditoria: 8 checagens, 0 falhas",
-     "error": ""
     }
    ]
   },
   "selftask-train": {
-   "at": "2026-09-30T22:31:50.391Z",
-   "atBrt": "2026-09-30 19:31 BRT",
+   "at": "2026-09-30T23:01:44.039Z",
+   "atBrt": "2026-09-30 20:01 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 223090,
+   "ms": 216281,
    "changes": [
     "⚔️ 7.935 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
     "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
@@ -1485,6 +1485,21 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T23:01:44.039Z",
+     "atBrt": "2026-09-30 20:01 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 216281,
+     "changes": [
+      "⚔️ 7.935 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
+      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
+      "📖 tradução das descrições: 96.4% em PT-BR",
+      "🧩 saturação de nota em 19 buckets — acima dela o ganho é medido pela curva crua"
+     ],
+     "summary": "treino: 144 campeões · 7.935 batalhas",
+     "error": ""
+    },
     {
      "at": "2026-09-30T22:31:50.391Z",
      "atBrt": "2026-09-30 19:31 BRT",
@@ -1649,30 +1664,15 @@
      ],
      "summary": "treino: 144 campeões · 7.935 batalhas",
      "error": ""
-    },
-    {
-     "at": "2026-09-30T11:03:56.925Z",
-     "atBrt": "2026-09-30 08:03 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 220054,
-     "changes": [
-      "⚔️ 7.935 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
-      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
-      "📖 tradução das descrições: 96.4% em PT-BR",
-      "🧩 saturação de nota em 19 buckets — acima dela o ganho é medido pela curva crua"
-     ],
-     "summary": "treino: 144 campeões · 7.935 batalhas",
-     "error": ""
     }
    ]
   },
   "proof-engine": {
-   "at": "2026-09-30T22:28:03.003Z",
-   "atBrt": "2026-09-30 19:28 BRT",
+   "at": "2026-09-30T22:58:03.379Z",
+   "atBrt": "2026-09-30 19:58 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 18103,
+   "ms": 18466,
    "changes": [
     "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
     "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
@@ -1683,6 +1683,21 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T22:58:03.379Z",
+     "atBrt": "2026-09-30 19:58 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 18466,
+     "changes": [
+      "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
+      "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
+      "BANCO 346/346 kits: 344/344 chases ativos disparam em 2826 builds de cobertura",
+      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
+     ],
+     "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
+     "error": ""
+    },
     {
      "at": "2026-09-30T22:28:03.003Z",
      "atBrt": "2026-09-30 19:28 BRT",
@@ -1839,21 +1854,6 @@
      "status": "ok",
      "attempts": 1,
      "ms": 18714,
-     "changes": [
-      "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
-      "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
-      "BANCO 346/346 kits: 344/344 chases ativos disparam em 2826 builds de cobertura",
-      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
-     ],
-     "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
-     "error": ""
-    },
-    {
-     "at": "2026-09-30T17:14:59.448Z",
-     "atBrt": "2026-09-30 14:14 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 19064,
      "changes": [
       "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
       "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
@@ -3158,9 +3158,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-09-30T22:27:44.898Z",
-  "atBrt": "2026-09-30 19:27 BRT",
+  "at": "2026-09-30T22:57:44.912Z",
+  "atBrt": "2026-09-30 19:57 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-30 19:31 BRT"
+ "updatedAtBrt": "2026-09-30 20:01 BRT"
 }
