@@ -136,6 +136,34 @@ async function main() {
 }
 
 async function mainInner() {
+  // v7.35 — WORKER LONG-RUNNING é o dono do ciclo selftask/campanha: a cadência é
+  // contada do INÍCIO da última rodada (laço vivo: roda → dorme intervalo → roda),
+  // NÃO de marcas de relógio. Todo fogo selftask registra o próprio início em
+  // round_started.json e dedupe qualquer fogo que chegue antes do intervalo − 30s.
+  // As marcas :00/:15/:30/:45 do scheduler legado (ainda em memória nesta sessão)
+  // caem a intervalo−57s do início de uma rodada do worker → deduplicadas. Se o
+  // worker morrer, o espaçamento se abre sozinho e o relógio volta como fallback.
+  const isSelftaskFire = CAMPAIGN_ARG || ONLY.includes('selftask-');
+  if (isSelftaskFire) {
+    const live0 = loadLive();
+    const minGapMs = Math.max(60_000, ((live0?.intervalMin ?? 30) * 60_000) - 30_000);
+    try {
+      const rsPath = `${PIPE}/round_started.json`;
+      if (fs.existsSync(rsPath)) {
+        const rs = JSON.parse(fs.readFileSync(rsPath, 'utf8'));
+        const gap = Date.now() - new Date(rs.at).getTime();
+        if (gap < minGapMs) {
+          console.log(`[worker] dedupe: última rodada selftask começou há ${Math.round(gap / 60000)} min (< mínimo ${Math.round(minGapMs / 60000)} min) — WORKER LONG-RUNNING é o dono do ciclo ✓`);
+          return;
+        }
+      }
+      fs.mkdirSync(PIPE, { recursive: true });
+      fs.writeFileSync(rsPath, JSON.stringify({
+        at: new Date().toISOString(), atBrt: brtNow(), campaign: !!live0?.campaign,
+        pid: process.pid, worker: !!process.env.DOMINUS_WORKER,
+      }, null, 1));
+    } catch { /* round_started ilegível — segue o fluxo */ }
+  }
   const state = loadState();
   state.jobs = SCHEDULE.map((j) => ({ ...j })); // UI lê a divisão daqui
   state.heartbeat = { at: new Date().toISOString(), atBrt: brtNow(), host: 'local' };

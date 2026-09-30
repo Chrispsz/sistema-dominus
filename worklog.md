@@ -931,3 +931,21 @@ Work Log:
 Stage Summary:
 - v7.34-CAMPANHA-POLIMENTO no ar: 3 tasks novas com dentes (falha ⇒ pipeline vermelho ⇒ watchdog), cadência 15 min × 20 rodadas iniciada agora (fim ≈ 14:15 BRT, depois o padrão de 30 min volta sozinho), zero restart, zero regressão (prova fresca 11.115.457/0), 1 bug de dados caçado (carimbo git) + 2 bugs de agente corrigidos.
 - Poluição já caiu na rodada #1: 96 fontes ilegíveis corrigidas, efeitos cyberpunk fora, paleta de ~20 famílias → 8.
+
+---
+Task ID: worker-longrun-v735
+Agent: main (Super Z)
+Task: Jogador corrigiu a arquitetura de ativação: as tasks devem ser LONG-RUNNING (laço vivo que roda AGORA e encadeia a próxima rodada), não "algo que fica ativo até rodar no horário determinado" (scheduler dormente esperando marca de relógio).
+
+Work Log:
+- DIAGNÓSTICO: scheduler in-process usava setInterval(60s) + dueNow() (minuto % 15 === 0) — dormente até a marca chegar. Era exatamente o que o jogador criticou.
+- WORKER LONG-RUNNING (scripts/pipeline/worker_core.mjs): laço async infinito DENTRO do dev server (único processo supervisionado/durável da plataforma) — dispara a rodada IMEDIATAMENTE ao nascer, dorme o intervalo contado do INÍCIO da rodada anterior (waitMs = intervalo − decorrido, piso 30s), lê agenda viva DO DISCO a cada rodada (cadência/agentes/campanha sem restart), heartbeat em worker_heartbeat.json, log em research/pipeline/worker.log, auto-restart do laço em crash (60s).
+- ATIVAÇÃO A QUENTE (src/app/api/pipeline-boot/route.ts): GET /api/pipeline-boot importa worker_core.mjs e inicia o laço no processo vivo — guard globalThis impede laço duplo. Curl às 13:30:57 UTC → rodada disparou NA HORA (sem marca de relógio) → 4/4 ok em 34s (proof 11.115.457/0 · detox · redesign · polish).
+- BOOT DURÁVEL (src/instrumentation.ts): worker também nasce sozinho a cada boot do servidor — a ativação sobrevive a restarts do sandbox.
+- SCHEDULER ANTIGO RELEGADO A COMPROMISSOS DE HORÁRIO (scheduler_core.mjs): setInterval agora PULA selftask-ciclo (o worker é o dono); ficam só feed 06:30/18:30, polish-manhã/noite, varredura semanal — que são de fato compromissos de horário.
+- GUARD DE ESPAÇAMENTO (run.mjs, relido do disco a cada fogo): todo fogo selftask registra o próprio início em round_started.json e dedupe fogo que chegue antes do intervalo − 30s. Geometria: marcas :00/:30 do scheduler legado (ainda em memória NESTA sessão) caem a exatamente 14min03s de um início de rodada do worker (grade :57) → SEMPRE deduplicadas; a grade própria do worker (15min ≥ 14min30s) sempre passa. Se o worker morrer, o espaçamento se abre sozinho e o relógio volta como fallback.
+- COLISÃO OBSERVADA (única, já neutralizada): 13:30:00 marca legada rodou a rodada 3 (pré-guard no disco) e 13:30:57 o worker rodou a 4 — ambas 4/4 ok; campanha 16/20 restantes; a partir de 14:00:00 toda marca é deduplicada e o worker assume o ciclo em definitivo (próxima: 13:45:57).
+- tsconfig.pipeline.json (gate real do polish): 0 erros com route.ts + instrumentation.ts novos.
+
+Stage Summary:
+- v7.35-WORKER-LONGRUN: a campanha de polimento agora É uma tarefa de longa duração — nasce rodando (rodada imediata), encadeia as próximas sem depender de marca de relógio, lê a agenda do disco a cada rodada e sobrevive a boots via instrumentation. Zero restart do dev server; prova mecânica segue embutida em toda rodada.
