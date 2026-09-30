@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-30T12:38:08.245Z",
+ "updatedAt": "2026-09-30T13:00:47.972Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-30T11:22:58.618Z",
@@ -1668,11 +1668,11 @@
    ]
   },
   "proof-engine": {
-   "at": "2026-09-30T12:35:48.109Z",
-   "atBrt": "2026-09-30 09:35 BRT",
+   "at": "2026-09-30T13:00:32.556Z",
+   "atBrt": "2026-09-30 10:00 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 18822,
+   "ms": 19323,
    "changes": [
     "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
     "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
@@ -1683,6 +1683,21 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T13:00:32.556Z",
+     "atBrt": "2026-09-30 10:00 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 19323,
+     "changes": [
+      "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
+      "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
+      "BANCO 346/346 kits: 344/344 chases ativos disparam em 2826 builds de cobertura",
+      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
+     ],
+     "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
+     "error": ""
+    },
     {
      "at": "2026-09-30T12:35:48.109Z",
      "atBrt": "2026-09-30 09:35 BRT",
@@ -1786,11 +1801,11 @@
    ]
   },
   "selftask-detox": {
-   "at": "2026-09-30T12:37:05.442Z",
-   "atBrt": "2026-09-30 09:37 BRT",
+   "at": "2026-09-30T13:00:32.564Z",
+   "atBrt": "2026-09-30 10:00 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 10,
+   "ms": 6,
    "changes": [
     "sem codemods pendentes (idempotente — já aplicados)",
     "📊 poluição: 0 fontes <10px · 8 famílias de cor [amber,cyan,emerald,purple,red,sky,slate,yellow] · 335 emojis · 2 textos-parede"
@@ -1799,6 +1814,19 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T13:00:32.564Z",
+     "atBrt": "2026-09-30 10:00 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 6,
+     "changes": [
+      "sem codemods pendentes (idempotente — já aplicados)",
+      "📊 poluição: 0 fontes <10px · 8 famílias de cor [amber,cyan,emerald,purple,red,sky,slate,yellow] · 335 emojis · 2 textos-parede"
+     ],
+     "summary": "detox: 8 famílias de cor · 0 fontes ilegíveis · 0 autofix",
+     "error": ""
+    },
     {
      "at": "2026-09-30T12:37:05.442Z",
      "atBrt": "2026-09-30 09:37 BRT",
@@ -1825,24 +1853,34 @@
    ]
   },
   "selftask-redesign": {
-   "at": "2026-09-30T12:36:12.042Z",
-   "atBrt": "2026-09-30 09:36 BRT",
+   "at": "2026-09-30T13:00:32.574Z",
+   "atBrt": "2026-09-30 10:00 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 8106,
+   "ms": 9,
    "changes": [
-    "src/app/page.tsx · \" backdrop-blur dominus-glow-line\" ×1 — minimalista: glow neon do header fora",
-    "src/app/page.tsx · \" dominus-glow\" ×1 — minimalista: text-shadow neon do título fora",
-    "src/app/page.tsx · \" dominus-sigil\" ×1 — minimalista: símbolo pulsante fora",
-    "src/app/page.tsx · \"text-3xl select-none\" ×1 — minimalista: símbolo do header em escala sóbria",
-    "src/app/globals.css · \".dominus-bg { background-image: radi\" ×1 — minimalista: scanlines fora, respiro de fundo limpo",
+    "sem codemods pendentes (idempotente)",
     "✅ efeitos cyberpunk fora — base minimalista (1 acento, fundo limpo)",
     "🎨 paleta: 8 famílias [amber,cyan,emerald,purple,red,sky,slate,yellow]"
    ],
-   "summary": "redesign: paleta 8 famílias · 16 trocas",
+   "summary": "redesign: paleta 8 famílias · 0 trocas",
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T13:00:32.574Z",
+     "atBrt": "2026-09-30 10:00 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 9,
+     "changes": [
+      "sem codemods pendentes (idempotente)",
+      "✅ efeitos cyberpunk fora — base minimalista (1 acento, fundo limpo)",
+      "🎨 paleta: 8 famílias [amber,cyan,emerald,purple,red,sky,slate,yellow]"
+     ],
+     "summary": "redesign: paleta 8 famílias · 0 trocas",
+     "error": ""
+    },
     {
      "at": "2026-09-30T12:36:12.042Z",
      "atBrt": "2026-09-30 09:36 BRT",
@@ -1864,11 +1902,11 @@
    ]
   },
   "selftask-polish": {
-   "at": "2026-09-30T12:38:08.104Z",
-   "atBrt": "2026-09-30 09:38 BRT",
+   "at": "2026-09-30T13:00:47.972Z",
+   "atBrt": "2026-09-30 10:00 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 15046,
+   "ms": 15397,
    "changes": [
     "✅ tsc --noEmit: 0 erros",
     "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
@@ -1881,6 +1919,23 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T13:00:47.972Z",
+     "atBrt": "2026-09-30 10:00 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 15397,
+     "changes": [
+      "✅ tsc --noEmit: 0 erros",
+      "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
+      "✅ âncoras: 0 href=\"#…\" com destino válido",
+      "✅ ledger: nenhum agente em falha consecutiva",
+      "✅ git_sync: carimbo de commit em BRT (America/Sao_Paulo)",
+      "ℹ️ eslint: sem resumo (informativo)"
+     ],
+     "summary": "polish: tsc 0 erros · chaves ok · âncoras ok · ledger ok · carimbo BRT ok",
+     "error": ""
+    },
     {
      "at": "2026-09-30T12:38:08.104Z",
      "atBrt": "2026-09-30 09:38 BRT",
@@ -2640,9 +2695,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-09-30T12:37:53.057Z",
-  "atBrt": "2026-09-30 09:37 BRT",
+  "at": "2026-09-30T13:00:13.233Z",
+  "atBrt": "2026-09-30 10:00 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-30 09:38 BRT"
+ "updatedAtBrt": "2026-09-30 10:00 BRT"
 }
