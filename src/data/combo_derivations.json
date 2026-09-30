@@ -1,0 +1,327 @@
+{
+ "fonte": "texto oficial das skills (detail_v2/admin) — derivação v7.31-SIM-REF",
+ "inspiracao": "simulador de referência senboni/Combo-Simulator (Causes.HighCombo do 端游)",
+ "regras": {
+  "gatilho": "追打[N连击] | 追打[N]连击",
+  "ganho": "[N连击]/[N]连击 fora do gatilho"
+ },
+ "fixed": [
+  {
+   "ninja": "青",
+   "grade": "S",
+   "skill": "【水遁·水冲波】",
+   "skillId": "21077106",
+   "antes": [],
+   "depois": [
+    "30000054",
+    "combo5"
+   ]
+  },
+  {
+   "ninja": "宇智波鼬【唐装】",
+   "grade": "S",
+   "skill": "【天照】",
+   "skillId": "21031306",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo20"
+   ]
+  },
+  {
+   "ninja": "我爱罗【五代风影】",
+   "grade": "SS",
+   "skill": "【流沙大葬】",
+   "skillId": "21013308",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo20"
+   ]
+  },
+  {
+   "ninja": "药师兜【大蛇】",
+   "grade": "SS",
+   "skill": "【潜影多蛇手】",
+   "skillId": "21020406",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo20"
+   ]
+  },
+  {
+   "ninja": "旗木卡卡西【断刀】",
+   "grade": "S",
+   "skill": "【雷兽追牙】",
+   "skillId": "21016706",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo15"
+   ]
+  },
+  {
+   "ninja": "宇智波鼬【秽土转生】",
+   "grade": "SS",
+   "skill": "【火遁·凤仙花爪红】",
+   "skillId": "21031408",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo5"
+   ]
+  },
+  {
+   "ninja": "黄土【忍界大战】",
+   "grade": "SS",
+   "skill": "【土遁·山土之术】",
+   "skillId": "21141106",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo5"
+   ]
+  },
+  {
+   "ninja": "鼬[暗部]",
+   "grade": "S",
+   "skill": "【火遁·凤仙花爪红】",
+   "skillId": "21031207",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo20"
+   ]
+  },
+  {
+   "ninja": "蝎[百机操演]",
+   "grade": "SS",
+   "skill": "【赤秘技·放炎海】",
+   "skillId": "21048206",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo30"
+   ]
+  },
+  {
+   "ninja": "勘九郎 [疾风传]",
+   "grade": "A",
+   "skill": "【傀儡·山椒鱼】",
+   "skillId": "21015207",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo20"
+   ]
+  },
+  {
+   "ninja": "天天[疾风传]",
+   "grade": "A",
+   "skill": "【操具·天钢灾】",
+   "skillId": "21006207",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo20"
+   ]
+  },
+  {
+   "ninja": "静音【仙子】",
+   "grade": "A",
+   "skill": "【奔月】",
+   "skillId": "21042306",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo5"
+   ]
+  },
+  {
+   "ninja": "牙【疾风传】",
+   "grade": "S",
+   "skill": "【通牙】",
+   "skillId": "21010206",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo5"
+   ]
+  },
+  {
+   "ninja": "佩恩【地狱道】",
+   "grade": "S",
+   "skill": "【阎王判决】",
+   "skillId": "21062106",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo5"
+   ]
+  },
+  {
+   "ninja": "佐助【咒印状态二】",
+   "grade": "S",
+   "skill": "【千鸟锐枪】",
+   "skillId": "21002806",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo5"
+   ]
+  },
+  {
+   "ninja": "团藏",
+   "grade": "SS",
+   "skill": "【风遁·真空连波】",
+   "skillId": "21072206",
+   "antes": [
+    "combo10"
+   ],
+   "depois": [
+    "combo5"
+   ]
+  },
+  {
+   "ninja": "信[秽土转生]",
+   "grade": "S",
+   "skill": "【巨大手里剑】",
+   "skillId": "11145101_jn2",
+   "antes": [],
+   "depois": [
+    "combo10"
+   ]
+  },
+  {
+   "ninja": "加藤断[秽土转生]",
+   "grade": "S",
+   "skill": "【灵化之术·激荡】",
+   "skillId": "11079101_jn2",
+   "antes": [],
+   "depois": [
+    "combo5"
+   ]
+  },
+  {
+   "ninja": "佩恩[六道集结]",
+   "grade": "SS",
+   "skill": "【畜生道·三足鸟】",
+   "skillId": "11065301_jn3",
+   "antes": [],
+   "depois": [
+    "combo10"
+   ]
+  },
+  {
+   "ninja": "角都[化妆舞会]",
+   "grade": "S",
+   "skill": "【地怨虞·爆风焦狱】",
+   "skillId": "11054501_jn2",
+   "antes": [],
+   "depois": [
+    "combo10"
+   ]
+  },
+  {
+   "ninja": "鸣人[九喇嘛连结]",
+   "grade": "SS",
+   "skill": "【极颚吞噬】",
+   "skillId": "11001911_jn2",
+   "antes": [],
+   "depois": [
+    "combo10"
+   ]
+  },
+  {
+   "ninja": "宇智波带土[忍界大战]",
+   "grade": "SS",
+   "skill": "【木遁·扦插之术】",
+   "skillId": "11109501_jn2",
+   "antes": [],
+   "depois": [
+    "combo10"
+   ]
+  },
+  {
+   "ninja": "宇智波止水[须佐能乎]",
+   "grade": "SS",
+   "skill": "【八坂之勾玉】",
+   "skillId": "11090401_jn2",
+   "antes": [],
+   "depois": [
+    "combo10"
+   ]
+  },
+  {
+   "ninja": "宇智波鼬[绛月之侍]",
+   "grade": "SS",
+   "skill": "【闪影·风车】",
+   "skillId": "11031501_jn2",
+   "antes": [],
+   "depois": [
+    "combo5"
+   ]
+  }
+ ],
+ "gains": [
+  {
+   "ninja": "黑土",
+   "skill": "【水遁·水喇叭之术】",
+   "comboGain": 5,
+   "tambemGatilho": null
+  },
+  {
+   "ninja": "手鞠【忍界大战】",
+   "skill": "【通灵术·斩斩舞】",
+   "comboGain": 10,
+   "tambemGatilho": null
+  },
+  {
+   "ninja": "半藏【秽土转生】",
+   "skill": "【锁牢爆】",
+   "comboGain": 10,
+   "tambemGatilho": null
+  },
+  {
+   "ninja": "勘九郎 [疾风传]",
+   "skill": "【乌鸦·旋转攻击】",
+   "comboGain": 10,
+   "tambemGatilho": null
+  },
+  {
+   "ninja": "手鞠 [疾风传]",
+   "skill": "【通灵术·斩斩舞】",
+   "comboGain": 10,
+   "tambemGatilho": null
+  },
+  {
+   "ninja": "飞段",
+   "skill": "【飞镰】",
+   "comboGain": 10,
+   "tambemGatilho": null
+  },
+  {
+   "ninja": "重吾[“晓”袍]",
+   "skill": "【活塞拳·连打】",
+   "comboGain": 5,
+   "tambemGatilho": null
+  }
+ ],
+ "verified": 36,
+ "ninja_gains": 25
+}

@@ -317,11 +317,39 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
   }
 
   // resolução do autômato de perseguições (com orçamento dinâmico)
+  // v7.31-SIM-REF: chases de NINJA disparadas por limiar de 连击 (comboCount,
+  // slot='chase') agora DISPARAM — no estado pendente OU na fase combo-only.
+  // Pets mantêm a fase própria (fireThresholds, semântica provada da v7.25).
   const resolveChases = (
     selfUnits: SimUnit[], selfLive: LiveState[], selfRelay: RelChase[],
     foeUnits: SimUnit[], foeLive: LiveState[], pending: PendingState[],
     tally: Tally, ccImmuneFoe: boolean, mods: RoundMods, foeTally: Tally,
   ): void => {
+    const fireNinjaChase = (ch: RelChase, target: number): void => {
+      const u = selfUnits[ch._owner]
+      const st = selfLive[ch._owner]
+      const ninAura = ch.ninjutsuBased ? (1 + (auraNin(selfUnits, selfLive) - (mods.enemyDeterrence || 0)) / 100) : 1
+      const pow = (ch.ninjutsuBased ? u.nin : u.atk) * ninAura * (1 + st.growth / 100)
+      const defPow = ch.ninjutsuBased ? foeUnits[target].res : foeUnits[target].def
+      applyDamage(foeLive[target], (ch.dmg / 100) * pow * mit(defPow), tally, 'chase')
+      tally.combo += Math.max(1, ch.comboGain || 1) // v7.31: o golpe injeta seus hits de 连击
+      tally.chainHits++
+      const targetOpen = !foeLive[target].deterrenceOn // v7.30: 威慑 ativa = imune a estados ruins
+      if (targetOpen) {
+        for (const id of ch.cc) {
+          if (!ccImmuneFoe && foeLive[target].immune <= 0) foeLive[target].cc.set(id, Math.max(foeLive[target].cc.get(id) || 0, 1))
+        }
+        if (ch.dot > 0) foeLive[target].dots.push({ pct: ch.dot, rounds: 2 })
+      }
+      for (const s of ch.moveStates) pending.push({ target, state: s })
+      // 五山跳: cada chase PRÓPRIA carrega a transformação (汉: 2 cargas → 1 liberação/rodada)
+      if (selfUnits[ch._owner].kit.campDmg) selfLive[ch._owner].campCharge++
+      tryCampRelease(selfUnits, selfLive, ch._owner, foeUnits, foeLive, tally)
+    }
+    const comboEligible = (ch: RelChase, combo: number): boolean =>
+      ch.flags.includes('comboCount') && ch.slot === 'chase' && ch.threshold != null && combo >= ch.threshold &&
+      !selfLive[ch._owner].deterrenceOn &&
+      ch._used < ch.times + (selfLive[ch._owner].hp > 0 ? (selfUnits[ch._owner].kit.aura.chaseBonusSelf || 0) : 0) + mods.chaseBonus
     let guard = 0
     while (pending.length && guard++ < 64) {
       const p = pending.shift()!
@@ -329,8 +357,10 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       const comboBefore = tally.combo
       let fired = false
       for (const ch of selfRelay) {
-        if (!ch.triggers.includes(p.state)) continue
-        if (ch.flags.includes('comboCount')) continue
+        // v7.31: elegibilidade UNIFORME (R1) — estado do golpe OU limiar de combo atingido
+        const stateMatch = ch.triggers.includes(p.state)
+        const comboMatch = comboEligible(ch, comboBefore)
+        if (!stateMatch && !comboMatch) continue
         // v7.30 【威慑】: dono com a Dissuasão ativa NÃO persegue
         if (selfLive[ch._owner].deterrenceOn) continue
         // orçamento dinâmico: 追打次数+1 (esquadrão) + auras próprias do dono
@@ -341,27 +371,16 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         if (ch._used >= effTimes) continue
         ch._used++
         fired = true
-        const u = selfUnits[ch._owner]
-        const st = selfLive[ch._owner]
-        const ninAura = ch.ninjutsuBased ? (1 + (auraNin(selfUnits, selfLive) - (mods.enemyDeterrence || 0)) / 100) : 1
-        const pow = (ch.ninjutsuBased ? u.nin : u.atk) * ninAura * (1 + st.growth / 100)
-        const defPow = ch.ninjutsuBased ? foeUnits[p.target].res : foeUnits[p.target].def
-        applyDamage(foeLive[p.target], (ch.dmg / 100) * pow * mit(defPow), tally, 'chase')
-        tally.combo++
-        tally.chainHits++
-        const targetOpen = !foeLive[p.target].deterrenceOn // v7.30: 威慑 ativa = imune a estados ruins
-        if (targetOpen) {
-          for (const id of ch.cc) {
-            if (!ccImmuneFoe && foeLive[p.target].immune <= 0) foeLive[p.target].cc.set(id, Math.max(foeLive[p.target].cc.get(id) || 0, 1))
-          }
-          if (ch.dot > 0) foeLive[p.target].dots.push({ pct: ch.dot, rounds: 2 })
+        fireNinjaChase(ch, p.target)
+        if (stateMatch) {
+          fireThresholds(selfRelay, comboBefore, tally, foeUnits, foeLive, p.target, ccImmuneFoe)
+          break // um estado → uma chase por vez
         }
-        for (const s of ch.moveStates) pending.push({ target: p.target, state: s })
-        // 五山跳: cada chase PRÓPRIA carrega a transformação (汉: 2 cargas → 1 liberação/rodada)
-        if (selfUnits[ch._owner].kit.campDmg) selfLive[ch._owner].campCharge++
-        tryCampRelease(selfUnits, selfLive, ch._owner, foeUnits, foeLive, tally)
+        // v7.31 R10b: disparo por COMBO não consome o evento de estado —
+        // o p retorna à fila e o relay de estado acontece no passo seguinte.
+        pending.unshift(p)
         fireThresholds(selfRelay, comboBefore, tally, foeUnits, foeLive, p.target, ccImmuneFoe)
-        break // um estado → uma chase por vez
+        break
       }
       if (!fired) {
         // v7.26 REGRA DO JOGO: 击退 (REP) não perseguido → o alvo CAI e fica 倒地
@@ -372,6 +391,20 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         }
         fireThresholds(selfRelay, comboBefore, tally, foeUnits, foeLive, p.target, ccImmuneFoe)
       }
+    }
+    // v7.31 R10 — FASE COMBO-ONLY: chases de ninja por limiar de 连击 não precisam
+    // de estado pendente; a cadeia continua enquanto o contador cruzar limiares
+    // (ex.: 追打[20连击] do 我爱罗[五代风影] após uma normal de [10连击]).
+    let cguard = 0
+    while (cguard++ < 24) {
+      if (!aliveIdxs(foeUnits, foeLive).length) break
+      const ch = selfRelay.find(c => comboEligible(c, tally.combo))
+      if (!ch) break
+      ch._used++
+      const target = frontMostIdx(foeUnits, foeLive)
+      if (target < 0) break
+      fireNinjaChase(ch, target)
+      fireThresholds(selfRelay, tally.combo, tally, foeUnits, foeLive, target, ccImmuneFoe)
     }
     void foeTally
   }
@@ -442,6 +475,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         const pow = (m.ninjutsuBased ? u.nin : u.atk) * (1 + st.growth / 100) *
           (m.ninjutsuBased ? (1 + (auraNin(selfUnits, selfLive) - (mods.enemyDeterrence || 0)) / 100) : 1)
         const victims = aliveIdxs(foeUnits, foeLive).slice(0, Math.max(1, Math.min(m.targets, 4)))
+        tally.combo += Math.max(1, m.comboGain || 1) // v7.31: 连击 da mística (ex.: 八卦一百二十八掌 = 16 hits)
         for (const v of victims) {
           const defPow = m.ninjutsuBased ? foeUnits[v].res : foeUnits[v].def
           applyDamage(foeLive[v], (m.dmg / 100) * pow * mit(defPow), tally, 'mystic')
@@ -471,6 +505,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         const ally = aliveIdxs(selfUnits, selfLive).find(k => k !== i)
         if (ally !== undefined) {
           applyDamage(selfLive[ally], (u.kit.normal.dmg / 100) * u.atk * mit(selfUnits[ally].def), foeTally)
+          foeTally.combo += Math.max(1, u.kit.normal.comboGain || 1) // v7.31: combo conta mesmo confuso
           const pend = u.kit.normal.moveStates.map(s => ({ target: ally, state: s }))
           resolveChases(selfUnits, selfLive, selfRelay, selfUnits, selfLive, pend, foeTally, false, mods, foeTally)
         }
@@ -479,6 +514,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       const v = frontMostIdx(foeUnits, foeLive)
       if (v < 0) return
       applyDamage(foeLive[v], (u.kit.normal.dmg / 100) * u.atk * (1 + st.growth / 100) * mit(foeUnits[v].def), tally, 'normal')
+      tally.combo += Math.max(1, u.kit.normal.comboGain || 1) // v7.31: 连击 da normal (ex.: 天天[10连击])
       const pend = u.kit.normal.moveStates.map(s => ({ target: v, state: s }))
       resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
     }
@@ -492,6 +528,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         const v = frontMostIdx(foeUnits, foeLive)
         if (v < 0) break
         applyDamage(foeLive[v], (u.kit.normal.dmg / 100) * u.atk * (1 + st.growth / 100) * mit(foeUnits[v].def), tally, 'normal')
+        tally.combo += Math.max(1, u.kit.normal.comboGain || 1) // v7.31: janela extra também injeta 连击
         const pend = u.kit.normal.moveStates.map(s => ({ target: v, state: s }))
         resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
       }

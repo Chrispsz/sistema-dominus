@@ -8,13 +8,18 @@
   "QUEDA: 击退 (REP) NÃO perseguido → o alvo bate no chão e fica 倒地 (DER), e a cadeia CONTINUA — elo invisível (não conta como golpe, não dá dano). PROVA: img1, bloco 4 = 雷光奈落剑² perseguindo o 倒地 resultante da queda do 击退 do 踢飞.",
   "AUTO-PERSEGUIÇÃO é permitida: o ninja chaseia o estado que ele mesmo causou (img1: 雷光 persegue o 倒地 do próprio 一闪; img5: 表莲华 do Lee idem).",
   "NORMAIS DOS JOVENS CORRIGIDOS: 佐助 e 手鞠 causam 倒地 (o texto da wiki dizia 小浮空 — desmentido por 4 rodapés: os starts deles só fecham com DER); 樱/李 = 大浮空 e 雏田 = 倒地 confirmados.",
-  "CHASE DA SAKURA (暴怒一击) NÃO DISPARA na conta nv14: o rodapé dela (5) e a cadeia do Main (4) só fecham sem esse chase — o 击退 foi para a queda, não para ela. Texto oficial existe → marcado inactive no dado até print novo (evolução/ativação) provar o contrário."
+  "CHASE DA SAKURA (暴怒一击) NÃO DISPARA na conta nv14: o rodapé dela (5) e a cadeia do Main (4) só fecham sem esse chase — o 击退 foi para a queda, não para ela. Texto oficial existe → marcado inactive no dado até print novo (evolução/ativação) provar o contrário.",
+  "R10 (v7.31-SIM-REF): chase com 追打[N连击] dispara quando o contador de combo DA RODADA atinge N — contador = hits (golpe inicial + cada golpe + injeções [N连击]); arbitrado pela MESMA ordem de ação (R1 uniforme). 59 ninjas + o Main 火主 têm esses gatilhos.",
+  "R10b (v7.31-SIM-REF): a chase de combo NÃO consome o evento de estado pendente e pode CAUSAR estado novo (斑[木叶创立]: combo10 → 击退) — o modelo de estado único virou FILA de eventos (FIFO) no motor e no simulador.",
+  "GANHO de 连击 (v7.31): '[N连击]' na lista de efeitos = o golpe INJETA N hits no contador (八卦六十四掌 = 16 hits; normais/místicas também injetam — 25 casos)."
  ],
  "validacao": [
   "IMG1 [Main Raio(1手), Lee(2手), Sasuke(3手), Sakura(4手)]: jogo 4/5/4/5 — motor 4/5/4/5 ✓",
   "IMG3 [Main(1手), Hinata(2手), Temari(3手), Sasuke(4手)]: jogo 3/3/3/3 — motor 3/3/3/3 ✓",
   "IMG5 [Hinata(1手), Sasuke(2手), Main(3手), Lee(4手)]: jogo 5/5/5/6 — motor 5/5/5/6 ✓",
-  "scripts/chain_rules_v726.mts: 12 ok · 0 falhas"
+  "scripts/chain_rules_v726.mts: 12 ok · 0 falhas",
+  "scripts/proof_v731.mts: 11.111.926 asserções · 0 falhas · 410.400 builds (R1-R10b, referência independente com fila) + FASE F: 1.540 builds no pool de 77 ninjas de combo ≡ motor",
+  "FASE G (batalha real): par do 火主 苍炎术[10连击]→凤仙火 追打[10连击] liga — comboPeak 36, cadeia 15 elos vs 10 sem o par, dano total diferente"
  ],
  "diagnosticoAnterior": [
   "SUBSTITUÍDO — a hipótese primária da v7.25 (relays de CLONE do Vento) não é necessária: os prints de 17:43-45 (com o Main RAIO) mostram que o motor divergia por (a) ordem de chase errada (líder-primeiro em vez de ordem de ação), (b) falta da regra de queda do 击退 e (c) normais de Sasuke/Temari errados no dado. Com as 3 correções, as 12 contagens fecham SEM clones.",

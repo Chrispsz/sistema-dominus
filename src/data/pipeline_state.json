@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-30T10:03:18.878Z",
+ "updatedAt": "2026-09-30T10:30:11.494Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-30T09:30:11.684Z",
@@ -2378,9 +2378,10 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-09-30T10:00:11.441Z",
-  "atBrt": "2026-09-30 07:00 BRT",
-  "host": "local"
+  "at": "2026-09-30T10:30:11.493Z",
+  "atBrt": "2026-09-30 07:30 BRT",
+  "host": "local",
+  "watchdogClean": "2026-09-30 07:30 BRT"
  },
- "updatedAtBrt": "2026-09-30 07:03 BRT"
+ "updatedAtBrt": "2026-09-30 07:30 BRT"
 }

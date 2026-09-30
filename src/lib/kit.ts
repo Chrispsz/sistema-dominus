@@ -15,7 +15,7 @@
 // descrição usa fallback calibrado e documentado (jamais chute
 // silencioso). Sem RNG: expectativa determinística.
 // ============================================================
-import { Ninja, Leader, SkillInfo, ChaseSkill, MOVE_SET } from './nol'
+import { Ninja, Leader, SkillInfo, ChaseSkill, MOVE_SET, comboTrigOf, comboGainOf } from './nol'
 
 export type KitFlag =
   | 'interrupt' | 'immune' | 'revive' | 'truehit' | 'cleanse'
@@ -37,6 +37,7 @@ export interface KitSkill {
   flags: KitFlag[]
   times: number          // usos por rodada (chase/pet)
   threshold?: number     // limiar de combo que dispara (pets 5/10/20/30连击)
+  comboGain?: number     // v7.31 — hits de 连击 que o golpe INJETA na rodada (texto oficial)
   chakra: number
   cooldown: number
   entryCd: number
@@ -115,8 +116,8 @@ const R_TARGETS_N = /\[(\d+)到(\d+)\]体|\[(\d+)\]体/
 const R_HEAL = /回复\[(\d+)%\][\u4e00-\u9fa5]{0,4}生命/
 const R_GROWTH = /成长\[(\d+)%\]/
 const R_DOT_PCT = /附加\[(\d+)%\]生命|造成\[(\d+)%\]生命伤害/
-const R_TIMES = /至多触发\[(\d+)\]次/
-const R_PET_THRESHOLD = /追打\[(\d+)连击\]/
+// (R_TIMES absorvido por R_TIMES_EXPL na v7.31 — gatilhos de combo com 每回合[N]次)
+// (R_PET_THRESHOLD absorvido por comboTrigOf do nol.ts na v7.31 — texto = autoridade)
 
 // ---- amplificadores: padrões OFICIAIS verificados no banco ----
 // 汉: "小队忍者[追打次数][+1]，[连击率]提升[20%]"
@@ -250,6 +251,8 @@ function parseMysticSkill(s: SkillInfo): KitSkill {
   for (const [re, id] of CC_TEXT) if (re.test(des) && !k.cc.includes(id)) k.cc.push(id)
   k.moveStates = (s.effects || []).filter(e => MOVE_SET.has(e))
   k.flags = collectFlags(des)
+  const mg = comboGainOf(des) // v7.31: mística pode injetar 连击 (ex.: 八卦一百二十八掌 [16连击])
+  if (mg > 0) k.comboGain = mg
   k.chakra = s.chakra ?? 40
   k.cooldown = s.cooldown ?? 2
   k.entryCd = s.entryCooldown ?? 1
@@ -284,28 +287,43 @@ function parseNormalSkill(s: SkillInfo): KitSkill {
   for (const [re, id] of CC_TEXT) if (re.test(s.des || '') && !k.cc.includes(id)) k.cc.push(id)
   const d = (s.des || '').match(R_DOT_PCT)
   if (/点燃|中毒/.test(s.des || '')) k.dot = d ? +(d[1] || d[2]) : 5
+  const ng = comboGainOf(s.des || '') // v7.31: normal pode injetar 连击 (ex.: 天天[10连击])
+  if (ng > 0) k.comboGain = ng
   k.flags = collectFlags(s.des || '')
   k.ninjutsuBased = /忍术/.test(s.des || '')
   return k
 }
 
+/** v7.31: gatilho de combo = TEXTO OFICIAL (formato A 追打[N连击] | formato B 追打[N]连击).
+ *  O campo triggers do banco colapsava limiares (15 casos corrigidos por fix_combo_v731.py). */
+const R_TIMES_EXPL = /至多触发\[(\d+)\]次|每回合\[(\d+)\]次/
+
 /** Chases + invocação: dano oficial explícito ([20%]/[25%] etc.). */
 function parseChaseSkill(c: ChaseSkill, slot: KitSkill['slot'] = 'chase'): KitSkill {
   const k = baseSkill(slot, c.name)
   const des = c.des || ''
-  const th = des.match(R_PET_THRESHOLD)
   k.triggers = c.triggers || []
   k.dmg = parseDamage(des)
   k.targets = parseTargets(des)
   k.aoe = k.targets > 2
-  k.times = c.times || (des.match(R_TIMES) ? +des.match(R_TIMES)![1] : 1)
+  const tm = des.match(R_TIMES_EXPL)
+  k.times = c.times || (tm ? +(tm[1] || tm[2]) : 1)
   k.moveStates = (c.effects || []).filter(e => MOVE_SET.has(e))
   k.cc = (c.allEffects || c.effects || []).filter(e => CTRL_IDS.has(e))
   for (const [re, id] of CC_TEXT) if (re.test(des) && !k.cc.includes(id)) k.cc.push(id)
   const d = des.match(R_DOT_PCT)
   if (/点燃|中毒/.test(des)) k.dot = d ? +(d[1] || d[2]) : 5
   k.flags = collectFlags(des)
-  if (th) { k.flags.push('comboCount'); k.threshold = +th[1]; k.times = 1 }
+  // v7.31-SIM-REF: limiar AUTORITATIVO do texto (era só formato A); ganho de 连击 injetado;
+  // pets mantêm semântica antiga (1 disparo por limiar por rodada).
+  const cth = comboTrigOf(des)
+  const gain = comboGainOf(des)
+  if (gain > 0) k.comboGain = gain
+  if (cth != null) {
+    k.flags.push('comboCount')
+    k.threshold = cth
+    if (slot === 'pet') k.times = 1
+  }
   k.ninjutsuBased = /忍术伤害/.test(des)
   if (slot === 'pet' && k.dmg === 0) k.dmg = 20 // pets oficiais: 20-25% (calibrado da tls_list)
   if (slot === 'chase' && k.dmg === 0) k.dmg = 25 // mediana real do banco = 25%

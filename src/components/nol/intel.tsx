@@ -13,6 +13,7 @@ import intelJson from '@/data/intel.json'
 import bossProgressionJson from '@/data/boss_progression.json'
 import chainCalibJson from '@/data/chain_calibration.json'
 import talentDerivationsJson from '@/data/talent_derivations.json'
+import comboDerivJson from '@/data/combo_derivations.json'
 import ccJson from '@/data/community_comps.json'
 import { leaderAvatarUrl, LEADER_BY_ID, NINJA_BY_ID } from '@/lib/nol'
 import { NinjaFace } from './ui-bits'
@@ -92,6 +93,7 @@ export default function Intel({ ownedIds, goToDominus }: {
   const summonsInfo = (bossProgressionJson as { summons?: Record<string, unknown> }).summons
   const chainCalib = chainCalibJson as unknown as { titulo: string; regras: string[]; validacao: string[]; diagnosticoAnterior: string[]; revisar: string[] }
   const derivations = talentDerivationsJson as unknown as { titulo: string; diretiva: string; fontePrincipal: string; derivacoes: { id: string; pendencia: string; resultado: string; evidencia: string; mecanica: string; implementado: string; prova: string }[] }
+  const comboDeriv = comboDerivJson as unknown as { fonte: string; inspiracao: string; fixed: { ninja: string; grade: string; skill: string; antes: string[]; depois: string[] }[]; verified: number; gains: { ninja: string; skill: string; comboGain: number }[]; ninja_gains: number; suspeitos: unknown[] }
   const gatoHp = ((gatoCurve?.hpByLevel ?? {}) as Record<string, number>)
   const gatoRevisar = ((gatoCurve?.revisar ?? []) as string[])
   const GATO_HP_ORDEM = ['37/normal', '37/dificil', '37/extremo', '47/normal', '47/dificil', '47/extremo', '59/normal', '59/dificil', '59/extremo']
@@ -548,6 +550,16 @@ export default function Intel({ ownedIds, goToDominus }: {
                 </div>
               ))}
               <p className="text-[10px] text-rose-100/60 leading-relaxed">⏳ Restante: banda do dano absoluto (âncora k — a ordem das comps já é invariante) · 59 EXTREMO do Gato (cosmético).</p>
+            </div>
+          )}
+          {comboDeriv && (
+            <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-2.5 mb-3">
+              <p className="text-[11px] font-black text-cyan-200 mb-1">🎮 ESTUDO DOS SIMULADORES (v7.31-SIM-REF) — 连击-link: 59 ninjas + 火主 entram no quebra-cabeça</p>
+              <p className="text-[10px] text-cyan-100/60 leading-relaxed mb-1">🔍 {comboDeriv.inspiracao} · {comboDeriv.fonte}</p>
+              <p className="text-[11px] text-cyan-100/90 leading-relaxed">🔸 GATILHO de combo (追打[N连击]): dispara quando o contador DA RODADA atinge N — <b>{comboDeriv.fixed.length}</b> limiares corrigidos/derivados do texto oficial (o scrape colapsava tudo em combo10; o jogo tem 5/10/15/20/25/30) + {comboDeriv.verified} verificados.</p>
+              <p className="text-[11px] text-cyan-100/90 leading-relaxed">🔸 GANHO de combo ([N连击] no efeito): o golpe INJETA N hits (八卦六十四掌 = 16) — {comboDeriv.gains.length} chases + {comboDeriv.ninja_gains} normais/místicas.</p>
+              <p className="text-[11px] text-cyan-200/95 leading-relaxed">🔸 PAR DO 火主 desenhado pelo próprio jogo: 苍炎术 [10连击] alimenta 凤仙火之术 追打[10连击] — o motor agora fecha esses pares (R10/R10b: fila de eventos).</p>
+              <p className="text-[10px] text-amber-200/70 leading-relaxed">🧪 Prova: proof_v731 — 11.111.926 asserções · 0 falhas · motor ≡ referência independente com fila (410.400 builds + 1.540 no pool de combo) · batalha real muda (cadeia 15 vs 10 elos).</p>
             </div>
           )}
           {chainCalib && (

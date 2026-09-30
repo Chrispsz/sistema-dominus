@@ -122,7 +122,8 @@
     "name": "【水遁·水冲波】",
     "des": "追打[5]连击，造成[25%]水伤害，并提升小队水属性忍者[30%]防御和抗性，持续[1]行动回合",
     "triggers": [
-     "30000054"
+     "30000054",
+     "combo5"
     ],
     "effects": [
      "30000056"
@@ -588,7 +589,7 @@
     "name": "【天照】",
     "des": "追打[20连击]，对敌小队[4]体造成[20%]伤害和[点燃]。",
     "triggers": [
-     "combo10"
+     "combo20"
     ],
     "effects": [],
     "allEffects": [
@@ -817,7 +818,8 @@
      "30000053",
      "30000056"
     ],
-    "times": 1
+    "times": 1,
+    "comboGain": 5
    }
   ],
   "passives": [
@@ -1334,7 +1336,7 @@
     "name": "【流沙大葬】",
     "des": "追打[20连击]，对敌小队[2]体造成[20%]的伤害并对其中[1]个目标造成[减速]。",
     "triggers": [
-     "combo10"
+     "combo20"
     ],
     "effects": [],
     "allEffects": [
@@ -1570,7 +1572,7 @@
     "name": "【潜影多蛇手】",
     "des": "追打[20连击]，对敌小队一横排造成[25%]伤害和[中毒]。",
     "triggers": [
-     "combo10"
+     "combo20"
     ],
     "effects": [],
     "allEffects": [
@@ -1655,7 +1657,8 @@
      "30000054",
      "30000056"
     ],
-    "times": 1
+    "times": 1,
+    "comboGain": 10
    },
    {
     "skillId": "21014407",
@@ -2261,7 +2264,8 @@
      "30000053",
      "40000101"
     ],
-    "times": 1
+    "times": 1,
+    "comboGain": 10
    }
   ],
   "passives": [
@@ -2557,7 +2561,7 @@
     "name": "【雷兽追牙】",
     "des": "追打[15连击]，对一横行敌人造成[25%]伤害，造成[小浮空]和[麻痹]。",
     "triggers": [
-     "combo10"
+     "combo15"
     ],
     "effects": [
      "30000054"
@@ -2942,7 +2946,7 @@
     "name": "【火遁·凤仙花爪红】",
     "des": "追打[5连击]，对敌小队[2-3]体造成[25%]伤害、[点燃]和[印记]。小队火属性忍者成长[20%]忍术，最多成长[100%]。",
     "triggers": [
-     "combo10"
+     "combo5"
     ],
     "effects": [],
     "allEffects": [
@@ -3007,7 +3011,8 @@
    "skillId": "21012501",
    "effects": [
     "30000053"
-   ]
+   ],
+   "comboGain": 10
   },
   "chases": [
    {
@@ -3793,7 +3798,8 @@
    "effects": [
     "40000105",
     "30000053"
-   ]
+   ],
+   "comboGain": 10
   },
   "chases": [
    {
@@ -4148,7 +4154,7 @@
     "name": "【土遁·山土之术】",
     "des": "追打[5连击]，对敌小队[4]体造成[25%]伤害。受击单位获得[5%]抗性护盾并降低[15%]体忍持续至回合末，无法叠加。",
     "triggers": [
-     "combo10"
+     "combo5"
     ],
     "effects": [],
     "allEffects": [],
@@ -4828,7 +4834,8 @@
    "skillId": "21012601",
    "effects": [
     "30000056"
-   ]
+   ],
+   "comboGain": 10
   },
   "chases": [
    {
@@ -5134,7 +5141,8 @@
    ],
    "chakra": 20,
    "cooldown": 2,
-   "entryCooldown": 0
+   "entryCooldown": 0,
+   "comboGain": 10
   },
   "normal": {
    "name": "【体术攻击】",
@@ -5142,7 +5150,8 @@
    "skillId": "21006401",
    "effects": [
     "30000053"
-   ]
+   ],
+   "comboGain": 10
   },
   "chases": [],
   "passives": [
@@ -6564,7 +6573,8 @@
    "skillId": "21022401",
    "effects": [
     "30000056"
-   ]
+   ],
+   "comboGain": 10
   },
   "chases": [
    {
@@ -8196,7 +8206,8 @@
    ],
    "chakra": 20,
    "cooldown": 3,
-   "entryCooldown": 1
+   "entryCooldown": 1,
+   "comboGain": 16
   },
   "normal": {
    "name": "【体术攻击】",
@@ -9050,7 +9061,8 @@
    ],
    "chakra": 20,
    "cooldown": 3,
-   "entryCooldown": 1
+   "entryCooldown": 1,
+   "comboGain": 8
   },
   "normal": {
    "name": "【体术攻击】",
@@ -11349,7 +11361,7 @@
     "name": "【火遁·凤仙花爪红】",
     "des": "追打[20连击]，对敌小队[2到3]体造成[15%]伤害和[点燃]。",
     "triggers": [
-     "combo10"
+     "combo20"
     ],
     "effects": [],
     "allEffects": [
@@ -12511,7 +12523,7 @@
     "name": "【赤秘技·放炎海】",
     "des": "追打[30连击]，对敌小队[4]体造成[20%]伤害和[点燃]。",
     "triggers": [
-     "combo10"
+     "combo30"
     ],
     "effects": [
      "40000101"
@@ -12841,14 +12853,15 @@
      "30000056",
      "30000054"
     ],
-    "times": 1
+    "times": 1,
+    "comboGain": 10
    },
    {
     "skillId": "21015207",
     "name": "【傀儡·山椒鱼】",
     "des": "追打[20连击]，对敌小队[3]体造成[25%]伤害，并为所在小队忍者增加[10%]抗性的护盾。",
     "triggers": [
-     "combo10"
+     "combo20"
     ],
     "effects": [],
     "allEffects": [],
@@ -12926,7 +12939,8 @@
      "30000054",
      "30000056"
     ],
-    "times": 1
+    "times": 1,
+    "comboGain": 10
    }
   ],
   "passives": [
@@ -13151,7 +13165,7 @@
     "name": "【操具·天钢灾】",
     "des": "追打[20连击]，对敌阵营[4]体造成[20%]伤害。",
     "triggers": [
-     "combo10"
+     "combo20"
     ],
     "effects": [],
     "allEffects": [],
@@ -13387,7 +13401,8 @@
      "30000056",
      "30000055"
     ],
-    "times": 1
+    "times": 1,
+    "comboGain": 10
    }
   ],
   "passives": [
@@ -14060,7 +14075,8 @@
    ],
    "chakra": 20,
    "cooldown": 4,
-   "entryCooldown": 1
+   "entryCooldown": 1,
+   "comboGain": 16
   },
   "normal": {
    "name": "【体术攻击】",
@@ -14377,7 +14393,8 @@
    ],
    "chakra": 20,
    "cooldown": 3,
-   "entryCooldown": 1
+   "entryCooldown": 1,
+   "comboGain": 10
   },
   "normal": {
    "name": "【飞燕·翼扫】",
@@ -15274,7 +15291,7 @@
     "name": "【奔月】",
     "des": "追打[5连击]，造成[20%]伤害并驱散[1]层[增益]。",
     "triggers": [
-     "combo10"
+     "combo5"
     ],
     "effects": [],
     "allEffects": [],
@@ -15581,7 +15598,7 @@
     "name": "【通牙】",
     "des": "追打[5连击]，对敌小队[1]体造成[25%]伤害和[标记]。",
     "triggers": [
-     "combo10"
+     "combo5"
     ],
     "effects": [
      "40000301"
@@ -15805,7 +15822,8 @@
    "name": "【六位一体】",
    "des": "攻击敌阵营[6]体造成[70%]伤害，造成[10连击]。",
    "skillId": "21065101",
-   "effects": []
+   "effects": [],
+   "comboGain": 10
   },
   "chases": [
    {
@@ -15888,7 +15906,7 @@
     "name": "【阎王判决】",
     "des": "追打[5连击]，对敌小队[1]体造成[25%]伤害，并有50%概率附带[减速]。",
     "triggers": [
-     "combo10"
+     "combo5"
     ],
     "effects": [
      "40000303"
@@ -16892,7 +16910,8 @@
    ],
    "chakra": 20,
    "cooldown": 2,
-   "entryCooldown": 1
+   "entryCooldown": 1,
+   "comboGain": 10
   },
   "normal": {
    "name": "【九命猫爪】",
@@ -17530,7 +17549,7 @@
     "name": "【千鸟锐枪】",
     "des": "追打[5连击]，造成[25%]雷属性伤害并降低[20%]雷抗。",
     "triggers": [
-     "combo10"
+     "combo5"
     ],
     "effects": [],
     "allEffects": [],
@@ -17679,7 +17698,8 @@
    "skillId": "21032201",
    "effects": [
     "30000056"
-   ]
+   ],
+   "comboGain": 10
   },
   "chases": [
    {
@@ -18792,7 +18812,7 @@
     "name": "【风遁·真空连波】",
     "des": "追打[5连击]，对敌小队[4]体造成总计[100%]伤害和[重伤]。",
     "triggers": [
-     "combo10"
+     "combo5"
     ],
     "effects": [],
     "allEffects": [],
@@ -19089,7 +19109,8 @@
    "effects": [],
    "chakra": 20,
    "cooldown": 3,
-   "entryCooldown": 0
+   "entryCooldown": 0,
+   "comboGain": 5
   },
   "normal": {
    "skillId": "11109601_jn1",
@@ -19100,7 +19121,8 @@
    ],
    "chakra": 0,
    "cooldown": 0,
-   "entryCooldown": 0
+   "entryCooldown": 0,
+   "comboGain": 5
   },
   "chases": [
    {
@@ -20375,7 +20397,9 @@
     "skillId": "11145101_jn2",
     "name": "【巨大手里剑】",
     "des": "追打[10连击]，造成[30%]伤害和[倒地]，每回合触发[2]次。",
-    "triggers": [],
+    "triggers": [
+     "combo10"
+    ],
     "effects": [
      "30000053"
     ],
@@ -20950,7 +20974,9 @@
     "skillId": "11079101_jn2",
     "name": "【灵化之术·激荡】",
     "des": "追打[5连击]，对敌小队[3]体造成[30%]的伤害并有[50%]概率附加[混乱]，己小队获得[1]层鼓舞。对无护盾和[混乱]的目标伤害分别提高[50%]。",
-    "triggers": [],
+    "triggers": [
+     "combo5"
+    ],
     "effects": [
      "40000206"
     ],
@@ -21191,7 +21217,9 @@
     "skillId": "11065301_jn3",
     "name": "【畜生道·三足鸟】",
     "des": "追打[10连击]，对敌小队[3]体造成[30%]伤害和[倒地]，恢复[20]点查克拉并使目标降低[15%]抗性。",
-    "triggers": [],
+    "triggers": [
+     "combo10"
+    ],
     "effects": [
      "30000053"
     ],
@@ -21262,7 +21290,9 @@
     "skillId": "11054501_jn2",
     "name": "【地怨虞·爆风焦狱】",
     "des": "追打[10连击]，对敌小队[3-4]体造成[30%]伤害，同时附加[目盲]和[点燃]。",
-    "triggers": [],
+    "triggers": [
+     "combo10"
+    ],
     "effects": [
      "40000201",
      "40000101"
@@ -21716,7 +21746,8 @@
    ],
    "chakra": 0,
    "cooldown": 0,
-   "entryCooldown": 0
+   "entryCooldown": 0,
+   "comboGain": 10
   },
   "chases": [
    {
@@ -21791,7 +21822,8 @@
    ],
    "chakra": 0,
    "cooldown": 0,
-   "entryCooldown": 0
+   "entryCooldown": 0,
+   "comboGain": 10
   },
   "chases": [
    {
@@ -22344,14 +22376,17 @@
    "effects": [],
    "chakra": 0,
    "cooldown": 0,
-   "entryCooldown": 0
+   "entryCooldown": 0,
+   "comboGain": 10
   },
   "chases": [
    {
     "skillId": "11001911_jn2",
     "name": "【极颚吞噬】",
     "des": "追打[10连击]，对敌小队造成[30%]的伤害，并降低目标[10%]防抗，持续至回合结束。每回合首次触发自身获得[1]次额外闪避。",
-    "triggers": [],
+    "triggers": [
+     "combo10"
+    ],
     "effects": [],
     "allEffects": [],
     "times": 1
@@ -22645,7 +22680,8 @@
    ],
    "chakra": 0,
    "cooldown": 0,
-   "entryCooldown": 0
+   "entryCooldown": 0,
+   "comboGain": 10
   },
   "chases": [
    {
@@ -23103,7 +23139,8 @@
    ],
    "chakra": 20,
    "cooldown": 3,
-   "entryCooldown": 0
+   "entryCooldown": 0,
+   "comboGain": 10
   },
   "normal": {
    "skillId": "11103201_jn1",
@@ -23583,7 +23620,8 @@
    ],
    "chakra": 20,
    "cooldown": 3,
-   "entryCooldown": 0
+   "entryCooldown": 0,
+   "comboGain": 32
   },
   "normal": {
    "skillId": "11160101_jn1",
@@ -23678,7 +23716,9 @@
     "skillId": "11109501_jn2",
     "name": "【木遁·扦插之术】",
     "des": "追打[10连击]，对敌小队[后2排]造成[30%]必中伤害，当回合后续每次受到此攻击，额外扣除[7%]最大生命值，最多[9999]。每回合可触发[2]次。",
-    "triggers": [],
+    "triggers": [
+     "combo10"
+    ],
     "effects": [],
     "allEffects": [],
     "times": 1
@@ -24700,14 +24740,17 @@
    ],
    "chakra": 0,
    "cooldown": 0,
-   "entryCooldown": 0
+   "entryCooldown": 0,
+   "comboGain": 10
   },
   "chases": [
    {
     "skillId": "11090401_jn2",
     "name": "【八坂之勾玉】",
     "des": "追打[10连击]，对敌小队造成[25%]必中的[血量伤害]，[点燃]，[击退]，每回合[2]次。对低于自身手位提升[50%]伤害。",
-    "triggers": [],
+    "triggers": [
+     "combo10"
+    ],
     "effects": [
      "40000101",
      "30000056"
@@ -24950,7 +24993,9 @@
     "skillId": "11031501_jn2",
     "name": "【闪影·风车】",
     "des": "追打[5连击]，造成[30%]伤害和[大浮空]；己方小队忍者成长[15%]体术和忍术，最多成长[4]次。",
-    "triggers": [],
+    "triggers": [
+     "combo5"
+    ],
     "effects": [
      "30000055"
     ],
@@ -25017,7 +25062,8 @@
    ],
    "chakra": 0,
    "cooldown": 0,
-   "entryCooldown": 0
+   "entryCooldown": 0,
+   "comboGain": 10
   },
   "chases": [
    {
@@ -25988,7 +26034,8 @@
    ],
    "chakra": 0,
    "cooldown": 0,
-   "entryCooldown": 0
+   "entryCooldown": 0,
+   "comboGain": 10
   },
   "chases": [
    {
@@ -26224,7 +26271,8 @@
    ],
    "chakra": 0,
    "cooldown": 0,
-   "entryCooldown": 0
+   "entryCooldown": 0,
+   "comboGain": 10
   },
   "chases": [
    {
@@ -26394,7 +26442,8 @@
      "30000054",
      "30000053"
     ],
-    "times": 1
+    "times": 1,
+    "comboGain": 5
    }
   ],
   "passives": [

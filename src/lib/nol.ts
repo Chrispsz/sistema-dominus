@@ -11,6 +11,9 @@ import statesJson from '@/data/states.json'
 export interface ChaseSkill {
   skillId: string; name: string; des: string
   triggers: string[]; effects: string[]; allEffects: string[]; times: number
+  /** v7.31 — ganho de 连击: o golpe injeta N hits no contador de combo da rodada
+   *  (texto oficial: "造成[25%]伤害、[击退]和[10连击]"). */
+  comboGain?: number
   /** v7.26 — chase observado NÃO ATIVO na conta (rodapés 追打详情 29/09): sai do
    *  cálculo até um print novo provar o contrário (evolução/ativação). */
   inactive?: boolean
@@ -95,9 +98,39 @@ export const STATES: Record<string, StateInfo> = Object.fromEntries(
     k, { cn: v.cn, kind: v.kind, pt: STATE_PT[k] || v.cn, short: STATE_SHORT[k] || v.cn },
   ])
 )
-export const statePt = (id: string) => STATES[id]?.pt ?? id
-export const stateShort = (id: string) => STATES[id]?.short ?? '??'
-export const stateKind = (id: string) => STATES[id]?.kind ?? 'debuff'
+const R_COMBO_ID = /^combo(\d+)$/
+export const statePt = (id: string) => {
+  const m = id.match(R_COMBO_ID)
+  if (m) return `Combo ${m[1]} golpes`
+  return STATES[id]?.pt ?? id
+}
+export const stateShort = (id: string) => {
+  const m = id.match(R_COMBO_ID)
+  if (m) return `C${m[1]}`
+  return STATES[id]?.short ?? '??'
+}
+export const stateKind = (id: string) => (R_COMBO_ID.test(id) ? 'combo' : (STATES[id]?.kind ?? 'debuff'))
+
+// ---------------- 连击 (v7.31-SIM-REF) ----------------
+// GATILHO: "追打[N连击]" (formato A) ou "追打[N]连击" (formato B) —
+//   a chase dispara quando o contador de combo DA RODADA atinge N.
+// GANHO  : "[N连击]"/"[N]连击" fora do gatilho (lista de efeitos) —
+//   o golpe INJETA N hits no contador (ex.: 八卦六十四掌 = 16 hits).
+const R_COMBO_TRIG = /追打\[(\d+)连击\]|追打\[(\d+)\]连击/
+const R_COMBO_GAIN = /\[(\d+)(?:连击|\]连击)/
+
+/** Limiar de combo que dispara o golpe (texto oficial = autoridade). */
+export function comboTrigOf(des: string): number | null {
+  const m = (des || '').match(R_COMBO_TRIG)
+  return m ? +(m[1] || m[2]) : null
+}
+
+/** Hits de combo que o golpe injeta na rodada (default = 1 golpe simples). */
+export function comboGainOf(des: string): number {
+  const rest = (des || '').replace(R_COMBO_TRIG, '')
+  const m = rest.match(R_COMBO_GAIN)
+  return m ? +m[1] : 0
+}
 
 // ---------------- Configuração de talento do líder ----------------
 export interface LeaderCfg { mystic: number; normal: number; chase: number; passA: number; passB: number }
@@ -174,14 +207,15 @@ export function buildChains(team: Team, extraChaseBudget = 0, actionOrder: numbe
     return (m?.chases || []).filter(c => !c.inactive)
       .map((c, k) => ({ ...c, memberIdx: idx, key: `${m?.id ?? 'x'}-${k}`, prob: R_PROB.test(c.des || '') }))
   }
-  const all: (CombatChase & { prob?: boolean })[] = (actionOrder.length === team.members.length + 1 ? actionOrder : [0, 1, 2, 3])
+  const all: (CombatChase & { prob?: boolean; _comboTh?: number })[] = (actionOrder.length === team.members.length + 1 ? actionOrder : [0, 1, 2, 3])
     .flatMap(idx => chasesOf(idx))
+  for (const ch of all) ch._comboTh = comboTrigOf(ch.des || '') ?? undefined // v7.31 R10 (texto oficial = autoridade)
 
-  const startStates: { memberIdx: number; kind: 'mystic' | 'normal'; name: string; states: string[]; probStates: boolean[] }[] = []
+  const startStates: { memberIdx: number; kind: 'mystic' | 'normal'; name: string; states: string[]; gain: number; probStates: boolean[] }[] = []
   const lm = team.leader.mystics[team.cfg.mystic]
   const ln = team.leader.normals[team.cfg.normal]
   const pushStart = (memberIdx: number, kind: 'mystic' | 'normal', name: string, des: string, states: string[]) =>
-    startStates.push({ memberIdx, kind, name, states, probStates: states.map(() => R_PROB.test(des || '')) })
+    startStates.push({ memberIdx, kind, name, states, gain: comboGainOf(des), probStates: states.map(() => R_PROB.test(des || '')) })
   pushStart(0, 'mystic', lm?.name || 'ÓTIMA', lm?.des || '', (lm?.effects || []).filter(s => MOVE_SET.has(s)))
   pushStart(0, 'normal', ln?.name || 'Normal', ln?.des || '', (ln?.effects || []).filter(s => MOVE_SET.has(s)))
   team.members.forEach((m, i) => {
@@ -198,21 +232,38 @@ export function buildChains(team: Team, extraChaseBudget = 0, actionOrder: numbe
       if (!includeProb && startProb) continue // piso: 一定概率 do golpe inicial não disparou
       const used: Record<string, number> = {}
       const steps: ChainStep[] = []
-      let cur = start
+      // v7.31 R10/R10b: contador de hits de combo da cadeia + FILA de eventos de
+      // estado — a chase de combo não consome o evento pendente e pode CAUSAR um
+      // estado novo (斑: combo10 → 击退), logo o modelo de estado único vira fila.
+      let hits = ss.gain > 0 ? ss.gain : 1
+      let drops = 0 // contador GLOBAL de quedas (R3, guarda anti-loop, cap 3)
+      const queue: string[] = [start]
       let guard = 0
-      let drops = 0
       let chainDied = false
-      while (MOVE_SET.has(cur) && guard < 24) {
+      while (queue.length && guard < 24) {
         guard++
+        const ev = queue.shift()!
         let fired = false
         for (const ch of all) {
-          if (!ch.triggers.includes(cur)) continue
+          const stateMatch = ch.triggers.includes(ev)
+          const cth = ch._comboTh
+          const comboMatch = cth != null && hits >= cth
+          if (!stateMatch && !comboMatch) continue
           const u = used[ch.key] || 0
           if (u >= (ch.times || 1) + extraChaseBudget) continue
           used[ch.key] = u + 1
           const caused = ch.effects.find(e => MOVE_SET.has(e)) || ''
-          steps.push({ memberIdx: ch.memberIdx, chase: ch, trigger: cur, caused })
-          cur = caused
+          steps.push({ memberIdx: ch.memberIdx, chase: ch, trigger: stateMatch ? ev : `combo${cth}`, caused })
+          const chGain = comboGainOf(ch.des || '')
+          hits += chGain > 0 ? chGain : 1
+          if (stateMatch) {
+            if (caused) queue.push(caused)
+          } else {
+            // R10b: o evento de estado PERMANECE (volta pra frente da fila) e o
+            // estado causado pela chase de combo entra no fim.
+            queue.unshift(ev)
+            if (caused) queue.push(caused)
+          }
           fired = true
           // v7.30 PISO: a chase produziu estado com 一定概率 → se não disparar,
           // o relay seguinte não existe — a cadeia termina NESTE elo (golpe conta).
@@ -222,8 +273,7 @@ export function buildChains(team: Team, extraChaseBudget = 0, actionOrder: numbe
         if (chainDied) break
         if (!fired) {
           // QUEDA: 击退 sem perseguidor → o alvo bate no chão e fica 倒地 (elo invisível).
-          if (cur === STATE_KB && drops < 3) { cur = STATE_KD; drops++; continue }
-          break
+          if (ev === STATE_KB && drops < 3) { drops++; queue.unshift(STATE_KD) }
         }
       }
       if (steps.length > 0) {
