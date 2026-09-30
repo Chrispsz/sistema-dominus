@@ -1045,3 +1045,17 @@ Work Log:
 
 Stage Summary:
 - Loja rotativa resolvida como rotina diária com lista verde/amarela/vermelha medida. Fudō a 4.92 Σ/📜 é o melhor custo-benefício do jogo para esta conta. Plano por categoria (S agora/loja 50/SS/pretos/cupons) entregue; runners e logs persistidos (loja_selos_v736, loja_rotativa_v736).
+
+---
+Task ID: contagem-80frags-v736
+Agent: main (Super Z)
+Task: Jogador confirmou a mecânica (S = 80 fragmentos para capturar, badge 20 = frags por compra) e pediu a contagem exata de selos pretos/amarelos e o gasto total. 2º print mostrou refresh grátis re-rolando a loja no mesmo dia + 2 ninjas novos: 狩[秽土转生] AD0038 (3📜) e 丸星古介 AD0040 (8📜).
+
+Work Log:
+- Runner: scripts/loja_novos_v736.mts (log research/loja_novos_v736.log). Kari [Edo] Σ 55 em 12📜 = 4.58 Σ/📜 — VERDE nº2 do jogo (abre farm/exame no Nº1: 167/167/105). Kosuke Σ 31 em 32📜 = 0.97 — fundo do amarelo.
+- CONTAGEM CONFIRMADA (S = 80 frags ÷ 20/compra = 4 compras): tier 3📜 = 12 amarelos/S · tier 8📜 = 32 amarelos/S · mínimo 4 dias por ninja (1 compra/dia/ninja; refresh grátis re-roleta o cardápio, limite diário do refresh a confirmar).
+- Lista verde final (3📜, 12 amarelos): Fudō 4.92 > Kari[Edo] 4.58 > Jūzō[晓] 4.17 > Neji[新年] 3.75 > Pakura 3.67 > Dan[Edo] 3.50 — TODOS os 7 medidos no tier 3 são verdes (o tier prediz o valor). Amarelo (8📜, 32): Kakuzu 1.63 > Ino[Fada] 1.56 > Sakura[冰雪] 1.06 > Kosuke 0.97 > Fuen 0.94 > Shin[Edo] 0.75.
+- GASTO TOTAL DO PLANO: 6 verdes ×12 = 72 amarelos (Σ ~305 combinado) + Hinata 60 + Menma 220 = 352 amarelos + ~10 pretos (Hanabi) até o Menma; com Mū = 572 amarelos. Regra simplificada entregue: 3📜 = compra sempre; 8📜 = só Kakuzu/Ino; resto pula.
+
+Stage Summary:
+- Mecânica da loja fechada e provada pelos prints do jogador: contagem 12/32 amarelos por S, plano total 352 amarelos + 10 pretos até o Menma (572 com Mū). Regra de bolso: tier 3📜 = verde automático (7/7 medições), tier 8📜 = só Kakuzu e Ino [Fada].
