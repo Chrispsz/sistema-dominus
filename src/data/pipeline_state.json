@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-30T11:03:56.965Z",
+ "updatedAt": "2026-09-30T11:22:04.724Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-30T10:54:52.148Z",
@@ -1666,6 +1666,37 @@
      "error": ""
     }
    ]
+  },
+  "proof-engine": {
+   "at": "2026-09-30T11:22:04.724Z",
+   "atBrt": "2026-09-30 08:22 BRT",
+   "status": "ok",
+   "attempts": 1,
+   "ms": 17975,
+   "changes": [
+    "motor ≡ referência independente (R1-R10b): 11.111.926 asserções · 0 falhas",
+    "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
+    "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
+   ],
+   "summary": "prova mecânica 0 falhas — 11.111.926 asserções",
+   "error": "",
+   "consecutiveFails": 0,
+   "history": [
+    {
+     "at": "2026-09-30T11:22:04.724Z",
+     "atBrt": "2026-09-30 08:22 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 17975,
+     "changes": [
+      "motor ≡ referência independente (R1-R10b): 11.111.926 asserções · 0 falhas",
+      "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
+      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
+     ],
+     "summary": "prova mecânica 0 falhas — 11.111.926 asserções",
+     "error": ""
+    }
+   ]
   }
  },
  "inbox": {
@@ -2361,6 +2392,7 @@
   {
    "job": "selftask-30min",
    "agents": [
+    "proof-engine",
     "selftask-uiux",
     "selftask-audit",
     "selftask-train"
@@ -2374,13 +2406,13 @@
     "*/30 * * * *"
    ],
    "engine": "in-process",
-   "why": "Ciclo inteligente v7.15: aperfeiçoa UI/UX, se audita/corrige e se auto-treina com TODOS os dados para aprimorar simulações e comps — precisão de relógio quântico."
+   "why": "Ciclo inteligente v7.32: PROVA MECÂNICA primeiro (motor ≡ referência, 0 falhas), depois aperfeiçoa UI/UX, se audita/corrige e se auto-treina com TODOS os dados — precisão de relógio quântico."
   }
  ],
  "heartbeat": {
-  "at": "2026-09-30T11:00:11.993Z",
-  "atBrt": "2026-09-30 08:00 BRT",
+  "at": "2026-09-30T11:21:46.745Z",
+  "atBrt": "2026-09-30 08:21 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-30 08:03 BRT"
+ "updatedAtBrt": "2026-09-30 08:22 BRT"
 }
