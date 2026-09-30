@@ -1,13 +1,13 @@
 {
- "ranAt": "2026-09-30T12:04:41.508Z",
- "ranAtBrt": "2026-09-30 09:04 BRT",
+ "ranAt": "2026-09-30T12:34:27.056Z",
+ "ranAtBrt": "2026-09-30 09:34 BRT",
  "mode": "full",
  "agents": [
   {
    "id": "proof-engine",
    "ok": true,
    "attempts": 1,
-   "summary": "prova mecânica 0 falhas — 11.111.926 asserções",
+   "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
    "error": ""
   },
   {

@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-30T12:34:26.861Z",
+ "updatedAt": "2026-09-30T12:36:35.025Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-30T11:22:58.618Z",
@@ -1668,11 +1668,11 @@
    ]
   },
   "proof-engine": {
-   "at": "2026-09-30T12:30:31.850Z",
-   "atBrt": "2026-09-30 09:30 BRT",
+   "at": "2026-09-30T12:35:48.109Z",
+   "atBrt": "2026-09-30 09:35 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 19134,
+   "ms": 18822,
    "changes": [
     "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
     "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
@@ -1683,6 +1683,21 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T12:35:48.109Z",
+     "atBrt": "2026-09-30 09:35 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 18822,
+     "changes": [
+      "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
+      "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
+      "BANCO 346/346 kits: 344/344 chases ativos disparam em 2826 builds de cobertura",
+      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
+     ],
+     "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
+     "error": ""
+    },
     {
      "at": "2026-09-30T12:30:31.850Z",
      "atBrt": "2026-09-30 09:30 BRT",
@@ -1767,6 +1782,99 @@
      ],
      "summary": "prova mecânica 0 falhas — 11.111.926 asserções",
      "error": ""
+    }
+   ]
+  },
+  "selftask-detox": {
+   "at": "2026-09-30T12:36:03.935Z",
+   "atBrt": "2026-09-30 09:36 BRT",
+   "status": "falha",
+   "attempts": 2,
+   "ms": 4,
+   "changes": [],
+   "summary": "",
+   "error": "ENOENT: no such file or directory, open '/home/z/my-project/research/pipeline/ui_health.json'",
+   "consecutiveFails": 1,
+   "history": [
+    {
+     "at": "2026-09-30T12:36:03.935Z",
+     "atBrt": "2026-09-30 09:36 BRT",
+     "status": "falha",
+     "attempts": 2,
+     "ms": 4,
+     "changes": [],
+     "summary": "",
+     "error": "ENOENT: no such file or directory, open '/home/z/my-project/research/pipeline/ui_health.json'"
+    }
+   ]
+  },
+  "selftask-redesign": {
+   "at": "2026-09-30T12:36:12.042Z",
+   "atBrt": "2026-09-30 09:36 BRT",
+   "status": "ok",
+   "attempts": 1,
+   "ms": 8106,
+   "changes": [
+    "src/app/page.tsx · \" backdrop-blur dominus-glow-line\" ×1 — minimalista: glow neon do header fora",
+    "src/app/page.tsx · \" dominus-glow\" ×1 — minimalista: text-shadow neon do título fora",
+    "src/app/page.tsx · \" dominus-sigil\" ×1 — minimalista: símbolo pulsante fora",
+    "src/app/page.tsx · \"text-3xl select-none\" ×1 — minimalista: símbolo do header em escala sóbria",
+    "src/app/globals.css · \".dominus-bg { background-image: radi\" ×1 — minimalista: scanlines fora, respiro de fundo limpo",
+    "✅ efeitos cyberpunk fora — base minimalista (1 acento, fundo limpo)",
+    "🎨 paleta: 8 famílias [amber,cyan,emerald,purple,red,sky,slate,yellow]"
+   ],
+   "summary": "redesign: paleta 8 famílias · 16 trocas",
+   "error": "",
+   "consecutiveFails": 0,
+   "history": [
+    {
+     "at": "2026-09-30T12:36:12.042Z",
+     "atBrt": "2026-09-30 09:36 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 8106,
+     "changes": [
+      "src/app/page.tsx · \" backdrop-blur dominus-glow-line\" ×1 — minimalista: glow neon do header fora",
+      "src/app/page.tsx · \" dominus-glow\" ×1 — minimalista: text-shadow neon do título fora",
+      "src/app/page.tsx · \" dominus-sigil\" ×1 — minimalista: símbolo pulsante fora",
+      "src/app/page.tsx · \"text-3xl select-none\" ×1 — minimalista: símbolo do header em escala sóbria",
+      "src/app/globals.css · \".dominus-bg { background-image: radi\" ×1 — minimalista: scanlines fora, respiro de fundo limpo",
+      "✅ efeitos cyberpunk fora — base minimalista (1 acento, fundo limpo)",
+      "🎨 paleta: 8 famílias [amber,cyan,emerald,purple,red,sky,slate,yellow]"
+     ],
+     "summary": "redesign: paleta 8 famílias · 16 trocas",
+     "error": ""
+    }
+   ]
+  },
+  "selftask-polish": {
+   "at": "2026-09-30T12:36:35.025Z",
+   "atBrt": "2026-09-30 09:36 BRT",
+   "status": "falha",
+   "attempts": 2,
+   "ms": 7456,
+   "changes": [
+    "✅ tsc --noEmit: 0 erros",
+    "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
+    "✅ âncoras: 0 href=\"#…\" com destino válido"
+   ],
+   "summary": "",
+   "error": "agentes com falha consecutiva: selftask-detox",
+   "consecutiveFails": 1,
+   "history": [
+    {
+     "at": "2026-09-30T12:36:35.025Z",
+     "atBrt": "2026-09-30 09:36 BRT",
+     "status": "falha",
+     "attempts": 2,
+     "ms": 7456,
+     "changes": [
+      "✅ tsc --noEmit: 0 erros",
+      "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
+      "✅ âncoras: 0 href=\"#…\" com destino válido"
+     ],
+     "summary": "",
+     "error": "agentes com falha consecutiva: selftask-detox"
     }
    ]
   }
@@ -2462,7 +2570,7 @@
    "why": "Minera comps da comunidade por modo REAL (斗祭/丰饶打猫/组织战/忍考/通灵兽/eventos) → meta_comps.json; o motor aprende padrões e se aprimora."
   },
   {
-   "job": "selftask-30min",
+   "job": "selftask-ciclo",
    "agents": [
     "proof-engine",
     "selftask-uiux",
@@ -2472,19 +2580,19 @@
    "role": "AUTO-APRIMORAMENTO",
    "intervalMin": 30,
    "timesBrt": [
-    "*/30 a cada 30min"
+    "*/30 padrão · */15 na campanha"
    ],
    "cronBrt": [
     "*/30 * * * *"
    ],
    "engine": "in-process",
-   "why": "Ciclo inteligente v7.32: PROVA MECÂNICA primeiro (motor ≡ referência, 0 falhas), depois aperfeiçoa UI/UX, se audita/corrige e se auto-treina com TODOS os dados — precisão de relógio quântico."
+   "why": "Ciclo inteligente: PROVA MECÂNICA primeiro (motor ≡ referência, 0 falhas), depois o ciclo padrão audita/treina. Na CAMPANHA v7.34 a agenda viva (schedule_live.json) troca a cadência para 15 min e os agentes para proof+detox+redesign+polish — sem restart; ao fim das 20 rodadas o padrão volta sozinho."
   }
  ],
  "heartbeat": {
-  "at": "2026-09-30T12:30:12.715Z",
-  "atBrt": "2026-09-30 09:30 BRT",
+  "at": "2026-09-30T12:35:29.286Z",
+  "atBrt": "2026-09-30 09:35 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-30 09:34 BRT"
+ "updatedAtBrt": "2026-09-30 09:36 BRT"
 }

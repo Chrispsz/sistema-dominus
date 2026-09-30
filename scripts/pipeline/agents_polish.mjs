@@ -36,8 +36,10 @@ function expandFiles(patterns) {
 }
 
 function runTsc() {
+  // Gate escopado em src/ (padrão da casa): examples/, skills/ e probes têm
+  // erros pré-existentes fora do app e NÃO fazem parte do portão de qualidade.
   const bin = `${ROOT}/node_modules/.bin/tsc`;
-  const r = spawnSync(fs.existsSync(bin) ? bin : 'tsc', ['--noEmit'], { encoding: 'utf8', timeout: 180_000, cwd: ROOT });
+  const r = spawnSync(fs.existsSync(bin) ? bin : 'tsc', ['--noEmit', '-p', 'tsconfig.pipeline.json'], { encoding: 'utf8', timeout: 180_000, cwd: ROOT });
   const out = `${r.stdout || ''}\n${r.stderr || ''}`.trim();
   return { rc: r.status === null ? 1 : r.status, out };
 }

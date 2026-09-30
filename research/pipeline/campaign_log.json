@@ -1,0 +1,12 @@
+[
+ {
+  "at": "2026-09-30T12:36:35.026Z",
+  "atBrt": "2026-09-30 09:36 BRT",
+  "fire": 1,
+  "of": 20,
+  "failed": [
+   "selftask-detox",
+   "selftask-polish"
+  ]
+ }
+]
