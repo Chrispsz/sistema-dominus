@@ -1,8 +1,29 @@
 {
- "ranAt": "2026-09-30T12:38:08.245Z",
- "ranAtBrt": "2026-09-30 09:38 BRT",
- "mode": "watchdog",
+ "ranAt": "2026-09-30T13:00:48.125Z",
+ "ranAtBrt": "2026-09-30 10:00 BRT",
+ "mode": "full",
  "agents": [
+  {
+   "id": "proof-engine",
+   "ok": true,
+   "attempts": 1,
+   "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
+   "error": ""
+  },
+  {
+   "id": "selftask-detox",
+   "ok": true,
+   "attempts": 1,
+   "summary": "detox: 8 famílias de cor · 0 fontes ilegíveis · 0 autofix",
+   "error": ""
+  },
+  {
+   "id": "selftask-redesign",
+   "ok": true,
+   "attempts": 1,
+   "summary": "redesign: paleta 8 famílias · 0 trocas",
+   "error": ""
+  },
   {
    "id": "selftask-polish",
    "ok": true,
