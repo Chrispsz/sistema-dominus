@@ -9,11 +9,12 @@
 // ============================================================
 import fs from 'fs';
 import { spawnSync } from 'child_process';
-import { loadState, saveState, recordRun, brtNow, PIPE } from './lib.mjs';
+import { loadState, saveState, recordRun, brtNow, PIPE, loadLive, saveLive } from './lib.mjs';
 import { syncOfficial, syncNews, syncCodes } from './agents_data.mjs';
 import { qaTests, translateAudit, completenessScan } from './agents_qa.mjs';
 import { selftaskUiux, selftaskAudit, selftaskTrain } from './agents_self.mjs';
 import { proofEngine } from './agents_proof.mjs';
+import { selftaskDetox, selftaskRedesign, selftaskPolish } from './agents_polish.mjs';
 
 export const AGENTS = {
   'sync-official': { fn: syncOfficial, role: 'alimentação', desc: 'Fontes oficiais: calendário admin, API do simulador, invocações' },
@@ -29,6 +30,10 @@ export const AGENTS = {
   'selftask-uiux': { fn: selftaskUiux, role: 'auto-aprimoramento', desc: 'UI/UX perfeita: fotos×elemento dos mains, aliases órfãos, AUTOFIX de vagas nas comps, CDN de imagens, bloat de texto' },
   'selftask-audit': { fn: selftaskAudit, role: 'auto-aprimoramento', desc: 'Auditoria de verdade: SEM CLONE, integridade do banco, determinismo do engine, turnos 5/10' },
   'selftask-train': { fn: selftaskTrain, role: 'auto-aprimoramento', desc: 'AUTO-TREINO: matriz quântica (144 buckets) medindo campeões reais → selftrain.json → o site exibe' },
+  // v7.34 — CAMPANHA DE POLIMENTO (20 rodadas × 15 min): minimalista, clean, direto ao ponto.
+  'selftask-detox': { fn: selftaskDetox, role: 'polimento UI', desc: 'DETOX anti-poluição: fontes ilegíveis (<10px), cores fora da paleta, textos-parede — autofix de string exata com gate tsc + revert' },
+  'selftask-redesign': { fn: selftaskRedesign, role: 'redesign', desc: 'REDESIGN minimalista: efeitos cyberpunk fora (glow/scanlines/pulso), paleta restrita a 7 famílias, tudo clean e direto ao ponto' },
+  'selftask-polish': { fn: selftaskPolish, role: 'caça-erros', desc: 'CAÇA A ERROS: tsc 0 erros, chaves localStorage vs allowlist, âncoras órfãs, falhas consecutivas, carimbo BRT do git, rodapé sincronizado com a prova' },
 };
 
 // Divisão oficial dos longtasks (fuso BRT, tz America/Sao_Paulo) — fonte única de verdade.
@@ -69,9 +74,9 @@ export const SCHEDULE = [
   // UI/UX → auditoria → auto-treino: o site se audita, se corrige e se re-treina
   // com a matriz quântica (144 buckets), gravando os campeões em selftrain.json.
   {
-    job: 'selftask-30min', agents: ['proof-engine', 'selftask-uiux', 'selftask-audit', 'selftask-train'], role: 'AUTO-APRIMORAMENTO',
-    intervalMin: 30, timesBrt: ['*/30 a cada 30min'], cronBrt: ['*/30 * * * *'], engine: 'in-process',
-    why: 'Ciclo inteligente v7.32: PROVA MECÂNICA primeiro (motor ≡ referência, 0 falhas), depois aperfeiçoa UI/UX, se audita/corrige e se auto-treina com TODOS os dados — precisão de relógio quântico.',
+    job: 'selftask-ciclo', agents: ['proof-engine', 'selftask-uiux', 'selftask-audit', 'selftask-train'], role: 'AUTO-APRIMORAMENTO',
+    intervalMin: 30, timesBrt: ['*/30 padrão · */15 na campanha'], cronBrt: ['*/30 * * * *'], engine: 'in-process',
+    why: 'Ciclo inteligente: PROVA MECÂNICA primeiro (motor ≡ referência, 0 falhas), depois o ciclo padrão audita/treina. Na CAMPANHA v7.34 a agenda viva (schedule_live.json) troca a cadência para 15 min e os agentes para proof+detox+redesign+polish — sem restart; ao fim das 20 rodadas o padrão volta sozinho.',
   },
 ];
 
@@ -87,6 +92,26 @@ const ONLY = getArg('only', '');
 const LEGACY_SELFTASK = 'selftask-uiux,selftask-audit,selftask-train';
 const ATTEMPTS = parseInt(getArg('attempts', '3'), 10);
 const WATCHDOG = args.includes('--watchdog');
+const CAMPAIGN_ARG = args.includes('--campaign=1');
+
+// Lock anti-colisão: o scheduler in-process (dev server) e o standalone podem
+// disparar no mesmo minuto — só um run.mjs executa; o outro sai limpo.
+function acquireLock() {
+  const LOCK = `${PIPE}/run.lock`;
+  fs.mkdirSync(PIPE, { recursive: true });
+  try {
+    if (fs.existsSync(LOCK)) {
+      const age = Date.now() - fs.statSync(LOCK).mtimeMs;
+      const owner = parseInt(fs.readFileSync(LOCK, 'utf8') || '0', 10);
+      if (age < 10 * 60_000 && owner !== process.pid) return false; // run vivo — dedupe
+    }
+  } catch { /* lock corrompido — reassume */ }
+  fs.writeFileSync(LOCK, String(process.pid));
+  return true;
+}
+function releaseLock() {
+  try { fs.rmSync(`${PIPE}/run.lock`, { force: true }); } catch { /* best-effort */ }
+}
 
 async function runAgent(state, id, fn) {
   const t0 = Date.now();
@@ -106,13 +131,26 @@ async function runAgent(state, id, fn) {
 }
 
 async function main() {
+  if (!acquireLock()) { console.log('[lock] outro run.mjs ainda em execução — fogo deduplicado ✓'); return; }
+  try { await mainInner(); } finally { releaseLock(); }
+}
+
+async function mainInner() {
   const state = loadState();
   state.jobs = SCHEDULE.map((j) => ({ ...j })); // UI lê a divisão daqui
   state.heartbeat = { at: new Date().toISOString(), atBrt: brtNow(), host: 'local' };
 
+  const live = loadLive(); // v7.34: agenda viva — lida do disco em TODO fogo
   let ids = Object.keys(AGENTS);
   if (ONLY) ids = ids.filter((i) => ONLY.split(',').includes(i));
-  if (ONLY === LEGACY_SELFTASK) ids = ['proof-engine', ...ids]; // v7.32: prova antes de tudo
+  let campaignFire = CAMPAIGN_ARG;
+  if (ONLY === LEGACY_SELFTASK) {
+    // Scheduler legado (30 min, em memória no boot do dev server) chega com a lista
+    // antiga; se a campanha está ativa, o fogo é convertido para os agentes dela.
+    if (live?.campaign) { campaignFire = true; ids = (live.agents || []).filter((a) => AGENTS[a]); }
+    else ids = ['proof-engine', ...ids]; // v7.32: prova antes de tudo
+  }
+  if (campaignFire && !ids.length) ids = (live?.agents || []).filter((a) => AGENTS[a]);
   if (WATCHDOG) {
     const failed = ids.filter((i) => (state.runs[i]?.consecutiveFails || 0) > 0);
     ids = failed;
@@ -136,6 +174,25 @@ async function main() {
     const tag = r.ok ? '✓' : '✗';
     console.log(`[${tag}] ${id} (${r.attempts} tentativa(s)) — ${r.summary || r.error}`);
     for (const c of (r.changes || []).slice(0, 6)) console.log(`     · ${c}`);
+  }
+
+  // v7.34 — contabilidade da campanha de polimento (20 rodadas × 15 min)
+  if (campaignFire && live?.campaign) {
+    live.campaign.left = Math.max(0, (live.campaign.left ?? 0) - 1);
+    live.campaign.firesDone = Math.max(0, (live.campaign.of ?? 20) - live.campaign.left);
+    try {
+      const clPath = `${PIPE}/campaign_log.json`;
+      const cl = fs.existsSync(clPath) ? JSON.parse(fs.readFileSync(clPath, 'utf8')) : [];
+      cl.push({ at: new Date().toISOString(), atBrt: brtNow(), fire: live.campaign.firesDone, of: live.campaign.of, failed: results.filter((r) => !r.ok).map((r) => r.id) });
+      fs.writeFileSync(clPath, JSON.stringify(cl.slice(-40), null, 1));
+    } catch { /* log best-effort */ }
+    if (live.campaign.left <= 0) {
+      saveLive({ intervalMin: 30, agents: ['proof-engine', 'selftask-uiux', 'selftask-audit', 'selftask-train'], campaign: null });
+      console.log('🏁 CAMPANHA DE POLIMENTO CONCLUÍDA — ciclo padrão de 30 min restaurado');
+    } else {
+      saveLive(live);
+      console.log(`[campanha] rodada ${live.campaign.firesDone}/${live.campaign.of} · restam ${live.campaign.left}`);
+    }
   }
 
   // Auto-commit (inofensivo sem key): commita dados novos; faz push só se GIT_PUSH_KEY existir no .env

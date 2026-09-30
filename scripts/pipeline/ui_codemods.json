@@ -1,0 +1,135 @@
+[
+  {
+    "task": "detox",
+    "files": ["src/components/nol/*", "src/app/page.tsx"],
+    "find": "text-[7px]",
+    "replace": "text-[10px]",
+    "why": "legibilidade: piso de 10px (7px é ilegível)"
+  },
+  {
+    "task": "detox",
+    "files": ["src/components/nol/*", "src/app/page.tsx"],
+    "find": "text-[8px]",
+    "replace": "text-[10px]",
+    "why": "legibilidade: piso de 10px"
+  },
+  {
+    "task": "detox",
+    "files": ["src/components/nol/*", "src/app/page.tsx"],
+    "find": "text-[9px]",
+    "replace": "text-[10px]",
+    "why": "legibilidade: piso de 10px"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/app/page.tsx"],
+    "find": " backdrop-blur dominus-glow-line",
+    "replace": " backdrop-blur",
+    "why": "minimalista: glow neon do header fora"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/app/page.tsx"],
+    "find": " dominus-glow",
+    "replace": "",
+    "why": "minimalista: text-shadow neon do título fora"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/app/page.tsx"],
+    "find": " dominus-sigil",
+    "replace": "",
+    "why": "minimalista: símbolo pulsante fora"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/app/page.tsx"],
+    "find": "text-3xl select-none",
+    "replace": "text-xl select-none",
+    "why": "minimalista: símbolo do header em escala sóbria"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/app/globals.css"],
+    "find": ".dominus-bg {\n  background-image:\n    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.08), transparent),\n    repeating-linear-gradient(\n      0deg,\n      rgba(255, 255, 255, 0.015) 0px,\n      rgba(255, 255, 255, 0.015) 1px,\n      transparent 1px,\n      transparent 3px\n    );\n}",
+    "replace": ".dominus-bg {\n  background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.05), transparent);\n}",
+    "why": "minimalista: scanlines fora, respiro de fundo limpo"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/app/globals.css"],
+    "find": ".dominus-sigil {\n  filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.8));\n  animation: dominus-pulse 2.4s ease-in-out infinite;\n}\n@keyframes dominus-pulse {\n  0%, 100% { transform: scale(1); opacity: 1; }\n  50% { transform: scale(1.08); opacity: 0.85; }\n}",
+    "replace": "",
+    "why": "minimalista: pulso/animação decorativa fora"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/components/nol/*", "src/app/page.tsx"],
+    "find": "lime-",
+    "replace": "emerald-",
+    "why": "paleta restrita: lime converge para emerald (acento único)"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/components/nol/*", "src/app/page.tsx"],
+    "find": "teal-",
+    "replace": "emerald-",
+    "why": "paleta restrita: teal converge para emerald"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/components/nol/*", "src/app/page.tsx"],
+    "find": "green-",
+    "replace": "emerald-",
+    "why": "paleta restrita: green converge para emerald"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/components/nol/*", "src/app/page.tsx"],
+    "find": "rose-",
+    "replace": "red-",
+    "why": "paleta restrita: rose converge para red"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/components/nol/*", "src/app/page.tsx"],
+    "find": "pink-",
+    "replace": "red-",
+    "why": "paleta restrita: pink converge para red"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/components/nol/*", "src/app/page.tsx"],
+    "find": "violet-",
+    "replace": "purple-",
+    "why": "paleta restrita: violet converge para purple (controle)"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/components/nol/*", "src/app/page.tsx"],
+    "find": "fuchsia-",
+    "replace": "purple-",
+    "why": "paleta restrita: fuchsia converge para purple"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/components/nol/*", "src/app/page.tsx"],
+    "find": "indigo-",
+    "replace": "cyan-",
+    "why": "paleta restrita: indigo converge para cyan"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/components/nol/*", "src/app/page.tsx"],
+    "find": "blue-",
+    "replace": "cyan-",
+    "why": "paleta restrita: blue converge para cyan"
+  },
+  {
+    "task": "redesign",
+    "files": ["src/components/nol/*", "src/app/page.tsx"],
+    "find": "orange-",
+    "replace": "amber-",
+    "why": "paleta restrita: orange converge para amber"
+  }
+]

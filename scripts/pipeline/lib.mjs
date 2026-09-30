@@ -109,6 +109,18 @@ export function recordRun(state, agentId, result, attempts) {
   return run;
 }
 
+// ---------- agenda viva (v7.34) — lida DO DISCO a cada tick/fogo ----------
+// Campanha de polimento muda cadência/agentes sem restart; ao terminar,
+// o próprio run.mjs regrava o padrão (30 min · proof+uiux+audit+train).
+export const LIVE_FILE = `${PIPE}/schedule_live.json`;
+export function loadLive() {
+  try { return JSON.parse(fs.readFileSync(LIVE_FILE, 'utf8')); } catch { return null; }
+}
+export function saveLive(live) {
+  fs.mkdirSync(PIPE, { recursive: true });
+  fs.writeFileSync(LIVE_FILE, JSON.stringify(live, null, 1));
+}
+
 // ---------- diff de listas (por id) ----------
 export function diffById(currentList, incomingList, idKey, fields) {
   const cur = new Map(currentList.map((x) => [String(x[idKey]), x]));

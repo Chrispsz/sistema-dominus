@@ -1,13 +1,34 @@
 {
- "ranAt": "2026-09-30T12:01:45.061Z",
- "ranAtBrt": "2026-09-30 09:01 BRT",
+ "ranAt": "2026-09-30T12:04:41.508Z",
+ "ranAtBrt": "2026-09-30 09:04 BRT",
  "mode": "full",
  "agents": [
   {
    "id": "proof-engine",
    "ok": true,
    "attempts": 1,
-   "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
+   "summary": "prova mecânica 0 falhas — 11.111.926 asserções",
+   "error": ""
+  },
+  {
+   "id": "selftask-uiux",
+   "ok": true,
+   "attempts": 1,
+   "summary": "uiux: 5 verificações",
+   "error": ""
+  },
+  {
+   "id": "selftask-audit",
+   "ok": true,
+   "attempts": 1,
+   "summary": "auditoria: 8 checagens, 0 falhas",
+   "error": ""
+  },
+  {
+   "id": "selftask-train",
+   "ok": true,
+   "attempts": 1,
+   "summary": "treino: 144 campeões · 7.935 batalhas",
    "error": ""
   }
  ],

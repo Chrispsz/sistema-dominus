@@ -10,6 +10,7 @@
 import { spawn } from 'child_process';
 import fs from 'fs';
 import { SCHEDULE } from './run.mjs';
+import { loadLive } from './lib.mjs';
 
 const LOG = '/home/z/my-project/research/pipeline/scheduler.log';
 const lastFired = {}; // job -> 'YYYY-MM-DD HH:MM' BRT
@@ -40,6 +41,16 @@ function dueNow(job) {
   return false;
 }
 
+// v7.34 — agenda viva: intervalMin/agents/campaign lidos DO DISCO a cada tick
+// (research/pipeline/schedule_live.json). A campanha de polimento muda a cadência
+// sem restart; ao terminar, o próprio run.mjs regrava o padrão de 30 min.
+function effective(job) {
+  if (job.job !== 'selftask-ciclo') return job;
+  const cfg = loadLive();
+  if (!cfg) return job;
+  return { ...job, intervalMin: cfg.intervalMin ?? job.intervalMin, agents: cfg.agents ?? job.agents, campaign: !!cfg.campaign };
+}
+
 function fire(job) {
   if (busy) { log(`⏸ job ${job.job} adiado — run anterior ainda em execução`); return; }
   const { day, hhmm } = brtStamp();
@@ -48,11 +59,12 @@ function fire(job) {
     ? ['scripts/pipeline/run.mjs', '--watchdog', '--attempts=5']
     : job.job === 'varredura'
       ? ['scripts/pipeline/run.mjs', '--only=completeness-scan', '--attempts=5']
-      : job.job === 'selftask-30min'
-        // v7.32: data-driven — a lista vem do job (run.mjs), nunca hardcoded aqui.
-        ? ['scripts/pipeline/run.mjs', `--only=${job.agents.filter((a) => !a.endsWith('*')).join(',')}`, '--attempts=2']
+      : job.intervalMin && job.agents
+        // v7.34: data-driven — lista da agenda viva; --campaign=1 quando a campanha está ativa.
+        ? ['scripts/pipeline/run.mjs', `--only=${job.agents.filter((a) => !a.endsWith('*')).join(',')}`, '--attempts=2', ...(job.campaign ? ['--campaign=1'] : [])]
         : ['scripts/pipeline/run.mjs', '--attempts=5'];
-  log(`⏰ job ${job.job} venceu (${job.timesBrt.join('/')} BRT) → node ${args.join(' ')}`);
+  const lv = job.campaign ? loadLive() : null;
+  log(`⏰ job ${job.job} venceu (${job.timesBrt.join('/')} BRT)${lv?.campaign ? ` · CAMPANHA ${lv.campaign.firesDone ?? 0}/${lv.campaign.of} · restam ${lv.campaign.left}` : ''} → node ${args.join(' ')}`);
   busy = true;
   const out = fs.openSync(LOG, 'a');
   const child = spawn('node', args, { cwd: '/home/z/my-project', stdio: ['ignore', out, out] });
@@ -64,7 +76,9 @@ export function startScheduler() {
   globalThis.__dominusSchedulerStarted = true;
   log(`DOMINUS scheduler iniciado (in-process) — ${SCHEDULE.length} jobs registrados`);
   for (const j of SCHEDULE) log(`  · ${j.job.padEnd(14)} ${j.timesBrt.join(' / ').padEnd(14)} (${j.agents.join(', ')})`);
-  setInterval(() => { for (const j of SCHEDULE) if (dueNow(j)) fire(j); }, 60_000);
+  const lv0 = loadLive();
+  if (lv0?.campaign) log(`🔥 CAMPANHA DE POLIMENTO ativa: ${lv0.campaign.left}/${lv0.campaign.of} rodadas restantes · intervalo ${lv0.intervalMin} min · agentes: ${lv0.agents.join(', ')}`);
+  setInterval(() => { for (const j of SCHEDULE) { const je = effective(j); if (dueNow(je)) fire(je); } }, 60_000);
   return true;
 }
 
