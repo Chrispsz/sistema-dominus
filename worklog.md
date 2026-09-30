@@ -874,3 +874,20 @@ Stage Summary:
 - Tudo que a v7.30/v7.31 provou permanece provado HOJE, com execução fresca: montagem/ordem/combos ≡ referência independente em TODO o espaço; otimizador = máximo do espaço; 一定概率 = par teto/piso; 12 rodapés do jogo 12/12 (dentro da prova).
 - Pipeline autônomo de 30 min religado e saudável ("rodar sem parar" restaurado).
 - Única lacuna honesta: valor ABSOLUTO de dano (âncora k — 1 número da conta: tela de status, progresso do 体术 ou recorde do 无限) · 59 EXTREMO do Gato (cosmético).
+
+---
+Task ID: refinamento-continuo-v732
+Agent: main (Super Z)
+Task: Jogador ordenou "Continue refinando com tasks em loop a cada 30 minutos" com a prova (410.400 builds + pool de combo = 11.111.926 asserções · 0 falhas) reconhecida.
+
+Work Log:
+- DIAGNÓSTICO DE RESILIÊNCIA: o loop30 daemon morre a cada restart do sandbox (morreu 2× hoje — pid 8045 e 8352). O mecanismo DURÁVEL é o scheduler in-process do dev server (instrumentation.ts → scheduler_core.mjs), supervisionado e vivo (fogo 11:03 UTC, código 0).
+- NOVO AGENTE proof-engine (scripts/pipeline/agents_proof.mjs): re-executa a prova mecânica v7.31 (bun scripts/proof_v731.mts) EM CADA CICLO — parse do veredito (asserções/falhas/builds/top1/pool de combo), piso de sanidade 11M asserções, soundness top1=globalMax, log completo em research/pipeline/proof_engine_last.log; falha ⇒ pipeline vermelho ⇒ watchdog resgata.
+- CORREÇÃO DE 2 CAMADAS: (1) run.mjs injeta proof-engine na frente quando ONLY = lista legada do scheduler em memória (relido do disco a cada spawn — funciona SEM restart); (2) scheduler_core.mjs agora é data-driven (--only derivado do job.agents) para os próximos boots.
+- VALIDAÇÃO: ciclo completo 10/10 ok; simulação do fogo legado 4/4 (prova primeiro); FOGO REAL 08:30 BRT = 4/4 ok com proof-engine (11.111.926/0) registrado no pipeline_state + auto-commit.
+- page.tsx: v7.32-PROVA-NO-CICLO (header + footer com "re-verificada A CADA CICLO de 30 min"). tsc 0 em src/ · eslint limpo. loop30.sh mantido como fallback manual; lock obsoleto removido.
+
+Stage Summary:
+- v7.32-PROVA-NO-CICLO: "0 falhas" deixou de ser evento e virou VERIFICAÇÃO CONTÍNUA — a cada 30 min o pipeline re-prova motor ≡ referência independente em todo o espaço enumerado e commita o resultado. Sobrevive a restarts (scheduler renasce com o servidor; injeção no run.mjs cobre o módulo antigo em memória).
+- Cadência atual por ciclo: proof-engine → selftask-uiux → selftask-audit → selftask-train (+ watchdog nos jobs polish).
+- Lacuna honesta inalterada: valor absoluto de dano (âncora k — 1 número da conta) · 59 EXTREMO do Gato (cosmético).
