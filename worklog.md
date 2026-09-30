@@ -964,3 +964,21 @@ Work Log:
 
 Stage Summary:
 - Decisão fundamentada: MANTER a aba Conta Nova (ela responde a única pergunta que a aba PVE não responde — "e contra adversário que revida, com pool B/A?"); a diferença de posições é o plano de batalha do motor por adversário, agora explícito na UI.
+
+---
+Task ID: inicio-imediato-pool15
+Agent: main (Super Z)
+Task: Jogador marcou 15 ninhas de início (Naruto/Sasuke/Sakura Jovem, Kakashi S, Shikamaru, Chōji, Ino, Shino, Kiba, Hinata, Neji, Rock Lee, Tenten, Kankurō, Temari Jovem) e pediu as melhores comps de início imediato para PvE e PvP ("não tem lobo, gato liberado").
+
+Work Log:
+- Pool exato mapeado no banco: ids 1,2,3,6,9,10,11,12,13,14,15,16,17,34,35 (Kakashi = id 6, S/Raio).
+- Conta modelada: mainLevel 30 (robustez em 25 e 45), farmInfinite false (modo NÍVEIS), ownedPets ['1'] = SÓ Gato Ninja (petCandidates: marcada = EXCLUSIVA; "gato liberado" do jogador).
+- Runner persistido: scripts/inicio_imediato_v736.mts (farm + beginner + arena × nv25/30/45 + comparações com banco inteiro de invocações). Log: research/inicio_imediato_v736.log.
+- PvE/Eventos (farm): TOP-1 ESTÁVEL nv25/30/45 = Mestre do Raio Nº1·mov1 + Rock Lee Nº2·mov2 + Temari (Jovem) Nº4·mov3 + Sasuke (Jovem) Nº7·mov4 · SCORE 154 · SIM 164 · Combo 7 (piso 6) · onda limpa em 4 rodadas, varredura total. Empate técnico 154: Sasuke→Kakashi S no Nº2 (poder 117, combo 6).
+- Conta Nova (arena de iniciante, gradeCap B/A — Kakashi sai sozinho): TOP-1 nv30 E nv45 = Hinata Nº2·mov1 + Sasuke Nº4·mov2 + Mestre do Raio Nº5·mov3 + Rock Lee Nº9·mov4 · SCORE 143 · SIM 160 · vitória em 5 rodadas, pico 15 combos. Empate técnico 143 = a comp do PvE inteira (Main na frente), sim 152. Padrão confirmado: contra o espelho o Main vai para o CENTRO (Nº5).
+- Duelo PvP (arena, sem cap): #1 Raio Nº1 + Kakashi Nº2 + Temari Nº4 + Sasuke Nº7 (147, CC 9) · #2 Raio Nº1 + Hinata Nº2 + Naruto Nº4 + Sasuke Nº7 (145, SIM 160, cadeia piso 7 — o piso mais alto do duelo).
+- Invocações: com só o Gato, nenhuma top-1 ganha >2 pontos com ele (limiar petImproves) — invocação neutra no início; com banco completo, Aranha (PvE) e Lesma (Conta Nova) entrariam.
+- Núcleo imutável nas 3 abas: Mestre do Raio (拔刀斩/一闪/雷光奈落剑/无双+鬼人) + Sasuke (Jovem) + Rock Lee (Jovem) — a 3ª vaga é que muda por adversário (Temari PvE, Hinata espelho, Kakashi/Naruto duelo).
+
+Stage Summary:
+- Resposta entregue com os dois tabuleiros prontos para montar (PvE = onda; PvP/Conta Nova = espelho com Main no centro). Comprovado por simulação nas duas direções, estável em nv25/30/45, pool = exatamente os 15 marcados. Motor idempotente: mesmos números das abas do app (PvE 154/164 idêntico ao ranking que o jogador colou).

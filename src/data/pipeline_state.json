@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-30T18:00:13.182Z",
+ "updatedAt": "2026-09-30T18:14:59.842Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-30T11:22:58.618Z",
@@ -1668,11 +1668,11 @@
    ]
   },
   "proof-engine": {
-   "at": "2026-09-30T17:59:58.518Z",
-   "atBrt": "2026-09-30 14:59 BRT",
+   "at": "2026-09-30T18:14:59.824Z",
+   "atBrt": "2026-09-30 15:14 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 18134,
+   "ms": 19441,
    "changes": [
     "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
     "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
@@ -1683,6 +1683,21 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T18:14:59.824Z",
+     "atBrt": "2026-09-30 15:14 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 19441,
+     "changes": [
+      "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
+      "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
+      "BANCO 346/346 kits: 344/344 chases ativos disparam em 2826 builds de cobertura",
+      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
+     ],
+     "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
+     "error": ""
+    },
     {
      "at": "2026-09-30T17:59:58.518Z",
      "atBrt": "2026-09-30 14:59 BRT",
@@ -1847,27 +1862,12 @@
      ],
      "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
      "error": ""
-    },
-    {
-     "at": "2026-09-30T14:31:16.240Z",
-     "atBrt": "2026-09-30 11:31 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 19106,
-     "changes": [
-      "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
-      "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
-      "BANCO 346/346 kits: 344/344 chases ativos disparam em 2826 builds de cobertura",
-      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
-     ],
-     "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
-     "error": ""
     }
    ]
   },
   "selftask-detox": {
-   "at": "2026-09-30T17:59:58.525Z",
-   "atBrt": "2026-09-30 14:59 BRT",
+   "at": "2026-09-30T18:14:59.831Z",
+   "atBrt": "2026-09-30 15:14 BRT",
    "status": "ok",
    "attempts": 1,
    "ms": 5,
@@ -1879,6 +1879,19 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T18:14:59.831Z",
+     "atBrt": "2026-09-30 15:14 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 5,
+     "changes": [
+      "sem codemods pendentes (idempotente — já aplicados)",
+      "📊 poluição: 0 fontes <10px · 8 famílias de cor [amber,cyan,emerald,purple,red,sky,slate,yellow] · 335 emojis · 2 textos-parede"
+     ],
+     "summary": "detox: 8 famílias de cor · 0 fontes ilegíveis · 0 autofix",
+     "error": ""
+    },
     {
      "at": "2026-09-30T17:59:58.525Z",
      "atBrt": "2026-09-30 14:59 BRT",
@@ -2021,28 +2034,15 @@
      ],
      "summary": "detox: 8 famílias de cor · 0 fontes ilegíveis · 0 autofix",
      "error": ""
-    },
-    {
-     "at": "2026-09-30T14:31:16.248Z",
-     "atBrt": "2026-09-30 11:31 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 6,
-     "changes": [
-      "sem codemods pendentes (idempotente — já aplicados)",
-      "📊 poluição: 0 fontes <10px · 8 famílias de cor [amber,cyan,emerald,purple,red,sky,slate,yellow] · 335 emojis · 2 textos-parede"
-     ],
-     "summary": "detox: 8 famílias de cor · 0 fontes ilegíveis · 0 autofix",
-     "error": ""
     }
    ]
   },
   "selftask-redesign": {
-   "at": "2026-09-30T17:59:58.535Z",
-   "atBrt": "2026-09-30 14:59 BRT",
+   "at": "2026-09-30T18:14:59.842Z",
+   "atBrt": "2026-09-30 15:14 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 9,
+   "ms": 10,
    "changes": [
     "sem codemods pendentes (idempotente)",
     "✅ efeitos cyberpunk fora — base minimalista (1 acento, fundo limpo)",
@@ -2052,6 +2052,20 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T18:14:59.842Z",
+     "atBrt": "2026-09-30 15:14 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 10,
+     "changes": [
+      "sem codemods pendentes (idempotente)",
+      "✅ efeitos cyberpunk fora — base minimalista (1 acento, fundo limpo)",
+      "🎨 paleta: 8 famílias [amber,cyan,emerald,purple,red,sky,slate,yellow]"
+     ],
+     "summary": "redesign: paleta 8 famílias · 0 trocas",
+     "error": ""
+    },
     {
      "at": "2026-09-30T17:59:58.535Z",
      "atBrt": "2026-09-30 14:59 BRT",
@@ -2198,20 +2212,6 @@
      "status": "ok",
      "attempts": 1,
      "ms": 10,
-     "changes": [
-      "sem codemods pendentes (idempotente)",
-      "✅ efeitos cyberpunk fora — base minimalista (1 acento, fundo limpo)",
-      "🎨 paleta: 8 famílias [amber,cyan,emerald,purple,red,sky,slate,yellow]"
-     ],
-     "summary": "redesign: paleta 8 famílias · 0 trocas",
-     "error": ""
-    },
-    {
-     "at": "2026-09-30T14:31:16.258Z",
-     "atBrt": "2026-09-30 11:31 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 9,
      "changes": [
       "sem codemods pendentes (idempotente)",
       "✅ efeitos cyberpunk fora — base minimalista (1 acento, fundo limpo)",
@@ -3158,9 +3158,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-09-30T17:59:40.383Z",
-  "atBrt": "2026-09-30 14:59 BRT",
+  "at": "2026-09-30T18:14:40.382Z",
+  "atBrt": "2026-09-30 15:14 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-30 15:00 BRT"
+ "updatedAtBrt": "2026-09-30 15:14 BRT"
 }
