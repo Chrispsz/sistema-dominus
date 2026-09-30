@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-30T12:01:45.061Z",
+ "updatedAt": "2026-09-30T12:04:41.366Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-30T11:22:58.618Z",
@@ -1470,11 +1470,11 @@
    ]
   },
   "selftask-train": {
-   "at": "2026-09-30T11:36:13.278Z",
-   "atBrt": "2026-09-30 08:36 BRT",
+   "at": "2026-09-30T12:04:41.366Z",
+   "atBrt": "2026-09-30 09:04 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 324912,
+   "ms": 242579,
    "changes": [
     "⚔️ 7.935 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
     "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
@@ -1485,6 +1485,21 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T12:04:41.366Z",
+     "atBrt": "2026-09-30 09:04 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 242579,
+     "changes": [
+      "⚔️ 7.935 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
+      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
+      "📖 tradução das descrições: 96.4% em PT-BR",
+      "🧩 saturação de nota em 19 buckets — acima dela o ganho é medido pela curva crua"
+     ],
+     "summary": "treino: 144 campeões · 7.935 batalhas",
+     "error": ""
+    },
     {
      "at": "2026-09-30T11:36:13.278Z",
      "atBrt": "2026-09-30 08:36 BRT",
@@ -1649,55 +1664,24 @@
      ],
      "summary": "treino: 144 campeões · 7.939 batalhas",
      "error": ""
-    },
-    {
-     "at": "2026-09-29T19:33:52.231Z",
-     "atBrt": "2026-09-29 16:33 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 186312,
-     "changes": [
-      "⚔️ 7.939 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
-      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
-      "📖 tradução das descrições: 96.4% em PT-BR",
-      "🧩 saturação de nota em 18 buckets — acima dela o ganho é medido pela curva crua"
-     ],
-     "summary": "treino: 144 campeões · 7.939 batalhas",
-     "error": ""
     }
    ]
   },
   "proof-engine": {
-   "at": "2026-09-30T12:01:44.845Z",
-   "atBrt": "2026-09-30 09:01 BRT",
+   "at": "2026-09-30T12:00:34.218Z",
+   "atBrt": "2026-09-30 09:00 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 28144,
+   "ms": 21980,
    "changes": [
-    "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
+    "motor ≡ referência independente (R1-R10b): 11.111.926 asserções · 0 falhas",
     "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
-    "BANCO 346/346 kits: 344/344 chases ativos disparam em 2826 builds de cobertura",
     "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
    ],
-   "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
+   "summary": "prova mecânica 0 falhas — 11.111.926 asserções",
    "error": "",
    "consecutiveFails": 0,
    "history": [
-    {
-     "at": "2026-09-30T12:01:44.845Z",
-     "atBrt": "2026-09-30 09:01 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 28144,
-     "changes": [
-      "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
-      "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
-      "BANCO 346/346 kits: 344/344 chases ativos disparam em 2826 builds de cobertura",
-      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
-     ],
-     "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
-     "error": ""
-    },
     {
      "at": "2026-09-30T12:00:34.218Z",
      "atBrt": "2026-09-30 09:00 BRT",
@@ -2482,9 +2466,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-09-30T12:01:16.701Z",
-  "atBrt": "2026-09-30 09:01 BRT",
+  "at": "2026-09-30T12:00:12.238Z",
+  "atBrt": "2026-09-30 09:00 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-30 09:01 BRT"
+ "updatedAtBrt": "2026-09-30 09:04 BRT"
 }
