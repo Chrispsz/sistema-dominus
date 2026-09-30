@@ -8,9 +8,9 @@
  ],
  "campaign": {
   "of": 20,
-  "left": 10,
+  "left": 9,
   "startedAtBrt": "30/09 09:25 BRT",
   "why": "Campanha de polimento: 20 rodadas × 15 min (prova mecânica + detox anti-poluição + redesign minimalista + caça a erros). Ao terminar, o ciclo padrão de 30 min volta sozinho.",
-  "firesDone": 10
+  "firesDone": 11
  }
 }
