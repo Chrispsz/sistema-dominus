@@ -81,6 +81,10 @@ const args = process.argv.slice(2);
 const INVOKED_DIRECTLY = !!process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('/run.mjs');
 const getArg = (k, d) => { const m = args.find((a) => a.startsWith(`--${k}=`)); return m ? m.split('=')[1] : d; };
 const ONLY = getArg('only', '');
+// v7.32 — o scheduler in-process (carregado no boot do servidor) spawn com a lista
+// legada hardcoded abaixo; run.mjs é RELIDO DO DISCO a cada spawn, então a injeção
+// do proof-engine aqui garante a prova mecânica em TODO fogo sem exigir restart.
+const LEGACY_SELFTASK = 'selftask-uiux,selftask-audit,selftask-train';
 const ATTEMPTS = parseInt(getArg('attempts', '3'), 10);
 const WATCHDOG = args.includes('--watchdog');
 
@@ -108,6 +112,7 @@ async function main() {
 
   let ids = Object.keys(AGENTS);
   if (ONLY) ids = ids.filter((i) => ONLY.split(',').includes(i));
+  if (ONLY === LEGACY_SELFTASK) ids = ['proof-engine', ...ids]; // v7.32: prova antes de tudo
   if (WATCHDOG) {
     const failed = ids.filter((i) => (state.runs[i]?.consecutiveFails || 0) > 0);
     ids = failed;

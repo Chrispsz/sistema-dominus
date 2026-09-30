@@ -49,7 +49,8 @@ function fire(job) {
     : job.job === 'varredura'
       ? ['scripts/pipeline/run.mjs', '--only=completeness-scan', '--attempts=5']
       : job.job === 'selftask-30min'
-        ? ['scripts/pipeline/run.mjs', '--only=selftask-uiux,selftask-audit,selftask-train', '--attempts=2']
+        // v7.32: data-driven — a lista vem do job (run.mjs), nunca hardcoded aqui.
+        ? ['scripts/pipeline/run.mjs', `--only=${job.agents.filter((a) => !a.endsWith('*')).join(',')}`, '--attempts=2']
         : ['scripts/pipeline/run.mjs', '--attempts=5'];
   log(`⏰ job ${job.job} venceu (${job.timesBrt.join('/')} BRT) → node ${args.join(' ')}`);
   busy = true;
