@@ -1029,3 +1029,19 @@ Work Log:
 
 Stage Summary:
 - Economia do selo amarelo agora é um problema de fila única resolvido por tabela: Δ/selo medido para 13 candidatos + 4 referências anteriores. Han [5 Caudas] é a compra mais eficiente se aparecer na loja nv50; guias genéricos desmentidos na conta (Hinata NW/Chōji). Tabelão entregue no chat; runner e log persistidos para re-medição quando o preço exato da loja for confirmado (60 vs 80 não muda o ranking, só o número).
+
+---
+Task ID: loja-rotativa-prints-v736
+Agent: main (Super Z)
+Task: Jogador mandou 2 prints da loja (忍者商店): rotação DIÁRIA (refresh 5h + refresh grátis, 1 compra/dia/ninja, badge 20, preços 3/8📜 por compra) — tab S com Fudō/Jūzō[晓]/Neji[新年]/Dan[秽土]/Pakura[秽土] a 3📜 e Fuen/Shin[秽土]/Sakura[冰雪]/Kakuzu[化妆舞会]/Ino[仙子] a 8📜; tab A com cupons (Chōji[疾风传] 980×2=1960 cupons, variantes de verão 690-980). Confirmou: sem evento de roleta SS agora; baú SS = Menma e Mū; Hinata primeiro porque ajuda o início, Han espera o 50. Pediu o plano final por categoria.
+
+Work Log:
+- Runner: scripts/loja_rotativa_v736.mts (log research/loja_rotativa_v736.mts.log) — 10 S da rotação medidos vs baseline 154/145/85 (pool 15, Main 15, sem invocação).
+- RESULTADO DOMINANTE — tier 3📜 (12📜/ninja, 80 frags): Fudō Σ 59 (4.92 Σ/📜 — MELHOR eficiência já medida na conta) · Jūzō[晓] Σ 50 (4.17) · Neji[新年] Σ 45 (3.75) · Pakura[秽土] Σ 44 (3.67) · Dan[秽土] Σ 42 (3.50). Tier 8📜 (32📜): Kakuzu[化妆舞会] Σ 52 (1.63) · Ino[仙子] Σ 50 (1.56) · Sakura[冰雪] Σ 34 · Fuen Σ 30 · Shin[秽土] Σ 24.
+- Boards: Fudō Nº9 farm 171/arena 170 (Kakashi Nº2·mov1, Temari Nº4·mov2, Main Nº5·mov3) e Nº4 no exame 102; Jūzō Nº9 farm 168/arena 167 (exame Mestre da Água); Neji[新年] Nº2 no farm 168 (Main Nº1, Neji Nº2, Temari Nº4, Lee Nº9).
+- Cupons: Chōji 1960 = Σ 1 medido nesta conta → NÃO comprar; variantes de verão → não; roleta offline → guardar cupons (151 hoje); conversão p/ selos pretos (480/unid, dado do jogador) segue como opção pro banner da Hanabi.
+- Plano final por categoria validado com o jogador: (1) S agora = Hinata CDN 30-60 (única pia de selo pré-50, instinto do jogador correto); (2) S na loja 50+ = rotina diária comprando só a lista verde 3📜 (os 5 = 60📜 por +248 Σ combinados, mais barato que UM Mū); Han/Guy se girarem = compra imediata; (3) SS = Menma 220 → Mū 220 (baú única rota sem roleta); (4) pretos = Hanabi pós-festival até 30/11; (5) cupons = poupança.
+- Ressalva registrada: custo 80 frags assumido (4 compras); se 60 frags, custo cai 25% e eficiência sobe — ranking não muda.
+
+Stage Summary:
+- Loja rotativa resolvida como rotina diária com lista verde/amarela/vermelha medida. Fudō a 4.92 Σ/📜 é o melhor custo-benefício do jogo para esta conta. Plano por categoria (S agora/loja 50/SS/pretos/cupons) entregue; runners e logs persistidos (loja_selos_v736, loja_rotativa_v736).
