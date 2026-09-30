@@ -858,3 +858,19 @@ Work Log:
 Stage Summary:
 - v7.31-SIM-REF: a sugestão do jogador (estudar os simuladores de combo web) rendeu a maior evolução de cobertura do engine desde a v7.26 — o estudo VALIDOU nosso autômato (o de referência é subconjunto) e EXPOSM a única família de gatilhos que faltava: 连击-link. 59 ninjas + o Main 火主 agora fecham o quebra-cabeça com os pares combo→追打 que o próprio jogo desenha; 24 limiares corrigidos pelo texto oficial; modelo de fila (R10b) provado contra referência independente (11.111.926 asserções / 0 falhas) sem quebrar nenhum dos 12 rodapés.
 - Restante (honesto): banda do dano absoluto (âncora k — ordem/estrutura provadas; valor absoluto aguarda 1 número absoluto da conta: tela de status, progresso do 体术 ou recorde do 无限) · 59 EXTREMO do Gato (cosmético).
+
+---
+Task ID: verificacao-ao-vivo-pos-v731
+Agent: main (Super Z)
+Task: Jogador perguntou "O nosso agora é perfeito? Conseguiu testar tudo?" — resposta construída AO VIVO (regra da casa: nada de memória).
+
+Work Log:
+- LOOP30 ENCONTRADO MORTO (pid 8045 sumiu após o ciclo 11:03 UTC ter fechado 100% e commitado 4ef116e) → RELIGADO com nohup (novo pid 8352), lock idempotente OK.
+- PROVA MECÂNICA v7.31 RE-EXECUTADA AGORA: 410.400 builds (Fases A/B/C) + 1.540 builds do pool de combo (Fase F) = 11.111.926 asserções · 0 falhas · 17,9s · top1=2+16+35 cadeia 7 = máximo global · par do 火主 muda a batalha (chainHits 15 vs 10).
+- TESTE DO SIMULADOR RE-EXECUTADO AGORA (test_engine.mts): 36/36 checks ✅ · 0 ❌ · 9 fases de cenário (Duelo, Sobrevivência, Conta Nova, Gato, Lobo Infinito, Nove-Caudas...) com formação 1-9 e ordem mov1→mov4 completas.
+- Último ciclo do pipeline (11:03 UTC): qa-tests "todos os checks passaram" · translate-audit nomes 100% / kits 99% · completeness-scan 100/143 da obra presentes no jogo CN.
+
+Stage Summary:
+- Tudo que a v7.30/v7.31 provou permanece provado HOJE, com execução fresca: montagem/ordem/combos ≡ referência independente em TODO o espaço; otimizador = máximo do espaço; 一定概率 = par teto/piso; 12 rodapés do jogo 12/12 (dentro da prova).
+- Pipeline autônomo de 30 min religado e saudável ("rodar sem parar" restaurado).
+- Única lacuna honesta: valor ABSOLUTO de dano (âncora k — 1 número da conta: tela de status, progresso do 体术 ou recorde do 无限) · 59 EXTREMO do Gato (cosmético).
