@@ -997,3 +997,19 @@ Work Log:
 
 Stage Summary:
 - Conclusão única e forte: Main 15 sem invocação NÃO muda nenhuma recomendação — as duas comps (PvE e arena) valem do nível 1 ao 45, com zero invocações; kit do Raio completo desde o dia 1. Prova: mesma comp, mesmos números, 4 níveis × 2 modos de invocação.
+
+---
+Task ID: aquisicoes-outubro-v736
+Agent: main (Super Z)
+Task: Jogador perguntou: Hanabi (Fada) é melhor que o Sasuke (Jovem)? Vale pegar de início? Hinata (Caminho do Ninja) é 30 ou 60 giros? Baú SS: priorizar Homem Mascarado (CDN/Menma) ou Mū (2º Tsuchikage)?
+
+Work Log:
+- IDs: AD0003 Hanabi (Fada) S·Raio · AD0005 Hinata (CDN) S·Raio · AD0006 Homem Mascarado (CDN) SS·Vento · AD0001 Mū SS·Terra · 50 Kimimaro S·Raio. Intel confirma: "Menma = Homem Mascarado (CDN) — identidade confirmada pelo jogador; comunidade chama de Genma ou Menma" (o 🔊 do chat).
+- Kits lidos: Hanabi = 循光 (buffa mística do aliado com 沐光: devolve chakra, CD−1, +60% dano, crítico garantido) — sinergia literal com o 拔刀斩 do Main Raio. Hinata CDN = mística 2×/turno com dupla interrupt + esquiva/contragolpe. Menma = AOE 6-8 alvos + interrupt + roubo de normais + time +1 chase + crescimento por chakra. Mū = sustain/controle (imunidade, CD+1 no inimigo, −99% dano pós-esquiva).
+- Runner: scripts/aquisicoes_out_v736.mts (log research/aquisicoes_out_v736.log) — Main 15, sem invocação, pool 15; cenários farm/arena/exam + robustez farm nv30. Baseline: farm 154/164 · arena 145/148 · exam 85/72.
+- GANHOS MEDIDOS (Δscore farm/arena/exam): Kimimaro +6/+4/+5 (Nº2) · Hanabi +15/+26/+16 (Nº1·mov1 abrindo, Main→Nº5; Sasuke FICA na arena) · Hinata CDN +11/+24/+21 (arena Nº9) · Menma +26/+37/+33 (Nº9·mov4, combo 10-11 — maior ganho em TUDO) · Mū +17/+17/+14 · Hanabi+Hinata juntas: farm 177/170 e ARENA 185/166 (melhor arena de todas as medições).
+- Custos: intel NÃO guarda contagem de giros (30 vs 60 Hinata CDN) — lacuna honesta. Hanabi = banner mensal S de outubro (selamentos pretos × 480 cupons, números do jogador). Economia F2P (intel): nunca gastar fora do banner escolhido; próximo Banner do Selo ≈ nov/2026.
+- Veredito comunidade (intel): Hanabi "ok p/ contas novas, não quebra o meta, F2P pode pular"; guias pegam MENMA antes do Mū ("escala melhor no farm e entra no Gato nível 2").
+
+Stage Summary:
+- Baú SS: MENMA primeiro (medição domina em farm/arena/exame nesta conta; Mū é 2º — brilha em luta longa de chefe). Se fechar as duas S do Raio (Hanabi+Hinata), a arena do início vira 185 — o maior número medido. Hanabi entra ABRINDO em Nº1 com o Main no centro; o Sasuke (Jovem) continua dentro dos times de arena — a Hanabi não o substitui, complementa.
