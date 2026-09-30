@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-30T13:30:48.857Z",
+ "updatedAt": "2026-09-30T13:31:31.204Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-30T11:22:58.618Z",
@@ -1668,11 +1668,11 @@
    ]
   },
   "proof-engine": {
-   "at": "2026-09-30T13:30:33.085Z",
-   "atBrt": "2026-09-30 10:30 BRT",
+   "at": "2026-09-30T13:31:15.975Z",
+   "atBrt": "2026-09-30 10:31 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 19273,
+   "ms": 18875,
    "changes": [
     "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
     "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
@@ -1683,6 +1683,21 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T13:31:15.975Z",
+     "atBrt": "2026-09-30 10:31 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 18875,
+     "changes": [
+      "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
+      "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
+      "BANCO 346/346 kits: 344/344 chases ativos disparam em 2826 builds de cobertura",
+      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
+     ],
+     "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
+     "error": ""
+    },
     {
      "at": "2026-09-30T13:30:33.085Z",
      "atBrt": "2026-09-30 10:30 BRT",
@@ -1816,8 +1831,8 @@
    ]
   },
   "selftask-detox": {
-   "at": "2026-09-30T13:30:33.093Z",
-   "atBrt": "2026-09-30 10:30 BRT",
+   "at": "2026-09-30T13:31:15.983Z",
+   "atBrt": "2026-09-30 10:31 BRT",
    "status": "ok",
    "attempts": 1,
    "ms": 6,
@@ -1829,6 +1844,19 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T13:31:15.983Z",
+     "atBrt": "2026-09-30 10:31 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 6,
+     "changes": [
+      "sem codemods pendentes (idempotente — já aplicados)",
+      "📊 poluição: 0 fontes <10px · 8 famílias de cor [amber,cyan,emerald,purple,red,sky,slate,yellow] · 335 emojis · 2 textos-parede"
+     ],
+     "summary": "detox: 8 famílias de cor · 0 fontes ilegíveis · 0 autofix",
+     "error": ""
+    },
     {
      "at": "2026-09-30T13:30:33.093Z",
      "atBrt": "2026-09-30 10:30 BRT",
@@ -1881,11 +1909,11 @@
    ]
   },
   "selftask-redesign": {
-   "at": "2026-09-30T13:30:33.106Z",
-   "atBrt": "2026-09-30 10:30 BRT",
+   "at": "2026-09-30T13:31:15.993Z",
+   "atBrt": "2026-09-30 10:31 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 11,
+   "ms": 9,
    "changes": [
     "sem codemods pendentes (idempotente)",
     "✅ efeitos cyberpunk fora — base minimalista (1 acento, fundo limpo)",
@@ -1895,6 +1923,20 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T13:31:15.993Z",
+     "atBrt": "2026-09-30 10:31 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 9,
+     "changes": [
+      "sem codemods pendentes (idempotente)",
+      "✅ efeitos cyberpunk fora — base minimalista (1 acento, fundo limpo)",
+      "🎨 paleta: 8 famílias [amber,cyan,emerald,purple,red,sky,slate,yellow]"
+     ],
+     "summary": "redesign: paleta 8 famílias · 0 trocas",
+     "error": ""
+    },
     {
      "at": "2026-09-30T13:30:33.106Z",
      "atBrt": "2026-09-30 10:30 BRT",
@@ -1944,11 +1986,11 @@
    ]
   },
   "selftask-polish": {
-   "at": "2026-09-30T13:30:48.857Z",
-   "atBrt": "2026-09-30 10:30 BRT",
+   "at": "2026-09-30T13:31:31.204Z",
+   "atBrt": "2026-09-30 10:31 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 15750,
+   "ms": 15210,
    "changes": [
     "✅ tsc --noEmit: 0 erros",
     "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
@@ -1961,6 +2003,23 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T13:31:31.204Z",
+     "atBrt": "2026-09-30 10:31 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 15210,
+     "changes": [
+      "✅ tsc --noEmit: 0 erros",
+      "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
+      "✅ âncoras: 0 href=\"#…\" com destino válido",
+      "✅ ledger: nenhum agente em falha consecutiva",
+      "✅ git_sync: carimbo de commit em BRT (America/Sao_Paulo)",
+      "ℹ️ eslint: sem resumo (informativo)"
+     ],
+     "summary": "polish: tsc 0 erros · chaves ok · âncoras ok · ledger ok · carimbo BRT ok",
+     "error": ""
+    },
     {
      "at": "2026-09-30T13:30:48.857Z",
      "atBrt": "2026-09-30 10:30 BRT",
@@ -2744,19 +2803,19 @@
    "role": "AUTO-APRIMORAMENTO",
    "intervalMin": 30,
    "timesBrt": [
-    "*/30 padrão · */15 na campanha"
+    "laço vivo (sem relógio)"
    ],
    "cronBrt": [
-    "*/30 * * * *"
+    "—"
    ],
-   "engine": "in-process",
-   "why": "Ciclo inteligente: PROVA MECÂNICA primeiro (motor ≡ referência, 0 falhas), depois o ciclo padrão audita/treina. Na CAMPANHA v7.34 a agenda viva (schedule_live.json) troca a cadência para 15 min e os agentes para proof+detox+redesign+polish — sem restart; ao fim das 20 rodadas o padrão volta sozinho."
+   "engine": "long-running worker",
+   "why": "v7.35 WORKER LONG-RUNNING (worker_core.mjs): não é um agendador que dorme até o horário — é um laço VIVO que dispara a rodada IMEDIATAMENTE ao iniciar, dorme o intervalo e dispara a próxima. Na CAMPANHA v7.34 a agenda viva (schedule_live.json) troca cadência para 15 min e agentes para proof+detox+redesign+polish (lida do disco a cada rodada, sem restart); ao fim das 20 rodadas o padrão volta sozinho."
   }
  ],
  "heartbeat": {
-  "at": "2026-09-30T13:30:13.811Z",
+  "at": "2026-09-30T13:30:57.099Z",
   "atBrt": "2026-09-30 10:30 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-30 10:30 BRT"
+ "updatedAtBrt": "2026-09-30 10:31 BRT"
 }

@@ -75,8 +75,8 @@ export const SCHEDULE = [
   // com a matriz quântica (144 buckets), gravando os campeões em selftrain.json.
   {
     job: 'selftask-ciclo', agents: ['proof-engine', 'selftask-uiux', 'selftask-audit', 'selftask-train'], role: 'AUTO-APRIMORAMENTO',
-    intervalMin: 30, timesBrt: ['*/30 padrão · */15 na campanha'], cronBrt: ['*/30 * * * *'], engine: 'in-process',
-    why: 'Ciclo inteligente: PROVA MECÂNICA primeiro (motor ≡ referência, 0 falhas), depois o ciclo padrão audita/treina. Na CAMPANHA v7.34 a agenda viva (schedule_live.json) troca a cadência para 15 min e os agentes para proof+detox+redesign+polish — sem restart; ao fim das 20 rodadas o padrão volta sozinho.',
+    intervalMin: 30, timesBrt: ['laço vivo (sem relógio)'], cronBrt: ['—'], engine: 'long-running worker',
+    why: 'v7.35 WORKER LONG-RUNNING (worker_core.mjs): não é um agendador que dorme até o horário — é um laço VIVO que dispara a rodada IMEDIATAMENTE ao iniciar, dorme o intervalo e dispara a próxima. Na CAMPANHA v7.34 a agenda viva (schedule_live.json) troca cadência para 15 min e agentes para proof+detox+redesign+polish (lida do disco a cada rodada, sem restart); ao fim das 20 rodadas o padrão volta sozinho.',
   },
 ];
 
