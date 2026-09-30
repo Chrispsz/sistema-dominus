@@ -982,3 +982,18 @@ Work Log:
 
 Stage Summary:
 - Resposta entregue com os dois tabuleiros prontos para montar (PvE = onda; PvP/Conta Nova = espelho com Main no centro). Comprovado por simulação nas duas direções, estável em nv25/30/45, pool = exatamente os 15 marcados. Motor idempotente: mesmos números das abas do app (PvE 154/164 idêntico ao ranking que o jogador colou).
+
+---
+Task ID: inicio-nv15-sem-invocacao
+Agent: main (Super Z)
+Task: Jogador ajustou o alvo: Main nível 15, SEM invocação nenhuma ("✗ Sem invocação"), objetivo = derrotar tudo e subir com máxima facilidade (up agressivo).
+
+Work Log:
+- ARMADILHA EVITADA: ownedPets [] no motor cai para o BANCO INTEIRO (petCandidates: owned vazio → PETS). "Sem invocação" = petId 'none' → [{petId:null}]. Runner: scripts/inicio_nv15_v736.mts · log: research/inicio_nv15_v736.log.
+- farm (PvE/ondas) nv15 E nv20 SEM invocação: TOP-1 IDÊNTICA à nv30/45 = Mestre do Raio Nº1·mov1 + Rock Lee Nº2·mov2 + Temari Nº4·mov3 + Sasuke Nº7·mov4 · 154/164 · onda limpa em 4 rodadas, varredura total. Empates técnicos 154 (Kakashi no Nº2 / Kakashi no Nº4).
+- beginner (arena de iniciante) nv15 E nv20: TOP-1 IDÊNTICA = Hinata Nº2·mov1 + Sasuke Nº4·mov2 + Raio Nº5·mov3 + Lee Nº9·mov4 · 143/160 · vitória em 5 rodadas. #2 = comp do PvE inteira (143/152).
+- exam (Exame/Chefe, dot 8) nv15: #1 Raio Nº1 + Kankurō Nº2 + Sasuke Nº4 + Ino Nº9 — chefe morto em 4 rodadas, 20 golpes (veneno escala vs alvo único). A comp do PvE também mata em 4 (24 golpes, #5) — troca opcional de conforto.
+- Kit do Raio 100% disponível no nível 1: 雷光奈落剑 é o 1º chase (ladder [1,15,40]); 拔刀斩 s1 mística, 一闪 s1 normal, 无双+鬼人 — nada trava no 15.
+
+Stage Summary:
+- Conclusão única e forte: Main 15 sem invocação NÃO muda nenhuma recomendação — as duas comps (PvE e arena) valem do nível 1 ao 45, com zero invocações; kit do Raio completo desde o dia 1. Prova: mesma comp, mesmos números, 4 níveis × 2 modos de invocação.
