@@ -118,7 +118,7 @@ export default function Home() {
                 SISTEMA <span className="text-emerald-400 dominus-glow">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.32-PROVA-NO-CICLO
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.33-CLÃ-COBERTURA
               </p>
             </div>
           </div>
@@ -197,7 +197,7 @@ export default function Home() {
       <footer className="mt-auto border-t border-stone-700/60 bg-stone-950/90">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 justify-between text-[11px] text-slate-500">
           <p className="font-mono">
-            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.32 · prova 11.111.926 asserções/0 falhas (R1-R10b) re-verificada A CADA CICLO de 30 min · 12 cenários
+            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.33 · prova 11.115.457 asserções/0 falhas (R1-R10b+clã) · banco 346/346 kits · re-verificada A CADA CICLO de 30 min · 12 cenários
           </p>
           <p className="font-mono">FEITO PARA DOMINAR · INFORMAÇÃO É PODER 🍥</p>
         </div>

@@ -172,6 +172,29 @@ export const STATE_KD = '30000053' // 倒地 DER
 export const STATE_KB = '30000056' // 击退 REP
 
 /**
+ * v7.33-CLÃ — gatilho de CLÃ/秘传 decifrado do TEXTO OFICIAL (5 chases no banco):
+ *   "追打[木叶]忍者造成的追打状态…" · "追打[宇智波]触发的任意基础[追打状态]…"
+ * Semântica: dispara sobre QUALQUER estado base da cadeia cujo CAUSADOR seja
+ * ninja do clã X (木叶→Konoha · 秘传→Hiden · 宇智波→Uchiha). Texto = autoridade,
+ * mesmo padrão do comboTrigOf (v7.31) — o pipeline auto-deriva ninjas novos.
+ */
+const R_CLAN_ANY = /追打\[(木叶|秘传|宇智波)\](?:忍者)?(?:造成的|触发的)(?:任意)?(?:基础)?\[?追打状态/
+const CLAN_TOKEN: Record<string, string> = { 木叶: 'Konoha', 秘传: 'Hiden', 宇智波: 'Uchiha' }
+export function clanAnyOf(des: string): string | null {
+  const m = (des || '').match(R_CLAN_ANY)
+  return m ? CLAN_TOKEN[m[1]] ?? null : null
+}
+/** Clãs de um ninja a partir das tags oficiais do banco (inglês). Líderes = Konoha (tags do próprio líder). */
+export function clanTagsOf(tags: string[] | undefined): string[] {
+  const out: string[] = []
+  if (!tags || !tags.length) return out
+  if (tags.includes('Konoha')) out.push('Konoha')
+  if (tags.includes('Hiden')) out.push('Hiden')
+  if (tags.some(t => (t || '').includes('Uchiha'))) out.push('Uchiha')
+  return out
+}
+
+/**
  * v7.30-AUTO-DERIVAÇÃO — estados PROBABILÍSTICOS decifrados do TEXTO OFICIAL.
  * A descrição oficial marca o estado com 一定概率 ("certa probabilidade"):
  *   Sakura normal "对正面敌人造成[70%]伤害，一定概率造成[大浮空]"
@@ -207,9 +230,16 @@ export function buildChains(team: Team, extraChaseBudget = 0, actionOrder: numbe
     return (m?.chases || []).filter(c => !c.inactive)
       .map((c, k) => ({ ...c, memberIdx: idx, key: `${m?.id ?? 'x'}-${k}`, prob: R_PROB.test(c.des || '') }))
   }
-  const all: (CombatChase & { prob?: boolean; _comboTh?: number })[] = (actionOrder.length === team.members.length + 1 ? actionOrder : [0, 1, 2, 3])
+  const all: (CombatChase & { prob?: boolean; _comboTh?: number; _clanAny?: string | null })[] = (actionOrder.length === team.members.length + 1 ? actionOrder : [0, 1, 2, 3])
     .flatMap(idx => chasesOf(idx))
-  for (const ch of all) ch._comboTh = comboTrigOf(ch.des || '') ?? undefined // v7.31 R10 (texto oficial = autoridade)
+  for (const ch of all) {
+    ch._comboTh = comboTrigOf(ch.des || '') ?? undefined // v7.31 R10 (texto oficial = autoridade)
+    ch._clanAny = clanAnyOf(ch.des || '') // v7.33 (texto oficial = autoridade)
+  }
+  // v7.33: clãs de quem age, por memberIdx — o evento de estado carrega o clã
+  // do SEU CAUSADOR (golpe inicial ou chase); queda 56→53 preserva o causador.
+  const clansOfIdx: Record<number, string[]> = { 0: clanTagsOf(team.leader.tags as string[] | undefined) }
+  team.members.forEach((m, i) => { clansOfIdx[i + 1] = clanTagsOf(m?.tags as string[] | undefined) })
 
   const startStates: { memberIdx: number; kind: 'mystic' | 'normal'; name: string; states: string[]; gain: number; probStates: boolean[] }[] = []
   const lm = team.leader.mystics[team.cfg.mystic]
@@ -237,32 +267,33 @@ export function buildChains(team: Team, extraChaseBudget = 0, actionOrder: numbe
       // estado novo (斑: combo10 → 击退), logo o modelo de estado único vira fila.
       let hits = ss.gain > 0 ? ss.gain : 1
       let drops = 0 // contador GLOBAL de quedas (R3, guarda anti-loop, cap 3)
-      const queue: string[] = [start]
+      const queue: { s: string; clans: string[] }[] = [{ s: start, clans: clansOfIdx[ss.memberIdx] || [] }]
       let guard = 0
       let chainDied = false
-      while (queue.length && guard < 24) {
+      while (queue.length && guard < 500) { // v7.33: 24→500 — o teto velho truncava cadeias legítimas com orçamento profundo (prova H: [AD0047,203,180] b3); o R2/R3 já limitam a cadeia de verdade
         guard++
         const ev = queue.shift()!
         let fired = false
         for (const ch of all) {
-          const stateMatch = ch.triggers.includes(ev)
+          const stateMatch = ch.triggers.includes(ev.s)
           const cth = ch._comboTh
           const comboMatch = cth != null && hits >= cth
-          if (!stateMatch && !comboMatch) continue
+          const clanMatch = !!ch._clanAny && (ev.clans || []).includes(ch._clanAny) // v7.33: estado causado por ninja do clã
+          if (!stateMatch && !comboMatch && !clanMatch) continue
           const u = used[ch.key] || 0
           if (u >= (ch.times || 1) + extraChaseBudget) continue
           used[ch.key] = u + 1
           const caused = ch.effects.find(e => MOVE_SET.has(e)) || ''
-          steps.push({ memberIdx: ch.memberIdx, chase: ch, trigger: stateMatch ? ev : `combo${cth}`, caused })
+          steps.push({ memberIdx: ch.memberIdx, chase: ch, trigger: stateMatch ? ev.s : clanMatch ? `clan:${ch._clanAny}` : `combo${cth}`, caused })
           const chGain = comboGainOf(ch.des || '')
           hits += chGain > 0 ? chGain : 1
           if (stateMatch) {
-            if (caused) queue.push(caused)
+            if (caused) queue.push({ s: caused, clans: clansOfIdx[ch.memberIdx] || [] })
           } else {
             // R10b: o evento de estado PERMANECE (volta pra frente da fila) e o
             // estado causado pela chase de combo entra no fim.
             queue.unshift(ev)
-            if (caused) queue.push(caused)
+            if (caused) queue.push({ s: caused, clans: clansOfIdx[ch.memberIdx] || [] })
           }
           fired = true
           // v7.30 PISO: a chase produziu estado com 一定概率 → se não disparar,
@@ -273,7 +304,7 @@ export function buildChains(team: Team, extraChaseBudget = 0, actionOrder: numbe
         if (chainDied) break
         if (!fired) {
           // QUEDA: 击退 sem perseguidor → o alvo bate no chão e fica 倒地 (elo invisível).
-          if (ev === STATE_KB && drops < 3) { drops++; queue.unshift(STATE_KD) }
+          if (ev.s === STATE_KB && drops < 3) { drops++; queue.unshift({ s: STATE_KD, clans: ev.clans }) }
         }
       }
       if (steps.length > 0) {

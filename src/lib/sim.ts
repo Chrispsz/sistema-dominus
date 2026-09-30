@@ -30,6 +30,7 @@ export interface SimUnit {
   hpMax: number; atk: number; nin: number; def: number; res: number
   isLeader: boolean
   kit: UnitKit
+  clans?: string[] // v7.33: clãs do ninja (tags oficiais) — alimenta gatilhos de clã dos aliados
 }
 
 export interface SimSide {
@@ -121,7 +122,7 @@ interface LiveState {
   breakNormals: number    // v7.30 extras de normal da 决裂 (= rodada do 1º místico)
 }
 
-interface PendingState { target: number; state: string; /** v7.26: quedas acumuladas deste elo (REP→DER) */ __drops?: number }
+interface PendingState { target: number; state: string; /** v7.26: quedas acumuladas deste elo (REP→DER) */ __drops?: number; /** v7.33: clãs do CAUSADOR do estado (gatilho de clã 木叶/秘传/宇智波) */ clans?: string[] }
 
 interface Tally {
   dmg: number; combo: number; chainHits: number; petTriggers: number
@@ -341,7 +342,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         }
         if (ch.dot > 0) foeLive[target].dots.push({ pct: ch.dot, rounds: 2 })
       }
-      for (const s of ch.moveStates) pending.push({ target, state: s })
+      for (const s of ch.moveStates) pending.push({ target, state: s, clans: selfUnits[ch._owner].clans || [] })
       // 五山跳: cada chase PRÓPRIA carrega a transformação (汉: 2 cargas → 1 liberação/rodada)
       if (selfUnits[ch._owner].kit.campDmg) selfLive[ch._owner].campCharge++
       tryCampRelease(selfUnits, selfLive, ch._owner, foeUnits, foeLive, tally)
@@ -351,16 +352,18 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       !selfLive[ch._owner].deterrenceOn &&
       ch._used < ch.times + (selfLive[ch._owner].hp > 0 ? (selfUnits[ch._owner].kit.aura.chaseBonusSelf || 0) : 0) + mods.chaseBonus
     let guard = 0
-    while (pending.length && guard++ < 64) {
+    while (pending.length && guard++ < 500) { // v7.33: 64→500 — mesmo limite do motor de cadeias (R2/R3 limitam de verdade)
       const p = pending.shift()!
       if (foeLive[p.target].hp <= 0) continue
       const comboBefore = tally.combo
       let fired = false
       for (const ch of selfRelay) {
         // v7.31: elegibilidade UNIFORME (R1) — estado do golpe OU limiar de combo atingido
+        // v7.33: OU estado causado por ninja do clã exigido pela chase (木叶/秘传/宇智波)
         const stateMatch = ch.triggers.includes(p.state)
         const comboMatch = comboEligible(ch, comboBefore)
-        if (!stateMatch && !comboMatch) continue
+        const clanMatch = !!ch.clanAny && (p.clans || []).includes(ch.clanAny)
+        if (!stateMatch && !comboMatch && !clanMatch) continue
         // v7.30 【威慑】: dono com a Dissuasão ativa NÃO persegue
         if (selfLive[ch._owner].deterrenceOn) continue
         // orçamento dinâmico: 追打次数+1 (esquadrão) + auras próprias do dono
@@ -378,6 +381,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         }
         // v7.31 R10b: disparo por COMBO não consome o evento de estado —
         // o p retorna à fila e o relay de estado acontece no passo seguinte.
+        // (v7.33: disparo por CLÃ idem — cai no mesmo ramo, evento permanece.)
         pending.unshift(p)
         fireThresholds(selfRelay, comboBefore, tally, foeUnits, foeLive, p.target, ccImmuneFoe)
         break
@@ -387,7 +391,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         // (DER) e a cadeia continua — elo invisível (sem golpe, sem dano, sem combo).
         if (p.state === STATE_KB) {
           const drops = p.__drops || 0
-          if (drops < 3) { pending.unshift({ target: p.target, state: STATE_KD, __drops: drops + 1 }); continue }
+          if (drops < 3) { pending.unshift({ target: p.target, state: STATE_KD, __drops: drops + 1, clans: p.clans }); continue }
         }
         fireThresholds(selfRelay, comboBefore, tally, foeUnits, foeLive, p.target, ccImmuneFoe)
       }
@@ -486,7 +490,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
             }
             if (m.dot > 0) foeLive[v].dots.push({ pct: m.dot, rounds: 2 })
           }
-          const pend = m.moveStates.map(s => ({ target: v, state: s }))
+          const pend = m.moveStates.map(s => ({ target: v, state: s, clans: u.clans || [] }))
           resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
         }
       }
@@ -506,7 +510,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         if (ally !== undefined) {
           applyDamage(selfLive[ally], (u.kit.normal.dmg / 100) * u.atk * mit(selfUnits[ally].def), foeTally)
           foeTally.combo += Math.max(1, u.kit.normal.comboGain || 1) // v7.31: combo conta mesmo confuso
-          const pend = u.kit.normal.moveStates.map(s => ({ target: ally, state: s }))
+          const pend = u.kit.normal.moveStates.map(s => ({ target: ally, state: s, clans: u.clans || [] }))
           resolveChases(selfUnits, selfLive, selfRelay, selfUnits, selfLive, pend, foeTally, false, mods, foeTally)
         }
         break
@@ -515,7 +519,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       if (v < 0) return
       applyDamage(foeLive[v], (u.kit.normal.dmg / 100) * u.atk * (1 + st.growth / 100) * mit(foeUnits[v].def), tally, 'normal')
       tally.combo += Math.max(1, u.kit.normal.comboGain || 1) // v7.31: 连击 da normal (ex.: 天天[10连击])
-      const pend = u.kit.normal.moveStates.map(s => ({ target: v, state: s }))
+      const pend = u.kit.normal.moveStates.map(s => ({ target: v, state: s, clans: u.clans || [] }))
       resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
     }
     // 连击率 → janela extra de normal (expectativa determinística fracionária)
@@ -529,7 +533,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         if (v < 0) break
         applyDamage(foeLive[v], (u.kit.normal.dmg / 100) * u.atk * (1 + st.growth / 100) * mit(foeUnits[v].def), tally, 'normal')
         tally.combo += Math.max(1, u.kit.normal.comboGain || 1) // v7.31: janela extra também injeta 连击
-        const pend = u.kit.normal.moveStates.map(s => ({ target: v, state: s }))
+        const pend = u.kit.normal.moveStates.map(s => ({ target: v, state: s, clans: u.clans || [] }))
         resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
       }
     }

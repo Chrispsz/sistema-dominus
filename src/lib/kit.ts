@@ -15,7 +15,7 @@
 // descrição usa fallback calibrado e documentado (jamais chute
 // silencioso). Sem RNG: expectativa determinística.
 // ============================================================
-import { Ninja, Leader, SkillInfo, ChaseSkill, MOVE_SET, comboTrigOf, comboGainOf } from './nol'
+import { Ninja, Leader, SkillInfo, ChaseSkill, MOVE_SET, comboTrigOf, comboGainOf, clanAnyOf } from './nol'
 
 export type KitFlag =
   | 'interrupt' | 'immune' | 'revive' | 'truehit' | 'cleanse'
@@ -37,6 +37,7 @@ export interface KitSkill {
   flags: KitFlag[]
   times: number          // usos por rodada (chase/pet)
   threshold?: number     // limiar de combo que dispara (pets 5/10/20/30连击)
+  clanAny?: string       // v7.33 — dispara sobre estado causado por ninja do clã (Konoha/Hiden/Uchiha)
   comboGain?: number     // v7.31 — hits de 连击 que o golpe INJETA na rodada (texto oficial)
   chakra: number
   cooldown: number
@@ -318,6 +319,8 @@ function parseChaseSkill(c: ChaseSkill, slot: KitSkill['slot'] = 'chase'): KitSk
   // pets mantêm semântica antiga (1 disparo por limiar por rodada).
   const cth = comboTrigOf(des)
   const gain = comboGainOf(des)
+  const cla = clanAnyOf(des) // v7.33: gatilho de clã (texto oficial = autoridade)
+  if (cla) k.clanAny = cla
   if (gain > 0) k.comboGain = gain
   if (cth != null) {
     k.flags.push('comboCount')

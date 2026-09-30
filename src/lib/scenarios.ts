@@ -14,7 +14,7 @@
 // ============================================================
 import { SimUnit, SimSide, EnemySpec, SimReport, scaleStats, HP_SCALE } from './sim'
 import { UnitKit, parseLeaderKit, parseNinjaKit, petChaseKit } from './kit'
-import { Leader, LeaderCfg, Ninja, Pet, MOVE_SET } from './nol'
+import { Leader, LeaderCfg, Ninja, Pet, MOVE_SET, clanTagsOf } from './nol'
 
 // ---------------- MODO DAS MASMORRAS DE FARM (toggle 100% MANUAL) ----------------
 // true  = MODO INFINITO (10 turnos de score; o chefe VOLTA ao ser derrotado)
@@ -84,13 +84,13 @@ export function buildOurs(a: BuildArgs): SimSide {
     if (pc) lk.chases.push(pc)
   }
   const ls = scaleStats(a.leader.stats, lvF)
-  units.push({ id: `L${a.leader.id}`, name: a.leader.namePt, row: 1, cell: a.leaderCell || 5, ...ls, isLeader: true, kit: lk })
+  units.push({ id: `L${a.leader.id}`, name: a.leader.namePt, row: 1, cell: a.leaderCell || 5, ...ls, isLeader: true, kit: lk, clans: clanTagsOf(a.leader.tags as string[] | undefined) })
   a.members.forEach((m, i) => {
     if (!m) return
     const kit = parseNinjaKit(m)
     const cell = a.cells[i] || 5
     const row: Row = cell <= 3 ? 0 : cell <= 6 ? 1 : 2
-    units.push({ id: m.id, name: m.namePt, row, cell, ...scaleStats(m.stats), isLeader: false, kit })
+    units.push({ id: m.id, name: m.namePt, row, cell, ...scaleStats(m.stats), isLeader: false, kit, clans: clanTagsOf(m.tags as string[] | undefined) })
   })
   return { units, chakra: 0 }
 }

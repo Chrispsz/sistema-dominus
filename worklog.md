@@ -891,3 +891,21 @@ Stage Summary:
 - v7.32-PROVA-NO-CICLO: "0 falhas" deixou de ser evento e virou VERIFICAÇÃO CONTÍNUA — a cada 30 min o pipeline re-prova motor ≡ referência independente em todo o espaço enumerado e commita o resultado. Sobrevive a restarts (scheduler renasce com o servidor; injeção no run.mjs cobre o módulo antigo em memória).
 - Cadência atual por ciclo: proof-engine → selftask-uiux → selftask-audit → selftask-train (+ watchdog nos jobs polish).
 - Lacuna honesta inalterada: valor absoluto de dano (âncora k — 1 número da conta) · 59 EXTREMO do Gato (cosmético).
+
+---
+Task ID: cobertura-346-cla-v733
+Agent: main (Super Z)
+Task: Jogador perguntou "Quantos acertos a engine faz de composições? São realmente todos corretos? Zere a possibilidade de erros".
+
+Work Log:
+- RESPOSTA POR NÚMEROS: espaço da conta = 410.400 builds (5 mains × 27 cfgs × 1140 trios × ordens × orçamentos) + 1.540 do pool de combo ≡ 100% enumerado; NOVA FASE H = 2.826 builds de cobertura com 346/346 kits do banco e 344/344 chases ativos DISPARANDO de verdade (zero asserção vazia).
+- FASE H (scripts/proof_v732.mts): cada ninja do banco entra em times reais — causer do estado exato que seus chases exigem, ganhador de 连击 para limiares (com planejador que caça elencos que cruzam thresholds 5-30), rotação ampla de interação; por build: motor ≡ referência; por chase: disparou OU justificativa estrutural (sombreado R1/limiar/sem causer) OU hardFail.
+- A FASE H CAÇOU 2 BUGS REAIS (zerar erro funcionou):
+  1) GUARD 24 do buildChains truncava cadeias legítimas com orçamento profundo ([AD0047,203,180] b3: motor parava em 22, referência ia além) → guard 500 no motor e no sim (R2/R3 limitam de verdade);
+  2) 5 CHASES DE CLÃ com gatilho VAZIO no banco (AD0024 木叶, AD0027 秘传, AD0073 木叶, AD0081 木叶, AD0091 宇智波 — "追打[木叶]忍者造成的/触发的任意基础[追打状态]") NUNCA disparavam → modeladas do TEXTO OFICIAL: clanAnyOf (regex autoritativo, 木叶→Konoha/秘传→Hiden/宇智波→Uchiha) + fila de eventos carregando clãs do CAUSADOR (queda 56→53 preserva; líder = Konoha pelas próprias tags) no MOTOR (nol.ts), na REFERÊNCIA INDEPENDENTE (parse próprio) e no SIMULADOR (kit.ts clanAny + sim.ts pending.clans + scenarios.ts clans das unidades).
+- REGRESSÃO ZERO: 12 rodapés do jogo 12/12, Fases A/B/C/D/E/F/G intactas — 11.115.457 asserções · 0 falhas · 22,3s. Smoke de batalha: chase de clã dispara no sim, determinístico.
+- PIPELINE: agents_proof.mjs → proof_v732.mts (parse da FASE H: "BANCO 346/346 kits: 344/344 chases"); agente validado 1/1 ok. page.tsx v7.33-CLÃ-COBERTURA. tsc 0 em src/ · eslint limpo.
+
+Stage Summary:
+- v7.33-CLÃ-COBERTURA: a resposta à pergunta agora cobre TODO o banco, não só a conta — cada composição que o engine pode recomendar usa kits provados build a build contra a referência independente, e cada chase ativo do jogo dispara em pelo menos 1 build da prova. O ciclo de 30 min re-verifica tudo (11.1M+ asserções) continuamente.
+- Lacuna honesta inalterada: valor ABSOLUTO de dano (âncora k — 1 número da conta) · 59 EXTREMO do Gato (cosmético).
