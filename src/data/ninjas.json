@@ -14004,9 +14004,16 @@
   ],
   "passives": [
    {
+    "name": "【威慑】",
+    "des": "此忍者无法[普攻]和[追打]并免疫[不良状态]，且存活时降低全场[20%]连击率和忍术，无法叠加",
+    "skillId": "21020115",
+    "nota": "AUTO-DERIVADA v7.30 do detail_v2 oficial (11020201) sem print: enquanto ativa, o dono NAO pode 普攻 nem 追打, imune a estados ruins, e reduz 20% da 连击率 e do 忍术 de todo o campo (nao acumula). Desativada pela 决裂 no 1º mistico (extras de normal = rodada atual)."
+   },
+   {
     "name": "【决裂】",
     "des": "此忍者首次释放奥义时，[威慑]失效并获得等于[当前回合数]的额外普攻。",
-    "skillId": "21020116"
+    "skillId": "21020116",
+    "nota": "AUTO-DERIVADA v7.30: no 1º mistico do dono, a 【威慑】 DESATIVA e ele ganha extras de normal = rodada atual (mecanica modelada no sim.ts)."
    }
   ],
   "summary": "兜【疾风传】是一个非常有刺客感觉的忍者。他的机制比较独特，他在释放奥义前是不会普攻和追打的，他首次释放奥义时会进入刺客形态，大幅提升自己的输出BUFF，然后一次性发动积累下来的普攻进行爆发。他是一个以静制动的忍者，限制比较多，一般来说竞技场不太能发挥他的实力。在竞技场外面，配合忍具效果，第二回合的疾风兜释放奥义后会连续超高威力普攻4次，是非常强的刺杀。他有一个不小的缺点就是，因为以静制动，所以在进入刺杀模式前，必杀技基本不会增加。",
@@ -14018,7 +14025,10 @@
   "img": {
    "avatar": "https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/93/avatar.png",
    "painting": "https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/93/painting-3.png"
-  }
+  },
+  "derivations": [
+   "weishe_v730"
+  ]
  },
  {
   "id": "94",
