@@ -1013,3 +1013,19 @@ Work Log:
 
 Stage Summary:
 - Baú SS: MENMA primeiro (medição domina em farm/arena/exame nesta conta; Mū é 2º — brilha em luta longa de chefe). Se fechar as duas S do Raio (Hanabi+Hinata), a arena do início vira 185 — o maior número medido. Hanabi entra ABRINDO em Nº1 com o Main no centro; o Sasuke (Jovem) continua dentro dos times de arena — a Hanabi não o substitui, complementa.
+
+---
+Task ID: loja-selos-amarelos-v736
+Agent: main (Super Z)
+Task: Jogador corrigiu a economia: selo amarelo é MOEDA ÚNICA (banner Hinata CDN 30-60 · baú SS 220 · loja nv50 S anteriores 60-80, preço exato não lembrado); selos pretos são moeda separada (S mensais ~10); roleta SS ~32k cupons. Pediu as melhores opções de início + gestão da moeda.
+
+Work Log:
+- Runner: scripts/loja_selos_v736.mts (log research/loja_selos_v736.log) — 13 candidatos de loja/rank/grátis medidos vs baseline (pool 15, Main 15, sem invocação; farm/arena/exam). Baseline reproduzido: 154/145/85 (motor idempotente).
+- ACHADO PRINCIPAL: Han [5 Caudas] (136) = melhor compra por selo de TODAS as medições: Δ +20/+31/+27, Σ 78, ~1.11 Σ/selo a 70; combo sobe 7→10 (farm) e 5→10 (exame) — confirma o kit amplificador (+1 chase) e o veredito da comunidade (Gato/Lobo/chefes de guilda). Boards medidos: farm Nº9 (Main Nº1/Kakashi Nº2/Temari Nº4) 174; arena Nº4 176; exame Nº4 112 (Main troca chase p/ 落叶斩).
+- #2 Guy [Portão do Choque] (84): Σ 50, 0.71 Σ/selo, Nº9 em tudo (166/164/104). #3 Darui (158): Σ 36 mas GRÁTIS na rota rank-S → eficiência infinita (farm Nº4 163, exame Nº4 96).
+- DESMONTO DOS GUIAS GENÉRICOS nesta conta: Hinata [Ninja World War] (248) "1º S obrigatório" mediu Σ 17 (0.24 Σ/selo); Chōji [Shippuden] é GRAU A no banco (Σ 1, rota de fragmento, não selo); Gaara Shippuden Σ 3 (grátis em servidor novo); Sasuke Shippuden Σ 7; Asuma Σ 11; Konan Σ 18. Prova de que medição por conta > guia genérico.
+- Eficiência consolidada (Σ/selo): Han 1.11 > Hinata CDN 0.93 (60) > Guy84 0.71 > Guy20 0.49 > Menma 0.44 (220, maior Σ absoluto 96) > Mū 0.22 (220, Σ 48).
+- Fila de gestão recomendada: grátis primeiro (Darui rank, Gaara se servidor tiver, Chōji por fragmento) → Han na loja (se presente) → Hinata CDN 60 (só com pior caso coberto) → Guy84 → Menma 220 → Mū só com sobra. Regras: pior caso coberto antes de entrar; 1ª cópia antes de estrela; banner com deadline vence loja permanente em empate; selos pretos = Hanabi após festival 01-13/10 + Menma fechado (prazo 30/11); roleta 32k cupons = médio/longo prazo (checar quem é).
+
+Stage Summary:
+- Economia do selo amarelo agora é um problema de fila única resolvido por tabela: Δ/selo medido para 13 candidatos + 4 referências anteriores. Han [5 Caudas] é a compra mais eficiente se aparecer na loja nv50; guias genéricos desmentidos na conta (Hinata NW/Chōji). Tabelão entregue no chat; runner e log persistidos para re-medição quando o preço exato da loja for confirmado (60 vs 80 não muda o ranking, só o número).

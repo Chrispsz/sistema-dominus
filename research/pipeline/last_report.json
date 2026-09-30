@@ -1,6 +1,6 @@
 {
- "ranAt": "2026-09-30T18:15:14.765Z",
- "ranAtBrt": "2026-09-30 15:15 BRT",
+ "ranAt": "2026-09-30T18:49:01.757Z",
+ "ranAtBrt": "2026-09-30 15:49 BRT",
  "mode": "full",
  "agents": [
   {
@@ -11,24 +11,24 @@
    "error": ""
   },
   {
-   "id": "selftask-detox",
+   "id": "selftask-uiux",
    "ok": true,
    "attempts": 1,
-   "summary": "detox: 8 famílias de cor · 0 fontes ilegíveis · 0 autofix",
+   "summary": "uiux: 5 verificações",
    "error": ""
   },
   {
-   "id": "selftask-redesign",
+   "id": "selftask-audit",
    "ok": true,
    "attempts": 1,
-   "summary": "redesign: paleta 8 famílias · 0 trocas",
+   "summary": "auditoria: 8 checagens, 0 falhas",
    "error": ""
   },
   {
-   "id": "selftask-polish",
+   "id": "selftask-train",
    "ok": true,
    "attempts": 1,
-   "summary": "polish: tsc 0 erros · chaves ok · âncoras ok · ledger ok · carimbo BRT ok",
+   "summary": "treino: 144 campeões · 7.935 batalhas",
    "error": ""
   }
  ],
