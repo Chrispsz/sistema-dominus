@@ -925,6 +925,8 @@ Work Log:
 - RODADA #1 executada e contada (1/20): proof ✅ 11.115.457/0 · redesign ✅ 16 trocas · detox ✅ · polish ✅ — 2 bugs do PRÓPRIO agente caçados e corrigidos no mesmo ciclo: ENOENT (readJson da lib não aceita default → readDef local) e self-lock (checagem (e) pescava a falha anterior do próprio polish).
 - page.tsx v7.34-CAMPANHA-POLIMENTO: rodapé agora diz "re-verificada A CADA CICLO de 15 min" e o polish agent o mantém sincronizado com a verdade (cadência + nº da prova).
 - GITHUB: remote ausente — aguardando GIT_PUSH_KEY + GIT_REPO no .env (git_sync.sh já faz push sozinho quando chegarem; mecanismo pronto e testado sem key).
+- FÍSICA DA PLATAFORMA (testada empiricamente): TODO processo lançado via tool call morre ~110s após o fim da chamada (sleep 600 e scheduler standalone mortos 2×, mesmo com setsid/nohup); /start.sh NÃO tem loop de supervisão (se o dev server morre, só renasce no boot do sandbox via repo.tar). DECISÃO: NADA de restart do dev server. Campanha durável = fogos do scheduler in-process (30 min neste processo) CONVERTIDOS em rodadas pelo run.mjs novo; a cadência de 15 min (agenda viva) ativa sozinha no próximo boot do servidor (scheduler_core novo lê schedule_live.json a cada tick, :00/:15/:30/:45).
+- PROVA REAL 13:00 UTC: fogo legado (--only=selftask-uiux,...) convertido em RODADA 2/20 — proof 11.115.457/0 · detox · redesign · polish 4/4 ok · restam 18 · commit em BRT correto.
 
 Stage Summary:
 - v7.34-CAMPANHA-POLIMENTO no ar: 3 tasks novas com dentes (falha ⇒ pipeline vermelho ⇒ watchdog), cadência 15 min × 20 rodadas iniciada agora (fim ≈ 14:15 BRT, depois o padrão de 30 min volta sozinho), zero restart, zero regressão (prova fresca 11.115.457/0), 1 bug de dados caçado (carimbo git) + 2 bugs de agente corrigidos.
