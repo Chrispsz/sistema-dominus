@@ -126,7 +126,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
                   return (
                     <div key={i} className="aspect-square rounded-lg border-2 border-emerald-400/70 bg-emerald-500/10 flex flex-col items-center justify-center overflow-hidden">
                       <img src={team.leader.img.avatar} alt={team.leader.namePt} className="w-10 h-10 rounded object-cover" />
-                      <span className="text-[9px] text-emerald-300 text-center px-1 leading-tight mt-0.5">{team.leader.namePt}</span>
+                      <span className="text-[10px] text-emerald-300 text-center px-1 leading-tight mt-0.5">{team.leader.namePt}</span>
                     </div>
                   )
                 }
@@ -149,7 +149,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
                     {member ? (
                       <>
                         <img src={member.img.avatar} alt={member.namePt} className="w-10 h-10 rounded object-cover mt-1" />
-                        <span className="text-[9px] text-slate-300 text-center px-1 leading-tight">{member.namePt}</span>
+                        <span className="text-[10px] text-slate-300 text-center px-1 leading-tight">{member.namePt}</span>
                       </>
                     ) : (
                       <span className="text-stone-500 text-2xl leading-none">+</span>
@@ -241,7 +241,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
                       <GradeBadge grade={n.grade} />
                       <ElementChip element={n.element} />
                       {n.chases.length > 0 && (
-                        <span className="text-[9px] text-emerald-300">{n.chases.length}× chase</span>
+                        <span className="text-[10px] text-emerald-300">{n.chases.length}× chase</span>
                       )}
                     </div>
                   </div>
@@ -300,7 +300,7 @@ function ChainView({ chain, team }: { chain: Chain; team: Team }) {
       <div className="flex items-center gap-2 flex-wrap mb-2">
         <img src={memberImg(chain.memberIdx)} alt="" className="w-7 h-7 rounded object-cover" />
         <span className="text-xs font-bold text-slate-200">{cleanName(memberName(chain.memberIdx))}</span>
-        <Badge variant="outline" className="text-[9px] border-stone-600 text-slate-400">
+        <Badge variant="outline" className="text-[10px] border-stone-600 text-slate-400">
           {chain.kind === 'mystic' ? 'MÍSTICO' : 'NORMAL'} {cleanName(chain.skillName)}
         </Badge>
         <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/40 text-[10px]">{chain.length} golpes</Badge>

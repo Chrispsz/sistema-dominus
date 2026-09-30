@@ -909,3 +909,23 @@ Work Log:
 Stage Summary:
 - v7.33-CLÃ-COBERTURA: a resposta à pergunta agora cobre TODO o banco, não só a conta — cada composição que o engine pode recomendar usa kits provados build a build contra a referência independente, e cada chase ativo do jogo dispara em pelo menos 1 build da prova. O ciclo de 30 min re-verifica tudo (11.1M+ asserções) continuamente.
 - Lacuna honesta inalterada: valor ABSOLUTO de dano (âncora k — 1 número da conta) · 59 EXTREMO do Gato (cosmético).
+
+---
+Task ID: campanha-polimento-v734
+Agent: main (Super Z)
+Task: Jogador pediu: verificar regressão, preparar push no GitHub (token a enviar), criar 3 tasks de polimento (anti-poluição, UI/UX minimalista, caça a erros) e rodar 20× a cada 15 min começando agora.
+
+Work Log:
+- REGRESSÃO ZERO ao vivo: prova mecânica 11.115.457 asserções · 0 falhas · 18,6s (Fase H 346/346 kits, 344/344 chases); fogo 12:30 UTC do ciclo padrão 4/4 ok (código 0); preview HTTP 200 o tempo todo (dev server NÃO foi reiniciado).
+- BUG REAL CAÇADO (git_sync.sh): carimbo de commit usava `date -d '+3 hours'` (UTC+3), mas BRT é UTC−3 — todo o histórico "sync automático" estava 6h à frente. Corrigido para TZ=America/Sao_Paulo; commits 09:36/09:37/09:38 BRT corretos; o polish agent ganhou checagem anti-regressão desse bug.
+- 3 NOVOS AGENTES (scripts/pipeline/agents_polish.mjs): selftask-detox (anti-poluição: piso de fonte 10px — 96 usos de 7/8/9px elevados, orçamento de famílias de cor, trend de textos-parede), selftask-redesign (minimalista: glow neon/scanlines/pulso REMOVIDOS — 16 trocas, paleta consolidada em 8 famílias [amber,cyan,emerald,purple,red,sky,slate,yellow]), selftask-polish (caça a erros: tsc 0 escopado em src/ via tsconfig.pipeline.json novo, localStorage vs allowlist nol-owned-v1/nol-account-v1/nol-ui-v1, âncoras órfãs, falhas consecutivas no ledger, carimbo BRT, rodapé sincronizado com a prova, eslint informativo).
+- AUTOFIX SEGURO: codemods de string EXATA (scripts/pipeline/ui_codemods.json) com GATE tsc + REVERT total — se o TypeScript quebrar, nada entra; idempotente (já aplicado = no-op).
+- AGENDA VIVA (research/pipeline/schedule_live.json): intervalMin/agents/campaign lidos DO DISCO a cada tick (scheduler_core.effective()) e a cada fogo (run.mjs) — campanha 20×15min ativa SEM restart; run.mjs decrementa e, na 20ª rodada, restaura o padrão 30min (proof+uiux+audit+train) sozinho.
+- REDUNDÂNCIA: scheduler standalone (node scripts/pipeline/scheduler.mjs, setsid) dá o batimento de 15 min; o scheduler legado in-process (30 min, em memória) é convertido para a campanha dentro do run.mjs; colisões deduplicadas por lock (research/pipeline/run.lock, staleness de 10 min).
+- RODADA #1 executada e contada (1/20): proof ✅ 11.115.457/0 · redesign ✅ 16 trocas · detox ✅ · polish ✅ — 2 bugs do PRÓPRIO agente caçados e corrigidos no mesmo ciclo: ENOENT (readJson da lib não aceita default → readDef local) e self-lock (checagem (e) pescava a falha anterior do próprio polish).
+- page.tsx v7.34-CAMPANHA-POLIMENTO: rodapé agora diz "re-verificada A CADA CICLO de 15 min" e o polish agent o mantém sincronizado com a verdade (cadência + nº da prova).
+- GITHUB: remote ausente — aguardando GIT_PUSH_KEY + GIT_REPO no .env (git_sync.sh já faz push sozinho quando chegarem; mecanismo pronto e testado sem key).
+
+Stage Summary:
+- v7.34-CAMPANHA-POLIMENTO no ar: 3 tasks novas com dentes (falha ⇒ pipeline vermelho ⇒ watchdog), cadência 15 min × 20 rodadas iniciada agora (fim ≈ 14:15 BRT, depois o padrão de 30 min volta sozinho), zero restart, zero regressão (prova fresca 11.115.457/0), 1 bug de dados caçado (carimbo git) + 2 bugs de agente corrigidos.
+- Poluição já caiu na rodada #1: 96 fontes ilegíveis corrigidas, efeitos cyberpunk fora, paleta de ~20 famílias → 8.

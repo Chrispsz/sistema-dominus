@@ -454,7 +454,7 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
                     <NinjaFace ninja={n} size={34} />
                     <div className="min-w-0 flex-1">
                       <p className="text-[11px] font-bold text-slate-100 truncate">{a.name.split(' (')[0]}</p>
-                      <p className="text-[9px] text-slate-500 truncate">encaixe medido: {a.via.join(' + ')}{a.amplifier ? ' · ⚡ amplificador' : ''}</p>
+                      <p className="text-[10px] text-slate-500 truncate">encaixe medido: {a.via.join(' + ')}{a.amplifier ? ' · ⚡ amplificador' : ''}</p>
                     </div>
                     <div className="text-right shrink-0">
                       <p className={`text-[11px] font-mono font-black ${a.saturated ? 'text-amber-300' : 'text-cyan-300'}`}
@@ -463,7 +463,7 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
                           : 'ganho na nota da simulação determinística'}>
                         +{a.gain.toFixed(1)}{a.saturated ? ' ⤴' : ''}
                       </p>
-                      <p className="text-[9px] font-mono text-slate-500">{a.baseScore.toFixed(1)} → {a.bestScore.toFixed(1)}</p>
+                      <p className="text-[10px] font-mono text-slate-500">{a.baseScore.toFixed(1)} → {a.bestScore.toFixed(1)}</p>
                     </div>
                     <GradeBadge grade={a.grade} />
                   </div>
@@ -502,12 +502,12 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
                   <p className="text-[10px] font-bold text-slate-200 truncate">
                     {c.scenario === 'fukuru' ? '🐱' : c.scenario === 'abWolves' ? '🐺' : c.scenario === 'phantom' ? '🧩' : c.scenario === 'guildboss' ? '🏰' : '⚡'} {c.team.join(' + ')}
                   </p>
-                  <p className="text-[9px] text-slate-500">{c.mode === 'infinito' ? '♾️ Infinito · 10 turnos' : '📙 Níveis · 5 turnos'} · {c.rounds} rodadas{c.saturated ? ' · no teto' : ''}</p>
+                  <p className="text-[10px] text-slate-500">{c.mode === 'infinito' ? '♾️ Infinito · 10 turnos' : '📙 Níveis · 5 turnos'} · {c.rounds} rodadas{c.saturated ? ' · no teto' : ''}</p>
                 </div>
               </div>
             ))}
           </div>
-          <p className="text-[9px] text-slate-600 font-mono">última varredura: {SELFTRAIN.updatedAtBrt} · determinística: mesma conta → mesmo campeão, sempre</p>
+          <p className="text-[10px] text-slate-600 font-mono">última varredura: {SELFTRAIN.updatedAtBrt} · determinística: mesma conta → mesmo campeão, sempre</p>
         </div>
       </details>
 
@@ -587,7 +587,7 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
       <CardContent className="p-4">
         <div className="flex items-center gap-2 flex-wrap mb-1">
           <h3 className="font-black text-amber-300 tracking-widest text-sm">⚔️ VS COMUNIDADE — {dungeon.icon} {dungeon.pt.toUpperCase()}</h3>
-          <Badge variant="outline" className="text-[9px] border-stone-600 text-slate-400">verificado em vídeo · {updatedAt}</Badge>
+          <Badge variant="outline" className="text-[10px] border-stone-600 text-slate-400">verificado em vídeo · {updatedAt}</Badge>
         </div>
         <p className="text-[11px] text-slate-400 mb-1"><b className="text-slate-200">Como o modo funciona:</b> {dungeon.mechanic} · <b className="text-slate-200">Prêmio:</b> {dungeon.goal}</p>
         <p className="text-[11px] text-slate-500 mb-3">
@@ -623,8 +623,8 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
                       ? 'não está no seu pool — marque no card A MINHA CONTA para o engine medir com ele'
                       : 'sem kit no banco: o ninja NÃO existe no servidor-base (CN) que alimenta o engine — sem id, stats ou chases para simular · a vaga dele recebe o melhor substituto do SEU pool'
                     return (
-                      <span key={i} title={m.note || gapTip} className="rounded-md border border-rose-500/40 bg-rose-500/5 px-2 py-1 text-[10px] font-bold text-rose-300">
-                        ✖ {m.pt}<span className="font-normal text-rose-300/70"> ({m.id ? 'não tem' : 'sem dados'})</span>
+                      <span key={i} title={m.note || gapTip} className="rounded-md border border-red-500/40 bg-red-500/5 px-2 py-1 text-[10px] font-bold text-red-300">
+                        ✖ {m.pt}<span className="font-normal text-red-300/70"> ({m.id ? 'não tem' : 'sem dados'})</span>
                       </span>
                     )
                   })}
@@ -637,10 +637,10 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
                     <p className="text-[10px] text-slate-500 mt-1">núcleo travado: {r.locked.length}/{r.tier.members.length} · lacunas completadas pelo seu pool{r.tier.members.some(m => !m.id) ? ' · chip vermelho = ninja sem dados no servidor-base (a vaga dele recebe o melhor substituto)' : ''}</p>
                   </div>
                 ) : (
-                  <p className="text-[10px] text-rose-300/80 mt-2">nenhum membro do núcleo está na sua conta — a comp não pode ser medida ainda</p>
+                  <p className="text-[10px] text-red-300/80 mt-2">nenhum membro do núcleo está na sua conta — a comp não pode ser medida ainda</p>
                 )}
                 <p className="text-[11px] text-slate-300 mt-2 leading-relaxed">{r.tier.why}</p>
-                <p className="text-[9px] text-slate-600 font-mono mt-1">📍 {r.tier.src}</p>
+                <p className="text-[10px] text-slate-600 font-mono mt-1">📍 {r.tier.src}</p>
               </div>
             )
           })}
@@ -658,7 +658,7 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
           </p>
         )}
         {dungeon.extra && <p className="text-[11px] text-slate-300 rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 mt-2">📌 {dungeon.extra}</p>}
-        <p className="text-[9px] text-slate-600 font-mono mt-2">Fonte: {sourceLabel} · nomes/mecânicas conforme os vídeos — calibração fina com prints do servidor continua aberta</p>
+        <p className="text-[10px] text-slate-600 font-mono mt-2">Fonte: {sourceLabel} · nomes/mecânicas conforme os vídeos — calibração fina com prints do servidor continua aberta</p>
       </CardContent>
     </Card>
   )
@@ -694,14 +694,14 @@ function TrustPanel() {
           comps separadas por 1–3 pontos são equivalentes NA PRÁTICA — a SELEÇÃO do top não muda, a ordem dentro dela pode oscilar.
         </p>
         <p className="text-slate-300">
-          <b className="text-orange-300">🐾 Invocações — regra v7.17 (dado oficial confirmado):</b> a mecânica de BATALHA das 12 do
+          <b className="text-amber-300">🐾 Invocações — regra v7.17 (dado oficial confirmado):</b> a mecânica de BATALHA das 12 do
           banco está COMPLETA e vem da fonte oficial do jogo (estados 30000053-56 do combo.js + modelo de 3 variantes por treino).
           Então o AUTO testa as 12 × variantes e anexa a que estende a sua cadeia (🐾 no ranking). Se você marcar as SUAS em Minha
           Conta, elas têm prioridade; ✗ Sem invocação desliga tudo. Falta no banco (não afeta a simulação): FOTOS e nomes
           estrela-a-estrela — mande prints para completar a apresentação.
         </p>
         <p className="text-slate-300">
-          <b className="text-rose-300">⚔️ Como o % de dano é medido — por que a NOTA vale sem conhecer sua força:</b> a batalha roda
+          <b className="text-red-300">⚔️ Como o % de dano é medido — por que a NOTA vale sem conhecer sua força:</b> a batalha roda
           contra uma RÉGUA DE REFERÊNCIA com vida fixa e conhecida — o número exibido é a FRAÇÃO da régua que a sua comp destruiu.
           Sua força real de conta (nível, estrelas, equipamento) multiplica o dano de TODAS as comps NA MESMA PROPORÇÃO — e uma
           multiplicação igual não muda a ordem: quem destrói mais da régua no simulador continua destruindo mais na partida.
@@ -735,12 +735,12 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
           <Badge className="bg-red-500/15 text-red-300 border-red-500/40 font-mono" title="Nota da batalha simulada (determinística) contra o adversário de referência do modo">⚔️ SIM {r.simScore}</Badge>
         )}
         <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40 font-mono" title="Poder médio das 4 unidades (raridade × recência × meta × kit)">🔥 PODER {r.powerAvg}</Badge>
-        <Badge className="bg-orange-500/15 text-orange-300 border-orange-500/40">Combo {r.metrics.maxChain}</Badge>
+        <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40">Combo {r.metrics.maxChain}</Badge>
         {r.petName && (
           <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40">🐾 {r.petName}</Badge>
         )}
         {r.reasons.some(x => x.includes('chase') || x.includes('Salto dos Cinco Montes')) && (
-          <Badge className="bg-orange-500/15 text-orange-300 border-orange-500/40" title="Amplificador de cadeia: +1 chase para o time / dano de campo (Salto dos Cinco Montes)">⚡ AMPLIFICADOR</Badge>
+          <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40" title="Amplificador de cadeia: +1 chase para o time / dano de campo (Salto dos Cinco Montes)">⚡ AMPLIFICADOR</Badge>
         )}
         {r.metrics.controlCount > 0 && (
           <Badge className="bg-purple-500/15 text-purple-300 border-purple-500/40">CC {r.metrics.controlCount}</Badge>
@@ -758,7 +758,7 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
       <div className="flex gap-1.5 flex-wrap mb-2 font-mono text-[10px] text-slate-500 max-w-full">
         <span className="text-red-300/90">⚔️ sim {r.breakdown.sim}</span>
         <span>·</span><span className="text-amber-300/90">🔥 poder {r.breakdown.power}</span>
-        <span>·</span><span className="text-orange-300/80">⛓️ cadeia {r.breakdown.combo}</span>
+        <span>·</span><span className="text-amber-300/80">⛓️ cadeia {r.breakdown.combo}</span>
         <span>·</span><span className="text-purple-300/80">🎯 cc {r.breakdown.cc}</span>
         <span>·</span><span className="text-sky-300/80">💚 utilidade {r.breakdown.utility}</span>
         <span>·</span><span>🧭 {r.breakdown.position}</span>
@@ -775,7 +775,7 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
                 return (
                   <div key={cell} className="relative w-14 h-14 rounded-md border-2 border-emerald-400/70 overflow-hidden" title={`${leader?.namePt} — Nº${cell} · mov${r.leaderMov} (Main)`}>
                     <img src={leaderAvatarUrl(r.leaderId)} alt={leader?.namePt} className="w-full h-full object-cover" />
-                    <span className="absolute bottom-0 inset-x-0 bg-emerald-500/85 text-black text-[8px] font-black text-center leading-3">Nº{cell}·mov{r.leaderMov}</span>
+                    <span className="absolute bottom-0 inset-x-0 bg-emerald-500/85 text-black text-[10px] font-black text-center leading-3">Nº{cell}·mov{r.leaderMov}</span>
                   </div>
                 )
               }
@@ -787,18 +787,18 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
               return (
                 <div key={cell} className="relative w-14 h-14 rounded-md border border-stone-600 overflow-hidden" title={`${ninja.namePt} — Nº${cell} · mov${m!.mov}: ${m!.fitNote}`}>
                   <NinjaFace ninja={ninja} size={56} className="!border-0" />
-                  <span className="absolute bottom-0 inset-x-0 bg-black/75 text-emerald-300 text-[7px] font-black text-center leading-3">Nº{cell}·mov{m!.mov}</span>
+                  <span className="absolute bottom-0 inset-x-0 bg-black/75 text-emerald-300 text-[10px] font-black text-center leading-3">Nº{cell}·mov{m!.mov}</span>
                 </div>
               )
             })}
           </div>
-          <p className="text-[9px] text-slate-500 text-center mt-1 font-mono">◀ FUNDO (7-8-9) · INIMIGOS à direita · FRENTE (1-2-3) ▶</p>
+          <p className="text-[10px] text-slate-500 text-center mt-1 font-mono">◀ FUNDO (7-8-9) · INIMIGOS à direita · FRENTE (1-2-3) ▶</p>
           {/* Ordem de ação oficial (número da célula = slot de ação) */}
           <div className="mt-1.5 rounded-lg bg-stone-900/60 border border-stone-700/70 p-1.5">
-            <p className="text-[9px] uppercase text-slate-500 font-bold mb-1">⚡ Ordem de ação (mov) — célula 1 age primeiro</p>
+            <p className="text-[10px] uppercase text-slate-500 font-bold mb-1">⚡ Ordem de ação (mov) — célula 1 age primeiro</p>
             <div className="flex items-center gap-1 flex-wrap">
               {r.order.map(o => (
-                <span key={o.mov} className="inline-flex items-center gap-0.5 text-[9px] font-mono">
+                <span key={o.mov} className="inline-flex items-center gap-0.5 text-[10px] font-mono">
                   <span className="bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 rounded px-1 font-black">mov{o.mov}</span>
                   <span className="text-slate-300">{o.name.split(' (')[0]}</span>
                   <span className="text-slate-600">Nº{o.cell}</span>
@@ -818,12 +818,12 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
               const n = NINJA_BY_ID[id]
               if (!n) return null
               const isCarry = r.carries.includes(n.namePt)
-              const gradeColor = n.grade === 'SS' ? 'text-amber-300' : n.grade === 'S' ? 'text-orange-300' : n.grade === 'A' ? 'text-slate-400' : 'text-stone-500'
+              const gradeColor = n.grade === 'SS' ? 'text-amber-300' : n.grade === 'S' ? 'text-amber-300' : n.grade === 'A' ? 'text-slate-400' : 'text-stone-500'
               return (
                 <span key={id}>
                   <span className={isCarry ? 'text-amber-300 font-bold' : ''}>{n.elementIcon} {n.namePt}</span>
                   {isCarry && <span title="Carry validado do meta atual (meta_tiers T1 ou solo-carry medido)">⭐</span>}
-                  <span className={`font-mono text-[9px] ${gradeColor}`}> [{n.grade}]</span>
+                  <span className={`font-mono text-[10px] ${gradeColor}`}> [{n.grade}]</span>
                   <span className="text-slate-500">, </span>
                 </span>
               )
@@ -912,7 +912,7 @@ function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
       <span className="text-[10px] font-bold text-slate-400 w-[92px] shrink-0">{icon} {label}</span>
       <span className="flex gap-0.5 shrink-0">
         {list.map((_, i) => (
-          <span key={i} className={`w-[26px] text-center text-[8px] font-mono rounded px-0.5 py-0.5 border ${i === chosen
+          <span key={i} className={`w-[26px] text-center text-[10px] font-mono rounded px-0.5 py-0.5 border ${i === chosen
             ? 'bg-emerald-500 text-black border-emerald-400 font-black'
             : 'border-stone-700 text-slate-600'}`}>
             s{i + 1}
@@ -926,7 +926,7 @@ function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
   )
   return (
     <div className="rounded-lg bg-stone-900/60 border border-amber-500/25 p-2 mb-2 space-y-1">
-      <p className="text-[9px] uppercase tracking-wider text-amber-300/80 font-bold">🎛️ Talentos do Main — use exatamente estes slots</p>
+      <p className="text-[10px] uppercase tracking-wider text-amber-300/80 font-bold">🎛️ Talentos do Main — use exatamente estes slots</p>
       {slotRow('⚔️', 'Mística', l.mystics, cfg.mystic)}
       {slotRow('🗡️', 'Normal', l.normals, cfg.normal)}
       {slotRow('⛓️', 'Chase', l.chases, cfg.chase)}

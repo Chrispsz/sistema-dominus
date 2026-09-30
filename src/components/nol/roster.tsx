@@ -76,7 +76,7 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
               <div className="grid grid-cols-3 gap-2">
                 {(['normal', 'chase', 'mystic'] as const).map(kind => (
                   <div key={kind}>
-                    <p className="text-[9px] uppercase tracking-wider text-slate-500 mb-1">
+                    <p className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">
                       {kind === 'normal' ? 'Ataque Normal' : kind === 'chase' ? 'Chase' : 'Jutsu Místico'}
                     </p>
                     <div className="space-y-1">
@@ -108,7 +108,7 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
           <div className="rounded-lg border border-stone-700 bg-stone-800/40 p-3 mt-3">
             <div className="flex items-center gap-2 flex-wrap mb-2">
               <p className="text-xs font-bold text-slate-200">Invocações (Kuchiyose) — marque TODAS as suas</p>
-              <Badge variant="outline" className="text-[9px] border-cyan-500/40 text-cyan-300 font-mono">
+              <Badge variant="outline" className="text-[10px] border-cyan-500/40 text-cyan-300 font-mono">
                 {ownedPets.length > 0 ? `${ownedPets.length}/12 marcadas` : 'nenhuma marcada = AUTO usa o banco (12 × variantes)'}
               </Badge>
               <Select value={account.petId === 'auto' || account.petId === 'none' ? account.petId : account.petId} onValueChange={v => setAccount({ ...account, petId: v })}>
@@ -135,7 +135,7 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
                     </span>
                     <div className="min-w-0">
                       <p className={`text-[11px] font-bold truncate ${has ? 'text-emerald-200' : 'text-slate-400'}`}>{p.namePt || p.name}</p>
-                      <p className="text-[9px] text-slate-500 truncate">{p.variants.length} variante(s) · {p.grade}</p>
+                      <p className="text-[10px] text-slate-500 truncate">{p.variants.length} variante(s) · {p.grade}</p>
                     </div>
                   </button>
                 )

@@ -109,16 +109,16 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-stone-950 text-slate-100 dominus-bg">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-emerald-500/25 bg-stone-950/90 backdrop-blur dominus-glow-line">
+      <header className="sticky top-0 z-40 border-b border-emerald-500/25 bg-stone-950/90 backdrop-blur">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-3">
-            <span className="text-3xl select-none dominus-sigil">⚡</span>
+            <span className="text-xl select-none">⚡</span>
             <div>
               <h1 className="text-lg sm:text-xl font-black tracking-[0.18em] leading-none font-mono">
-                SISTEMA <span className="text-emerald-400 dominus-glow">DOMINUS</span>
+                SISTEMA <span className="text-emerald-400">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.33-CLÃ-COBERTURA
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.34-CAMPANHA-POLIMENTO
               </p>
             </div>
           </div>
@@ -132,7 +132,7 @@ export default function Home() {
               </Badge>
             )}
             {loaded && ownedIds.length > 0 && (
-              <Badge variant="outline" className="border-lime-500/40 text-lime-300 text-[10px] font-mono"
+              <Badge variant="outline" className="border-emerald-500/40 text-emerald-300 text-[10px] font-mono"
                 title="Seu progresso está salvo neste navegador: pool, nível do Main, talentos, invocações e a última tela usada. Só atualize o que mudou na conta.">
                 💾 PROGRESSO SALVO
               </Badge>
@@ -197,7 +197,7 @@ export default function Home() {
       <footer className="mt-auto border-t border-stone-700/60 bg-stone-950/90">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 justify-between text-[11px] text-slate-500">
           <p className="font-mono">
-            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.33 · prova 11.115.457 asserções/0 falhas (R1-R10b+clã) · banco 346/346 kits · re-verificada A CADA CICLO de 30 min · 12 cenários
+            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.34 · prova 11.115.457 asserções/0 falhas (R1-R10b+clã) · banco 346/346 kits · re-verificada A CADA CICLO de 15 min · 12 cenários
           </p>
           <p className="font-mono">FEITO PARA DOMINAR · INFORMAÇÃO É PODER 🍥</p>
         </div>

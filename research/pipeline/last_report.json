@@ -1,24 +1,15 @@
 {
- "ranAt": "2026-09-30T12:37:28.560Z",
- "ranAtBrt": "2026-09-30 09:37 BRT",
+ "ranAt": "2026-09-30T12:38:08.245Z",
+ "ranAtBrt": "2026-09-30 09:38 BRT",
  "mode": "watchdog",
  "agents": [
   {
-   "id": "selftask-detox",
+   "id": "selftask-polish",
    "ok": true,
    "attempts": 1,
-   "summary": "detox: 8 famílias de cor · 0 fontes ilegíveis · 0 autofix",
+   "summary": "polish: tsc 0 erros · chaves ok · âncoras ok · ledger ok · carimbo BRT ok",
    "error": ""
-  },
-  {
-   "id": "selftask-polish",
-   "ok": false,
-   "attempts": 2,
-   "summary": "",
-   "error": "agentes com falha consecutiva: selftask-polish"
   }
  ],
- "failed": [
-  "selftask-polish"
- ]
+ "failed": []
 }

@@ -110,7 +110,7 @@ export default function NinjaDatabase({ ownedIds, setOwned }: Props) {
                     <NinjaFace ninja={n} size={64} owned={owned} />
                     <p className="text-[11px] font-semibold text-slate-200 mt-1 leading-tight line-clamp-2">{n.namePt}</p>
                     {ALIAS_BY_ID[n.id] && (
-                      <p className="text-[9px] font-black text-amber-300/90 leading-tight mt-0.5">🔊 “{[ALIAS_BY_ID[n.id].alias, ...(ALIAS_BY_ID[n.id].also || [])].join(' · ')}”</p>
+                      <p className="text-[10px] font-black text-amber-300/90 leading-tight mt-0.5">🔊 “{[ALIAS_BY_ID[n.id].alias, ...(ALIAS_BY_ID[n.id].also || [])].join(' · ')}”</p>
                     )}
                     <div className="flex gap-1 items-center mt-1">
                       <GradeBadge grade={n.grade} />
@@ -147,7 +147,7 @@ export default function NinjaDatabase({ ownedIds, setOwned }: Props) {
                     {(['life', 'attack', 'defense', 'ninjutsu', 'resistance'] as const).map(k => (
                       <div key={k} className="text-center">
                         <p className="text-sm font-bold text-slate-200">{detail.stats[k]}</p>
-                        <p className="text-[9px] text-slate-500">
+                        <p className="text-[10px] text-slate-500">
                           {k === 'life' ? 'Vida' : k === 'attack' ? 'Ataque' : k === 'defense' ? 'Defesa' : k === 'ninjutsu' ? 'Ninjutsu' : 'Resist.'}
                         </p>
                       </div>
@@ -161,7 +161,7 @@ export default function NinjaDatabase({ ownedIds, setOwned }: Props) {
                   </Button>
                   {detail.tags.length > 0 && (
                     <div className="flex gap-1 flex-wrap mt-2">
-                      {detail.tags.map(t => <Badge key={t} variant="outline" className="text-[9px] border-stone-600 text-slate-400">{t}</Badge>)}
+                      {detail.tags.map(t => <Badge key={t} variant="outline" className="text-[10px] border-stone-600 text-slate-400">{t}</Badge>)}
                     </div>
                   )}
                 </div>
@@ -179,7 +179,7 @@ export default function NinjaDatabase({ ownedIds, setOwned }: Props) {
                         <span className="text-xs font-bold text-slate-100">{nm}</span>
                         <span className="text-[10px] text-slate-400">dispara <b>{c.times}×</b>/rodada</span>
                         <div className="ml-auto flex gap-1 items-center">
-                          <span className="text-[9px] text-slate-500">gatilho:</span>
+                          <span className="text-[10px] text-slate-500">gatilho:</span>
                           {c.triggers.map(t => <StateChip key={t} id={t} />)}
                           <span className="text-emerald-400">→</span>
                           {c.effects.length ? c.effects.map(e => <StateChip key={e} id={e} />) : <span className="text-[10px] text-slate-500">sem estado</span>}
@@ -188,7 +188,7 @@ export default function NinjaDatabase({ ownedIds, setOwned }: Props) {
                       <p className="text-[11px] text-slate-300 mt-1">{de}</p>
                       {cnResidual(de) > 0 && (
                         <details className="mt-1">
-                          <summary className="text-[9px] text-slate-600 cursor-pointer select-none hover:text-slate-500">texto original CN (para achar no jogo)</summary>
+                          <summary className="text-[10px] text-slate-600 cursor-pointer select-none hover:text-slate-500">texto original CN (para achar no jogo)</summary>
                           <p className="text-[10px] text-slate-500 font-mono mt-0.5">{c.des}</p>
                         </details>
                       )}
@@ -208,7 +208,7 @@ export default function NinjaDatabase({ ownedIds, setOwned }: Props) {
                       <p className="text-[11px] text-slate-300 mt-0.5">{de}</p>
                       {cnResidual(de) > 0 && (
                         <details className="mt-1">
-                          <summary className="text-[9px] text-slate-600 cursor-pointer select-none hover:text-slate-500">texto original CN (para achar no jogo)</summary>
+                          <summary className="text-[10px] text-slate-600 cursor-pointer select-none hover:text-slate-500">texto original CN (para achar no jogo)</summary>
                           <p className="text-[10px] text-slate-500 font-mono mt-0.5">{p.des}</p>
                         </details>
                       )}
@@ -241,13 +241,13 @@ function SkillBlock({ title, skill, showChakra }: { title: string; skill: { name
         <p className="text-[11px] text-slate-300 mt-0.5">{de}</p>
         {cnResidual(de) > 0 && (
           <details className="mt-1">
-            <summary className="text-[9px] text-slate-600 cursor-pointer select-none hover:text-slate-500">texto original CN (para achar no jogo)</summary>
+            <summary className="text-[10px] text-slate-600 cursor-pointer select-none hover:text-slate-500">texto original CN (para achar no jogo)</summary>
             <p className="text-[10px] text-slate-500 font-mono mt-0.5">{skill.des}</p>
           </details>
         )}
         {skill.effects.length > 0 && (
           <div className="flex gap-1 mt-1 items-center">
-            <span className="text-[9px] text-slate-500">estados:</span>
+            <span className="text-[10px] text-slate-500">estados:</span>
             {skill.effects.map(e => <StateChip key={e} id={e} />)}
           </div>
         )}

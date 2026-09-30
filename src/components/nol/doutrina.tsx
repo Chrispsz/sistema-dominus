@@ -24,7 +24,7 @@ const D = doctrineJson as unknown as Doctrine
 const WINCON_COLORS: Record<string, string> = {
   burst: 'border-red-500/40 bg-red-500/5 text-red-300',
   lock: 'border-purple-500/40 bg-purple-500/5 text-purple-300',
-  overflow: 'border-orange-500/40 bg-orange-500/5 text-orange-300',
+  overflow: 'border-amber-500/40 bg-amber-500/5 text-amber-300',
   sustain: 'border-emerald-500/40 bg-emerald-500/5 text-emerald-300',
   punish: 'border-sky-500/40 bg-sky-500/5 text-sky-300',
 }
@@ -54,7 +54,7 @@ export default function Doutrina() {
                   <li key={i} className="text-[10px] text-slate-400 flex gap-1"><span>▸</span>{rq}</li>
                 ))}
               </ul>
-              <p className="text-[9px] text-slate-500 mt-1.5 italic">{wc.era}</p>
+              <p className="text-[10px] text-slate-500 mt-1.5 italic">{wc.era}</p>
             </div>
           ))}
         </div>
@@ -64,7 +64,7 @@ export default function Doutrina() {
         <div className="space-y-1 mb-4">
           {D.corridaArmamentista.map((m, i) => (
             <div key={i} className="flex gap-2 items-baseline text-[11px] flex-wrap">
-              <Badge variant="outline" className="text-[9px] border-stone-600 text-slate-400 font-mono shrink-0">{m.era}</Badge>
+              <Badge variant="outline" className="text-[10px] border-stone-600 text-slate-400 font-mono shrink-0">{m.era}</Badge>
               <span className="text-slate-200 font-bold">{m.mecanica}</span>
               <span className="text-slate-500">→ resposta: {m.resposta}</span>
             </div>
@@ -77,7 +77,7 @@ export default function Doutrina() {
           {D.eras.map(e => (
             <div key={e.id} className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
               <div className="flex items-center gap-2 flex-wrap mb-1">
-                <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40 font-mono text-[9px]">{e.periodo}</Badge>
+                <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40 font-mono text-[10px]">{e.periodo}</Badge>
                 <p className="text-xs font-black text-slate-100">{e.nome}</p>
               </div>
               <p className="text-[11px] text-emerald-300/90"><b>Reis:</b> {e.reis.join(' · ')}</p>
@@ -88,11 +88,11 @@ export default function Doutrina() {
         </div>
 
         {/* Fukurukumaro */}
-        <div className="rounded-lg border border-orange-500/40 bg-orange-500/5 p-3">
-          <p className="text-xs font-black text-orange-300 mb-1">🐱 DOUTRINA FUKURUKUMARO (combo infinito)</p>
+        <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-3">
+          <p className="text-xs font-black text-amber-300 mb-1">🐱 DOUTRINA FUKURUKUMARO (combo infinito)</p>
           <p className="text-[11px] text-slate-300"><b>Quem é:</b> {D.fukurukumaro.quem}</p>
           <p className="text-[11px] text-slate-300 mt-0.5"><b>Regra:</b> {D.fukurukumaro.regra}</p>
-          <p className="text-[11px] text-orange-200/90 mt-1">{D.fukurukumaro.doutrina}</p>
+          <p className="text-[11px] text-amber-200/90 mt-1">{D.fukurukumaro.doutrina}</p>
           <p className="text-[11px] text-slate-300 mt-1"><b>Composição padrão:</b> {D.fukurukumaro.composicao_padrao}</p>
           <p className="text-[10px] text-slate-400 mt-1 italic">⚙️ {D.fukurukumaro.adaptacao}</p>
         </div>

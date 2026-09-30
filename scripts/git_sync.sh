@@ -20,7 +20,7 @@ if git diff --quiet src/data research/pipeline 2>/dev/null && [ -z "$(git status
 fi
 
 git add src/data research/pipeline scripts/pipeline 2>/dev/null || true
-git commit -m "pipeline: sync automático de dados $(date '+%d/%m %H:%M' -d '+3 hours' 2>/dev/null || date '+%d/%m %H:%M')" >/dev/null 2>&1 || { echo "[git_sync] nada a commitar ✓"; exit 0; }
+git commit -m "pipeline: sync automático de dados $(TZ=America/Sao_Paulo date '+%d/%m %H:%M')" >/dev/null 2>&1 || { echo "[git_sync] nada a commitar ✓"; exit 0; }
 
 if [ -z "${KEY_VAL}" ]; then
   echo "[git_sync] commit local feito · push desativado (aguardando GIT_PUSH_KEY no .env)"; exit 0
