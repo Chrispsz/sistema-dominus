@@ -139,6 +139,24 @@ export const STATE_KD = '30000053' // 倒地 DER
 export const STATE_KB = '30000056' // 击退 REP
 
 /**
+ * v7.30-AUTO-DERIVAÇÃO — estados PROBABILÍSTICOS decifrados do TEXTO OFICIAL.
+ * A descrição oficial marca o estado com 一定概率 ("certa probabilidade"):
+ *   Sakura normal "对正面敌人造成[70%]伤害，一定概率造成[大浮空]"
+ *   Temari normal "…一定概率造成[倒地]" · Kabuto normal "…一定概率造成[击退]".
+ * SEMÂNTICA PROVADA (12/12 rodapés 追打详情): o PRÓPRIO jogo inclui o estado
+ * probabilístico na cadeia do preview — logo buildChains (default) = TETO, o
+ * mesmo número que a tela 追打详情 mostra. O PISO é a mesma cadeia assumindo
+ * que NENHUM 一定概率 disparou (estado não ocorre → relay seguinte não existe).
+ * Derivado do banco de texto oficial — não depende de print novo.
+ */
+const R_PROB = /一定概率/
+export interface ChainOpts { includeProb?: boolean }
+/** v7.30: marca oficial de estado probabilístico no TEXTO da skill (fonte: des CN). */
+export function parseProbMark(des: string): boolean {
+  return R_PROB.test(des || '')
+}
+
+/**
  * v7.26-CADEIA-VERDADE — regras decifradas dos rodapés 追打详情 (prints 29/09, 12
  * contagens verificadas): a ordem de chase é a ORDEM DE AÇÃO do esquadrão
  * (1手位→4手位), cada talento dispara até `times`× por cadeia (每回合至多触发[2]次 do
@@ -148,35 +166,42 @@ export const STATE_KB = '30000056' // 击退 REP
  * @param actionOrder memberIdx (0=líder, 1..3=membros) na ordem de ação; default
  *        [0,1,2,3] = líder primeiro (comportamento antigo, quando a mov é desconhecida).
  */
-export function buildChains(team: Team, extraChaseBudget = 0, actionOrder: number[] = [0, 1, 2, 3]): Chain[] {
+export function buildChains(team: Team, extraChaseBudget = 0, actionOrder: number[] = [0, 1, 2, 3], opts: ChainOpts = {}): Chain[] {
+  const includeProb = opts.includeProb !== false // default = semântica do preview do jogo (PROVADA 12/12)
   const chasesOf = (idx: number): CombatChase[] => {
-    if (idx === 0) return leaderChases(team).map((c, k) => ({ ...c, memberIdx: 0, key: `L${k}` }))
+    if (idx === 0) return leaderChases(team).map((c, k) => ({ ...c, memberIdx: 0, key: `L${k}`, prob: R_PROB.test(c.des || '') }))
     const m = team.members[idx - 1]
     return (m?.chases || []).filter(c => !c.inactive)
-      .map((c, k) => ({ ...c, memberIdx: idx, key: `${m?.id ?? 'x'}-${k}` }))
+      .map((c, k) => ({ ...c, memberIdx: idx, key: `${m?.id ?? 'x'}-${k}`, prob: R_PROB.test(c.des || '') }))
   }
-  const all: CombatChase[] = (actionOrder.length === team.members.length + 1 ? actionOrder : [0, 1, 2, 3])
+  const all: (CombatChase & { prob?: boolean })[] = (actionOrder.length === team.members.length + 1 ? actionOrder : [0, 1, 2, 3])
     .flatMap(idx => chasesOf(idx))
 
-  const startStates: { memberIdx: number; kind: 'mystic' | 'normal'; name: string; states: string[] }[] = []
+  const startStates: { memberIdx: number; kind: 'mystic' | 'normal'; name: string; states: string[]; probStates: boolean[] }[] = []
   const lm = team.leader.mystics[team.cfg.mystic]
   const ln = team.leader.normals[team.cfg.normal]
-  startStates.push({ memberIdx: 0, kind: 'mystic', name: lm?.name || 'ÓTIMA', states: (lm?.effects || []).filter(s => MOVE_SET.has(s)) })
-  startStates.push({ memberIdx: 0, kind: 'normal', name: ln?.name || 'Normal', states: (ln?.effects || []).filter(s => MOVE_SET.has(s)) })
+  const pushStart = (memberIdx: number, kind: 'mystic' | 'normal', name: string, des: string, states: string[]) =>
+    startStates.push({ memberIdx, kind, name, states, probStates: states.map(() => R_PROB.test(des || '')) })
+  pushStart(0, 'mystic', lm?.name || 'ÓTIMA', lm?.des || '', (lm?.effects || []).filter(s => MOVE_SET.has(s)))
+  pushStart(0, 'normal', ln?.name || 'Normal', ln?.des || '', (ln?.effects || []).filter(s => MOVE_SET.has(s)))
   team.members.forEach((m, i) => {
     if (!m) return
-    startStates.push({ memberIdx: i + 1, kind: 'mystic', name: m.mystic.name, states: m.mystic.effects.filter(s => MOVE_SET.has(s)) })
-    startStates.push({ memberIdx: i + 1, kind: 'normal', name: m.normal.name, states: m.normal.effects.filter(s => MOVE_SET.has(s)) })
+    pushStart(i + 1, 'mystic', m.mystic.name, m.mystic.des || '', m.mystic.effects.filter(s => MOVE_SET.has(s)))
+    pushStart(i + 1, 'normal', m.normal.name, m.normal.des || '', m.normal.effects.filter(s => MOVE_SET.has(s)))
   })
 
   const chains: Chain[] = []
   for (const ss of startStates) {
-    for (const start of ss.states) {
+    for (let si = 0; si < ss.states.length; si++) {
+      const start = ss.states[si]
+      const startProb = ss.probStates[si]
+      if (!includeProb && startProb) continue // piso: 一定概率 do golpe inicial não disparou
       const used: Record<string, number> = {}
       const steps: ChainStep[] = []
       let cur = start
       let guard = 0
       let drops = 0
+      let chainDied = false
       while (MOVE_SET.has(cur) && guard < 24) {
         guard++
         let fired = false
@@ -189,8 +214,12 @@ export function buildChains(team: Team, extraChaseBudget = 0, actionOrder: numbe
           steps.push({ memberIdx: ch.memberIdx, chase: ch, trigger: cur, caused })
           cur = caused
           fired = true
+          // v7.30 PISO: a chase produziu estado com 一定概率 → se não disparar,
+          // o relay seguinte não existe — a cadeia termina NESTE elo (golpe conta).
+          if (!includeProb && (ch as { prob?: boolean }).prob) { chainDied = true; break }
           break
         }
+        if (chainDied) break
         if (!fired) {
           // QUEDA: 击退 sem perseguidor → o alvo bate no chão e fica 倒地 (elo invisível).
           if (cur === STATE_KB && drops < 3) { cur = STATE_KD; drops++; continue }
@@ -204,6 +233,22 @@ export function buildChains(team: Team, extraChaseBudget = 0, actionOrder: numbe
   }
   chains.sort((a, b) => b.length - a.length)
   return chains
+}
+
+/**
+ * v7.30 — LIMITES DERIVADOS da cadeia (fim da faixa vaga):
+ *   max = semântica do preview do jogo (一定概率 incluído) — provada 12/12;
+ *   min = piso determinístico (nenhum 一定概率 dispara).
+ * O par é exato por construção: cada ponta vem do mesmo autômato com uma
+ * hipótese única e declarada, não de estimativa.
+ */
+export function chainBounds(team: Team, extraChaseBudget = 0, actionOrder: number[] = [0, 1, 2, 3]): { max: number; min: number; hasProb: boolean } {
+  const maxC = buildChains(team, extraChaseBudget, actionOrder)
+  const minC = buildChains(team, extraChaseBudget, actionOrder, { includeProb: false })
+  const max = maxC.length ? maxC[0].length : 0
+  const min = minC.length ? minC[0].length : 0
+  const hasProb = max !== min
+  return { max, min, hasProb }
 }
 
 // ---------------- Métricas de equipe ----------------

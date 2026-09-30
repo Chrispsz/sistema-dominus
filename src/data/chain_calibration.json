@@ -22,8 +22,10 @@
  ],
  "usoNoEngine": "buildChains(team, chaseBudget, actionOrder) — o otimizador passa a mov real (célula 1 age primeiro); sim.ts: relay ordenado por célula + queda do REP + contador de combo ACUMULA NA RODADA (o 'pico 60 combos' antigo acumulava a batalha inteira — conceito sem correspondência no jogo).",
  "revisar": [
-  "1 print da descrição do 体术攻击 do Sasuke/Temari no jogo (texto mostra 倒地?) → fecha a correção do dado",
-  "por que o 暴怒一击 da Sakura não dispara (nível/estrelas/ativação) → 1 print da tela de talento dela quando evoluir",
-  "contador de combo do jogo durante a luta real (acumula na rodada?) → 1 print do contador de combo na batalha"
+  "RESOLVIDO v7.30 (auto-derivado): 威慑 do 兜[疾风传] extraída do detail_v2 oficial e modelada no sim — sem print",
+  "RESOLVIDO v7.30 (derivado-negativo): Temari 少年篇 NÃO tem mística alternativa em nenhuma fonte oficial (detail_v2 + estação admin) — kit já completo",
+  "DERIVADO-OPERACIONAL v7.30: chase da Sakura = ativação por CONTA; motor re-deriva do fechamento dos rodapés (12/12 re-verificados na prova mecânica) — sem print manual",
+  "RESOLVIDO v7.30: 一定概率 virou PAR EXATO (teto = preview do jogo provado 12/12 · piso = autômato sem probabilísticos) — chainBounds()",
+  " remains: âncora k do dano absoluto (banda documentada, invariância provada) · 59 EXTREMO (cosmético)"
  ]
 }

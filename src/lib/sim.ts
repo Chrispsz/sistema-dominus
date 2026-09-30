@@ -117,6 +117,8 @@ interface LiveState {
   campReleased: number    // liberações na rodada atual
   comboFrac: number       // acumulador fracionário de 连击率 (determinístico)
   taken?: { chase?: number; normal?: number; mystic?: number } // aura do lado DEFENSOR (chefe de fase)
+  deterrenceOn: boolean   // v7.30 【威慑】: ativa enquanto não lançou a 1ª mística (决裂)
+  breakNormals: number    // v7.30 extras de normal da 决裂 (= rodada do 1º místico)
 }
 
 interface PendingState { target: number; state: string; /** v7.26: quedas acumuladas deste elo (REP→DER) */ __drops?: number }
@@ -138,12 +140,14 @@ interface RoundMods {
   comboRate: number     // 连击率 +N% do esquadrão NESTA rodada
   normalBonus: number   // 普攻次数+N do esquadrão NESTA rodada
   enemyMysticSeen: boolean // inimigo JÁ lançou 奥义 na batalha (九面兽, sticky)
+  enemyDeterrence: number // v7.30: 威慑 inimiga viva → % que este lado perde de 连击率/忍术
 }
 
 const newLive = (u: SimUnit, taken?: LiveState['taken']): LiveState => ({
   hp: u.hpMax, growth: 0, cc: new Map(), dots: [], immune: 0,
   revived: false, mysticCd: u.kit.mystic.entryCd || 0, refreshUsed: false,
   campCharge: 0, campReleased: 0, comboFrac: 0, taken,
+  deterrenceOn: !!u.kit.deterrence, breakNormals: 0,
 })
 
 const blocksAction = (cc: Map<string, number>) =>
@@ -248,8 +252,8 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
   let mysticsCast = 0
 
   // mods da rodada (mutáveis — místicas de buff alteram NO meio da rodada)
-  const ourMods: RoundMods = { chaseBonus: 0, comboRate: 0, normalBonus: 0, enemyMysticSeen: false }
-  const enemyMods: RoundMods = { chaseBonus: 0, comboRate: 0, normalBonus: 0, enemyMysticSeen: false }
+  const ourMods: RoundMods = { chaseBonus: 0, comboRate: 0, normalBonus: 0, enemyMysticSeen: false, enemyDeterrence: 0 }
+  const enemyMods: RoundMods = { chaseBonus: 0, comboRate: 0, normalBonus: 0, enemyMysticSeen: false, enemyDeterrence: 0 }
 
   // ritmos de 打断 determinísticos: 2+ fontes → a cada 2 rodadas, 1 → a cada 3
   const rhythmOf = (units: SimUnit[]) => {
@@ -327,6 +331,8 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       for (const ch of selfRelay) {
         if (!ch.triggers.includes(p.state)) continue
         if (ch.flags.includes('comboCount')) continue
+        // v7.30 【威慑】: dono com a Dissuasão ativa NÃO persegue
+        if (selfLive[ch._owner].deterrenceOn) continue
         // orçamento dinâmico: 追打次数+1 (esquadrão) + auras próprias do dono
         const owner = selfUnits[ch._owner]
         const ownerLive = selfLive[ch._owner]
@@ -337,16 +343,19 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
         fired = true
         const u = selfUnits[ch._owner]
         const st = selfLive[ch._owner]
-        const ninAura = ch.ninjutsuBased ? (1 + auraNin(selfUnits, selfLive) / 100) : 1
+        const ninAura = ch.ninjutsuBased ? (1 + (auraNin(selfUnits, selfLive) - (mods.enemyDeterrence || 0)) / 100) : 1
         const pow = (ch.ninjutsuBased ? u.nin : u.atk) * ninAura * (1 + st.growth / 100)
         const defPow = ch.ninjutsuBased ? foeUnits[p.target].res : foeUnits[p.target].def
         applyDamage(foeLive[p.target], (ch.dmg / 100) * pow * mit(defPow), tally, 'chase')
         tally.combo++
         tally.chainHits++
-        for (const id of ch.cc) {
-          if (!ccImmuneFoe && foeLive[p.target].immune <= 0) foeLive[p.target].cc.set(id, Math.max(foeLive[p.target].cc.get(id) || 0, 1))
+        const targetOpen = !foeLive[p.target].deterrenceOn // v7.30: 威慑 ativa = imune a estados ruins
+        if (targetOpen) {
+          for (const id of ch.cc) {
+            if (!ccImmuneFoe && foeLive[p.target].immune <= 0) foeLive[p.target].cc.set(id, Math.max(foeLive[p.target].cc.get(id) || 0, 1))
+          }
+          if (ch.dot > 0) foeLive[p.target].dots.push({ pct: ch.dot, rounds: 2 })
         }
-        if (ch.dot > 0) foeLive[p.target].dots.push({ pct: ch.dot, rounds: 2 })
         for (const s of ch.moveStates) pending.push({ target: p.target, state: s })
         // 五山跳: cada chase PRÓPRIA carrega a transformação (汉: 2 cargas → 1 liberação/rodada)
         if (selfUnits[ch._owner].kit.campDmg) selfLive[ch._owner].campCharge++
@@ -372,7 +381,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     foeUnits: SimUnit[], foeLive: LiveState[], foeRelay: RelChase[],
     tally: Tally, foeTally: Tally, i: number,
     mysticBlocked: boolean, ccImmuneFoe: boolean,
-    mods: RoundMods, foeMods: RoundMods,
+    mods: RoundMods, foeMods: RoundMods, roundNo: number,
   ): void => {
     const u = selfUnits[i]
     const st = selfLive[i]
@@ -389,6 +398,12 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       st.mysticCd = m.cooldown
       if (selfUnits === ours.units) mysticsCast++
       else foeMods.enemyMysticSeen = true // 九面兽: alimenta o bônus condicional do lado oposto (sticky)
+      // v7.30 【决裂】 (auto-derivada do detail_v2 do 兜[疾风传]): no 1º místico do dono,
+      // a 【威慑】 desativa e ele ganha extras de normal = rodada atual (nesta rodada).
+      if (st.deterrenceOn && u.kit.deterrenceBreak) {
+        st.deterrenceOn = false
+        st.breakNormals = Math.max(1, roundNo)
+      }
       if (m.flags.includes('refresh') && !st.refreshUsed) {
         st.refreshUsed = true
         selfLive.forEach(ls => { ls.mysticCd = 0 })
@@ -425,15 +440,18 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       }
       if (m.dmg > 0) {
         const pow = (m.ninjutsuBased ? u.nin : u.atk) * (1 + st.growth / 100) *
-          (m.ninjutsuBased ? (1 + auraNin(selfUnits, selfLive) / 100) : 1)
+          (m.ninjutsuBased ? (1 + (auraNin(selfUnits, selfLive) - (mods.enemyDeterrence || 0)) / 100) : 1)
         const victims = aliveIdxs(foeUnits, foeLive).slice(0, Math.max(1, Math.min(m.targets, 4)))
         for (const v of victims) {
           const defPow = m.ninjutsuBased ? foeUnits[v].res : foeUnits[v].def
           applyDamage(foeLive[v], (m.dmg / 100) * pow * mit(defPow), tally, 'mystic')
-          for (const id of m.cc) {
-            if (!ccImmuneFoe && foeLive[v].immune <= 0) foeLive[v].cc.set(id, Math.max(foeLive[v].cc.get(id) || 0, 1))
+          // v7.30: 威慑 ativa no alvo = imune a estados ruins (CC e DoT)
+          if (!foeLive[v].deterrenceOn) {
+            for (const id of m.cc) {
+              if (!ccImmuneFoe && foeLive[v].immune <= 0) foeLive[v].cc.set(id, Math.max(foeLive[v].cc.get(id) || 0, 1))
+            }
+            if (m.dot > 0) foeLive[v].dots.push({ pct: m.dot, rounds: 2 })
           }
-          if (m.dot > 0) foeLive[v].dots.push({ pct: m.dot, rounds: 2 })
           const pend = m.moveStates.map(s => ({ target: v, state: s }))
           resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
         }
@@ -441,8 +459,12 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     }
     if (st.hp <= 0) return
 
-    // ---- normal (1 + extras + bônus de 连击率 fracionário) ----
-    const normals = 1 + u.kit.extraNormals + mods.normalBonus
+    // v7.30 【威慑】 ativa: o dono NÃO faz 普攻 (nem 追打 — já barrado no relay)
+    if (st.deterrenceOn) return
+
+    // ---- normal (1 + extras + bônus de 连击率 fracionário + extras da 决裂) ----
+    const normals = 1 + u.kit.extraNormals + mods.normalBonus + st.breakNormals
+    st.breakNormals = 0
     for (let n = 0; n < normals; n++) {
       if (st.cc.get('40000201')) break // 目盲: normal erra
       if (st.cc.get('40000206')) { // 混乱: ataca aliado
@@ -461,7 +483,8 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
     }
     // 连击率 → janela extra de normal (expectativa determinística fracionária)
-    const rate = (u.kit.aura.comboRate + mods.comboRate) / 100
+    // v7.30: 威慑 inimiga viva derruba a 连击率 do campo (mods.enemyDeterrence)
+    const rate = (u.kit.aura.comboRate + mods.comboRate - (mods.enemyDeterrence || 0)) / 100
     if (rate > 0 && st.hp > 0 && !st.cc.get('40000201') && !st.cc.get('40000206')) {
       st.comboFrac += rate
       while (st.comboFrac >= 1) {
@@ -505,6 +528,13 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     enemyMods.comboRate = auraCombo(enemy.units, enemyLive)
     ourMods.normalBonus = 0
     enemyMods.normalBonus = 0
+    // v7.30 【威慑】: enquanto o dono inimigo está vivo com a Dissuasão ativa, o lado
+    // oposto perde 连击率 e 忍术 (field debuff — automático, sem entrada manual)
+    const deterDebuff = (units: SimUnit[], live: LiveState[]) =>
+      units.reduce((a, u, k) => (live[k].hp > 0 && live[k].deterrenceOn && u.kit.deterrence)
+        ? Math.max(a, u.kit.deterrence.comboRateDown) : a, 0)
+    ourMods.enemyDeterrence = deterDebuff(enemy.units, enemyLive)
+    enemyMods.enemyDeterrence = deterDebuff(ours.units, ourLive)
 
     // 治愈之舞 (Main Vento): rodada 3 — cura em área + limpa CC
     for (const [side, live, units] of [[ours, ourLive, ours.units], [enemy, enemyLive, enemy.units]] as [SimSide, LiveState[], SimUnit[]][]) {
@@ -523,7 +553,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       for (const i of actionOrder(ours.units)) {
         execUnit(ours.units, ourLive, ourChases, ourChakra, enemy.units, enemyLive, enemyChases,
           ourTally, enemyTally, i, enemyRhythm > 0 && round % enemyRhythm === 0, enemy.ccImmune,
-          ourMods, enemyMods)
+          ourMods, enemyMods, round)
         applyLethalChecks(enemy.units, enemyLive)
         checkDeaths(enemy.units, enemyLive)
       }
@@ -532,7 +562,7 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       for (const i of actionOrder(enemy.units)) {
         execUnit(enemy.units, enemyLive, enemyChases, enemyChakra, ours.units, ourLive, ourChases,
           enemyTally, ourTally, i, ourRhythm > 0 && round % ourRhythm === 0, false,
-          enemyMods, ourMods)
+          enemyMods, ourMods, round)
         applyLethalChecks(ours.units, ourLive)
         checkDeaths(ours.units, ourLive)
       }

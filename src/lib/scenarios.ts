@@ -47,6 +47,7 @@ function kitOf(mystic: Partial<UnitKit['mystic']>, chases: UnitKit['chases']): U
     growthRounds: 0, extraNormals: 0, reviveCharges: 0,
     aura: { chaseBonus: 0, chaseBonusSelf: 0, comboRate: 0, normalBonus: 0, teamNinPct: 0 },
     campDmg: null, onEnemyMysticChaseBonus: 0, leaderPassive: null,
+    deterrence: null, deterrenceBreak: false,
   }
 }
 

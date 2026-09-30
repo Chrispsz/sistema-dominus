@@ -834,7 +834,12 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
           <TalentStrip leaderId={r.leaderId} cfg={r.cfg} />
           {r.bestChain && (
             <div className="rounded-lg bg-stone-900/60 border border-stone-700 p-2 mb-2">
-              <p className="text-[10px] uppercase text-slate-500 mb-1">Melhor cadeia ({r.bestChain.length} golpes)</p>
+              <p className="text-[10px] uppercase text-slate-500 mb-1">
+                Melhor cadeia ({r.bestChain.length} golpes)
+                {typeof r.chainMin === 'number' && r.chainMin > 0 && r.chainMin < r.bestChain.length && (
+                  <span className="text-amber-300/80 normal-case"> · piso {r.chainMin} se 一定概率 falhar</span>
+                )}
+              </p>
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className="text-xs text-slate-300">
                   {r.bestChain.memberIdx === 0

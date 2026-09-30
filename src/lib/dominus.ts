@@ -225,6 +225,8 @@ export interface DominusResult {
   petChainGain: number
   sim: SimReport | null
   simScore: number
+  /** v7.30: PISO da melhor cadeia (nenhum 一定概率 dispara) — o TETO é metrics.maxChain (= preview do jogo). */
+  chainMin?: number
 }
 
 // ---------------- Progresso ao vivo + yields (UI fluida sem worker) ----------------
@@ -970,6 +972,20 @@ export async function optimizeDominus(
     if (c >= 3) continue
     perLeader[r.leaderId] = c + 1
     perTrio.add(trio)
+    // v7.30: piso 一定概率 só para os FINALISTAS (custo zero na varredura)
+    try {
+      const leader = LEADERS.find(l => l.id === r.leaderId)
+      if (!leader) throw new Error('líder do finalista sumiu')
+      const members = r.memberIds.map(id => NINJA_BY_ID[id] ?? null)
+      const pet = r.petName ? PETS.find(p => (p.namePt || p.name) === r.petName) ?? null : null
+      const team: Team = { leader, cfg: r.cfg, members, pet, petVariant: r.petVariantIdx ?? -1 }
+      const actionOrder = [
+        { idx: 0, mov: r.leaderMov },
+        ...r.plan.map((p, i) => ({ idx: i + 1, mov: p.mov ?? 9 })),
+      ].sort((a, b) => a.mov - b.mov).map(o => o.idx)
+      const minC = buildChains(team, hasChaseTeamBonus(leader, members), actionOrder, { includeProb: false })
+      r.chainMin = minC.length ? minC[0].length : 0
+    } catch { /* piso é cosmético — nunca derruba o ranking */ }
     final.push(r)
     if (final.length >= limit) break
   }

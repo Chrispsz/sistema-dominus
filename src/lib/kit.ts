@@ -51,6 +51,17 @@ export interface KitSkill {
   immuneScope?: 'self' | 'team' // 免疫 aplica só ao dono ou ao time
 }
 
+/**
+ * v7.30-AUTO-DERIVAÇÃO — 【威慑】 (Dissuasão, ex.: 兜[疾风传] 11020201):
+ * "此忍者无法[普攻]和[追打]并免疫[不良状态]，且存活时降低全场[20%]连击率和忍术，无法叠加"
+ * → enquanto ativa: dono NÃO faz normal nem chase, é imune a estados ruins e
+ * derruba a 连击率 e o 忍术 de TODO o campo. Derivada do detail_v2 oficial.
+ */
+export interface Deterrence {
+  comboRateDown: number // % de 连击率 que o campo perde
+  ninDown: number       // % de 忍术 que o campo perde
+}
+
 export interface UnitAura {
   chaseBonus: number     // aura passiva permanente de 追打次数 (time)
   chaseBonusSelf: number // aura própria de 追打次数
@@ -93,6 +104,8 @@ export interface UnitKit {
   campDmg: CampDmg | null          // 五山跳 (汉[五尾人柱力] e similares)
   onEnemyMysticChaseBonus: number  // 九面兽·南北三 (Mascarado): +1 após 奥义 inimiga
   leaderPassive: LeaderPassive | null // só para o Main
+  deterrence: Deterrence | null    // v7.30 【威慑】 ativa enquanto o dono não lançou mística
+  deterrenceBreak: boolean         // v7.30 【决裂】: 1º místico desativa a 威慑 + extras de normal = rodada
 }
 
 // ---------------- regexes sobre texto oficial ----------------
@@ -312,6 +325,7 @@ function parsePassiveLayer(
 ): {
   aura: UnitAura; campDmg: CampDmg | null; onEnemyMysticChaseBonus: number
   flags: KitFlag[]; extraNormals: number; reviveCharges: number
+  deterrence: Deterrence | null; deterrenceBreak: boolean
 } {
   const aura: UnitAura = { chaseBonus: 0, chaseBonusSelf: 0, comboRate: 0, normalBonus: 0, teamNinPct: 0 }
   let campDmg: CampDmg | null = null
@@ -356,7 +370,19 @@ function parsePassiveLayer(
     const tn = des.match(/小队忍者获得\[(\d+)%\]的忍术吸血和\[(\d+)%\]的忍术/)
     if (tn) aura.teamNinPct += +tn[2]
   }
-  return { aura, campDmg, onEnemyMysticChaseBonus, flags, extraNormals, reviveCharges }
+
+  // ---- v7.30 【威慑】 + 【决裂】 (auto-derivadas do detail_v2 oficial) ----
+  let deterrence: Deterrence | null = null
+  let deterrenceBreak = false
+  for (const p of passives) {
+    const des = p.des || ''
+    if (/此忍者无法\[?普攻\]?.{0,4}\[?追打\]?/.test(des)) {
+      const pct = des.match(/降低全场\[(\d+)%\]的?连击率和忍术/)
+      deterrence = { comboRateDown: pct ? +pct[1] : 20, ninDown: pct ? +pct[1] : 20 }
+    }
+    if (/首次释放奥义时，\[?威慑\]?失效/.test(des)) deterrenceBreak = true
+  }
+  return { aura, campDmg, onEnemyMysticChaseBonus, flags, extraNormals, reviveCharges, deterrence, deterrenceBreak }
 }
 
 /** Kit completo de um ninja (mística + normal + perseguições + PASSIVAS). */
@@ -381,6 +407,8 @@ export function parseNinjaKit(n: Ninja): UnitKit {
     campDmg: pas.campDmg,
     onEnemyMysticChaseBonus: pas.onEnemyMysticChaseBonus,
     leaderPassive: null,
+    deterrence: pas.deterrence,
+    deterrenceBreak: pas.deterrenceBreak,
   }
 }
 
@@ -435,6 +463,8 @@ export function parseLeaderKit(l: Leader, cfg: { mystic: number; normal: number;
     campDmg: null,
     onEnemyMysticChaseBonus: 0,
     leaderPassive,
+    deterrence: null,
+    deterrenceBreak: false,
   }
 }
 

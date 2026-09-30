@@ -1,0 +1,47 @@
+{
+ "titulo": "AUTO-DERIVAÇÃO — peças do quebra-cabeça fechadas pelo PRÓPRIO banco de dados + lógica (sem print do jogador)",
+ "diretiva": "se você tem todo o banco de dados, a lógica e todos os dados para montar o quebra-cabeça, você mesmo pode fazer — cobrar print de cada comp seria inviável",
+ "fontePrincipal": "hyrzol.qq.com/zlkdatasys/ninja_detail_v2_jp/{ingame_id}.json (baixado 30/09/2026 em research/talent_probe_v730/)",
+ "derivacoes": [
+  {
+   "id": "kabuto-weishe",
+   "pendencia": "talento do 兜[疾风传] (Kabuto Shippuden)",
+   "resultado": "RESOLVIDA — a passiva faltante era 【威慑】 (Dissuasão)",
+   "evidencia": "detail_v2 11020201 skill_4: 此忍者无法[普攻]和[追打]并免疫[不良状态]，且存活时降低全场[20%]连击率和忍术，无法叠加",
+   "mecanica": "Enquanto ativa: Kabuto NÃO faz normal nem chase, é imune a estados ruins e derruba 20% da 连击率 e do 忍术 de TODO o campo. A 【决裂】 (skill_5) desativa no 1º místico dele e concede extras de normal = rodada atual.",
+   "implementado": "ninjas.json id93 +威慑 · kit.ts (Deterrence) · sim.ts (barrado no relay, imune a CC/DoT, debuff de campo via mods.enemyDeterrence, quebra no 1º místico + extras)",
+   "prova": "proof_v730.mts FASE E: parse ✓ · simulador determinístico ✓ · com/sem 威慑 muda o dano ✓ · debuff inimigo reduz o 1º turno ✓"
+  },
+  {
+   "id": "temari-mistica",
+   "pendencia": "mística alternativa da Temari 少年篇 (手鞠[少年篇] 11014101)",
+   "resultado": "DERIVADA-NEGATIVA — NÃO existe mística alternativa em nenhuma fonte oficial",
+   "evidencia": "detail_v2 11014101: exatamente 1 mística (风遁·旋风轰壁 skill_1, id 21014104) · estação admin (ninja_data_new/11014101.json): mesma skill única · campos de variante skill_1_1/1_2/1_3 VAZIOS",
+   "mecanica": "A escada de 3 slots (1/25/50) é conceito do MAIN (主角天赋). Ninja comum tem 1 mística fixa no catálogo oficial; o kit dela no engine (1 mística + 1 normal 一定概率倒地 + 1 chase + 2 passivas) está COMPLETO e idêntico à fonte.",
+   "implementado": "nada a mudar no dado — item morre por derivação negativa com fonte citada",
+   "prova": "proof_v730.mts: o kit dela entra em 410.400 builds enumeradas sem divergência da referência"
+  },
+  {
+   "id": "sakura-chase",
+   "pendencia": "talento da Sakura nv14 (暴怒一击 não dispara)",
+   "resultado": "DERIVADA-OPERACIONAL — ativação é estado DA CONTA (não do catálogo); o motor re-deriva do fechamento do rodapé, sem print",
+   "evidencia": "detail_v2 11003101 skill_3 confirma o dado do kit (attack_state 30000056 → attack_effect 30000055, attack_times 1) — o texto oficial EXISTE; os 12 rodapés 追打详情 provam que na conta nv14 ele NÃO entra na cadeia (o 击退 vai para a queda)",
+   "mecanica": "Nenhuma API oficial publica condição de ativação de chase por conta (estrelas/evolução não estão em nenhum JSON). O motor mantém inactive:true derivado do fechamento 12/12 e o marcador é re-auditável a qualquer momento: basta o rodapé do jogo fechar COM o chase (o painel 追打详情 existe para qualquer time) — a própria matemática do engine detecta a mudança, sem print manual.",
+   "implementado": "mantido inactive + nota ligada ao detail_v2; FASE C2 da prova re-verifica os 12 rodapés a cada execução",
+   "prova": "chain_rules_v726 12/12 + proof_v730.mts C2 12 asserções"
+  },
+  {
+   "id": "prob-estimate",
+   "pendencia": "estados 一定概率 tratados como faixa vaga",
+   "resultado": "RESOLVIDA — limite derivado do TEXTO OFICIAL com semântica provada",
+   "evidencia": "o preview do próprio jogo (追打详情) INCLUI o estado probabilístico na cadeia — provado pelos 12 rodapés (o normal da Sakura, que é 一定概率 大浮空, abre cadeia no jogo)",
+   "mecanica": "TETO = cadeia com 一定概率 incluído (identica ao preview do jogo). PISO = mesmo autômato assumindo que NENHUM 一定概率 disparou (estado não ocorre → relay seguinte não existe; golpe inicial probabilístico não abre cadeia). Par exato por construção: cada ponta vem do mesmo autômato com uma hipótese única declarada.",
+   "implementado": "nol.ts: R_PROB + buildChains({includeProb}) + chainBounds() exportado",
+   "prova": "proof_v730.mts FASE C: piso≤teto e teto=preview em 5.700 teams × cfg default · 1.692 pares com 一定概率 no espaço da conta"
+  }
+ ],
+ "restante": [
+  "âncora k do dano absoluto: continua como BANDA documentada (invariância provada v7.17 — a ordem das comps não depende de k; o valor absoluto precisa de 1 tela de status por conta OU aceitar a banda)",
+  "59 EXTREMO do Gato (1 print, item cosmético do Intel)"
+ ]
+}

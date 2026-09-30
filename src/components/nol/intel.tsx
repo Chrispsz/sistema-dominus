@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button'
 import intelJson from '@/data/intel.json'
 import bossProgressionJson from '@/data/boss_progression.json'
 import chainCalibJson from '@/data/chain_calibration.json'
+import talentDerivationsJson from '@/data/talent_derivations.json'
 import ccJson from '@/data/community_comps.json'
 import { leaderAvatarUrl, LEADER_BY_ID, NINJA_BY_ID } from '@/lib/nol'
 import { NinjaFace } from './ui-bits'
@@ -90,6 +91,7 @@ export default function Intel({ ownedIds, goToDominus }: {
   const petTrials = (bossProgressionJson as { petTrials?: Record<string, unknown> }).petTrials
   const summonsInfo = (bossProgressionJson as { summons?: Record<string, unknown> }).summons
   const chainCalib = chainCalibJson as unknown as { titulo: string; regras: string[]; validacao: string[]; diagnosticoAnterior: string[]; revisar: string[] }
+  const derivations = talentDerivationsJson as unknown as { titulo: string; diretiva: string; fontePrincipal: string; derivacoes: { id: string; pendencia: string; resultado: string; evidencia: string; mecanica: string; implementado: string; prova: string }[] }
   const gatoHp = ((gatoCurve?.hpByLevel ?? {}) as Record<string, number>)
   const gatoRevisar = ((gatoCurve?.revisar ?? []) as string[])
   const GATO_HP_ORDEM = ['37/normal', '37/dificil', '37/extremo', '47/normal', '47/dificil', '47/extremo', '59/normal', '59/dificil', '59/extremo']
@@ -531,6 +533,21 @@ export default function Intel({ ownedIds, goToDominus }: {
               <p className="text-[11px] text-emerald-100/85 leading-relaxed">✅ DOR RESOLVIDA: a API oficial (tls_list/list.json) traz as 12 clássicas (6S/5A/1B) com as 4 skills COMPLETAS cada — salvas em summons_official.json; NÃO precisa mais print habilidade por habilidade para as clássicas. As NOVAS (深作, 蛤蟆寅, panda…) não estão na API → 1 print de long-press por invocação nova.</p>
               <p className="text-[11px] text-emerald-100/85 leading-relaxed">🎮 Tela (29/09): ordenar por raridade/追打/造成 · skills só por LONG-PRESS (limitação do jogo) · fragments S 0/40 · 9 S ainda não convocadas · 深作 2★, 蛤蟆寅 2★, 小蛞蝓 4★ de 6.</p>
               <p className="text-[11px] text-amber-200/90 leading-relaxed">⚖️ REGRA DE OURO confirmada pela tela: &lsquo;cada invocação dá bônus a TODOS os ninjas em campo&rsquo; = multiplicador UNIFORME → não muda a ESCOLHA (invariância), entra no k da conta.</p>
+            </div>
+          )}
+          {chainCalib && (
+            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 mb-3">
+              <p className="text-[11px] font-black text-emerald-200 mb-1">🧩 AUTO-DERIVAÇÃO v7.30 — o motor fecha as próprias peças (banco oficial + lógica, sem print)</p>
+              <p className="text-[10px] text-emerald-100/60 leading-relaxed mb-1">“{derivations.diretiva}” · fonte: {derivations.fontePrincipal}</p>
+              {derivations.derivacoes.map((d, i) => (
+                <div key={i} className="mb-1.5">
+                  <p className="text-[11px] text-emerald-200/95 leading-relaxed">🔸 <b>{d.pendencia}</b> → {d.resultado}</p>
+                  <p className="text-[10px] text-emerald-100/70 leading-relaxed">📋 {d.evidencia}</p>
+                  <p className="text-[10px] text-emerald-100/70 leading-relaxed">⚙️ {d.mecanica}</p>
+                  <p className="text-[10px] text-amber-200/70 leading-relaxed">🧪 {d.prova}</p>
+                </div>
+              ))}
+              <p className="text-[10px] text-rose-100/60 leading-relaxed">⏳ Restante: banda do dano absoluto (âncora k — a ordem das comps já é invariante) · 59 EXTREMO do Gato (cosmético).</p>
             </div>
           )}
           {chainCalib && (
