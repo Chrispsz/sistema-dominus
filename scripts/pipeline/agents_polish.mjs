@@ -220,8 +220,9 @@ export async function selftaskPolish(state) {
     }
     changes.push(`✅ âncoras: ${hrefs.size} href="#…" com destino válido`);
 
-    // (e) ledger: nenhum agente em falha consecutiva
-    const failing = Object.entries(state?.runs || {}).filter(([, r]) => (r?.consecutiveFails || 0) > 0).map(([k]) => k);
+    // (e) ledger: nenhum agente em falha consecutiva (exceto ele próprio —
+    // senão uma falha antiga do polish o trancaria para sempre)
+    const failing = Object.entries(state?.runs || {}).filter(([k, r]) => k !== 'selftask-polish' && (r?.consecutiveFails || 0) > 0).map(([k]) => k);
     if (failing.length) {
       return { ok: false, error: `agentes com falha consecutiva: ${failing.join(', ')}`, changes, summary: '', ms: Date.now() - t0 };
     }

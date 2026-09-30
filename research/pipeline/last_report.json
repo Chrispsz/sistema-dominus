@@ -1,27 +1,13 @@
 {
- "ranAt": "2026-09-30T12:36:35.173Z",
- "ranAtBrt": "2026-09-30 09:36 BRT",
- "mode": "full",
+ "ranAt": "2026-09-30T12:37:28.560Z",
+ "ranAtBrt": "2026-09-30 09:37 BRT",
+ "mode": "watchdog",
  "agents": [
   {
-   "id": "proof-engine",
-   "ok": true,
-   "attempts": 1,
-   "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
-   "error": ""
-  },
-  {
    "id": "selftask-detox",
-   "ok": false,
-   "attempts": 2,
-   "summary": "",
-   "error": "ENOENT: no such file or directory, open '/home/z/my-project/research/pipeline/ui_health.json'"
-  },
-  {
-   "id": "selftask-redesign",
    "ok": true,
    "attempts": 1,
-   "summary": "redesign: paleta 8 famílias · 16 trocas",
+   "summary": "detox: 8 famílias de cor · 0 fontes ilegíveis · 0 autofix",
    "error": ""
   },
   {
@@ -29,11 +15,10 @@
    "ok": false,
    "attempts": 2,
    "summary": "",
-   "error": "agentes com falha consecutiva: selftask-detox"
+   "error": "agentes com falha consecutiva: selftask-polish"
   }
  ],
  "failed": [
-  "selftask-detox",
   "selftask-polish"
  ]
 }

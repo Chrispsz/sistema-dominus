@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-09-30T12:37:28.411Z",
+ "updatedAt": "2026-09-30T12:38:08.104Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-30T11:22:58.618Z",
@@ -1864,20 +1864,40 @@
    ]
   },
   "selftask-polish": {
-   "at": "2026-09-30T12:37:28.411Z",
-   "atBrt": "2026-09-30 09:37 BRT",
-   "status": "falha",
-   "attempts": 2,
-   "ms": 7519,
+   "at": "2026-09-30T12:38:08.104Z",
+   "atBrt": "2026-09-30 09:38 BRT",
+   "status": "ok",
+   "attempts": 1,
+   "ms": 15046,
    "changes": [
     "✅ tsc --noEmit: 0 erros",
     "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
-    "✅ âncoras: 0 href=\"#…\" com destino válido"
+    "✅ âncoras: 0 href=\"#…\" com destino válido",
+    "✅ ledger: nenhum agente em falha consecutiva",
+    "✅ git_sync: carimbo de commit em BRT (America/Sao_Paulo)",
+    "ℹ️ eslint: sem resumo (informativo)"
    ],
-   "summary": "",
-   "error": "agentes com falha consecutiva: selftask-polish",
-   "consecutiveFails": 2,
+   "summary": "polish: tsc 0 erros · chaves ok · âncoras ok · ledger ok · carimbo BRT ok",
+   "error": "",
+   "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-09-30T12:38:08.104Z",
+     "atBrt": "2026-09-30 09:38 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 15046,
+     "changes": [
+      "✅ tsc --noEmit: 0 erros",
+      "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
+      "✅ âncoras: 0 href=\"#…\" com destino válido",
+      "✅ ledger: nenhum agente em falha consecutiva",
+      "✅ git_sync: carimbo de commit em BRT (America/Sao_Paulo)",
+      "ℹ️ eslint: sem resumo (informativo)"
+     ],
+     "summary": "polish: tsc 0 erros · chaves ok · âncoras ok · ledger ok · carimbo BRT ok",
+     "error": ""
+    },
     {
      "at": "2026-09-30T12:37:28.411Z",
      "atBrt": "2026-09-30 09:37 BRT",
@@ -2620,9 +2640,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-09-30T12:37:05.431Z",
+  "at": "2026-09-30T12:37:53.057Z",
   "atBrt": "2026-09-30 09:37 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-09-30 09:37 BRT"
+ "updatedAtBrt": "2026-09-30 09:38 BRT"
 }
