@@ -78,7 +78,11 @@ export function startScheduler() {
   for (const j of SCHEDULE) log(`  · ${j.job.padEnd(14)} ${j.timesBrt.join(' / ').padEnd(14)} (${j.agents.join(', ')})`);
   const lv0 = loadLive();
   if (lv0?.campaign) log(`🔥 CAMPANHA DE POLIMENTO ativa: ${lv0.campaign.left}/${lv0.campaign.of} rodadas restantes · intervalo ${lv0.intervalMin} min · agentes: ${lv0.agents.join(', ')}`);
-  setInterval(() => { for (const j of SCHEDULE) { const je = effective(j); if (dueNow(je)) fire(je); } }, 60_000);
+  // v7.35 — selftask-ciclo NÃO é mais disparado por relógio: é o WORKER
+  // LONG-RUNNING (worker_core.mjs) que roda a rodada imediatamente e encadeia
+  // a próxima (roda → dorme intervalo → roda de novo). Aqui ficam só os jobs
+  // que são de fato compromissos de horário (feed 06:30/18:30, polish, varredura).
+  setInterval(() => { for (const j of SCHEDULE) { if (j.job === 'selftask-ciclo') continue; const je = effective(j); if (dueNow(je)) fire(je); } }, 60_000);
   return true;
 }
 
