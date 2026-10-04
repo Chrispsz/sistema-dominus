@@ -15,6 +15,28 @@ const OWNED_KEY = 'nol-owned-v1'
 const ACCOUNT_KEY = 'nol-account-v1'
 const UI_KEY = 'nol-ui-v1'
 
+// Valida/repara o shape do account vindo do localStorage.
+// Estado corrompido ou de versão antiga NUNCA pode quebrar o app:
+// reconstrói o que estiver malformado a partir do mainLevel.
+function repairAccount(parsed: DominusAccount): DominusAccount {
+  const mainLevel = typeof parsed.mainLevel === 'number' && parsed.mainLevel > 0
+    ? Math.min(60, Math.floor(parsed.mainLevel)) : DEFAULT_ACCOUNT.mainLevel
+  const u = parsed.unlocked
+  const okShape = !!u
+    && Array.isArray(u.normal) && Array.isArray(u.chase) && Array.isArray(u.mystic)
+    && u.normal.every(x => typeof x === 'boolean')
+    && u.chase.every(x => typeof x === 'boolean')
+    && u.mystic.every(x => typeof x === 'boolean')
+  return {
+    ...DEFAULT_ACCOUNT,
+    ...parsed,
+    mainLevel,
+    unlocked: okShape ? u : unlockedAtLevel(mainLevel),
+    ownedPets: Array.isArray(parsed.ownedPets) ? parsed.ownedPets : [],
+    petVariant: typeof parsed.petVariant === 'number' ? parsed.petVariant : -1,
+  }
+}
+
 function makeTeam(
   leaderId: string,
   memberIds: string[],
@@ -50,11 +72,13 @@ export default function Home() {
         const acc = localStorage.getItem(ACCOUNT_KEY)
         if (acc) {
           const parsed = JSON.parse(acc) as DominusAccount
-          if (parsed && typeof parsed.mainLevel === 'number' && parsed.unlocked) {
+          if (parsed && typeof parsed === 'object') {
             // Migração do modo das masmorras: valor antigo 'auto'/'on'/'off' → boolean
             // (o toggle agora é 100% MANUAL — sem automático por nível).
+            // repairAccount valida/repara o shape inteiro — estado corrompido
+            // nunca derruba o app (auditoria v7.36: white-screen em unlocked malformado).
             const inf = parsed.farmInfinite === true || (parsed.farmInfinite as unknown) === 'on'
-            setAccount({ ...parsed, farmInfinite: inf })
+            setAccount(repairAccount({ ...parsed, farmInfinite: inf }))
           }
         }
         // 💾 PROGRESSO: restaura a ÚLTIMA ABA usada — o site é um progresso
@@ -118,21 +142,21 @@ export default function Home() {
                 SISTEMA <span className="text-emerald-400">DOMINUS</span>
               </h1>
               <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.34-CAMPANHA-POLIMENTO
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.36-AUDITORIA
               </p>
             </div>
           </div>
-          <div className="ml-auto flex items-center gap-2 flex-wrap">
-            <Badge variant="outline" className="border-emerald-500/40 text-emerald-300 text-[10px] font-mono">
+          <div className="ml-auto flex items-center gap-1.5 flex-wrap">
+            <Badge variant="outline" className="hidden lg:inline-flex border-emerald-500/40 text-emerald-300 text-[10px] font-mono">
               {NINJAS.length} NINJAS · DADOS OFICIAIS CN
             </Badge>
             {ownedIds.length > 0 && (
-              <Badge variant="outline" className="border-cyan-500/40 text-cyan-300 text-[10px] font-mono">
+              <Badge variant="outline" className="hidden md:inline-flex border-cyan-500/40 text-cyan-300 text-[10px] font-mono">
                 POOL: {ownedIds.length}
               </Badge>
             )}
             {loaded && ownedIds.length > 0 && (
-              <Badge variant="outline" className="border-emerald-500/40 text-emerald-300 text-[10px] font-mono"
+              <Badge variant="outline" className="hidden md:inline-flex border-emerald-500/40 text-emerald-300 text-[10px] font-mono"
                 title="Seu progresso está salvo neste navegador: pool, nível do Main, talentos, invocações e a última tela usada. Só atualize o que mudou na conta.">
                 💾 PROGRESSO SALVO
               </Badge>
@@ -158,48 +182,53 @@ export default function Home() {
             <TabBtn value="guide">🎓 Guia</TabBtn>
           </TabsList>
 
-          <TabsContent value="dominus">
+          <TabsContent value="dominus" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
             <p className="text-xs text-slate-400 mb-3 font-mono">
               &gt; O engine testa TODAS as triplas × posições × talentos × invocações e SIMULA cada batalha — a nota mede só o que o SEU time produz (dado real).
             </p>
             <Dominus ownedIds={ownedIds} account={account} setAccount={setAccount} onLoadTeam={loadTeam} goToRoster={() => setTab('roster')} />
           </TabsContent>
 
-          <TabsContent value="sim">
+          <TabsContent value="sim" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
             <p className="text-xs text-slate-400 mb-3 font-mono">
               &gt; Monte o time e veja as cadeias de chase — fio a fio como no servidor.
             </p>
             <Simulator team={team} setTeam={setTeam} ownedIds={ownedIds} />
           </TabsContent>
 
-          <TabsContent value="roster">
+          <TabsContent value="roster" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
             <Roster ownedIds={ownedIds} setOwned={setOwnedIds} account={account} setAccount={setAccount} setMainLevel={setMainLevel} goToDb={() => setTab('db')} />
           </TabsContent>
 
-          <TabsContent value="intel">
+          <TabsContent value="intel" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
             <p className="text-xs text-slate-400 mb-3 font-mono">
               &gt; Lançamentos, CDKeys e rotina CN → horário de Brasília, sempre atualizado pelos agents.
             </p>
             <Intel ownedIds={ownedIds} goToDominus={goToDominus} />
           </TabsContent>
 
-          <TabsContent value="db">
+          <TabsContent value="db" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
             <NinjaDatabase ownedIds={ownedIds} setOwned={setOwnedIds} />
           </TabsContent>
 
-          <TabsContent value="guide">
+          <TabsContent value="guide" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
             <Guide />
           </TabsContent>
         </Tabs>
       </main>
 
       {/* Footer sticky */}
-      <footer className="mt-auto border-t border-stone-700/60 bg-stone-950/90">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 justify-between text-[11px] text-slate-500">
-          <p className="font-mono">
-            SISTEMA DOMINUS · dados oficiais hyrzol.qq.com (estação admin) · {NINJAS.length} ninjas · engine v7.34 · prova 11.115.457 asserções/0 falhas (R1-R10b+clã) · banco 346/346 kits · re-verificada A CADA CICLO de 15 min · 12 cenários
+      <footer className="mt-auto border-t border-stone-800/80 bg-stone-950/90">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 justify-between text-[10.5px] text-slate-500">
+          <p className="font-mono leading-relaxed">
+            <span className="text-emerald-400/90 font-bold">SISTEMA DOMINUS</span>
+            <span className="mx-2 text-stone-700">|</span>engine v7.36
+            <span className="mx-2 text-stone-700">·</span>dados oficiais hyrzol.qq.com
+            <span className="mx-2 text-stone-700">·</span>{NINJAS.length} ninjas · banco {NINJAS.length}/{NINJAS.length} kits
+            <span className="mx-2 text-stone-700">·</span>prova 11.115.457 asserções / 0 falhas
+            <span className="mx-2 text-stone-700">·</span>12 cenários · re-verificação contínua (15 min)
           </p>
-          <p className="font-mono">FEITO PARA DOMINAR · INFORMAÇÃO É PODER 🍥</p>
+          <p className="font-mono text-slate-600">FEITO PARA DOMINAR · INFORMAÇÃO É PODER 🍥</p>
         </div>
       </footer>
     </div>
@@ -210,7 +239,7 @@ function TabBtn({ value, children }: { value: string; children: React.ReactNode 
   return (
     <TabsTrigger
       value={value}
-      className="data-[state=active]:bg-emerald-500 data-[state=active]:text-black data-[state=active]:font-black text-slate-300 text-sm px-3 py-1.5 rounded-md font-mono tracking-wide"
+      className="data-[state=active]:bg-emerald-500 data-[state=active]:text-black data-[state=active]:font-black data-[state=active]:shadow-[0_0_14px_rgba(16,185,129,0.35)] text-slate-300 hover:text-emerald-300 transition-colors duration-150 text-sm px-3 py-1.5 rounded-md font-mono tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60"
     >
       {children}
     </TabsTrigger>

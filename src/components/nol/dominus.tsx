@@ -965,9 +965,11 @@ function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
 
 /** Total de slots de talento desbloqueados (normal+chase+mística). */
 function talentCount(a: DominusAccount): number {
-  return a.unlocked.normal.filter(Boolean).length +
-    a.unlocked.chase.filter(Boolean).length +
-    a.unlocked.mystic.filter(Boolean).length
+  // Defensivo: estado malformado no localStorage não pode derrubar o app
+  // (auditoria v7.36). Shape esperado: { normal: boolean[], chase: boolean[], mystic: boolean[] }.
+  const u = a?.unlocked
+  const cnt = (x?: unknown) => (Array.isArray(x) ? x.filter(Boolean).length : 0)
+  return cnt(u?.normal) + cnt(u?.chase) + cnt(u?.mystic)
 }
 
 /** Resolve o id da invocação pelo nome (badge → Simulador); aceita PT-BR e CN. */

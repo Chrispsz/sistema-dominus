@@ -80,10 +80,10 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
                       {kind === 'normal' ? 'Ataque Normal' : kind === 'chase' ? 'Chase' : 'Jutsu Místico'}
                     </p>
                     <div className="space-y-1">
-                      {account.unlocked[kind].map((on, i) => (
+                      {(account.unlocked?.[kind] ?? []).map((on, i) => (
                         <button
                           key={i}
-                          onClick={() => setAccount({ ...account, unlocked: { ...account.unlocked, [kind]: account.unlocked[kind].map((v, j) => j === i ? !v : v) } })}
+                          onClick={() => setAccount({ ...account, unlocked: { ...account.unlocked, [kind]: (account.unlocked?.[kind] ?? []).map((v, j) => j === i ? !v : v) } })}
                           className={`w-full text-[10px] px-1.5 py-1 rounded border font-mono ${on
                             ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300'
                             : 'border-stone-700 bg-stone-900/50 text-slate-600 line-through'}`}
