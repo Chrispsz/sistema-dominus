@@ -1,792 +1,792 @@
 [
- {
-  "id": "62",
-  "ingameId": "14001101",
-  "name": "疾风舞者",
-  "namePt": "Mestre do Vento",
-  "grade": "S",
-  "element": "Vento",
-  "elementCn": "风",
-  "elementIcon": "🌪️",
-  "tags": [
-   "Konoha"
-  ],
-  "stats": {
-   "life": 100,
-   "attack": 70,
-   "defense": 80,
-   "ninjutsu": 70,
-   "resistance": 80
+  {
+    "id": "62",
+    "ingameId": "14001101",
+    "name": "疾风舞者",
+    "namePt": "Mestre do Vento",
+    "grade": "S",
+    "element": "Vento",
+    "elementCn": "风",
+    "elementIcon": "🌪️",
+    "tags": [
+      "Konoha"
+    ],
+    "stats": {
+      "life": 100,
+      "attack": 70,
+      "defense": 80,
+      "ninjutsu": 70,
+      "resistance": 80
+    },
+    "intro": "Protagonista muito flexível: os clones atacam e defendem ao mesmo tempo, mas caem rápido contra foco de dano (Zabuza, Lâmina da Noite). A Dança Curativa tem cura alta e vira lutas perdidas; a Dança de Inspiração é o místico mais usado e combina com tudo. Ponto fraco: a 1ª rodada — proteja-se do burst de abertura.",
+    "mystics": [
+      {
+        "name": "【风遁·旋风术】",
+        "des": "对敌小队[2]体造成[80%]伤害，选定目标附带[目盲]。{必杀时伤害提升30%。}",
+        "skillId": "24001110",
+        "effects": [],
+        "chakra": 20,
+        "cooldown": 2,
+        "entryCooldown": 0
+      },
+      {
+        "name": "【大玉螺旋丸】",
+        "des": "对敌小队[4]体造成[75%]伤害，选定目标附带[击退]和[打断]。{必杀时伤害提升30%。}",
+        "skillId": "24001112",
+        "effects": [
+          "30000056"
+        ],
+        "chakra": 40,
+        "cooldown": 3,
+        "entryCooldown": 1
+      },
+      {
+        "name": "【激励之舞】",
+        "des": "自身以外的全小队忍者奥义冷却立即减少[2]，并驱散全部[不良状态]。{必杀时自身获得[1]次额外普攻。}",
+        "skillId": "24001114",
+        "effects": [],
+        "chakra": 0,
+        "cooldown": 3,
+        "entryCooldown": 1
+      }
+    ],
+    "normals": [
+      {
+        "name": "【旋风之舞】",
+        "des": "对正面敌人造成[50%]伤害，大概率造成[小浮空]并使小队获得[20%]连击率增益至回合结束。",
+        "skillId": "24001101",
+        "effects": [
+          "30000054"
+        ]
+      },
+      {
+        "name": "【横扫】",
+        "des": "对敌方小队前排造成[60%]伤害，一定概率造成[击退]。",
+        "skillId": "24001104",
+        "effects": [
+          "30000056"
+        ]
+      },
+      {
+        "name": "影分身之术",
+        "des": "召唤[1到2]体[5%]生命的影分身，可普攻正面敌人，大概率造成[小浮空]。",
+        "skillId": "24001107",
+        "effects": [
+          "30000054"
+        ]
+      }
+    ],
+    "chases": [
+      {
+        "name": "【风遁·吹飞】",
+        "des": "追打[小浮空]，造成[25%]伤害和[大浮空]。",
+        "skillId": "24001116",
+        "triggers": [
+          "30000054"
+        ],
+        "effects": [
+          "30000055"
+        ],
+        "allEffects": [
+          "30000054",
+          "30000055"
+        ],
+        "times": 1
+      },
+      {
+        "name": "【击坠螺旋丸】",
+        "des": "追打[击退]，造成[25%]伤害和[倒地]。",
+        "skillId": "24001117",
+        "triggers": [
+          "30000056"
+        ],
+        "effects": [
+          "30000053"
+        ],
+        "allEffects": [
+          "30000056",
+          "30000053"
+        ],
+        "times": 1
+      },
+      {
+        "name": "【风遁·风之连刃】",
+        "des": "追打[大浮空]，造成[25%]伤害和[击退]。",
+        "skillId": "24001118",
+        "triggers": [
+          "30000055"
+        ],
+        "effects": [
+          "30000056"
+        ],
+        "allEffects": [
+          "30000055",
+          "30000056"
+        ],
+        "times": 1
+      }
+    ],
+    "passivesA": [
+      {
+        "name": "【风遁忍者强化】",
+        "des": "战斗开始时，己方小队至多[3]体风属性忍者获得[40%]忍术和体术增益，持续[3]回合。"
+      },
+      {
+        "name": "【治愈之舞】",
+        "des": "第[3]回合开始时，为己方小队[4]体忍者施加[40%]忍术的治疗，并驱散全部[不良状态]。"
+      },
+      {
+        "name": "【超级色诱·后宫术】",
+        "des": "战斗开始时，对敌方阵营至多[7]体男性忍者造成[虚弱]。"
+      }
+    ],
+    "passivesB": [
+      {
+        "name": "【多重影分身之术】",
+        "des": "战斗开始时，召唤3体[5%]生命的影分身，可普攻正面敌人，大概率造成[小浮空]。"
+      },
+      {
+        "name": "【女王气势】",
+        "des": "小队内每存在[1]位女性忍者，疾风舞者提升[15%]忍术和体术，至多提升[45%]。"
+      },
+      {
+        "name": "【查克拉激活】",
+        "des": "此忍者每次追打时恢复[20]查克拉，并提升[15%]忍术，每回合至多触发[2]次。"
+      }
+    ],
+    "img": {
+      "avatar": "https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/62/avatar.png",
+      "painting": "https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-f.png"
+    }
   },
-  "intro": "疾风舞者是一个很灵活的主角。她的分身攻守兼备，但是容易被再不斩或者黑夜之刃连续连续击破分身。治愈之舞有很高的治疗效果，往往有逆转之效。激励之舞是疾风舞者的比较常用的奥义，搭配范围很广。疾风舞者在首回合的优势比较欠缺，尤其需要防备来自首回合的攻击。",
-  "mystics": [
-   {
-    "name": "【风遁·旋风术】",
-    "des": "对敌小队[2]体造成[80%]伤害，选定目标附带[目盲]。{必杀时伤害提升30%。}",
-    "skillId": "24001110",
-    "effects": [],
-    "chakra": 20,
-    "cooldown": 2,
-    "entryCooldown": 0
-   },
-   {
-    "name": "【大玉螺旋丸】",
-    "des": "对敌小队[4]体造成[75%]伤害，选定目标附带[击退]和[打断]。{必杀时伤害提升30%。}",
-    "skillId": "24001112",
-    "effects": [
-     "30000056"
+  {
+    "id": "63",
+    "ingameId": "14001201",
+    "name": "黑夜之刃",
+    "namePt": "Mestre do Raio",
+    "grade": "S",
+    "element": "Raio",
+    "elementCn": "雷",
+    "elementIcon": "⚡",
+    "tags": [
+      "Konoha",
+      "Portador de Espada"
     ],
-    "chakra": 40,
-    "cooldown": 3,
-    "entryCooldown": 1
-   },
-   {
-    "name": "【激励之舞】",
-    "des": "自身以外的全小队忍者奥义冷却立即减少[2]，并驱散全部[不良状态]。{必杀时自身获得[1]次额外普攻。}",
-    "skillId": "24001114",
-    "effects": [],
-    "chakra": 0,
-    "cooldown": 3,
-    "entryCooldown": 1
-   }
-  ],
-  "normals": [
-   {
-    "name": "【旋风之舞】",
-    "des": "对正面敌人造成[50%]伤害，大概率造成[小浮空]并使小队获得[20%]连击率增益至回合结束。",
-    "skillId": "24001101",
-    "effects": [
-     "30000054"
-    ]
-   },
-   {
-    "name": "【横扫】",
-    "des": "对敌方小队前排造成[60%]伤害，一定概率造成[击退]。",
-    "skillId": "24001104",
-    "effects": [
-     "30000056"
-    ]
-   },
-   {
-    "name": "影分身之术",
-    "des": "召唤[1到2]体[5%]生命的影分身，可普攻正面敌人，大概率造成[小浮空]。",
-    "skillId": "24001107",
-    "effects": [
-     "30000054"
-    ]
-   }
-  ],
-  "chases": [
-   {
-    "name": "【风遁·吹飞】",
-    "des": "追打[小浮空]，造成[25%]伤害和[大浮空]。",
-    "skillId": "24001116",
-    "triggers": [
-     "30000054"
+    "stats": {
+      "life": 100,
+      "attack": 70,
+      "defense": 80,
+      "ninjutsu": 70,
+      "resistance": 80
+    },
+    "intro": "Mestre da saída de dano: sozinho já carrega a luta. O ataque normal Relâmpago ganha crítico e a Espada Assassina Elétrica varre clones. Todos os místicos são ofensivos e as passivas puxam o jogo individual (há opção de sinergia com portadores de lâmina). Dano altíssimo, vida baixa — posicione com cuidado.",
+    "mystics": [
+      {
+        "name": "【拔刀斩】",
+        "des": "对一横排忍者造成[80%]伤害，选定目标附带[封穴]。{必杀时伤害提升30%。}",
+        "skillId": "24001210",
+        "effects": [
+          "40000203"
+        ],
+        "chakra": 20,
+        "cooldown": 3,
+        "entryCooldown": 0
+      },
+      {
+        "name": "【雷遁·千鸟刀】",
+        "des": "对敌小队[6]体造成[80%]伤害，选定目标附带[击退]和[麻痹]。{必杀时伤害提升30%。}",
+        "skillId": "24001212",
+        "effects": [
+          "30000056"
+        ],
+        "chakra": 40,
+        "cooldown": 2,
+        "entryCooldown": 1
+      },
+      {
+        "name": "【雷遁铠甲】",
+        "des": "使黑夜之刃获得[2]次额外普攻，并免疫[不良状态]至回合末。{必杀时额外普攻+[1]。}",
+        "skillId": "24001214",
+        "effects": [],
+        "chakra": 20,
+        "cooldown": 3,
+        "entryCooldown": 0
+      }
     ],
-    "effects": [
-     "30000055"
+    "normals": [
+      {
+        "name": "【一闪】",
+        "des": "对正面敌人造成[70%]伤害，一定概率造成[倒地]和暴击。",
+        "skillId": "24001203",
+        "effects": [
+          "30000053"
+        ]
+      },
+      {
+        "name": "【雷光暗杀剑】",
+        "des": "对生命最低的敌人造成[70%]伤害，一定概率造成[大浮空]。",
+        "skillId": "24001204",
+        "effects": [
+          "30000055"
+        ]
+      },
+      {
+        "name": "【凝神】",
+        "des": "恢复[20]查克拉并驱散1层[不良状态]，一定概率恢复[10%]忍术的生命。",
+        "skillId": "24001207",
+        "effects": []
+      }
     ],
-    "allEffects": [
-     "30000054",
-     "30000055"
+    "chases": [
+      {
+        "name": "【雷光奈落剑】",
+        "des": "追打[倒地]，造成[20%]伤害和[小浮空]，每回合至多触发[2]次。",
+        "skillId": "24001217",
+        "triggers": [
+          "30000053"
+        ],
+        "effects": [
+          "30000054"
+        ],
+        "allEffects": [
+          "30000053",
+          "30000054"
+        ],
+        "times": 2
+      },
+      {
+        "name": "【落叶斩】",
+        "des": "追打[击退]，造成[25%]伤害和[倒地]。",
+        "skillId": "24001225",
+        "triggers": [
+          "30000056"
+        ],
+        "effects": [
+          "30000053"
+        ],
+        "allEffects": [
+          "30000056",
+          "30000053"
+        ],
+        "times": 1
+      },
+      {
+        "name": "弦月斩",
+        "des": "追打[小浮空]，造成[25%]伤害和[击退]。",
+        "skillId": "24001216",
+        "triggers": [
+          "30000054"
+        ],
+        "effects": [
+          "30000056"
+        ],
+        "allEffects": [
+          "30000054",
+          "30000056"
+        ],
+        "times": 1
+      }
     ],
-    "times": 1
-   },
-   {
-    "name": "【击坠螺旋丸】",
-    "des": "追打[击退]，造成[25%]伤害和[倒地]。",
-    "skillId": "24001117",
-    "triggers": [
-     "30000056"
+    "passivesA": [
+      {
+        "name": "【雷遁忍者强化】",
+        "des": "战斗开始时，己方小队至多[3]体雷属性忍者获得[40%]忍术和体术增益，持续[3]回合。"
+      },
+      {
+        "name": "【战场的历练】",
+        "des": "战场上每存在[1]个阵亡忍者，己方小队忍者获得[6%]的体术吸血和[12%]的体术，至多叠加[4]层。"
+      },
+      {
+        "name": "【无双】",
+        "des": "此忍者奥义击败敌人时奥义冷却降低至[1]；普攻击败敌人时获得[1]次额外普攻。"
+      }
     ],
-    "effects": [
-     "30000053"
+    "passivesB": [
+      {
+        "name": "【先发制人】",
+        "des": "战斗开始时，自身获得[100]必杀点和[20%]暴击率增益，持续[2]回合。"
+      },
+      {
+        "name": "【鬼人】",
+        "des": "此忍者每回合进行[2]次普攻。"
+      },
+      {
+        "name": "【武者的根性】",
+        "des": "战斗开始时，为[3]体刀技忍者施加[100%]抗性和免疫[不良状态]的增益，持续[2]回合。"
+      }
     ],
-    "allEffects": [
-     "30000056",
-     "30000053"
-    ],
-    "times": 1
-   },
-   {
-    "name": "【风遁·风之连刃】",
-    "des": "追打[大浮空]，造成[25%]伤害和[击退]。",
-    "skillId": "24001118",
-    "triggers": [
-     "30000055"
-    ],
-    "effects": [
-     "30000056"
-    ],
-    "allEffects": [
-     "30000055",
-     "30000056"
-    ],
-    "times": 1
-   }
-  ],
-  "passivesA": [
-   {
-    "name": "【风遁忍者强化】",
-    "des": "战斗开始时，己方小队至多[3]体风属性忍者获得[40%]忍术和体术增益，持续[3]回合。"
-   },
-   {
-    "name": "【治愈之舞】",
-    "des": "第[3]回合开始时，为己方小队[4]体忍者施加[40%]忍术的治疗，并驱散全部[不良状态]。"
-   },
-   {
-    "name": "【超级色诱·后宫术】",
-    "des": "战斗开始时，对敌方阵营至多[7]体男性忍者造成[虚弱]。"
-   }
-  ],
-  "passivesB": [
-   {
-    "name": "【多重影分身之术】",
-    "des": "战斗开始时，召唤3体[5%]生命的影分身，可普攻正面敌人，大概率造成[小浮空]。"
-   },
-   {
-    "name": "【女王气势】",
-    "des": "小队内每存在[1]位女性忍者，疾风舞者提升[15%]忍术和体术，至多提升[45%]。"
-   },
-   {
-    "name": "【查克拉激活】",
-    "des": "此忍者每次追打时恢复[20]查克拉，并提升[15%]忍术，每回合至多触发[2]次。"
-   }
-  ],
-  "img": {
-   "avatar": "https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/62/avatar.png",
-   "painting": "https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-f.png"
-  }
- },
- {
-  "id": "63",
-  "ingameId": "14001201",
-  "name": "黑夜之刃",
-  "namePt": "Mestre do Raio",
-  "grade": "S",
-  "element": "Raio",
-  "elementCn": "雷",
-  "elementIcon": "⚡",
-  "tags": [
-   "Konoha",
-   "Portador de Espada"
-  ],
-  "stats": {
-   "life": 100,
-   "attack": 70,
-   "defense": 80,
-   "ninjutsu": 70,
-   "resistance": 80
+    "img": {
+      "avatar": "https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/63/avatar.png",
+      "painting": "https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-l.png"
+    }
   },
-  "intro": "黑夜之刃是一个输出型的主角。他的单兵作战能力相当高，往往一个人就能承担输出的重任。普通一闪拥有暴击加成，雷光暗杀剑的分身清理能力很高。他的奥义都具备相当的攻击性。被动技能一般以单兵作战为主，但是也有配合带刀忍者团体作战的武者根性。黑夜之刃的输出能力高，但是生存能力相对较低，值得注意。",
-  "mystics": [
-   {
-    "name": "【拔刀斩】",
-    "des": "对一横排忍者造成[80%]伤害，选定目标附带[封穴]。{必杀时伤害提升30%。}",
-    "skillId": "24001210",
-    "effects": [
-     "40000203"
+  {
+    "id": "64",
+    "ingameId": "14001301",
+    "name": "碧蓝之牙",
+    "namePt": "Mestre da Água",
+    "grade": "S",
+    "element": "Água",
+    "elementCn": "水",
+    "elementIcon": "💧",
+    "tags": [
+      "Konoha"
     ],
-    "chakra": 20,
-    "cooldown": 3,
-    "entryCooldown": 0
-   },
-   {
-    "name": "【雷遁·千鸟刀】",
-    "des": "对敌小队[6]体造成[80%]伤害，选定目标附带[击退]和[麻痹]。{必杀时伤害提升30%。}",
-    "skillId": "24001212",
-    "effects": [
-     "30000056"
+    "stats": {
+      "life": 100,
+      "attack": 70,
+      "defense": 80,
+      "ninjutsu": 70,
+      "resistance": 80
+    },
+    "intro": "Especialista em cura, controle e veneno, com sobrevivência alta. O chase de controle é dos melhores do jogo e a cura sustenta o time inteiro — a médica mais confiável. Tem dano próprio (Corte de Adaga, Chicote de Água) e o clone de água protege e trata o fundo do esquadrão.",
+    "mystics": [
+      {
+        "name": "【水遁·水流鞭】",
+        "des": "对选定敌人造成[110%]伤害和[封穴]。{必杀时伤害提升30%。}",
+        "skillId": "24001310",
+        "effects": [
+          "40000203"
+        ],
+        "chakra": 20,
+        "cooldown": 3,
+        "entryCooldown": 0
+      },
+      {
+        "name": "【水遁·大鲛弹之术】",
+        "des": "对敌小队[4]体造成[80%]伤害，选定目标附带[倒地]。{必杀时暴击率提升30%。}",
+        "skillId": "24001313",
+        "effects": [
+          "30000053"
+        ],
+        "chakra": 40,
+        "cooldown": 2,
+        "entryCooldown": 1
+      },
+      {
+        "name": "【治活再生术】",
+        "des": "为己方小队[4]体忍者施加[25%]忍术的治疗，并免疫[不良状态]至回合结束。{必杀时治疗量提升50%。}",
+        "skillId": "24001314",
+        "effects": [],
+        "chakra": 20,
+        "cooldown": 3,
+        "entryCooldown": 0
+      }
     ],
-    "chakra": 40,
-    "cooldown": 2,
-    "entryCooldown": 1
-   },
-   {
-    "name": "【雷遁铠甲】",
-    "des": "使黑夜之刃获得[2]次额外普攻，并免疫[不良状态]至回合末。{必杀时额外普攻+[1]。}",
-    "skillId": "24001214",
-    "effects": [],
-    "chakra": 20,
-    "cooldown": 3,
-    "entryCooldown": 0
-   }
-  ],
-  "normals": [
-   {
-    "name": "【一闪】",
-    "des": "对正面敌人造成[70%]伤害，一定概率造成[倒地]和暴击。",
-    "skillId": "24001203",
-    "effects": [
-     "30000053"
-    ]
-   },
-   {
-    "name": "【雷光暗杀剑】",
-    "des": "对生命最低的敌人造成[70%]伤害，一定概率造成[大浮空]。",
-    "skillId": "24001204",
-    "effects": [
-     "30000055"
-    ]
-   },
-   {
-    "name": "【凝神】",
-    "des": "恢复[20]查克拉并驱散1层[不良状态]，一定概率恢复[10%]忍术的生命。",
-    "skillId": "24001207",
-    "effects": []
-   }
-  ],
-  "chases": [
-   {
-    "name": "【雷光奈落剑】",
-    "des": "追打[倒地]，造成[20%]伤害和[小浮空]，每回合至多触发[2]次。",
-    "skillId": "24001217",
-    "triggers": [
-     "30000053"
+    "normals": [
+      {
+        "name": "【短刀斩】",
+        "des": "对正面敌人造成[70%]伤害，一定概率造成[小浮空]并暴击。",
+        "skillId": "24001302",
+        "effects": [
+          "30000054"
+        ]
+      },
+      {
+        "name": "【掌仙术】",
+        "des": "为小队内生命最低的[1到2]体忍者施加[15%]忍术的治疗，并驱散1个[不良状态]。",
+        "skillId": "24001305",
+        "effects": []
+      },
+      {
+        "name": "【毒雾】",
+        "des": "对敌小队[3到4]体造成[40%]伤害，一定概率附带[中毒]。",
+        "skillId": "24001307",
+        "effects": []
+      }
     ],
-    "effects": [
-     "30000054"
+    "chases": [
+      {
+        "name": "【水遁·水龙弹之术】",
+        "des": "追打[小浮空]，造成[25%]伤害和[击退]。",
+        "skillId": "24001316",
+        "triggers": [
+          "30000054"
+        ],
+        "effects": [
+          "30000056"
+        ],
+        "allEffects": [
+          "30000054",
+          "30000056"
+        ],
+        "times": 1
+      },
+      {
+        "name": "【水遁·水铁炮】",
+        "des": "追打[击退]，造成[25%]伤害和[倒地]。",
+        "skillId": "24001325",
+        "triggers": [
+          "30000056"
+        ],
+        "effects": [
+          "30000053"
+        ],
+        "allEffects": [
+          "30000056",
+          "30000053"
+        ],
+        "times": 1
+      },
+      {
+        "name": "【查克拉手术刀】",
+        "des": "追打[倒地]，造成[25%]伤害和[大浮空]并暴击。",
+        "skillId": "24001318",
+        "triggers": [
+          "30000053"
+        ],
+        "effects": [
+          "30000055"
+        ],
+        "allEffects": [
+          "30000053",
+          "30000055"
+        ],
+        "times": 1
+      }
     ],
-    "allEffects": [
-     "30000053",
-     "30000054"
+    "passivesA": [
+      {
+        "name": "【水遁忍者强化】",
+        "des": "战斗开始时，己方小队至多[3]体水属性忍者获得[40%]忍术和体术增益，持续[3]回合。"
+      },
+      {
+        "name": "【医疗心得】",
+        "des": "此忍者施加的治疗效果提升[40%]。"
+      },
+      {
+        "name": "【神经毒素】",
+        "des": "此忍者暴击时附带[混乱]。"
+      }
     ],
-    "times": 2
-   },
-   {
-    "name": "【落叶斩】",
-    "des": "追打[击退]，造成[25%]伤害和[倒地]。",
-    "skillId": "24001225",
-    "triggers": [
-     "30000056"
+    "passivesB": [
+      {
+        "name": "【水遁·水分身之术】",
+        "des": "战斗开始时，召唤[1]体[40%]生命的水分身，拥有和主角一致的普攻。"
+      },
+      {
+        "name": "【淬毒】",
+        "des": "此忍者存活时，小队内同一竖排忍者造成体术伤害时附带[中毒]。"
+      },
+      {
+        "name": "【百豪之术】",
+        "des": "此忍者受到伤害时恢复[3%]最大生命并提升[1%]暴击率。"
+      }
     ],
-    "effects": [
-     "30000053"
-    ],
-    "allEffects": [
-     "30000056",
-     "30000053"
-    ],
-    "times": 1
-   },
-   {
-    "name": "弦月斩",
-    "des": "追打[小浮空]，造成[25%]伤害和[击退]。",
-    "skillId": "24001216",
-    "triggers": [
-     "30000054"
-    ],
-    "effects": [
-     "30000056"
-    ],
-    "allEffects": [
-     "30000054",
-     "30000056"
-    ],
-    "times": 1
-   }
-  ],
-  "passivesA": [
-   {
-    "name": "【雷遁忍者强化】",
-    "des": "战斗开始时，己方小队至多[3]体雷属性忍者获得[40%]忍术和体术增益，持续[3]回合。"
-   },
-   {
-    "name": "【战场的历练】",
-    "des": "战场上每存在[1]个阵亡忍者，己方小队忍者获得[6%]的体术吸血和[12%]的体术，至多叠加[4]层。"
-   },
-   {
-    "name": "【无双】",
-    "des": "此忍者奥义击败敌人时奥义冷却降低至[1]；普攻击败敌人时获得[1]次额外普攻。"
-   }
-  ],
-  "passivesB": [
-   {
-    "name": "【先发制人】",
-    "des": "战斗开始时，自身获得[100]必杀点和[20%]暴击率增益，持续[2]回合。"
-   },
-   {
-    "name": "【鬼人】",
-    "des": "此忍者每回合进行[2]次普攻。"
-   },
-   {
-    "name": "【武者的根性】",
-    "des": "战斗开始时，为[3]体刀技忍者施加[100%]抗性和免疫[不良状态]的增益，持续[2]回合。"
-   }
-  ],
-  "img": {
-   "avatar": "https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/63/avatar.png",
-   "painting": "https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-l.png"
-  }
- },
- {
-  "id": "64",
-  "ingameId": "14001301",
-  "name": "碧蓝之牙",
-  "namePt": "Mestre da Água",
-  "grade": "S",
-  "element": "Água",
-  "elementCn": "水",
-  "elementIcon": "💧",
-  "tags": [
-   "Konoha"
-  ],
-  "stats": {
-   "life": 100,
-   "attack": 70,
-   "defense": 80,
-   "ninjutsu": 70,
-   "resistance": 80
+    "img": {
+      "avatar": "https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/64/avatar.png",
+      "painting": "https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-s.png"
+    }
   },
-  "intro": "碧蓝之牙是一个精于治疗和控制以及上毒的主角。她的生存能力是相对较高的。她的追打控制十分好用，在追打链接搭配上需要注意。她的治疗能力很强，能拉起队伍的血量，是我们最可靠的医疗成员之一。她在输出能力上也具备一些潜力。短刀斩和水流鞭的威力都比较高，在特定情况下可以让她进行输出。水遁分身耐久度比较高，可以和本体一起对队伍的同伴进行保护和治疗，稳固队伍的后方。",
-  "mystics": [
-   {
-    "name": "【水遁·水流鞭】",
-    "des": "对选定敌人造成[110%]伤害和[封穴]。{必杀时伤害提升30%。}",
-    "skillId": "24001310",
-    "effects": [
-     "40000203"
+  {
+    "id": "65",
+    "ingameId": "14001401",
+    "name": "红莲之瞳",
+    "namePt": "Mestre do Fogo",
+    "grade": "S",
+    "element": "Fogo",
+    "elementCn": "火",
+    "elementIcon": "🔥",
+    "tags": [
+      "Konoha"
     ],
-    "chakra": 20,
-    "cooldown": 3,
-    "entryCooldown": 0
-   },
-   {
-    "name": "【水遁·大鲛弹之术】",
-    "des": "对敌小队[4]体造成[80%]伤害，选定目标附带[倒地]。{必杀时暴击率提升30%。}",
-    "skillId": "24001313",
-    "effects": [
-     "30000053"
+    "stats": {
+      "life": 100,
+      "attack": 70,
+      "defense": 80,
+      "ninjutsu": 70,
+      "resistance": 80
+    },
+    "intro": "O rei do controle: místico que imobiliza e ataque normal que aplica sono. A passiva Secreta Carmesim reduz a recarga do próprio místico (jutsu quase todo round), Inflamável deixa a ignição imbatível e o Espelho Reverso pune o combo inimigo. Completo, porém frágil — proteja-o.",
+    "mystics": [
+      {
+        "name": "【幻术·业火】",
+        "des": "对选定敌人造成[75%]伤害，并附带[定身]和[点燃]。{必杀时伤害提升40%。}",
+        "skillId": "24001410",
+        "effects": [
+          "40000205"
+        ],
+        "chakra": 20,
+        "cooldown": 3,
+        "entryCooldown": 0
+      },
+      {
+        "name": "【火遁·豪龙火术】",
+        "des": "对敌阵营[7]体造成[70%]伤害，选定目标附带[大浮空]。{必杀时伤害提升40%。}",
+        "skillId": "24001412",
+        "effects": [
+          "30000055"
+        ],
+        "chakra": 40,
+        "cooldown": 2,
+        "entryCooldown": 1
+      },
+      {
+        "name": "【魔幻·镜面幻巷】",
+        "des": "对选定小队所有忍者施加[20%]抗性护盾，并免疫[不良状态]至回合结束。{必杀时护盾加倍。}",
+        "skillId": "24001414",
+        "effects": [],
+        "chakra": 20,
+        "cooldown": 3,
+        "entryCooldown": 0
+      }
     ],
-    "chakra": 40,
-    "cooldown": 2,
-    "entryCooldown": 1
-   },
-   {
-    "name": "【治活再生术】",
-    "des": "为己方小队[4]体忍者施加[25%]忍术的治疗，并免疫[不良状态]至回合结束。{必杀时治疗量提升50%。}",
-    "skillId": "24001314",
-    "effects": [],
-    "chakra": 20,
-    "cooldown": 3,
-    "entryCooldown": 0
-   }
-  ],
-  "normals": [
-   {
-    "name": "【短刀斩】",
-    "des": "对正面敌人造成[70%]伤害，一定概率造成[小浮空]并暴击。",
-    "skillId": "24001302",
-    "effects": [
-     "30000054"
-    ]
-   },
-   {
-    "name": "【掌仙术】",
-    "des": "为小队内生命最低的[1到2]体忍者施加[15%]忍术的治疗，并驱散1个[不良状态]。",
-    "skillId": "24001305",
-    "effects": []
-   },
-   {
-    "name": "【毒雾】",
-    "des": "对敌小队[3到4]体造成[40%]伤害，一定概率附带[中毒]。",
-    "skillId": "24001307",
-    "effects": []
-   }
-  ],
-  "chases": [
-   {
-    "name": "【水遁·水龙弹之术】",
-    "des": "追打[小浮空]，造成[25%]伤害和[击退]。",
-    "skillId": "24001316",
-    "triggers": [
-     "30000054"
+    "normals": [
+      {
+        "name": "【火遁·苍炎术】",
+        "des": "对正面敌人造成[70%]伤害，一定概率造成[击退]和[10连击]。",
+        "skillId": "24001401",
+        "effects": [
+          "30000056"
+        ]
+      },
+      {
+        "name": "【涅槃精舍术】",
+        "des": "对正面敌人造成[40%]伤害，大概率造成[睡眠]。",
+        "skillId": "24001404",
+        "effects": []
+      },
+      {
+        "name": "【火遁·爆风乱舞】",
+        "des": "对敌小队[2到3]体造成[50%]伤害。",
+        "skillId": "24001407",
+        "effects": []
+      }
     ],
-    "effects": [
-     "30000056"
+    "chases": [
+      {
+        "name": "【火遁·豪火球之术】",
+        "des": "追打[大浮空]，造成[25%]伤害和[小浮空]。",
+        "skillId": "24001416",
+        "triggers": [
+          "30000055"
+        ],
+        "effects": [
+          "30000054"
+        ],
+        "allEffects": [
+          "30000055",
+          "30000054"
+        ],
+        "times": 1
+      },
+      {
+        "name": "【火遁·灰积烧】",
+        "des": "追打[击退]，造成[25%]伤害和[倒地]。",
+        "skillId": "24001417",
+        "triggers": [
+          "30000056"
+        ],
+        "effects": [
+          "30000053"
+        ],
+        "allEffects": [
+          "30000056",
+          "30000053"
+        ],
+        "times": 1
+      },
+      {
+        "name": "【火遁·凤仙火之术】",
+        "des": "追打[10连击]，对敌小队[2]体造成[20%]伤害。",
+        "skillId": "24001418",
+        "triggers": [
+          "combo10"
+        ],
+        "effects": [],
+        "allEffects": [],
+        "times": 1
+      }
     ],
-    "allEffects": [
-     "30000054",
-     "30000056"
+    "passivesA": [
+      {
+        "name": "【火遁忍者强化】",
+        "des": "战斗开始时，己方小队至多[3]体火属性忍者获得[40%]忍术和体术增益，持续[3]回合。"
+      },
+      {
+        "name": "【忍术支援】",
+        "des": "己方小队忍者获得[10%]的忍术吸血和[15%]的忍术。"
+      },
+      {
+        "name": "【红莲秘传】",
+        "des": "回合结束时每剩余[20]查克拉，此忍者奥义冷却减[1]。"
+      }
     ],
-    "times": 1
-   },
-   {
-    "name": "【水遁·水铁炮】",
-    "des": "追打[击退]，造成[25%]伤害和[倒地]。",
-    "skillId": "24001325",
-    "triggers": [
-     "30000056"
+    "passivesB": [
+      {
+        "name": "【易燃】",
+        "des": "此忍者忍术伤害降低[30%]，但造成忍术伤害时附带[点燃]。"
+      },
+      {
+        "name": "【红莲绽放】",
+        "des": "每回合首次行动前，恢复[20]查克拉和[10%]忍术的生命。"
+      },
+      {
+        "name": "【镜返】",
+        "des": "己方小队每回合首次受到[不良状态]时，反弹给随机敌人。"
+      }
     ],
-    "effects": [
-     "30000053"
-    ],
-    "allEffects": [
-     "30000056",
-     "30000053"
-    ],
-    "times": 1
-   },
-   {
-    "name": "【查克拉手术刀】",
-    "des": "追打[倒地]，造成[25%]伤害和[大浮空]并暴击。",
-    "skillId": "24001318",
-    "triggers": [
-     "30000053"
-    ],
-    "effects": [
-     "30000055"
-    ],
-    "allEffects": [
-     "30000053",
-     "30000055"
-    ],
-    "times": 1
-   }
-  ],
-  "passivesA": [
-   {
-    "name": "【水遁忍者强化】",
-    "des": "战斗开始时，己方小队至多[3]体水属性忍者获得[40%]忍术和体术增益，持续[3]回合。"
-   },
-   {
-    "name": "【医疗心得】",
-    "des": "此忍者施加的治疗效果提升[40%]。"
-   },
-   {
-    "name": "【神经毒素】",
-    "des": "此忍者暴击时附带[混乱]。"
-   }
-  ],
-  "passivesB": [
-   {
-    "name": "【水遁·水分身之术】",
-    "des": "战斗开始时，召唤[1]体[40%]生命的水分身，拥有和主角一致的普攻。"
-   },
-   {
-    "name": "【淬毒】",
-    "des": "此忍者存活时，小队内同一竖排忍者造成体术伤害时附带[中毒]。"
-   },
-   {
-    "name": "【百豪之术】",
-    "des": "此忍者受到伤害时恢复[3%]最大生命并提升[1%]暴击率。"
-   }
-  ],
-  "img": {
-   "avatar": "https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/64/avatar.png",
-   "painting": "https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-s.png"
-  }
- },
- {
-  "id": "65",
-  "ingameId": "14001401",
-  "name": "红莲之瞳",
-  "namePt": "Mestre do Fogo",
-  "grade": "S",
-  "element": "Fogo",
-  "elementCn": "火",
-  "elementIcon": "🔥",
-  "tags": [
-   "Konoha"
-  ],
-  "stats": {
-   "life": 100,
-   "attack": 70,
-   "defense": 80,
-   "ninjutsu": 70,
-   "resistance": 80
+    "img": {
+      "avatar": "https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/65/avatar.png",
+      "painting": "https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-h.png"
+    }
   },
-  "intro": "红莲之瞳是一个控制十分突出的主角，且点燃能力优秀。红莲之瞳他的奥义控制和普攻睡眠的控制能力都非常突出。红莲秘传被动提供火主奥义CD减少，连续释放技能的优势很强。易燃被动让他的点燃能力绝对一流，并且镜反被动也十分强势。红莲之瞳综合能力很强，是一个全面手，但是生存能力方面稍微差。需要格外的保护他。",
-  "mystics": [
-   {
-    "name": "【幻术·业火】",
-    "des": "对选定敌人造成[75%]伤害，并附带[定身]和[点燃]。{必杀时伤害提升40%。}",
-    "skillId": "24001410",
-    "effects": [
-     "40000205"
+  {
+    "id": "66",
+    "ingameId": "14001501",
+    "name": "赤色岩拳",
+    "namePt": "Mestre da Terra",
+    "grade": "S",
+    "element": "Terra",
+    "elementCn": "土",
+    "elementIcon": "🪨",
+    "tags": [
+      "Konoha"
     ],
-    "chakra": 20,
-    "cooldown": 3,
-    "entryCooldown": 0
-   },
-   {
-    "name": "【火遁·豪龙火术】",
-    "des": "对敌阵营[7]体造成[70%]伤害，选定目标附带[大浮空]。{必杀时伤害提升40%。}",
-    "skillId": "24001412",
-    "effects": [
-     "30000055"
+    "stats": {
+      "life": 100,
+      "attack": 70,
+      "defense": 80,
+      "ninjutsu": 70,
+      "resistance": 80
+    },
+    "intro": "A muralha da conta: aguenta o foco na frente e a Super Armadura (imunidade a derrubada) é utilidade constante. O ataque normal aplica escudo e limpa estados negativos do time. Tem burst real com o místico de alívio de peso (ataques normais em área). Sobrevivência máxima com potencial ofensivo nas condições certas.",
+    "mystics": [
+      {
+        "name": "【土遁·岩拳术】",
+        "des": "对选定敌人造成[80%]伤害和[打断]。{必杀时伤害提升30%。}",
+        "skillId": "24001510",
+        "effects": [],
+        "chakra": 20,
+        "cooldown": 2,
+        "entryCooldown": 0
+      },
+      {
+        "name": "【土遁·超岩拳术】",
+        "des": "对敌小队[3]体造成[80%]伤害，选定目标附带[倒地]，己方小队全忍者获得[20%]抗性的护盾。{必杀时伤害提升30%。}",
+        "skillId": "24001512",
+        "effects": [
+          "30000053"
+        ],
+        "chakra": 40,
+        "cooldown": 2,
+        "entryCooldown": 1
+      },
+      {
+        "name": "【土遁·超轻重岩】",
+        "des": "使选定小队的所有忍者获得[1]次额外普攻，并驱散1层[不良状态]。[必杀时此忍者再获得[1]次额外普攻。}",
+        "skillId": "24001514",
+        "effects": [],
+        "chakra": 40,
+        "cooldown": 2,
+        "entryCooldown": 0
+      }
     ],
-    "chakra": 40,
-    "cooldown": 2,
-    "entryCooldown": 1
-   },
-   {
-    "name": "【魔幻·镜面幻巷】",
-    "des": "对选定小队所有忍者施加[20%]抗性护盾，并免疫[不良状态]至回合结束。{必杀时护盾加倍。}",
-    "skillId": "24001414",
-    "effects": [],
-    "chakra": 20,
-    "cooldown": 3,
-    "entryCooldown": 0
-   }
-  ],
-  "normals": [
-   {
-    "name": "【火遁·苍炎术】",
-    "des": "对正面敌人造成[70%]伤害，一定概率造成[击退]和[10连击]。",
-    "skillId": "24001401",
-    "effects": [
-     "30000056"
-    ]
-   },
-   {
-    "name": "【涅槃精舍术】",
-    "des": "对正面敌人造成[40%]伤害，大概率造成[睡眠]。",
-    "skillId": "24001404",
-    "effects": []
-   },
-   {
-    "name": "【火遁·爆风乱舞】",
-    "des": "对敌小队[2到3]体造成[50%]伤害。",
-    "skillId": "24001407",
-    "effects": []
-   }
-  ],
-  "chases": [
-   {
-    "name": "【火遁·豪火球之术】",
-    "des": "追打[大浮空]，造成[25%]伤害和[小浮空]。",
-    "skillId": "24001416",
-    "triggers": [
-     "30000055"
+    "normals": [
+      {
+        "name": "【体术攻击】",
+        "des": "对正面敌人造成[60%]伤害，大概率造成[大浮空]。",
+        "skillId": "24001501",
+        "effects": [
+          "30000055"
+        ]
+      },
+      {
+        "name": "【木叶旋风】",
+        "des": "对敌方小队前排造成[60%]伤害，一定概率造成[击退]。",
+        "skillId": "24001504",
+        "effects": [
+          "30000056"
+        ]
+      },
+      {
+        "name": "【土遁·硬化术】",
+        "des": "为小队内生命最低的[1到2]体忍者施加[10%]抗性的护盾，并驱散1个[不良状态]。",
+        "skillId": "24001507",
+        "effects": []
+      }
     ],
-    "effects": [
-     "30000054"
+    "chases": [
+      {
+        "name": "【岩拳术·坠】",
+        "des": "追打[倒地]，造成[25%]伤害和[小浮空]。",
+        "skillId": "24001517",
+        "triggers": [
+          "30000053"
+        ],
+        "effects": [
+          "30000054"
+        ],
+        "allEffects": [
+          "30000053",
+          "30000054"
+        ],
+        "times": 1
+      },
+      {
+        "name": "【土遁·土陵团子】",
+        "des": "追打[击退]，造成[25%]伤害和[倒地]。",
+        "skillId": "24001516",
+        "triggers": [
+          "30000056"
+        ],
+        "effects": [
+          "30000053"
+        ],
+        "allEffects": [
+          "30000056",
+          "30000053"
+        ],
+        "times": 1
+      },
+      {
+        "name": "【表莲华】",
+        "des": "追打[大浮空]，造成[25%]伤害和[倒地]。",
+        "skillId": "24001518",
+        "triggers": [
+          "30000055"
+        ],
+        "effects": [
+          "30000053"
+        ],
+        "allEffects": [
+          "30000055",
+          "30000053"
+        ],
+        "times": 1
+      }
     ],
-    "allEffects": [
-     "30000055",
-     "30000054"
+    "passivesA": [
+      {
+        "name": "【土遁忍者强化】",
+        "des": "战斗开始时，己方小队至多[3]体土属性忍者获得[40%]忍术和体术增益，持续[3]回合。"
+      },
+      {
+        "name": "【钢体】",
+        "des": "此忍者拥有护盾时，免疫[追打状态]和[不良状态]。"
+      },
+      {
+        "name": "【必胜之姿】",
+        "des": "己方小队忍者拥有护盾时提升[15%*当前回合数]的伤害。最高提升[60%]。"
+      }
     ],
-    "times": 1
-   },
-   {
-    "name": "【火遁·灰积烧】",
-    "des": "追打[击退]，造成[25%]伤害和[倒地]。",
-    "skillId": "24001417",
-    "triggers": [
-     "30000056"
+    "passivesB": [
+      {
+        "name": "【弱点打击】",
+        "des": "此忍者造成体术伤害时附带[虚弱]。"
+      },
+      {
+        "name": "【土遁·多重硬化术】",
+        "des": "战斗开始时，为己方小队至多4体忍者提供[50%]抗性的护盾。"
+      },
+      {
+        "name": "【坚毅】",
+        "des": "此忍者每存在损失[1%]的生命，提升[1%]的抗性和体术。"
+      }
     ],
-    "effects": [
-     "30000053"
-    ],
-    "allEffects": [
-     "30000056",
-     "30000053"
-    ],
-    "times": 1
-   },
-   {
-    "name": "【火遁·凤仙火之术】",
-    "des": "追打[10连击]，对敌小队[2]体造成[20%]伤害。",
-    "skillId": "24001418",
-    "triggers": [
-     "combo10"
-    ],
-    "effects": [],
-    "allEffects": [],
-    "times": 1
-   }
-  ],
-  "passivesA": [
-   {
-    "name": "【火遁忍者强化】",
-    "des": "战斗开始时，己方小队至多[3]体火属性忍者获得[40%]忍术和体术增益，持续[3]回合。"
-   },
-   {
-    "name": "【忍术支援】",
-    "des": "己方小队忍者获得[10%]的忍术吸血和[15%]的忍术。"
-   },
-   {
-    "name": "【红莲秘传】",
-    "des": "回合结束时每剩余[20]查克拉，此忍者奥义冷却减[1]。"
-   }
-  ],
-  "passivesB": [
-   {
-    "name": "【易燃】",
-    "des": "此忍者忍术伤害降低[30%]，但造成忍术伤害时附带[点燃]。"
-   },
-   {
-    "name": "【红莲绽放】",
-    "des": "每回合首次行动前，恢复[20]查克拉和[10%]忍术的生命。"
-   },
-   {
-    "name": "【镜返】",
-    "des": "己方小队每回合首次受到[不良状态]时，反弹给随机敌人。"
-   }
-  ],
-  "img": {
-   "avatar": "https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/65/avatar.png",
-   "painting": "https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-h.png"
+    "img": {
+      "avatar": "https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/66/avatar.png",
+      "painting": "https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-t.png"
+    }
   }
- },
- {
-  "id": "66",
-  "ingameId": "14001501",
-  "name": "赤色岩拳",
-  "namePt": "Mestre da Terra",
-  "grade": "S",
-  "element": "Terra",
-  "elementCn": "土",
-  "elementIcon": "🪨",
-  "tags": [
-   "Konoha"
-  ],
-  "stats": {
-   "life": 100,
-   "attack": 70,
-   "defense": 80,
-   "ninjutsu": 70,
-   "resistance": 80
-  },
-  "intro": "赤色岩拳是一个生存能力很高的主角。他的前排承伤能力非常优秀，特别是霸体能力很实用，是我们能够信赖的前排厚盾。他的普攻加盾能够解除异常状态特别好用，让队伍的承伤能力直线上升。在输出方面赤色岩拳也有较高的潜力，奥义超轻重岩术有很强的群体普攻输出能力，搭配好的话爆发力相当高。赤色岩拳是一个生存能力突出，但在特定条件可以打高爆发的主角。",
-  "mystics": [
-   {
-    "name": "【土遁·岩拳术】",
-    "des": "对选定敌人造成[80%]伤害和[打断]。{必杀时伤害提升30%。}",
-    "skillId": "24001510",
-    "effects": [],
-    "chakra": 20,
-    "cooldown": 2,
-    "entryCooldown": 0
-   },
-   {
-    "name": "【土遁·超岩拳术】",
-    "des": "对敌小队[3]体造成[80%]伤害，选定目标附带[倒地]，己方小队全忍者获得[20%]抗性的护盾。{必杀时伤害提升30%。}",
-    "skillId": "24001512",
-    "effects": [
-     "30000053"
-    ],
-    "chakra": 40,
-    "cooldown": 2,
-    "entryCooldown": 1
-   },
-   {
-    "name": "【土遁·超轻重岩】",
-    "des": "使选定小队的所有忍者获得[1]次额外普攻，并驱散1层[不良状态]。[必杀时此忍者再获得[1]次额外普攻。}",
-    "skillId": "24001514",
-    "effects": [],
-    "chakra": 40,
-    "cooldown": 2,
-    "entryCooldown": 0
-   }
-  ],
-  "normals": [
-   {
-    "name": "【体术攻击】",
-    "des": "对正面敌人造成[60%]伤害，大概率造成[大浮空]。",
-    "skillId": "24001501",
-    "effects": [
-     "30000055"
-    ]
-   },
-   {
-    "name": "【木叶旋风】",
-    "des": "对敌方小队前排造成[60%]伤害，一定概率造成[击退]。",
-    "skillId": "24001504",
-    "effects": [
-     "30000056"
-    ]
-   },
-   {
-    "name": "【土遁·硬化术】",
-    "des": "为小队内生命最低的[1到2]体忍者施加[10%]抗性的护盾，并驱散1个[不良状态]。",
-    "skillId": "24001507",
-    "effects": []
-   }
-  ],
-  "chases": [
-   {
-    "name": "【岩拳术·坠】",
-    "des": "追打[倒地]，造成[25%]伤害和[小浮空]。",
-    "skillId": "24001517",
-    "triggers": [
-     "30000053"
-    ],
-    "effects": [
-     "30000054"
-    ],
-    "allEffects": [
-     "30000053",
-     "30000054"
-    ],
-    "times": 1
-   },
-   {
-    "name": "【土遁·土陵团子】",
-    "des": "追打[击退]，造成[25%]伤害和[倒地]。",
-    "skillId": "24001516",
-    "triggers": [
-     "30000056"
-    ],
-    "effects": [
-     "30000053"
-    ],
-    "allEffects": [
-     "30000056",
-     "30000053"
-    ],
-    "times": 1
-   },
-   {
-    "name": "【表莲华】",
-    "des": "追打[大浮空]，造成[25%]伤害和[倒地]。",
-    "skillId": "24001518",
-    "triggers": [
-     "30000055"
-    ],
-    "effects": [
-     "30000053"
-    ],
-    "allEffects": [
-     "30000055",
-     "30000053"
-    ],
-    "times": 1
-   }
-  ],
-  "passivesA": [
-   {
-    "name": "【土遁忍者强化】",
-    "des": "战斗开始时，己方小队至多[3]体土属性忍者获得[40%]忍术和体术增益，持续[3]回合。"
-   },
-   {
-    "name": "【钢体】",
-    "des": "此忍者拥有护盾时，免疫[追打状态]和[不良状态]。"
-   },
-   {
-    "name": "【必胜之姿】",
-    "des": "己方小队忍者拥有护盾时提升[15%*当前回合数]的伤害。最高提升[60%]。"
-   }
-  ],
-  "passivesB": [
-   {
-    "name": "【弱点打击】",
-    "des": "此忍者造成体术伤害时附带[虚弱]。"
-   },
-   {
-    "name": "【土遁·多重硬化术】",
-    "des": "战斗开始时，为己方小队至多4体忍者提供[50%]抗性的护盾。"
-   },
-   {
-    "name": "【坚毅】",
-    "des": "此忍者每存在损失[1%]的生命，提升[1%]的抗性和体术。"
-   }
-  ],
-  "img": {
-   "avatar": "https://game.gtimg.cn/images/hyrzol/act/a2018ninjaresource/66/avatar.png",
-   "painting": "https://game.gtimg.cn/images/hyrzol/cp/a20181229mnq/person-img-t.png"
-  }
- }
 ]
