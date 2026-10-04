@@ -12,6 +12,7 @@ import {
   leaderChases, TeamResult, Chain,
 } from '@/lib/nol'
 import { GradeBadge, ElementChip, StateChip, StateFlow, NinjaFace, LeaderFace, SectionTitle } from './ui-bits'
+import { ptSkillName, ptSkillDes } from '@/lib/skillTranslate'
 import { Compass, SlidersHorizontal, Grid3x3, BarChart3, Link2 } from 'lucide-react'
 
 interface Props {
@@ -73,7 +74,7 @@ export default function Simulator({ team, setTeam, ownedIds }: Props) {
             </div>
             <div className="mt-2 flex items-center gap-2 flex-wrap min-w-0">
               <Badge className="bg-emerald-500/[0.08] text-emerald-300 border-emerald-400/30">{team.leader.elementIcon} {team.leader.namePt}</Badge>
-              <span className="text-xs text-zinc-400 min-w-0 break-words">{team.leader.intro?.slice(0, 110)}...</span>
+              <span className="text-xs text-zinc-400 min-w-0 break-words line-clamp-2">{team.leader.intro}</span>
             </div>
           </CardContent>
         </Card>
@@ -278,8 +279,8 @@ function TalentSelect({ label, options, value, onChange }: {
         <SelectContent className="bg-popover border-white/10 max-w-[320px]">
           {options.map((o, i) => (
             <SelectItem key={i} value={String(i)} className="text-xs whitespace-normal">
-              <span className="font-semibold">{cleanName(o.name)}</span>
-              {o.des ? ` — ${shortDes(o.des)}` : ''}
+              <span className="font-semibold">{ptSkillName(o.name)}</span>
+              {o.des ? ` — ${shortDes(ptSkillDes(o.des))}` : ''}
             </SelectItem>
           ))}
         </SelectContent>
@@ -302,7 +303,7 @@ function ChainView({ chain, team }: { chain: Chain; team: Team }) {
         <img src={memberImg(chain.memberIdx)} alt="" className="w-7 h-7 rounded object-cover" />
         <span className="text-xs font-bold text-zinc-200">{cleanName(memberName(chain.memberIdx))}</span>
         <Badge variant="outline" className="text-[10px] border-white/[0.12] text-zinc-400">
-          {chain.kind === 'mystic' ? 'MÍSTICO' : 'NORMAL'} {cleanName(chain.skillName)}
+          {chain.kind === 'mystic' ? 'MÍSTICO' : 'NORMAL'} {ptSkillName(chain.skillName)}
         </Badge>
         <Badge className="bg-emerald-500/[0.08] text-emerald-300 border-emerald-400/30 text-[10px]">{chain.length} golpes</Badge>
         <span className="ml-auto"><StateChip id={chain.startState} /></span>
@@ -313,7 +314,7 @@ function ChainView({ chain, team }: { chain: Chain; team: Team }) {
             <span className="text-emerald-400 font-bold w-4 text-center">{i + 1}.</span>
             <img src={memberImg(s.memberIdx)} alt="" className="w-5 h-5 rounded object-cover" />
             <span className="text-zinc-300 font-medium min-w-0 truncate max-w-[130px]">{cleanName(memberName(s.memberIdx))}</span>
-            <span className="text-zinc-400 truncate">{cleanName(s.chase.name)}</span>
+            <span className="text-zinc-400 truncate">{ptSkillName(s.chase.name)}</span>
             <span className="ml-auto"><StateFlow from={s.trigger} to={s.caused} /></span>
           </div>
         ))}

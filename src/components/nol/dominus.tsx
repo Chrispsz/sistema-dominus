@@ -8,15 +8,14 @@ import {
   LeaderCfg,
 } from '@/lib/nol'
 import {
-  optimizeDominus, bestMainVerdicts, acquisitionVerdicts, DominusResult, MainVerdict, ROW_DESC, MemberFit, DominusAccount,
+  optimizeDominus, bestMainVerdicts, acquisitionVerdicts, DominusResult, MainVerdict, MemberFit, DominusAccount,
   RUN_STATS, EngineProgress, AcquisitionVerdict,
 } from '@/lib/dominus'
 import { CURATED_FORMATIONS } from '@/lib/nol'
 import { rankGap, whyThisComp } from '@/lib/explain'
-import { ptSkillName } from '@/lib/skillTranslate'
+import { ptSkillName, ptSkillDes } from '@/lib/skillTranslate'
 import { GradeBadge, StateFlow, NinjaFace, LeaderFace } from './ui-bits'
-import { Zap, Puzzle, Trophy, Crosshair, Bot, ShieldCheck } from 'lucide-react'
-import Doutrina from './doutrina'
+import { Zap, Puzzle, Trophy, Crosshair, Bot } from 'lucide-react'
 import ccJson from '@/data/community_comps.json'
 import selftrainJson from '@/data/selftrain.json'
 
@@ -509,8 +508,6 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
         <CommunityCompare dungeon={ccDungeon} runs={data.cc} dominusBest={results[0] || null} sourceLabel={CC_DUNGEONS.sourceLabel} updatedAt={CC_DUNGEONS.updatedAt} />
       )}
 
-      <TrustPanel />
-
       {/* TREINO AUTOMÁTICO — o ciclo de 30 min mede campeões reais por bucket */}
       <details className="panel panel-hover group">
         <summary className="cursor-pointer select-none list-none px-5 py-3.5 text-[13px] font-medium text-zinc-200 flex items-center gap-2 flex-wrap">
@@ -519,13 +516,6 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
           <span className="ml-auto text-[11px] text-zinc-500 group-open:hidden">abrir</span>
         </summary>
         <div className="px-4 pb-4 space-y-2">
-          <p className="text-[11px] text-zinc-400 leading-relaxed">
-            O ciclo inteligente (3 tasks em sequência, a cada 30 min) varre <b className="text-cyan-300">12 cenários × níveis × modos × pools</b> —
-            {' '}{SELFTRAIN.buckets} combinações simuladas — e grava o campeão real de cada bucket. Cada comp acima já passou pela matriz:
-            SEM CLONE, turnos 5/10 e determinismo verificados em TODAS ({SELFTRAIN.failures === 0 ? '✅ 0 falhas' : `⚠️ ${SELFTRAIN.failures} falhas`}).
-            Tradução das descrições: <b className="text-cyan-300">{(100 - SELFTRAIN.translation.desResidualPct).toFixed(1)}% PT-BR</b> ·
-            buckets com nota no teto: {SELFTRAIN.saturation} (ganho medido pela curva crua).
-          </p>
           <div className="grid md:grid-cols-2 gap-1.5">
             {SELFTRAIN.champions?.map((c, i) => (
               <div key={i} className="tile px-2.5 py-1.5 flex items-center gap-2">
@@ -543,15 +533,12 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
         </div>
       </details>
 
-      {/* DOUTRINA — a matemática e a filosofia dos metas */}
-      <Doutrina />
-
       {/* Formações clássicas comprovadas */}
       <Card className="panel">
         <CardContent className="p-5">
           <h3 className="h-card mb-1">Formações clássicas comprovadas</h3>
           <p className="text-[11px] text-zinc-500 mb-3">
-            Curadas de guias da comunidade CN e verificadas fio a fio nos dados oficiais — os clássicos que nunca falham.
+            Os clássicos da comunidade — um clique carrega no Simulador.
           </p>
           <div className="grid md:grid-cols-2 gap-2">
             {CURATED_FORMATIONS
@@ -579,23 +566,6 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
         </CardContent>
       </Card>
 
-      {/* Legenda de posições */}
-      <Card className="panel">
-        <CardContent className="p-5">
-          <h3 className="h-card mb-2">Como o engine posiciona o grid</h3>
-          <ul className="space-y-1 text-xs text-zinc-400">
-            {(Object.keys(ROW_DESC) as Array<keyof typeof ROW_DESC>).map(k => (
-              <li key={k} className="flex gap-2">
-                <span className="font-mono font-bold text-emerald-400">{k}</span>
-                <span>{ROW_DESC[k]}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="text-[10px] text-zinc-500 mt-2">
-            Regra OFICIAL do posicionamento: 1-2-3 = frente · 4-5-6 = meio · 7-8-9 = fundo — o NÚMERO da célula é o slot de ação da rodada (mov1 age primeiro). Tanque no Nº2, abridor de Interrupção no Nº1, cura no Nº9. Chakra: 20 inicial + 20/rodada (teto 100); Mains com passiva de chakra estendem os jutsus místicos.
-          </p>
-        </CardContent>
-      </Card>
     </div>
   )
 }
@@ -671,7 +641,7 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
                 ) : (
                   <p className="text-[10px] text-red-300/80 mt-2">nenhum membro do núcleo está na sua conta — a comp não pode ser medida ainda</p>
                 )}
-                <p className="text-[11px] text-zinc-300 mt-2 leading-relaxed">{r.tier.why}</p>
+                <p className="text-[11px] text-zinc-300 mt-2 leading-relaxed">{ptSkillName(r.tier.why)}</p>
                 <p className="text-[10px] text-zinc-600 font-mono mt-1">📍 {r.tier.src}</p>
               </div>
             )
@@ -689,66 +659,10 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
             Sem Nº1 do DOMINUS para comparar neste filtro — escolha outro Main ou amplie o pool.
           </p>
         )}
-        {dungeon.extra && <p className="text-[11px] text-zinc-300 tile p-2.5 mt-2">📌 {dungeon.extra}</p>}
-        <p className="text-[10px] text-zinc-600 font-mono mt-2">Fonte: {sourceLabel} · nomes/mecânicas conforme os vídeos — calibração fina com prints do servidor continua aberta</p>
+        {dungeon.extra && <p className="text-[11px] text-zinc-300 tile p-2.5 mt-2">📌 {ptSkillName(dungeon.extra)}</p>}
+        <p className="text-[10px] text-zinc-600 font-mono mt-2">Fonte: {sourceLabel}</p>
       </CardContent>
     </Card>
-  )
-}
-
-/** 🛡️ COMO A SIMULAÇÃO FUNCIONA — o que é GARANTIDO, o que ENTRA e o que fica FORA por honestidade. */
-function TrustPanel() {
-  return (
-    <details className="panel panel-hover group">
-      <summary className="cursor-pointer select-none list-none px-5 py-3.5 text-[13px] font-medium text-zinc-200 flex items-center gap-2 flex-wrap">
-        <ShieldCheck className="h-4 w-4 text-emerald-400" />
-        Como a simulação funciona — o que é garantido e o que fica fora
-        <span className="ml-auto text-[11px] text-zinc-500 group-open:hidden">abrir</span>
-      </summary>
-      <div className="px-5 pb-5 space-y-2 text-[11px] leading-relaxed">
-        <p className="text-zinc-300">
-          <b className="text-emerald-300">✅ O que é GARANTIDO:</b> a busca testou TODAS as triplas do seu pool × todos os mains ×
-          todas as posições do grid oficial × todos os talentos desbloqueados × invocações × pares de passivas — e cada finalista
-          passou por batalha SIMULADA determinística (zero RNG) com os dados oficiais do jogo. Mesma conta → mesmo ranking, SEMPRE
-          (até EMPATE tem desempate por regra explícita: sim → cadeia → aberturas → poder → trio).
-        </p>
-        <p className="text-zinc-300">
-          <b className="text-sky-300">📥 O que ENTRA na conta (só dado REAL do seu lado):</b> kits oficiais das 346 cartas (custo de
-          chakra, cooldown, entrada, efeitos, estados de movimento), economia de chakra (20 + 20/rodada, teto 100), ordem oficial
-          das células 1-9, autômato de perseguições com orçamento dinâmico (+chase), ritmo de Interrupção, auras do esquadrão,
-          DoT/cura/crescimento, evolução por nível do Main — e a pergunta que o ranking responde: <b>dadas TODAS as regras de cada
-          modo, qual comp produz a MELHOR SAÍDA?</b> A nota só mede o que o SEU time produz: dano causado, abates, CC aplicado,
-          cura aplicada, combos, gatilhos. O que o inimigo faria na batalha <u>não existe nos nossos dados</u> — então não é
-          exibido nem pontuado (v7.16: % de sobrevivência e &quot;margem&quot; saíram do site).
-        </p>
-        <p className="text-zinc-300">
-          <b className="text-amber-300">⚠️ O que fica FORA por honestidade:</b> ① kit/dano/IA do inimigo real — o adversário da
-          simulação é uma RÉGUA NEUTRA (mesma régua para todas as comps), não uma previsão da luta real; ② RNG do jogo (acerto/
-          crítico) — o simulador usa a expectativa matemática exata; ③ nível/equipamento do inimigo variável. Efeito prático:
-          comps separadas por 1–3 pontos são equivalentes NA PRÁTICA — a SELEÇÃO do top não muda, a ordem dentro dela pode oscilar.
-        </p>
-        <p className="text-zinc-300">
-          <b className="text-amber-300">🐾 Invocações — regra v7.17 (dado oficial confirmado):</b> a mecânica de BATALHA das 12 do
-          banco está COMPLETA e vem da fonte oficial do jogo (estados 30000053-56 do combo.js + modelo de 3 variantes por treino).
-          Então o AUTO testa as 12 × variantes e anexa a que estende a sua cadeia (🐾 no ranking). Se você marcar as SUAS em Minha
-          Conta, elas têm prioridade; ✗ Sem invocação desliga tudo. Falta no banco (não afeta a simulação): FOTOS e nomes
-          estrela-a-estrela — mande prints para completar a apresentação.
-        </p>
-        <p className="text-zinc-300">
-          <b className="text-red-300">⚔️ Como o % de dano é medido — por que a NOTA vale sem conhecer sua força:</b> a batalha roda
-          contra uma RÉGUA DE REFERÊNCIA com vida fixa e conhecida — o número exibido é a FRAÇÃO da régua que a sua comp destruiu.
-          Sua força real de conta (nível, estrelas, equipamento) multiplica o dano de TODAS as comps NA MESMA PROPORÇÃO — e uma
-          multiplicação igual não muda a ordem: quem destrói mais da régua no simulador continua destruindo mais na partida.
-          A escolha ideal é INVARIÁVEL à sua força; o que muda com ela é só o tamanho absoluto do número. Por isso o site otimiza
-          a ORDENAÇÃO (matematicamente exata) e nunca promete valor absoluto de partida.
-        </p>
-        <p className="text-zinc-300">
-          <b className="text-emerald-300">📌 Regras de uso:</b> ① use EXATAMENTE os talentos e células indicados (o mov1 abre a cadeia);
-          ② trocou 1 ninja ou subiu de nível → recalcule (o cache re-roda sozinho); ③ a comp é a melhor PARA SUA CONTA (pool + nível +
-          talentos), não um meta global de servidor; ④ prefira a Nº1–Nº3 pela margem — as demais são sidegrades por estilo.
-        </p>
-      </div>
-    </details>
   )
 }
 
@@ -871,7 +785,7 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
               <p className="text-[10px] uppercase text-zinc-500 mb-1">
                 Melhor cadeia ({r.bestChain.length} golpes)
                 {typeof r.chainMin === 'number' && r.chainMin > 0 && r.chainMin < r.bestChain.length && (
-                  <span className="text-amber-300/80 normal-case"> · piso {r.chainMin} se 一定概率 falhar</span>
+                  <span className="text-amber-300/80 normal-case"> · piso {r.chainMin} se a chance falhar</span>
                 )}
               </p>
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -880,12 +794,12 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
                     ? leader?.namePt.split(' (')[0]
                     : NINJA_BY_ID[r.memberIds[r.bestChain.memberIdx - 1]]?.namePt.split(' (')[0]}:
                 </span>
-                <span className="text-xs text-zinc-200 italic">{r.bestChain.skillName.replace(/[【】]/g, '')}</span>
+                <span className="text-xs text-zinc-200 italic">{ptSkillName(r.bestChain.skillName)}</span>
                 {r.bestChain.steps.map((s, i) => (
                   <span key={i} className="inline-flex items-center gap-1">
                     <span className="text-emerald-400">→</span>
                     {s.memberIdx > 0 && <GradeBadge grade={NINJA_BY_ID[r.memberIds[s.memberIdx - 1]]?.grade || 'A'} />}
-                    <span className="text-xs text-zinc-300">{s.chase.name.replace(/[【】]/g, '')}</span>
+                    <span className="text-xs text-zinc-300">{ptSkillName(s.chase.name)}</span>
                     <StateFlow from={s.trigger} to={s.caused} />
                   </span>
                 ))}
@@ -894,7 +808,7 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
           )}
           <div className="flex gap-1.5 flex-wrap">
             {r.reasons.map((r2, i) => (
-              <Badge key={i} variant="outline" className="text-[10px] border-emerald-500/30 text-emerald-300/90 whitespace-normal h-auto py-0.5 max-w-full">✦ {r2}</Badge>
+              <Badge key={i} variant="outline" className="text-[10px] border-emerald-500/30 text-emerald-300/90 whitespace-normal h-auto py-0.5 max-w-full">✦ {ptSkillName(r2)}</Badge>
             ))}
           </div>
           {(why.length > 0 || gap) && (
@@ -903,9 +817,9 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
                 🧠 {rank === 1 ? 'por que é a Nº1?' : 'por quê nesta posição?'}
               </summary>
               <div className="mt-1.5 space-y-1 rounded-lg bg-cyan-500/5 border border-cyan-500/20 p-2">
-                {gap && <p className="text-[11px] text-cyan-200 font-semibold leading-relaxed">{gap}</p>}
+                {gap && <p className="text-[11px] text-cyan-200 font-semibold leading-relaxed">{ptSkillName(gap)}</p>}
                 {why.map((w, i) => (
-                  <p key={i} className="text-[11px] text-zinc-400 leading-relaxed">· {w}</p>
+                  <p key={i} className="text-[11px] text-zinc-400 leading-relaxed">· {ptSkillName(w)}</p>
                 ))}
               </div>
             </details>
@@ -919,7 +833,7 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
             <div className="mt-2 space-y-1.5">
               {chains.map((c, i) => (
                 <div key={i} className="text-[11px] text-zinc-400 bg-white/[0.02] rounded p-1.5 border border-white/[0.06]">
-                  <b className="text-zinc-300">{c.skillName.replace(/[【】]/g, '')}</b> ({c.length} golpes):{' '}
+                  <b className="text-zinc-300">{ptSkillName(c.skillName)}</b> ({c.length} golpes):{' '}
                   {c.steps.map((s, j) => (
                     <span key={j}>
                       {j > 0 && ' → '}
@@ -940,7 +854,6 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
 function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
   const l = LEADER_BY_ID[leaderId]
   if (!l) return null
-  const clean = (s?: string) => (s || '').replace(/[【】]/g, '')
   const slotRow = (icon: string, label: string, list: { name: string; des?: string }[], chosen: number) => (
     <div className="flex items-center gap-1.5 flex-wrap min-w-0">
       <span className="text-[10px] font-bold text-zinc-400 w-[92px] shrink-0">{icon} {label}</span>
@@ -953,7 +866,7 @@ function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
           </span>
         ))}
       </span>
-      <span className="text-[10px] text-emerald-300 font-semibold truncate max-w-[240px]" title={clean(list[chosen]?.des)}>
+      <span className="text-[10px] text-emerald-300 font-semibold truncate max-w-[240px]" title={ptSkillDes(list[chosen]?.des || '')}>
         {list[chosen]?.name ? ptSkillName(list[chosen].name) : '—'}
       </span>
     </div>
@@ -966,7 +879,7 @@ function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
       {slotRow('⛓️', 'Chase', l.chases, cfg.chase)}
       <div className="flex items-center gap-1.5 flex-wrap min-w-0">
         <span className="text-[10px] font-bold text-zinc-400 w-[92px] shrink-0">📜 Passivas</span>
-        <span className="text-[10px] text-emerald-300 font-semibold truncate" title={`${clean(l.passivesA[cfg.passA]?.des)}\n${clean(l.passivesB[cfg.passB]?.des)}`}>
+        <span className="text-[10px] text-emerald-300 font-semibold truncate" title={`${ptSkillDes(l.passivesA[cfg.passA]?.des || '')}\n${ptSkillDes(l.passivesB[cfg.passB]?.des || '')}`}>
           {l.passivesA[cfg.passA]?.name ? ptSkillName(l.passivesA[cfg.passA].name) : '—'} + {l.passivesB[cfg.passB]?.name ? ptSkillName(l.passivesB[cfg.passB].name) : '—'}
         </span>
       </div>

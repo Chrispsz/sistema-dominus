@@ -154,7 +154,7 @@ export default function Home() {
                 Sistema <span className="text-emerald-400">Dominus</span>
               </h1>
               <p className="hidden sm:block text-[10px] text-zinc-500 tracking-wide mt-1 font-mono">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN)
+                CHASE ENGINE · INTEL · META — NARUTO OL (CN)
               </p>
             </div>
           </div>

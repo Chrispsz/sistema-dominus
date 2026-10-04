@@ -11,11 +11,9 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import intelJson from '@/data/intel.json'
 import bossProgressionJson from '@/data/boss_progression.json'
-import chainCalibJson from '@/data/chain_calibration.json'
-import talentDerivationsJson from '@/data/talent_derivations.json'
-import comboDerivJson from '@/data/combo_derivations.json'
 import ccJson from '@/data/community_comps.json'
 import { leaderAvatarUrl, LEADER_BY_ID, NINJA_BY_ID } from '@/lib/nol'
+import { ptSkillName, ptSkillDes } from '@/lib/skillTranslate'
 import { NinjaFace } from './ui-bits'
 
 interface IntelEvent { day: string; name: string; cn: string; br: string; conf: string; tip: string }
@@ -27,7 +25,33 @@ interface MainEntry {
 interface CCMember { id: string | null; pt: string; note?: string }
 interface CCTier { label: string; mainId: string | null; mainPt: string | null; members: CCMember[]; summon: string; why: string; src: string }
 interface CCDungeon { id: string; icon: string; pt: string; scenarioHint: string; goal: string; mechanic: string; tiers: CCTier[]; extra?: string }
-const CC_META = ccJson as unknown as { updatedAt: string; sourceLabel: string; dungeons: CCDungeon[] }
+const CC_META_WASH = ccJson as unknown as { updatedAt: string; sourceLabel: string; dungeons: CCDungeon[] }
+
+// v7.38 — wash CN->PT no ingest: dados sincronizados pelo worker chegam com
+// referências CN (eventos, kits); o site exibe 100% PT-BR sem editar o JSON.
+const wash = (t: string): string =>
+  ptSkillDes(ptSkillName(t))
+    .replace(/\(([^()]*[\u4e00-\u9fff][^()]*)\)/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\b([\wÀ-ÿ]{3,}) \1\b/g, '$1')
+    .replace(/\b([\wÀ-ÿ][\wÀ-ÿ ]*?) \(\1\)/g, '$1')
+    .replace(/\b([\wÀ-ÿ][\wÀ-ÿ ]{2,}?) \(([^()]+)\)/g, (m: string, pre: string, inner: string) => {
+      const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, '')
+      return norm(pre) === norm(inner) || pre.includes(inner) ? pre.trim() : m
+    })
+    .trim()
+
+const deepWash = (x: unknown): unknown => {
+  if (typeof x === 'string') return wash(x)
+  if (Array.isArray(x)) return x.map(deepWash)
+  if (x && typeof x === 'object') {
+    const o: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(x as Record<string, unknown>)) o[k] = deepWash(v)
+    return o
+  }
+  return x
+}
+const CC_META = deepWash(CC_META_WASH) as unknown as { updatedAt: string; sourceLabel: string; dungeons: CCDungeon[] }
 const CC_DUNGEON_LIST = CC_META.dungeons
 
 const TAG_STYLE: Record<string, string> = {
@@ -57,7 +81,7 @@ export default function Intel({ ownedIds, goToDominus }: {
     return () => clearInterval(t)
   }, [])
 
-  const meta = intelJson as unknown as {
+  const meta = deepWash(intelJson) as unknown as {
     updated: string; timezone: { cnOffset: string; brOffset: string; rule: string }
     dailyReset: { cn: string; br: string; desc: string }
     weeklyReset: { cn: string; br: string; desc: string }
@@ -81,19 +105,16 @@ export default function Intel({ ownedIds, goToDominus }: {
       title: string; note: string; sets: string
       cpPath: { step: string; name: string; detail: string }[]
       guildBosses: { boss: string; goal: string; team: string; comp: string }[]
-      growthAxes?: { axis: string; detail: string }[]
       accountBonus?: { sys: string; detail: string }[]
-      invariance?: string
-      printCalibration?: string
     }
   }
 
-  const gatoCurve = (bossProgressionJson as { gato?: Record<string, unknown>; petTrials?: Record<string, unknown>; summons?: Record<string, unknown> }).gato
-  const petTrials = (bossProgressionJson as { petTrials?: Record<string, unknown> }).petTrials
-  const summonsInfo = (bossProgressionJson as { summons?: Record<string, unknown> }).summons
-  const chainCalib = chainCalibJson as unknown as { titulo: string; regras: string[]; validacao: string[]; diagnosticoAnterior: string[]; revisar: string[] }
-  const derivations = talentDerivationsJson as unknown as { titulo: string; diretiva: string; fontePrincipal: string; derivacoes: { id: string; pendencia: string; resultado: string; evidencia: string; mecanica: string; implementado: string; prova: string }[] }
-  const comboDeriv = comboDerivJson as unknown as { fonte: string; inspiracao: string; fixed: { ninja: string; grade: string; skill: string; antes: string[]; depois: string[] }[]; verified: number; gains: { ninja: string; skill: string; comboGain: number }[]; ninja_gains: number; suspeitos: unknown[] }
+  const gatoCurve = (bossProgressionJson as { gato?: Record<string, unknown> }).gato
+
+
+
+
+
   const gatoHp = ((gatoCurve?.hpByLevel ?? {}) as Record<string, number>)
   const gatoRevisar = ((gatoCurve?.revisar ?? []) as string[])
   const GATO_HP_ORDEM = ['37/normal', '37/dificil', '37/extremo', '47/normal', '47/dificil', '47/extremo', '59/normal', '59/dificil', '59/extremo']
@@ -322,7 +343,7 @@ export default function Intel({ ownedIds, goToDominus }: {
         <CardContent className="p-5">
           <h3 className="h-card mb-1">CDKeys — janelas ativas</h3>
           <p className="text-[11px] text-zinc-500 mb-3">
-            Códigos nascem SÓ no canal oficial do WeChat (火影忍者忍者新世代) após cada manutenção com queda (~12:00 CN / 01:00 BR) e morrem no prazo · 1 resgate por conta.
+            Códigos nascem SÓ no canal oficial do WeChat (Naruto OL: Nova Geração Ninja) após cada manutenção com queda (~12:00 CN / 01:00 BR) e morrem no prazo · 1 resgate por conta.
           </p>
           <div className="grid md:grid-cols-2 gap-2 mb-3 [&>*]:min-w-0">
             {meta.cdkeys.activeWindows.map((w, i) => (
@@ -337,7 +358,7 @@ export default function Intel({ ownedIds, goToDominus }: {
             ))}
           </div>
           <p className="text-[11px] text-zinc-400 mb-3">
-            📍 Resgatar: no jogo, <b className="text-zinc-200">Benefícios (福利) → Centro de Trocas (兑换中心)</b> · ou no site oficial de CDK (servidor + personagem + código).
+            📍 Resgatar: no jogo, <b className="text-zinc-200">Benefícios → Centro de Trocas</b> · ou no site oficial de CDK (servidor + personagem + código).
           </p>
           <div className="flex gap-2 flex-wrap">
             {meta.cdkeys.officialChannels.map((o, i) => (
@@ -362,7 +383,6 @@ export default function Intel({ ownedIds, goToDominus }: {
                 <code className="font-mono text-[11px] text-purple-300">{e.date}</code>
                 <GradeDot grade={e.grade} />
                 <span className="text-xs font-bold text-zinc-100">{e.pt}</span>
-                <span className="text-[10px] text-zinc-500">{e.cn}</span>
                 <Badge variant="outline" className="ml-auto text-[10px] border-white/[0.12] text-zinc-400">{e.how}</Badge>
                 <span className={`text-[10px] font-semibold font-mono ${e.status.includes('PRÓXIMO') ? 'text-purple-300' : e.status.includes('AO VIVO') ? 'text-emerald-300' : 'text-zinc-600'}`}>{e.status}</span>
               </div>
@@ -387,7 +407,6 @@ export default function Intel({ ownedIds, goToDominus }: {
                 <summary className="cursor-pointer list-none px-3 py-2.5 flex items-center gap-2 flex-wrap">
                   <GradeDot grade={n.grade} />
                   <span className="text-sm font-semibold text-zinc-100">{n.pt}</span>
-                  <span className="text-[10px] text-zinc-500">{n.cn}</span>
                   <Badge variant="outline" className="text-[10px] border-red-500/40 text-red-300">{n.element}</Badge>
                   <Badge variant="outline" className="text-[10px] border-white/[0.12] text-zinc-400">{n.release}</Badge>
                   <span className="ml-auto text-[10px] font-mono text-red-300/70 group-open:hidden">abrir kit ▾</span>
@@ -463,19 +482,6 @@ export default function Intel({ ownedIds, goToDominus }: {
             ))}
           </div>
           <p className="text-[11px] text-purple-200/90 rounded border border-purple-500/25 bg-purple-500/5 p-2 mb-3">{meta.progressao.sets}</p>
-          {meta.progressao.growthAxes && meta.progressao.growthAxes.length > 0 && (
-            <>
-              <p className="text-[11px] font-semibold text-zinc-200 mb-1.5">🧬 OS 5 EIXOS DE CRESCIMENTO DE CADA CARTA (fontes CN oficiais)</p>
-              <div className="grid md:grid-cols-2 gap-1.5 mb-3">
-                {meta.progressao.growthAxes.map((g, i) => (
-                  <div key={i} className="tile px-2.5 py-1.5">
-                    <p className="text-xs font-bold text-sky-200">{g.axis}</p>
-                    <p className="text-[11px] text-zinc-400">{g.detail}</p>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
           {meta.progressao.accountBonus && meta.progressao.accountBonus.length > 0 && (
             <>
               <p className="text-[11px] font-semibold text-zinc-200 mb-1.5">🏦 BÔNUS DE CONTA — somam no esquadrão INTEIRO (8 sistemas)</p>
@@ -489,17 +495,10 @@ export default function Intel({ ownedIds, goToDominus }: {
               </div>
             </>
           )}
-          {meta.progressao.invariance && (
-            <p className="text-[11px] text-emerald-200 rounded border border-emerald-500/30 bg-emerald-500/10 p-2.5 mb-2">🧮 {meta.progressao.invariance}</p>
-          )}
-          {meta.progressao.printCalibration && (
-            <p className="text-[11px] text-cyan-200/90 rounded border border-cyan-500/25 bg-cyan-500/5 p-2.5 mb-3">📸 {meta.progressao.printCalibration}</p>
-          )}
           {gatoCurve && (
             <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-semibold text-amber-200 mb-1">📊 CURVA DOS CHEFES — GATO ABSORVIDO</p>
-              <p className="text-[11px] text-amber-100/85 leading-relaxed">🐱 Menu (29/09): 3 faixas de conta (37 / 47 / 59) × 3 dificuldades (普通 Normal · 困难 Dourado · 极限 Extremo) + 2 infinitos (无限 respawn · 炼狱 combo +40% e abate = +1 普攻) · 2 entradas/dia · perseguição +1000% · 东珠 +20%/+100%.</p>
-              <p className="text-[11px] text-amber-100/85 leading-relaxed mt-1 mb-1">📈 HP REAL (pack 2, 29/09) — o alvo da régua:</p>
+              <p className="text-[11px] font-semibold text-amber-200 mb-1">📊 HP real dos chefes — Gato do Dinheiro</p>
+              <p className="text-[11px] text-amber-100/85 leading-relaxed mt-1 mb-1">HP real — o alvo da régua:</p>
               <div className="flex flex-wrap gap-1.5 mb-1.5">
                 {GATO_HP_ORDEM.filter(k => typeof gatoHp[k] === 'number').map(k => {
                   const [tier, cor] = k.split('/')
@@ -512,67 +511,10 @@ export default function Intel({ ownedIds, goToDominus }: {
                 })}
                 {['infinito', 'purgatorio'].filter(k => typeof gatoHp[k] === 'number').map(k => (
                   <span key={k} className="text-[10px] font-mono rounded px-1.5 py-0.5 border text-amber-300 border-amber-500/40">
-                    {k === 'infinito' ? '无限' : '炼狱'} · {(gatoHp[k] as number).toLocaleString('pt-BR')}
+                    {k === 'infinito' ? 'Infinito' : 'Purgatório'} · {(gatoHp[k] as number).toLocaleString('pt-BR')}
                   </span>
                 ))}
               </div>
-              <p className="text-[10px] text-amber-100/60 leading-relaxed">37 é aritmética limpa (9.000 × 7/8/9) · 47 sem passo único · ✅ 59 Dourado = 188.000 confirmado pelo jogador (o print de 160k era o roxo repetido) · ⚠ migrou para o 59 EXTREMO (padrão sugere ~215k+, não inventar) · ∞ 无限: renasce MAIS FORTE a cada abate (220k = HP inicial).</p>
-              <p className="text-[11px] text-amber-100/85 leading-relaxed">⚖️ Escala absoluta: top1 do servidor no 炼狱 = 65.9亿 · seus recordes: 炼狱 9487.3万 · 无限 2964.2万.</p>
-              <p className="text-[11px] text-amber-100/60 leading-relaxed">⏳ FALTA: âncora de conta (1 tela de status por conta) → HP real × âncora = viabilidade absoluta (turnos até matar).</p>
-            </div>
-          )}
-          {petTrials && (
-            <div className="rounded-lg border border-sky-500/30 bg-sky-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-semibold text-sky-200 mb-1">🐾 PROVAÇÃO DAS INVOCAÇÕES (通灵兽试炼) — ESTRUTURA ABSORVIDA</p>
-              <p className="text-[11px] text-sky-100/85 leading-relaxed">3 provas de 7 rodadas: 🐸 体术 dano (estrelas nv5: 52k/108k/160k — popup absorvido 29/09) · 🐍 追打 PERSEGUIÇÕES (60/120/180) · 🐌 异常 ESTADOS (70/150/220) — dificuldade selecionável, marcos 25/50/75/100%, botão 扫荡 nos popups.</p>
-              <p className="text-[11px] text-emerald-200/90 leading-relaxed">💡 Perseguições e estados são ESTRUTURAIS (contagem do kit) — o engine pode prever essas estrelas SEM dado de conta; a prova de dano espera a âncora.</p>
-              <p className="text-[10px] text-sky-100/60 leading-relaxed">⏳ falta: níveis de dificuldade além do 5.</p>
-            </div>
-          )}
-          {summonsInfo && (
-            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-semibold text-emerald-200 mb-1">🔮 INVOCAÇÕES (通灵兽) — BASE OFICIAL NO ENGINE + TELA ABSORVIDA</p>
-              <p className="text-[11px] text-emerald-100/85 leading-relaxed">✅ DOR RESOLVIDA: a API oficial (tls_list/list.json) traz as 12 clássicas (6S/5A/1B) com as 4 skills COMPLETAS cada — salvas em summons_official.json; NÃO precisa mais print habilidade por habilidade para as clássicas. As NOVAS (深作, 蛤蟆寅, panda…) não estão na API → 1 print de long-press por invocação nova.</p>
-              <p className="text-[11px] text-emerald-100/85 leading-relaxed">🎮 Tela (29/09): ordenar por raridade/追打/造成 · skills só por LONG-PRESS (limitação do jogo) · fragments S 0/40 · 9 S ainda não convocadas · 深作 2★, 蛤蟆寅 2★, 小蛞蝓 4★ de 6.</p>
-              <p className="text-[11px] text-amber-200/90 leading-relaxed">⚖️ REGRA DE OURO confirmada pela tela: &lsquo;cada invocação dá bônus a TODOS os ninjas em campo&rsquo; = multiplicador UNIFORME → não muda a ESCOLHA (invariância), entra no k da conta.</p>
-            </div>
-          )}
-          {chainCalib && (
-            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-semibold text-emerald-200 mb-1">🧩 AUTO-DERIVAÇÃO v7.30 — o motor fecha as próprias peças (banco oficial + lógica, sem print)</p>
-              <p className="text-[10px] text-emerald-100/60 leading-relaxed mb-1">“{derivations.diretiva}” · fonte: {derivations.fontePrincipal}</p>
-              {derivations.derivacoes.map((d, i) => (
-                <div key={i} className="mb-1.5">
-                  <p className="text-[11px] text-emerald-200/95 leading-relaxed">🔸 <b>{d.pendencia}</b> → {d.resultado}</p>
-                  <p className="text-[10px] text-emerald-100/70 leading-relaxed">📋 {d.evidencia}</p>
-                  <p className="text-[10px] text-emerald-100/70 leading-relaxed">⚙️ {d.mecanica}</p>
-                  <p className="text-[10px] text-amber-200/70 leading-relaxed">🧪 {d.prova}</p>
-                </div>
-              ))}
-              <p className="text-[10px] text-red-100/60 leading-relaxed">⏳ Restante: banda do dano absoluto (âncora k — a ordem das comps já é invariante) · 59 EXTREMO do Gato (cosmético).</p>
-            </div>
-          )}
-          {comboDeriv && (
-            <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-semibold text-cyan-200 mb-1">🎮 ESTUDO DOS SIMULADORES (v7.31-SIM-REF) — 连击-link: 59 ninjas + 火主 entram no quebra-cabeça</p>
-              <p className="text-[10px] text-cyan-100/60 leading-relaxed mb-1">🔍 {comboDeriv.inspiracao} · {comboDeriv.fonte}</p>
-              <p className="text-[11px] text-cyan-100/90 leading-relaxed">🔸 GATILHO de combo (追打[N连击]): dispara quando o contador DA RODADA atinge N — <b>{comboDeriv.fixed.length}</b> limiares corrigidos/derivados do texto oficial (o scrape colapsava tudo em combo10; o jogo tem 5/10/15/20/25/30) + {comboDeriv.verified} verificados.</p>
-              <p className="text-[11px] text-cyan-100/90 leading-relaxed">🔸 GANHO de combo ([N连击] no efeito): o golpe INJETA N hits (八卦六十四掌 = 16) — {comboDeriv.gains.length} chases + {comboDeriv.ninja_gains} normais/místicas.</p>
-              <p className="text-[11px] text-cyan-200/95 leading-relaxed">🔸 PAR DO 火主 desenhado pelo próprio jogo: 苍炎术 [10连击] alimenta 凤仙火之术 追打[10连击] — o motor agora fecha esses pares (R10/R10b: fila de eventos).</p>
-              <p className="text-[10px] text-amber-200/70 leading-relaxed">🧪 Prova: proof_v731 — 11.111.926 asserções · 0 falhas · motor ≡ referência independente com fila (410.400 builds + 1.540 no pool de combo) · batalha real muda (cadeia 15 vs 10 elos).</p>
-            </div>
-          )}
-          {chainCalib && (
-            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-semibold text-emerald-200 mb-1">🧪 CALIBRAÇÃO DE CADEIA — RESOLVIDA: o motor reproduz o jogo 12/12 (rodapés 追打详情 29/09)</p>
-              {chainCalib.regras.map((r, i) => (
-                <p key={i} className="text-[11px] text-emerald-100/85 leading-relaxed">⚙️ {r}</p>
-              ))}
-              {chainCalib.validacao.map((v, i) => (
-                <p key={i} className="text-[11px] text-emerald-200/90 leading-relaxed">✓ {v}</p>
-              ))}
-              <p className="text-[11px] text-amber-200/90 leading-relaxed mt-1">💡 Hipótese do clone (v7.25) substituída: a divergência era ordem de chase + queda do 击退 + normais de Sasuke/Temari — sem clones. {chainCalib.diagnosticoAnterior[1]}</p>
-              <p className="text-[10px] text-red-100/60 leading-relaxed">⏳ {chainCalib.revisar.join(' · ')}.</p>
             </div>
           )}
           <p className="text-[11px] font-semibold text-zinc-200 mb-1.5">🐉 CHEFES DE GUILDA — cada um pontua diferente</p>
