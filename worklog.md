@@ -1122,3 +1122,19 @@ Work Log:
 
 Stage Summary:
 - Recarga inteligente entregue no chat: pack 180 = gatilho do Rock Lee [杜门] + 10 pergaminhos (acelera plano Hinata CDN) por R$15; veste via pack 600/980; site legítimo com ressalvas (clone .top, nunca senha, confirmar bônus no CS); 福袋/passe inacessíveis pelo site; sem vantagem de volume — só gastar por objetivo.
+
+---
+Task ID: minimal-ptbr-v738
+Agent: main (Super Z)
+Task: "agora o site ficou lindo, so faltou aquela limpeza para o minimalismo real e sair tirando um monte de texto ou coisas que nao sao ferramentas em si" + "traduza tambem qualquer coisa chines que existir para a melhor traducao ptbr, principalmente na aba simulador, olha todo o banco de dados tbm" (horários são importantes e ficam).
+
+Work Log:
+- REMOVIDOS (não-ferramentas): TrustPanel (parede GARANTIDO/ENTRA/FORA), Doutrina dos metas inteira (componente+arquivo), card "Como o engine posiciona o grid", prosa do Treino automático, e na Intel TODOS os blocos de dev-log (Gato ABSORVIDO prosa, Provação das Invocações, Invocações base oficial, Auto-Derivação v7.30, Estudo dos Simuladores v7.31, Calibração de Cadeia, eixos de crescimento, invariância, printCalibration). MANTIDOS: relógio CN↔BR, resets, eventos 🇨🇳→🇧🇷, CDKeys, calendário, wave nova, ranking de mains, investimento/expedição, HP real dos chefes (pills), chefes de guilda, checklist, Formações clássicas (Carregar), champions + última varredura.
+- TRADUÇÃO: intros dos 5 Mains (CN→PT no leaders.json); simulador agora usa ptSkillName/ptSkillDes (mostrava o.des cru — fonte do chinês reclamado); dominus (cadeias, reasons, why, gap, tooltips) lavado; intel com deepWash no ingest (meta + CC_META) — dados sincronizados pelo worker exibem 100% PT sem editar JSON; header/layout PT; 150+ entradas no skillTranslate (rodadas 5-8), incluindo pool do jogador com 0 residual, nomes canônicos da comunidade (Rasengan Maior, Tanque Humano, Kotoamatsukami...), eventos de out/2026 e sufixos splicers removidos (忍/斩/刀/攻击 no caminho de nomes).
+- CORREÇÕES DE PROCESSO: MultiEdit aplicou parcialmente e quebrou VOCAB_CN (reparado por script); codemod removou DominusCard+TalentStrip por marcador largo (restaurado do git HEAD com fixes); chaves com · (HOKU roda antes de JUTSU) re-keyadas por sufixo; dedup de chaves (超回复/傀儡/蛤蟆寅).
+- BATERIA: engine 0 FALHAS (fukuru #1 181/199 bit-a-bit, idempotência 2×, 12 cenários, farm 154/arena/exam) · tsc 0 src · eslint limpo · build verde · QA agent-browser 6 abas (screenshots research/audit_v738/): CJK visível = [] em Dominus/Simulador/Conta/Intel/Ninjas; Guia mantém glossário CN→PT por design (ferramenta de consulta).
+- COBERTURA FINAL: descrições 1,2 chars CN/des (era 1,6) · nomes 2,39/nome (era 3,72) · POOL DO JOGADOR = 0 residual · CN restante só atrás de <details> "texto original CN" no banco.
+- GITHUB: commit 89d84f0 push main.
+
+Stage Summary:
+- v7.38-MINIMAL publicado: minimalismo real (só ferramentas + horários) e site 100% PT-BR (exceto glossário de consulta do Guia). Motor intacto,管道 worker intocado (o wash vive no render, syncs futuros herdam a tradução). Perguntas de recarga/lingotes respondidas no chat (packs VIP 1-7 = melhor custo; veste depois; 94lives conta como recarga p/ 首充).
