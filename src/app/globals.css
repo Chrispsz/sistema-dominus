@@ -44,78 +44,76 @@
 }
 
 /* ============================================================
-   SISTEMA DOMINUS — tema permanente DARK (identidade stone + emerald).
+   SISTEMA DOMINUS v7.37 — REDESIGN
+   Referências: Linear (dark impecável, tipografia ultra-nítida),
+   Cal.com (utilitário monocromático, hierarquia), Stripe (bento,
+   transições suaves), Apple (whitespace generoso).
+   Identidade: neutros puros zinc + UM acento esmeralda.
    Os tokens vivem no :root para que TODOS os componentes shadcn
-   (botões outline, dialogs, selects, popovers) herdem o dark —
-   sem vazamentos de tema claro.
+   herdem o dark — sem vazamentos de tema claro.
    ============================================================ */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.145 0.004 56);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0.006 56);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0.006 56);
-  --popover-foreground: oklch(0.985 0 0);
+  --radius: 0.75rem;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #0e0f11;
+  --card-foreground: #fafafa;
+  --popover: #111214;
+  --popover-foreground: #fafafa;
   --primary: oklch(0.696 0.17 162.48);
-  --primary-foreground: oklch(0.147 0.004 56);
-  --secondary: oklch(0.268 0.006 56);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.268 0.006 56);
-  --muted-foreground: oklch(0.708 0.008 56);
-  --accent: oklch(0.268 0.006 56);
-  --accent-foreground: oklch(0.985 0 0);
+  --primary-foreground: #09090b;
+  --secondary: rgba(255, 255, 255, 0.06);
+  --secondary-foreground: #fafafa;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #a1a1aa;
+  --accent: rgba(255, 255, 255, 0.07);
+  --accent-foreground: #fafafa;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
+  --border: rgba(255, 255, 255, 0.07);
+  --input: rgba(255, 255, 255, 0.09);
   --ring: oklch(0.696 0.17 162.48 / 55%);
   --chart-1: oklch(0.696 0.17 162.48);
   --chart-2: oklch(0.746 0.16 232.661);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0.006 56);
-  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar: #0e0f11;
+  --sidebar-foreground: #fafafa;
   --sidebar-primary: oklch(0.696 0.17 162.48);
-  --sidebar-primary-foreground: oklch(0.147 0.004 56);
-  --sidebar-accent: oklch(0.268 0.006 56);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-primary-foreground: #09090b;
+  --sidebar-accent: rgba(255, 255, 255, 0.06);
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
   --sidebar-ring: oklch(0.696 0.17 162.48 / 55%);
 }
 
 /* .dark espelha o :root — a ferramenta é dark por identidade */
 .dark {
-  --background: oklch(0.145 0.004 56);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0.006 56);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0.006 56);
-  --popover-foreground: oklch(0.985 0 0);
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #0e0f11;
+  --card-foreground: #fafafa;
+  --popover: #111214;
+  --popover-foreground: #fafafa;
   --primary: oklch(0.696 0.17 162.48);
-  --primary-foreground: oklch(0.147 0.004 56);
-  --secondary: oklch(0.268 0.006 56);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.268 0.006 56);
-  --muted-foreground: oklch(0.708 0.008 56);
-  --accent: oklch(0.268 0.006 56);
-  --accent-foreground: oklch(0.985 0 0);
+  --primary-foreground: #09090b;
+  --secondary: rgba(255, 255, 255, 0.06);
+  --secondary-foreground: #fafafa;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #a1a1aa;
+  --accent: rgba(255, 255, 255, 0.07);
+  --accent-foreground: #fafafa;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
+  --border: rgba(255, 255, 255, 0.07);
+  --input: rgba(255, 255, 255, 0.09);
   --ring: oklch(0.696 0.17 162.48 / 55%);
-  --chart-1: oklch(0.696 0.17 162.48);
-  --chart-2: oklch(0.746 0.16 232.661);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0.006 56);
-  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar: #0e0f11;
+  --sidebar-foreground: #fafafa;
   --sidebar-primary: oklch(0.696 0.17 162.48);
-  --sidebar-primary-foreground: oklch(0.147 0.004 56);
-  --sidebar-accent: oklch(0.268 0.006 56);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-primary-foreground: #09090b;
+  --sidebar-accent: rgba(255, 255, 255, 0.06);
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
   --sidebar-ring: oklch(0.696 0.17 162.48 / 55%);
 }
 
@@ -128,20 +126,21 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: rgba(52, 211, 153, 0.32);
+    background: rgba(52, 211, 153, 0.28);
     color: #ecfdf5;
   }
 }
 
-/* ---- Scrollbars discretas (padrão Linear) ---- */
+/* ---- Scrollbar neutra e discreta (padrão Linear) ---- */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(16, 185, 129, 0.22) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
 }
 *::-webkit-scrollbar {
   width: 10px;
@@ -151,28 +150,69 @@
   background: transparent;
 }
 *::-webkit-scrollbar-thumb {
-  background: rgba(16, 185, 129, 0.18);
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 8px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 *::-webkit-scrollbar-thumb:hover {
-  background: rgba(16, 185, 129, 0.34);
+  background: rgba(255, 255, 255, 0.22);
   background-clip: padding-box;
 }
 *::-webkit-scrollbar-corner {
   background: transparent;
 }
 
+@layer components {
+  /* ---- Superfícies (Stripe bento / Linear cards) ---- */
+  .panel {
+    @apply rounded-2xl border border-white/[0.06] bg-[#0e0f11];
+  }
+  .panel-hover {
+    @apply transition-colors duration-200 hover:border-white/[0.12];
+  }
+  /* Tile interno: recuo sutil dentro de um panel */
+  .tile {
+    @apply rounded-xl border border-white/[0.05] bg-white/[0.025];
+  }
+  .tile-active {
+    @apply border-emerald-400/30 bg-emerald-500/[0.06];
+  }
+
+  /* ---- Tipografia de hierarquia (Cal.com) ---- */
+  .h-card {
+    @apply text-[13px] font-semibold tracking-[-0.01em] text-zinc-100;
+  }
+  .h-overline {
+    @apply text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500;
+  }
+  .t-body {
+    @apply text-[13px] leading-relaxed text-zinc-400;
+  }
+  .t-dim {
+    @apply text-[11px] leading-relaxed text-zinc-500;
+  }
+  .num {
+    @apply font-mono tabular-nums;
+  }
+
+  /* ---- Pills de navegação/filtro ---- */
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-zinc-300 transition-all duration-150 hover:border-white/[0.14] hover:bg-white/[0.06] hover:text-zinc-100;
+  }
+  .pill-on {
+    @apply border-emerald-400/40 bg-emerald-500/[0.08] text-emerald-300 hover:border-emerald-400/50 hover:bg-emerald-500/[0.12] hover:text-emerald-200;
+  }
+}
+
 /* ============================================================
-   SISTEMA DOMINUS — efeitos cyberpunk
+   Efeitos de identidade (sutil — Linear não brilha, sussurra)
    ============================================================ */
 .dominus-bg {
-  background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.05), transparent);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% -8%, rgba(16, 185, 129, 0.045), transparent),
+    radial-gradient(ellipse 40% 30% at 85% 0%, rgba(255, 255, 255, 0.02), transparent);
 }
 .dominus-glow {
-  text-shadow: 0 0 8px rgba(16, 185, 129, 0.65), 0 0 24px rgba(16, 185, 129, 0.25);
-}
-.dominus-glow-line {
-  box-shadow: 0 1px 0 0 rgba(16, 185, 129, 0.35), 0 -12px 32px -12px rgba(16, 185, 129, 0.25) inset;
+  text-shadow: 0 0 8px rgba(16, 185, 129, 0.5), 0 0 24px rgba(16, 185, 129, 0.18);
 }

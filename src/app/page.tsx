@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
+import { Zap, LayoutGrid, Workflow, Package, Radar, BookOpen, GraduationCap, HardDrive } from 'lucide-react'
 import Simulator from '@/components/nol/simulator'
 import Roster from '@/components/nol/roster'
 import Dominus from '@/components/nol/dominus'
@@ -56,6 +57,15 @@ function makeTeam(
   }
 }
 
+const TAB_META: Record<string, { icon: React.ReactNode; label: string }> = {
+  dominus: { icon: <Zap className="h-3.5 w-3.5" />, label: 'Dominus' },
+  sim: { icon: <Workflow className="h-3.5 w-3.5" />, label: 'Simulador' },
+  roster: { icon: <Package className="h-3.5 w-3.5" />, label: 'Minha Conta' },
+  intel: { icon: <Radar className="h-3.5 w-3.5" />, label: 'Intel' },
+  db: { icon: <BookOpen className="h-3.5 w-3.5" />, label: 'Ninjas' },
+  guide: { icon: <GraduationCap className="h-3.5 w-3.5" />, label: 'Guia' },
+}
+
 export default function Home() {
   const [tab, setTab] = useState('dominus')
   const [team, setTeam] = useState<Team>(() => makeTeam('63', ['1', '2', '3']))
@@ -81,7 +91,7 @@ export default function Home() {
             setAccount(repairAccount({ ...parsed, farmInfinite: inf }))
           }
         }
-        // 💾 PROGRESSO: restaura a ÚLTIMA ABA usada — o site é um progresso
+        // PROGRESSO: restaura a ÚLTIMA ABA usada — o site é um progresso
         // contínuo, você só atualiza o que mudou na conta.
         const ui = localStorage.getItem(UI_KEY)
         if (ui) {
@@ -131,37 +141,40 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-stone-950 text-slate-100 dominus-bg">
-      {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-emerald-500/25 bg-stone-950/90 backdrop-blur">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
-          <div className="flex items-center gap-3">
-            <span className="text-xl select-none">⚡</span>
-            <div>
-              <h1 className="text-lg sm:text-xl font-black tracking-[0.18em] leading-none font-mono">
-                SISTEMA <span className="text-emerald-400">DOMINUS</span>
+    <div className="min-h-screen flex flex-col bg-background text-foreground dominus-bg">
+      {/* Header — Linear: uma linha, hairline border, foco no conteúdo */}
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-background/80 backdrop-blur-xl">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 h-14 flex items-center gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500 shadow-[0_0_16px_rgba(16,185,129,0.35)]">
+              <Zap className="h-4 w-4 text-background" strokeWidth={2.5} />
+            </span>
+            <div className="leading-none min-w-0">
+              <h1 className="text-[15px] font-semibold tracking-[-0.01em] text-zinc-100 truncate">
+                Sistema <span className="text-emerald-400">Dominus</span>
               </h1>
-              <p className="text-[10px] text-slate-400 leading-tight mt-1 font-mono tracking-wider">
-                CHASE ENGINE · INTEL · META — 火影忍者OL (CN) // v7.36-AUDITORIA
+              <p className="hidden sm:block text-[10px] text-zinc-500 tracking-wide mt-1 font-mono">
+                CHASE ENGINE · INTEL · META — 火影忍者OL (CN)
               </p>
             </div>
           </div>
-          <div className="ml-auto flex items-center gap-1.5 flex-wrap">
-            <Badge variant="outline" className="hidden lg:inline-flex border-emerald-500/40 text-emerald-300 text-[10px] font-mono">
+          <div className="ml-auto flex items-center gap-1.5">
+            <Badge variant="outline" className="hidden lg:inline-flex border-white/[0.08] bg-white/[0.03] text-zinc-400 text-[10px] font-medium rounded-md">
               {NINJAS.length} NINJAS · DADOS OFICIAIS CN
             </Badge>
             {ownedIds.length > 0 && (
-              <Badge variant="outline" className="hidden md:inline-flex border-cyan-500/40 text-cyan-300 text-[10px] font-mono">
+              <Badge variant="outline" className="hidden md:inline-flex border-emerald-400/25 bg-emerald-500/[0.06] text-emerald-300 text-[10px] font-medium rounded-md">
                 POOL: {ownedIds.length}
               </Badge>
             )}
             {loaded && ownedIds.length > 0 && (
-              <Badge variant="outline" className="hidden md:inline-flex border-emerald-500/40 text-emerald-300 text-[10px] font-mono"
+              <Badge variant="outline"
+                className="hidden md:inline-flex border-white/[0.08] bg-white/[0.03] text-zinc-400 text-[10px] font-medium rounded-md gap-1"
                 title="Seu progresso está salvo neste navegador: pool, nível do Main, talentos, invocações e a última tela usada. Só atualize o que mudou na conta.">
-                💾 PROGRESSO SALVO
+                <HardDrive className="h-3 w-3" /> SALVO
               </Badge>
             )}
-            <Badge variant="outline" className="border-amber-500/40 text-amber-300 text-[10px] font-mono">
+            <Badge variant="outline" className="border-amber-400/25 bg-amber-500/[0.06] text-amber-300 text-[10px] font-medium rounded-md whitespace-nowrap">
               MAIN LV.{account.mainLevel} {account.petId === 'auto'
                 ? `· KUCHIYOSE AUTO${account.ownedPets?.length ? ` (${account.ownedPets.length}/12 SUAS)` : ' · BANCO 12 × VARIANTES'}`
                 : account.petId === 'none' ? '· SEM INVOCACAO' : `· ${PETS.find(p => p.id === account.petId)?.namePt || ''}`}
@@ -170,28 +183,26 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Conteúdo */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 py-4">
+      {/* Conteúdo — Apple: whitespace generoso, largura focada */}
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-8">
         <Tabs value={tab} onValueChange={setTab}>
-          <TabsList className="bg-stone-900 border border-stone-700/80 mb-4 flex-wrap h-auto gap-1 p-1 max-w-full overflow-x-auto">
-            <TabBtn value="dominus">⚡ DOMINUS</TabBtn>
-            <TabBtn value="sim">🔗 Simulador</TabBtn>
-            <TabBtn value="roster">📦 Minha Conta</TabBtn>
-            <TabBtn value="intel">🛰️ Intel</TabBtn>
-            <TabBtn value="db">📖 Ninjas</TabBtn>
-            <TabBtn value="guide">🎓 Guia</TabBtn>
+          <TabsList className="bg-white/[0.03] border border-white/[0.06] mb-6 h-auto gap-0.5 p-1 w-fit max-w-full overflow-x-auto justify-start rounded-xl">
+            {Object.entries(TAB_META).map(([value, meta]) => (
+              <TabBtn key={value} value={value} icon={meta.icon}>{meta.label}</TabBtn>
+            ))}
           </TabsList>
 
           <TabsContent value="dominus" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
-            <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; O engine testa TODAS as triplas × posições × talentos × invocações e SIMULA cada batalha — a nota mede só o que o SEU time produz (dado real).
+            <p className="t-body mb-4 max-w-2xl">
+              O engine testa <span className="text-zinc-200 font-medium">todas</span> as triplas × posições × talentos ×
+              invocações e simula cada batalha — a nota mede só o que o <span className="text-zinc-200 font-medium">seu</span> time produz (dado real).
             </p>
             <Dominus ownedIds={ownedIds} account={account} setAccount={setAccount} onLoadTeam={loadTeam} goToRoster={() => setTab('roster')} />
           </TabsContent>
 
           <TabsContent value="sim" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
-            <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; Monte o time e veja as cadeias de chase — fio a fio como no servidor.
+            <p className="t-body mb-4 max-w-2xl">
+              Monte o time e veja as cadeias de chase — fio a fio, igual ao servidor.
             </p>
             <Simulator team={team} setTeam={setTeam} ownedIds={ownedIds} />
           </TabsContent>
@@ -201,8 +212,8 @@ export default function Home() {
           </TabsContent>
 
           <TabsContent value="intel" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
-            <p className="text-xs text-slate-400 mb-3 font-mono">
-              &gt; Lançamentos, CDKeys e rotina CN → horário de Brasília, sempre atualizado pelos agents.
+            <p className="t-body mb-4 max-w-2xl">
+              Lançamentos, CDKeys e rotina CN → horário de Brasília, sempre atualizado pelos agents.
             </p>
             <Intel ownedIds={ownedIds} goToDominus={goToDominus} />
           </TabsContent>
@@ -217,30 +228,33 @@ export default function Home() {
         </Tabs>
       </main>
 
-      {/* Footer sticky */}
-      <footer className="mt-auto border-t border-stone-800/80 bg-stone-950/90">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 justify-between text-[10.5px] text-slate-500">
-          <p className="font-mono leading-relaxed">
-            <span className="text-emerald-400/90 font-bold">SISTEMA DOMINUS</span>
-            <span className="mx-2 text-stone-700">|</span>engine v7.36
-            <span className="mx-2 text-stone-700">·</span>dados oficiais hyrzol.qq.com
-            <span className="mx-2 text-stone-700">·</span>{NINJAS.length} ninjas · banco {NINJAS.length}/{NINJAS.length} kits
-            <span className="mx-2 text-stone-700">·</span>prova 11.115.457 asserções / 0 falhas
-            <span className="mx-2 text-stone-700">·</span>12 cenários · re-verificação contínua (15 min)
+      {/* Footer — Cal.com: mono, uma linha, hierarquia por opacidade */}
+      <footer className="mt-auto border-t border-white/[0.06] bg-background/60">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-x-3 gap-y-1 justify-between text-[11px] text-zinc-500">
+          <p className="num leading-relaxed">
+            <span className="text-zinc-300 font-medium">Sistema Dominus</span>
+            <span className="mx-2 text-zinc-700">/</span>engine v7.37
+            <span className="mx-2 text-zinc-700">·</span>{NINJAS.length} ninjas · banco {NINJAS.length}/{NINJAS.length} kits
+            <span className="mx-2 text-zinc-700">·</span>dados oficiais hyrzol.qq.com
+            <span className="mx-2 text-zinc-700">·</span><span className="text-zinc-600">prova 11.115.457 asserções / 0 falhas</span>
           </p>
-          <p className="font-mono text-slate-600">FEITO PARA DOMINAR · INFORMAÇÃO É PODER 🍥</p>
+          <p className="num text-zinc-600">INFORMAÇÃO É PODER · 12 cenários · re-verificação contínua (15 min)</p>
         </div>
       </footer>
     </div>
   )
 }
 
-function TabBtn({ value, children }: { value: string; children: React.ReactNode }) {
+function TabBtn({ value, children, icon }: { value: string; children: React.ReactNode; icon: React.ReactNode }) {
   return (
     <TabsTrigger
       value={value}
-      className="data-[state=active]:bg-emerald-500 data-[state=active]:text-black data-[state=active]:font-black data-[state=active]:shadow-[0_0_14px_rgba(16,185,129,0.35)] text-slate-300 hover:text-emerald-300 transition-colors duration-150 text-sm px-3 py-1.5 rounded-md font-mono tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60"
+      className="gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium text-zinc-400 transition-all duration-150
+        hover:text-zinc-200 hover:bg-white/[0.04]
+        data-[state=active]:bg-white/[0.08] data-[state=active]:text-zinc-100 data-[state=active]:shadow-[0_1px_2px_rgba(0,0,0,0.4)]
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/50 [&>svg]:text-current"
     >
+      {icon}
       {children}
     </TabsTrigger>
   )

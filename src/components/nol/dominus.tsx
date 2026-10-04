@@ -15,6 +15,7 @@ import { CURATED_FORMATIONS } from '@/lib/nol'
 import { rankGap, whyThisComp } from '@/lib/explain'
 import { ptSkillName } from '@/lib/skillTranslate'
 import { GradeBadge, StateFlow, NinjaFace, LeaderFace } from './ui-bits'
+import { Zap, Puzzle, Trophy, Crosshair, Bot, ShieldCheck } from 'lucide-react'
 import Doutrina from './doutrina'
 import ccJson from '@/data/community_comps.json'
 import selftrainJson from '@/data/selftrain.json'
@@ -249,15 +250,17 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
 
   if (ownedIds.length < 4) {
     return (
-      <Card className="bg-stone-900/70 border-emerald-500/20">
-        <CardContent className="p-6 text-center">
-          <p className="text-3xl mb-2">⚡</p>
-          <p className="text-sm text-slate-200 font-bold mb-1">Módulo DOMINUS bloqueado</p>
-          <p className="text-xs text-slate-400 mb-4 max-w-md mx-auto">
+      <Card className="panel">
+        <CardContent className="p-8 text-center">
+          <span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-400/25">
+            <Zap className="h-5 w-5 text-emerald-400" />
+          </span>
+          <p className="h-card mb-1">Módulo Dominus bloqueado</p>
+          <p className="text-xs text-zinc-400 mb-4 max-w-md mx-auto">
             Marque pelo menos 4 ninjas na sua conta (1 main + 3 é o mínimo de um esquadrão).
             O engine vai testar todas as triplas, posições do grid 3×3 e talentos do Main.
           </p>
-          <Button className="bg-emerald-500 hover:bg-emerald-600 text-black font-bold" onClick={goToRoster}>
+          <Button className="bg-emerald-500 hover:bg-emerald-500/90 text-[#09090b] font-medium" onClick={goToRoster}>
             Marcar meus ninjas →
           </Button>
         </CardContent>
@@ -266,15 +269,15 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Barra de comando */}
-      <Card className="bg-stone-900/70 border-emerald-500/20">
-        <CardContent className="p-4">
-          <div className="flex items-center gap-2 mb-3 flex-wrap">
-            <span className="text-xl">🧩</span>
-            <div>
-              <h3 className="font-black text-emerald-300 tracking-widest text-sm">MÓDULO DOMINUS · MEGA QUEBRA-CABEÇA v7</h3>
-              <p className="text-xs text-slate-400">
+      <Card className="panel">
+        <CardContent className="p-5">
+          <div className="flex items-center gap-2.5 mb-4 flex-wrap">
+            <Puzzle className="h-4 w-4 text-emerald-400 shrink-0" />
+            <div className="min-w-0">
+              <h3 className="h-card">Módulo Dominus · mega quebra-cabeça v7</h3>
+              <p className="t-dim">
                 {ownedIds.length} ninjas no pool · Main lv.{account.mainLevel} ({talentCount(account)} talentos) ·
                 {account.petId === 'auto'
                   ? (account.ownedPets?.length ? ` invocação AUTO (${account.ownedPets.length} SUAS)` : ' invocações: AUTO · banco 12 × variantes')
@@ -282,43 +285,43 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
                 TODAS as triplas × posições 3×3 × 5 mains × talentos, tudo simulado
               </p>
             </div>
-            <Button size="sm" variant="outline" className="ml-auto border-amber-500/40 text-amber-300 text-[11px]" onClick={goToRoster}>
-              🎯 ajustar Main/invocação
+            <Button size="sm" variant="outline" className="ml-auto border-white/10 text-zinc-300 hover:bg-white/[0.06] text-xs" onClick={goToRoster}>
+              Ajustar Main/invocação
             </Button>
           </div>
           {/* 🎯 O QUE IMPORTA HOJE — a ferramenta decide a prioridade do dia */}
           {today && (
-            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-3 py-2 mb-3">
+            <div className="tile tile-active px-3 py-2.5 mb-4">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[11px] font-black text-emerald-300 uppercase tracking-wider">🎯 O que importa hoje:</span>
+                <span className="h-overline text-emerald-400/90">Prioridade de hoje</span>
                 {today.ids.map(id => {
                   const s = SCN.find(x => x.id === id)
                   if (!s) return null
                   return (
                     <button key={id} onClick={() => setScenario(id)}
-                      className={`px-2 py-0.5 rounded-md border text-[11px] font-bold ${scenario === id ? 'border-emerald-400 text-emerald-300 bg-emerald-500/10' : 'border-stone-700 text-slate-300 hover:border-emerald-500/50'}`}>
+                      className={`px-2 py-0.5 rounded-md border text-[11px] font-bold ${scenario === id ? 'border-emerald-400/40 bg-emerald-500/[0.08] text-emerald-300 font-medium' : 'border-white/10 text-zinc-300 hover:border-emerald-500/50'}`}>
                       {s.icon} {s.name}
                     </button>
                   )
                 })}
               </div>
-              <p className="text-[10px] text-slate-500 mt-1">{today.note}</p>
+              <p className="text-[10px] text-zinc-500 mt-1">{today.note}</p>
             </div>
           )}
           {/* cenários agrupados: pills compactas + detalhe SÓ do selecionado */}
           <div className="space-y-2">
             {SC_GROUPS.map(g => (
               <div key={g.label}>
-                <div className="flex items-baseline gap-2 mb-1 flex-wrap">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">{g.label}</span>
-                  <span className="text-[10px] text-slate-600">{g.cadence}</span>
+                <div className="flex items-baseline gap-2 mb-1.5 flex-wrap">
+                  <span className="h-overline">{g.label}</span>
+                  <span className="text-[10px] text-zinc-600">{g.cadence}</span>
                   {g.label === 'MASMORRAS DE FARM' && (
                     <button
                       onClick={cycleFarmInf}
                       title="TOGGLE MANUAL (sem automático): NÍVEIS = 5 turnos — derrotou o chefe, acabou. MODO INFINITO = 10 turnos — o chefe VOLTA ao ser derrotado, pontue o MÁXIMO (no jogo libera por volta do nível de conta 6). O engine otimiza EXATAMENTE o modo escolhido."
-                      className={`ml-auto px-2 py-0.5 rounded-md border text-[10px] font-bold transition-colors ${farmInfOn
-                        ? 'border-cyan-400 bg-cyan-500/10 text-cyan-300'
-                        : 'border-amber-500/60 bg-amber-500/10 text-amber-300'}`}>
+                      className={`ml-auto px-2 py-0.5 rounded-md border text-[10px] font-medium transition-colors ${farmInfOn
+                        ? 'border-cyan-400/40 bg-cyan-500/[0.08] text-cyan-300'
+                        : 'border-amber-400/40 bg-amber-500/[0.08] text-amber-300'}`}>
                       {farmInfOn ? '♾️ MODO INFINITO: LIGADO · 10 turnos' : '📙 MODO NÍVEIS: 5 turnos · Infinito OFF'}
                     </button>
                   )}
@@ -331,8 +334,8 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
                     return (
                       <button key={id} onClick={() => setScenario(id)}
                         className={`px-2.5 py-1 rounded-md border text-[11px] transition-colors ${on
-                          ? 'border-emerald-400 bg-emerald-500/10 text-emerald-300 font-bold shadow shadow-emerald-500/10'
-                          : 'border-stone-700 bg-stone-800/50 text-slate-300 hover:border-stone-500'}`}>
+                          ? 'border-emerald-400/40 bg-emerald-500/[0.08] text-emerald-300 font-medium'
+                          : 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/[0.2]'}`}>
                         {s.icon} {s.name}
                       </button>
                     )
@@ -342,20 +345,20 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
             ))}
           </div>
           {/* detalhe do cenário selecionado */}
-          <div className="mt-2.5 rounded-lg border border-stone-700 bg-stone-800/40 p-3">
-            <p className="text-[11px] text-slate-300 leading-relaxed"><b className="text-slate-100">{sc.icon} {sc.name}</b> — {sc.desc}</p>
+          <div className="mt-2.5 tile p-3">
+            <p className="text-[11px] text-zinc-300 leading-relaxed"><b className="text-zinc-100">{sc.icon} {sc.name}</b> — {sc.desc}</p>
             <ul className="mt-1.5 space-y-0.5">
               {sc.tips.slice(0, 2).map((t, i) => (
-                <li key={i} className="text-[10px] text-slate-500 leading-snug">▸ {t}</li>
+                <li key={i} className="text-[10px] text-zinc-500 leading-snug">▸ {t}</li>
               ))}
             </ul>
           </div>
-          <div className="mt-2 flex gap-2 flex-wrap items-center">
-            <span className="text-[11px] uppercase tracking-wider text-slate-500 font-bold">Main:</span>
+          <div className="mt-3 flex gap-2 flex-wrap items-center">
+            <span className="h-overline">Main:</span>
             <button
               onClick={() => setLeaderFilter('auto')}
-              className={`px-3 py-1 rounded-md border text-xs font-bold ${leaderFilter === 'auto'
-                ? 'border-emerald-400 text-emerald-300 bg-emerald-500/10' : 'border-stone-700 text-slate-400'}`}
+              className={`px-3 py-1 rounded-md border text-xs font-medium transition-colors ${leaderFilter === 'auto'
+                ? 'border-emerald-400/40 bg-emerald-500/[0.08] text-emerald-300' : 'border-white/10 text-zinc-400 hover:border-white/[0.2]'}`}
             >
               TODOS (auto)
             </button>
@@ -365,8 +368,8 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
                 <button
                   key={id}
                   onClick={() => setLeaderFilter(id)}
-                  className={`px-3 py-1 rounded-md border text-xs font-bold ${leaderFilter === id
-                    ? 'border-emerald-400 text-emerald-300 bg-emerald-500/10' : 'border-stone-700 text-slate-400'}`}
+                  className={`px-3 py-1 rounded-md border text-xs font-medium transition-colors ${leaderFilter === id
+                    ? 'border-emerald-400/40 bg-emerald-500/[0.08] text-emerald-300' : 'border-white/10 text-zinc-400 hover:border-white/[0.2]'}`}
                 >
                   {l?.namePt.split(' (')[0]}
                 </button>
@@ -378,21 +381,21 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
 
       {/* Veredito de Main */}
       {verdicts.length > 0 && leaderFilter === 'auto' && (
-        <Card className="bg-stone-900/70 border-amber-500/25">
-          <CardContent className="p-4">
-            <h3 className="font-black text-amber-300 tracking-widest text-sm mb-3">👑 VEREDITO DE MAIN — {sc.name.toUpperCase()}</h3>
+        <Card className="panel">
+          <CardContent className="p-5">
+            <h3 className="h-card mb-3">Veredito de Main — {sc.name}</h3>
             <div className="grid md:grid-cols-3 gap-2">
               {verdicts.map((v, i) => {
                 const l = LEADER_BY_ID[v.leaderId]
                 if (!l) return null
                 return (
-                  <div key={v.leaderId} className={`rounded-lg border p-3 ${i === 0 ? 'border-amber-400/60 bg-amber-500/5' : 'border-stone-700 bg-stone-800/40'}`}>
+                  <div key={v.leaderId} className={`tile p-3 ${i === 0 ? 'border-amber-400/30 bg-amber-500/[0.04]' : ''}`}>
                     <div className="flex items-center gap-2">
-                      <span className={`text-lg font-black ${i === 0 ? 'text-amber-300' : 'text-slate-500'}`}>#{i + 1}</span>
-                      <img src={leaderAvatarUrl(l.id)} alt={l.namePt} className="w-9 h-9 rounded-lg border border-stone-600 object-cover" />
+                      <span className={`num text-base font-semibold ${i === 0 ? 'text-amber-300' : 'text-zinc-600'}`}>#{i + 1}</span>
+                      <img src={leaderAvatarUrl(l.id)} alt={l.namePt} className="w-9 h-9 rounded-lg border border-white/[0.12] object-cover" />
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-slate-100 truncate">{l.namePt.split(' (')[0]}</p>
-                        <p className="text-[10px] text-slate-500">Poder {v.powerAvg} · Combo máx {v.maxChain}</p>
+                        <p className="text-xs font-bold text-zinc-100 truncate">{l.namePt.split(' (')[0]}</p>
+                        <p className="text-[10px] text-zinc-500">Poder {v.powerAvg} · Combo máx {v.maxChain}</p>
                       </div>
                     </div>
                   </div>
@@ -404,32 +407,33 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
       )}
 
       {/* Ranking */}
-      <Card className="bg-stone-900/70 border-emerald-500/20">
-        <CardContent className="p-4">
+      <Card className="panel">
+        <CardContent className="p-5">
           <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
-            <h3 className="font-black text-emerald-300 tracking-widest text-sm">
-              🏆 RANKING DE FORMAÇÕES — {sc.name.toUpperCase()}
+            <h3 className="h-card flex items-center gap-2">
+              <Trophy className="h-4 w-4 text-emerald-400" />
+              Ranking de formações — {sc.name}
             </h3>
-            <Badge variant="outline" className="text-[10px] border-emerald-500/40 text-emerald-300 font-mono whitespace-normal max-w-[70vw] text-right">
-              score = ⚔️ SIMULAÇÃO (domina) + poder + cadeia + CC + utilidade
+            <Badge variant="outline" className="text-[10px] border-white/[0.08] bg-white/[0.03] text-zinc-500 font-mono whitespace-normal max-w-[70vw] text-right">
+              score = SIMULAÇÃO (domina) + poder + cadeia + CC + utilidade
             </Badge>
           </div>
           {ENEMY_OF[scenario] && (
-            <p className="text-[10px] font-mono text-slate-400 mb-3">
+            <p className="text-[10px] font-mono text-zinc-400 mb-3">
               vs {ENEMY_OF[scenario]} · régua própria desta aba — notas NÃO comparam entre abas
             </p>
           )}
           {/* Progresso ao vivo (worker) ou estatística da última busca */}
           {progress && (
-            <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/5 px-3 py-2 mb-3">
+            <div className="tile px-3 py-2.5 mb-3">
               <div className="flex items-center gap-2 text-[11px] font-mono text-cyan-200 flex-wrap">
-                <span className="animate-pulse">🧩</span>
+                <span className="animate-pulse text-cyan-300">◆</span>
                 <span className="font-bold">{progress.label}</span>
                 <span className="ml-auto text-cyan-300/90 whitespace-nowrap">
                   {progress.triosTested.toLocaleString('pt-BR')} triplas · {progress.simsRun.toLocaleString('pt-BR')} batalhas · {(progress.ms / 1000).toFixed(1)}s
                 </span>
               </div>
-              <div className="h-1.5 bg-stone-800 rounded-full mt-1.5 overflow-hidden">
+              <div className="h-1 bg-white/[0.06] rounded-full mt-2 overflow-hidden">
                 <div className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-200" style={{ width: `${Math.max(3, Math.min(100, progress.pct))}%` }} />
               </div>
             </div>
@@ -443,8 +447,8 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
             <p className="text-[11px] font-mono text-red-300 bg-red-500/5 border border-red-500/30 rounded-lg px-2 py-1.5 mb-3">⚠️ {err}</p>
           )}
           {results.length === 0 ? (
-            <p className="text-sm text-slate-500 py-4 text-center">
-              {progress ? '🧩 montando o quebra-cabeça…' : 'Nenhuma sinergia de chase encontrada no pool para este filtro. Tente outro Main ou marque mais ninjas.'}
+            <p className="text-sm text-zinc-500 py-6 text-center">
+              {progress ? 'Montando o quebra-cabeça…' : 'Nenhuma sinergia de chase encontrada no pool para este filtro. Tente outro Main ou marque mais ninjas.'}
             </p>
           ) : (
             <div className="space-y-3">
@@ -458,10 +462,13 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
 
       {/* 🎯 PRÓXIMAS AQUISIÇÕES — o farm de hoje paga a próxima vaga do time */}
       {data?.acq && data.acq.length > 0 && (
-        <Card className="bg-stone-900/70 border-cyan-500/30">
-          <CardContent className="p-4">
-            <h3 className="font-black text-cyan-300 tracking-widest text-sm mb-1">🎯 PRÓXIMAS AQUISIÇÕES — {sc.name.toUpperCase()}</h3>
-            <p className="text-[11px] text-slate-400 mb-3">
+        <Card className="panel">
+          <CardContent className="p-5">
+            <h3 className="h-card flex items-center gap-2 mb-1">
+              <Crosshair className="h-4 w-4 text-cyan-400" />
+              Próximas aquisições — {sc.name}
+            </h3>
+            <p className="text-[11px] text-zinc-400 mb-3">
               Farme as masmorras com as comps acima → cupons/fragmentos → contrate NESTA ORDEM. Cada alvo foi encaixado
               nas suas melhores comps e medido na MESMA simulação: o ganho é real para a SUA conta, não é hype de banner.
               Personagem-base que você já possui não entra (o jogo proíbe 2× o mesmo personagem) — é a ponte do pool limitado
@@ -472,21 +479,21 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
                 const n = NINJA_BY_ID[a.id]
                 if (!n) return null
                 return (
-                  <div key={a.id} className="rounded-lg border border-stone-700 bg-stone-800/40 p-2.5 flex items-center gap-2">
-                    <span className={`w-6 h-6 rounded-full font-black text-xs flex items-center justify-center shrink-0 ${i === 0 ? 'bg-cyan-400 text-black' : 'bg-stone-700 text-slate-300'}`}>{i + 1}</span>
+                  <div key={a.id} className="tile p-2.5 flex items-center gap-2">
+                    <span className={`w-6 h-6 rounded-full font-semibold text-xs flex items-center justify-center shrink-0 num ${i === 0 ? 'bg-emerald-500 text-[#09090b]' : 'bg-white/[0.06] text-zinc-400'}`}>{i + 1}</span>
                     <NinjaFace ninja={n} size={34} />
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-bold text-slate-100 truncate">{a.name.split(' (')[0]}</p>
-                      <p className="text-[10px] text-slate-500 truncate">encaixe medido: {a.via.join(' + ')}{a.amplifier ? ' · ⚡ amplificador' : ''}</p>
+                      <p className="text-[11px] font-bold text-zinc-100 truncate">{a.name.split(' (')[0]}</p>
+                      <p className="text-[10px] text-zinc-500 truncate">encaixe medido: {a.via.join(' + ')}{a.amplifier ? ' · ⚡ amplificador' : ''}</p>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className={`text-[11px] font-mono font-black ${a.saturated ? 'text-amber-300' : 'text-cyan-300'}`}
+                      <p className={`text-[11px] font-mono font-semibold ${a.saturated ? 'text-amber-300' : 'text-cyan-300'}`}
                         title={a.saturated
                           ? 'nota já no TETO 200 — ganho medido pela curva crua (dano/score real, que continua pagando ranking no jogo)'
                           : 'ganho na nota da simulação determinística'}>
                         +{a.gain.toFixed(1)}{a.saturated ? ' ⤴' : ''}
                       </p>
-                      <p className="text-[10px] font-mono text-slate-500">{a.baseScore.toFixed(1)} → {a.bestScore.toFixed(1)}</p>
+                      <p className="text-[10px] font-mono text-zinc-500">{a.baseScore.toFixed(1)} → {a.bestScore.toFixed(1)}</p>
                     </div>
                     <GradeBadge grade={a.grade} />
                   </div>
@@ -504,13 +511,15 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
 
       <TrustPanel />
 
-      {/* 🤖 TREINO AUTOMÁTICO — o ciclo de 30 min mede campeões reais por bucket */}
-      <details className="rounded-xl border border-cyan-500/25 bg-stone-900/60">
-        <summary className="cursor-pointer select-none px-4 py-3 text-sm font-black text-cyan-300 tracking-widest">
-          🤖 TREINO AUTOMÁTICO — {SELFTRAIN.battles.toLocaleString('pt-BR')} batalhas · {SELFTRAIN.buckets} campeões medidos
+      {/* TREINO AUTOMÁTICO — o ciclo de 30 min mede campeões reais por bucket */}
+      <details className="panel panel-hover group">
+        <summary className="cursor-pointer select-none list-none px-5 py-3.5 text-[13px] font-medium text-zinc-200 flex items-center gap-2 flex-wrap">
+          <Bot className="h-4 w-4 text-cyan-400" />
+          Treino automático — {SELFTRAIN.battles.toLocaleString('pt-BR')} batalhas · {SELFTRAIN.buckets} campeões medidos
+          <span className="ml-auto text-[11px] text-zinc-500 group-open:hidden">abrir</span>
         </summary>
         <div className="px-4 pb-4 space-y-2">
-          <p className="text-[11px] text-slate-400 leading-relaxed">
+          <p className="text-[11px] text-zinc-400 leading-relaxed">
             O ciclo inteligente (3 tasks em sequência, a cada 30 min) varre <b className="text-cyan-300">12 cenários × níveis × modos × pools</b> —
             {' '}{SELFTRAIN.buckets} combinações simuladas — e grava o campeão real de cada bucket. Cada comp acima já passou pela matriz:
             SEM CLONE, turnos 5/10 e determinismo verificados em TODAS ({SELFTRAIN.failures === 0 ? '✅ 0 falhas' : `⚠️ ${SELFTRAIN.failures} falhas`}).
@@ -519,18 +528,18 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
           </p>
           <div className="grid md:grid-cols-2 gap-1.5">
             {SELFTRAIN.champions?.map((c, i) => (
-              <div key={i} className="rounded-lg border border-stone-700 bg-stone-800/40 px-2.5 py-1.5 flex items-center gap-2">
-                <span className="text-[10px] font-mono font-black text-cyan-300 w-8">{c.simScore.toFixed(1)}</span>
+              <div key={i} className="tile px-2.5 py-1.5 flex items-center gap-2">
+                <span className="text-[10px] font-mono font-semibold text-cyan-300 w-8">{c.simScore.toFixed(1)}</span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-bold text-slate-200 truncate">
+                  <p className="text-[10px] font-bold text-zinc-200 truncate">
                     {c.scenario === 'fukuru' ? '🐱' : c.scenario === 'abWolves' ? '🐺' : c.scenario === 'phantom' ? '🧩' : c.scenario === 'guildboss' ? '🏰' : '⚡'} {c.team.join(' + ')}
                   </p>
-                  <p className="text-[10px] text-slate-500">{c.mode === 'infinito' ? '♾️ Infinito · 10 turnos' : '📙 Níveis · 5 turnos'} · {c.rounds} rodadas{c.saturated ? ' · no teto' : ''}</p>
+                  <p className="text-[10px] text-zinc-500">{c.mode === 'infinito' ? '♾️ Infinito · 10 turnos' : '📙 Níveis · 5 turnos'} · {c.rounds} rodadas{c.saturated ? ' · no teto' : ''}</p>
                 </div>
               </div>
             ))}
           </div>
-          <p className="text-[10px] text-slate-600 font-mono">última varredura: {SELFTRAIN.updatedAtBrt} · determinística: mesma conta → mesmo campeão, sempre</p>
+          <p className="text-[10px] text-zinc-600 font-mono">última varredura: {SELFTRAIN.updatedAtBrt} · determinística: mesma conta → mesmo campeão, sempre</p>
         </div>
       </details>
 
@@ -538,10 +547,10 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
       <Doutrina />
 
       {/* Formações clássicas comprovadas */}
-      <Card className="bg-stone-900/70 border-stone-700/60">
-        <CardContent className="p-4">
-          <h3 className="font-black text-slate-100 text-sm mb-1">📜 Formações clássicas comprovadas</h3>
-          <p className="text-[11px] text-slate-500 mb-3">
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-1">Formações clássicas comprovadas</h3>
+          <p className="text-[11px] text-zinc-500 mb-3">
             Curadas de guias da comunidade CN e verificadas fio a fio nos dados oficiais — os clássicos que nunca falham.
           </p>
           <div className="grid md:grid-cols-2 gap-2">
@@ -551,9 +560,9 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
                 const leader = LEADER_BY_ID[f.leaderId]
                 const members = f.memberIds.map(id => NINJA_BY_ID[id]).filter(Boolean)
                 return (
-                  <div key={f.id} className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
+                  <div key={f.id} className="tile p-3">
                     <p className="text-xs font-bold text-emerald-300">{f.name}</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">{f.desc}</p>
+                    <p className="text-[11px] text-zinc-400 mt-0.5">{f.desc}</p>
                     <div className="flex items-center gap-1.5 mt-2 flex-wrap">
                       {leader && <LeaderFace leader={leader} size={36} />}
                       {members.map(m => <NinjaFace key={m.id} ninja={m} size={36} />)}
@@ -571,10 +580,10 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
       </Card>
 
       {/* Legenda de posições */}
-      <Card className="bg-stone-900/60 border-stone-700/60">
-        <CardContent className="p-4">
-          <h3 className="font-bold text-slate-200 text-sm mb-2">🧭 Como o engine posiciona o grid</h3>
-          <ul className="space-y-1 text-xs text-slate-400">
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-2">Como o engine posiciona o grid</h3>
+          <ul className="space-y-1 text-xs text-zinc-400">
             {(Object.keys(ROW_DESC) as Array<keyof typeof ROW_DESC>).map(k => (
               <li key={k} className="flex gap-2">
                 <span className="font-mono font-bold text-emerald-400">{k}</span>
@@ -582,7 +591,7 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
               </li>
             ))}
           </ul>
-          <p className="text-[10px] text-slate-500 mt-2">
+          <p className="text-[10px] text-zinc-500 mt-2">
             Regra OFICIAL do posicionamento: 1-2-3 = frente · 4-5-6 = meio · 7-8-9 = fundo — o NÚMERO da célula é o slot de ação da rodada (mov1 age primeiro). Tanque no Nº2, abridor de Interrupção no Nº1, cura no Nº9. Chakra: 20 inicial + 20/rodada (teto 100); Mains com passiva de chakra estendem os jutsus místicos.
           </p>
         </CardContent>
@@ -606,14 +615,14 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
   const domWins = domScore >= ccBest
   const fmt = (v: number) => v >= 1000 ? Math.round(v).toLocaleString('pt-BR') : v.toFixed(1)
   return (
-    <Card className="bg-stone-900/70 border-amber-500/30">
-      <CardContent className="p-4">
+    <Card className="panel">
+      <CardContent className="p-5">
         <div className="flex items-center gap-2 flex-wrap mb-1">
-          <h3 className="font-black text-amber-300 tracking-widest text-sm">⚔️ VS COMUNIDADE — {dungeon.icon} {dungeon.pt.toUpperCase()}</h3>
-          <Badge variant="outline" className="text-[10px] border-stone-600 text-slate-400">verificado em vídeo · {updatedAt}</Badge>
+          <h3 className="h-card">⚔️ VS COMUNIDADE — {dungeon.icon} {dungeon.pt}</h3>
+          <Badge variant="outline" className="text-[10px] border-white/[0.12] text-zinc-400">verificado em vídeo · {updatedAt}</Badge>
         </div>
-        <p className="text-[11px] text-slate-400 mb-1"><b className="text-slate-200">Como o modo funciona:</b> {dungeon.mechanic} · <b className="text-slate-200">Prêmio:</b> {dungeon.goal}</p>
-        <p className="text-[11px] text-slate-500 mb-3">
+        <p className="text-[11px] text-zinc-400 mb-1"><b className="text-zinc-200">Como o modo funciona:</b> {dungeon.mechanic} · <b className="text-zinc-200">Prêmio:</b> {dungeon.goal}</p>
+        <p className="text-[11px] text-zinc-500 mb-3">
           O núcleo de cada comp da comunidade entra TRAVADO no engine (posições × invocações × talentos refinados igual)
           e as lacunas são completadas pelo SEU pool — depois tudo é comparado com a Nº1 da busca exaustiva na MESMA simulação determinística.
         </p>
@@ -623,12 +632,12 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
             const pct = r.result ? Math.max(4, (s / max) * 100) : 0
             const beats = dominusBest && r.result && s > domScore
             return (
-              <div key={r.tierIdx} className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
+              <div key={r.tierIdx} className="tile p-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Badge className={`text-[10px] font-black border ${beats ? 'bg-amber-500/15 text-amber-300 border-amber-500/40' : 'bg-stone-700/40 text-slate-200 border-stone-600'}`}>{r.tier.label}</Badge>
-                  {r.tier.mainPt && <span className="text-[10px] text-slate-400 font-bold">Main: {r.tier.mainPt}</span>}
-                  <span className="text-[10px] text-slate-500">Invocação: {r.tier.summon}</span>
-                  {r.result && <span className="ml-auto text-[11px] font-mono font-black text-amber-200">⚔️ {fmt(s)}</span>}
+                  <Badge className={`text-[10px] font-semibold border ${beats ? 'bg-amber-500/15 text-amber-300 border-amber-500/40' : 'bg-zinc-700/40 text-zinc-200 border-white/[0.12]'}`}>{r.tier.label}</Badge>
+                  {r.tier.mainPt && <span className="text-[10px] text-zinc-400 font-bold">Main: {r.tier.mainPt}</span>}
+                  <span className="text-[10px] text-zinc-500">Invocação: {r.tier.summon}</span>
+                  {r.result && <span className="ml-auto text-[11px] font-mono font-semibold text-amber-200">⚔️ {fmt(s)}</span>}
                 </div>
                 <div className="flex items-center gap-1.5 flex-wrap mt-2">
                   {r.tier.members.map((m, i) => {
@@ -654,34 +663,34 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
                 </div>
                 {r.result ? (
                   <div className="mt-2">
-                    <div className="h-1.5 bg-stone-800 rounded-full overflow-hidden">
-                      <div className={`h-full rounded-full ${beats ? 'bg-gradient-to-r from-amber-500 to-yellow-300' : 'bg-gradient-to-r from-stone-600 to-stone-500'}`} style={{ width: `${pct}%` }} />
+                    <div className="h-1.5 bg-white/[0.05] rounded-full overflow-hidden">
+                      <div className={`h-full rounded-full ${beats ? 'bg-gradient-to-r from-amber-500 to-yellow-300' : 'bg-gradient-to-r from-zinc-600 to-zinc-500'}`} style={{ width: `${pct}%` }} />
                     </div>
-                    <p className="text-[10px] text-slate-500 mt-1">núcleo travado: {r.locked.length}/{r.tier.members.length} · lacunas completadas pelo seu pool{r.tier.members.some(m => !m.id) ? ' · chip vermelho = ninja sem dados no servidor-base (a vaga dele recebe o melhor substituto)' : ''}</p>
+                    <p className="text-[10px] text-zinc-500 mt-1">núcleo travado: {r.locked.length}/{r.tier.members.length} · lacunas completadas pelo seu pool{r.tier.members.some(m => !m.id) ? ' · chip vermelho = ninja sem dados no servidor-base (a vaga dele recebe o melhor substituto)' : ''}</p>
                   </div>
                 ) : (
                   <p className="text-[10px] text-red-300/80 mt-2">nenhum membro do núcleo está na sua conta — a comp não pode ser medida ainda</p>
                 )}
-                <p className="text-[11px] text-slate-300 mt-2 leading-relaxed">{r.tier.why}</p>
-                <p className="text-[10px] text-slate-600 font-mono mt-1">📍 {r.tier.src}</p>
+                <p className="text-[11px] text-zinc-300 mt-2 leading-relaxed">{r.tier.why}</p>
+                <p className="text-[10px] text-zinc-600 font-mono mt-1">📍 {r.tier.src}</p>
               </div>
             )
           })}
         </div>
         {dominusBest && bestRun?.result && (
-          <p className={`text-[11px] font-bold rounded-lg border p-2.5 mt-3 ${domWins ? 'border-emerald-500/30 bg-emerald-500/5 text-emerald-200' : 'border-amber-500/30 bg-amber-500/5 text-amber-200'}`}>
+          <p className={`text-[11px] font-medium rounded-xl border p-2.5 mt-3 ${domWins ? 'border-emerald-400/25 bg-emerald-500/[0.05] text-emerald-200' : 'border-amber-400/25 bg-amber-500/[0.05] text-amber-200'}`}>
             {domWins
               ? `⚡ Veredito para a SUA conta: a busca exaustiva do DOMINUS empata ou supera a comunidade — Nº1 ${fmt(domScore)} vs melhor comp da comunidade (${bestRun.tier.label}) ${fmt(ccBest)} (${domScore > ccBest ? '+' : ''}${fmt(domScore - ccBest)} pts).`
               : `👥 Veredito para a SUA conta: a comp da comunidade segue à frente — (${bestRun.tier.label}) ${fmt(ccBest)} vs Nº1 do DOMINUS ${fmt(domScore)} (${fmt(ccBest - domScore)} pts a favor). Vale montar a da comunidade até você completar as lacunas.`}
           </p>
         )}
         {!dominusBest && (
-          <p className="text-[11px] text-slate-400 rounded-lg border border-stone-700 p-2.5 mt-3">
+          <p className="text-[11px] text-zinc-400 rounded-lg border border-white/10 p-2.5 mt-3">
             Sem Nº1 do DOMINUS para comparar neste filtro — escolha outro Main ou amplie o pool.
           </p>
         )}
-        {dungeon.extra && <p className="text-[11px] text-slate-300 rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 mt-2">📌 {dungeon.extra}</p>}
-        <p className="text-[10px] text-slate-600 font-mono mt-2">Fonte: {sourceLabel} · nomes/mecânicas conforme os vídeos — calibração fina com prints do servidor continua aberta</p>
+        {dungeon.extra && <p className="text-[11px] text-zinc-300 tile p-2.5 mt-2">📌 {dungeon.extra}</p>}
+        <p className="text-[10px] text-zinc-600 font-mono mt-2">Fonte: {sourceLabel} · nomes/mecânicas conforme os vídeos — calibração fina com prints do servidor continua aberta</p>
       </CardContent>
     </Card>
   )
@@ -690,18 +699,20 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
 /** 🛡️ COMO A SIMULAÇÃO FUNCIONA — o que é GARANTIDO, o que ENTRA e o que fica FORA por honestidade. */
 function TrustPanel() {
   return (
-    <details className="rounded-xl border border-cyan-500/25 bg-stone-900/60">
-      <summary className="cursor-pointer select-none px-4 py-3 text-sm font-black text-cyan-300 tracking-widest">
-        🛡️ COMO A SIMULAÇÃO FUNCIONA — O QUE É GARANTIDO E O QUE FICA FORA
+    <details className="panel panel-hover group">
+      <summary className="cursor-pointer select-none list-none px-5 py-3.5 text-[13px] font-medium text-zinc-200 flex items-center gap-2 flex-wrap">
+        <ShieldCheck className="h-4 w-4 text-emerald-400" />
+        Como a simulação funciona — o que é garantido e o que fica fora
+        <span className="ml-auto text-[11px] text-zinc-500 group-open:hidden">abrir</span>
       </summary>
-      <div className="px-4 pb-4 space-y-2 text-[11px] leading-relaxed">
-        <p className="text-slate-300">
+      <div className="px-5 pb-5 space-y-2 text-[11px] leading-relaxed">
+        <p className="text-zinc-300">
           <b className="text-emerald-300">✅ O que é GARANTIDO:</b> a busca testou TODAS as triplas do seu pool × todos os mains ×
           todas as posições do grid oficial × todos os talentos desbloqueados × invocações × pares de passivas — e cada finalista
           passou por batalha SIMULADA determinística (zero RNG) com os dados oficiais do jogo. Mesma conta → mesmo ranking, SEMPRE
           (até EMPATE tem desempate por regra explícita: sim → cadeia → aberturas → poder → trio).
         </p>
-        <p className="text-slate-300">
+        <p className="text-zinc-300">
           <b className="text-sky-300">📥 O que ENTRA na conta (só dado REAL do seu lado):</b> kits oficiais das 346 cartas (custo de
           chakra, cooldown, entrada, efeitos, estados de movimento), economia de chakra (20 + 20/rodada, teto 100), ordem oficial
           das células 1-9, autômato de perseguições com orçamento dinâmico (+chase), ritmo de Interrupção, auras do esquadrão,
@@ -710,20 +721,20 @@ function TrustPanel() {
           cura aplicada, combos, gatilhos. O que o inimigo faria na batalha <u>não existe nos nossos dados</u> — então não é
           exibido nem pontuado (v7.16: % de sobrevivência e &quot;margem&quot; saíram do site).
         </p>
-        <p className="text-slate-300">
+        <p className="text-zinc-300">
           <b className="text-amber-300">⚠️ O que fica FORA por honestidade:</b> ① kit/dano/IA do inimigo real — o adversário da
           simulação é uma RÉGUA NEUTRA (mesma régua para todas as comps), não uma previsão da luta real; ② RNG do jogo (acerto/
           crítico) — o simulador usa a expectativa matemática exata; ③ nível/equipamento do inimigo variável. Efeito prático:
           comps separadas por 1–3 pontos são equivalentes NA PRÁTICA — a SELEÇÃO do top não muda, a ordem dentro dela pode oscilar.
         </p>
-        <p className="text-slate-300">
+        <p className="text-zinc-300">
           <b className="text-amber-300">🐾 Invocações — regra v7.17 (dado oficial confirmado):</b> a mecânica de BATALHA das 12 do
           banco está COMPLETA e vem da fonte oficial do jogo (estados 30000053-56 do combo.js + modelo de 3 variantes por treino).
           Então o AUTO testa as 12 × variantes e anexa a que estende a sua cadeia (🐾 no ranking). Se você marcar as SUAS em Minha
           Conta, elas têm prioridade; ✗ Sem invocação desliga tudo. Falta no banco (não afeta a simulação): FOTOS e nomes
           estrela-a-estrela — mande prints para completar a apresentação.
         </p>
-        <p className="text-slate-300">
+        <p className="text-zinc-300">
           <b className="text-red-300">⚔️ Como o % de dano é medido — por que a NOTA vale sem conhecer sua força:</b> a batalha roda
           contra uma RÉGUA DE REFERÊNCIA com vida fixa e conhecida — o número exibido é a FRAÇÃO da régua que a sua comp destruiu.
           Sua força real de conta (nível, estrelas, equipamento) multiplica o dano de TODAS as comps NA MESMA PROPORÇÃO — e uma
@@ -731,7 +742,7 @@ function TrustPanel() {
           A escolha ideal é INVARIÁVEL à sua força; o que muda com ela é só o tamanho absoluto do número. Por isso o site otimiza
           a ORDENAÇÃO (matematicamente exata) e nunca promete valor absoluto de partida.
         </p>
-        <p className="text-slate-300">
+        <p className="text-zinc-300">
           <b className="text-emerald-300">📌 Regras de uso:</b> ① use EXATAMENTE os talentos e células indicados (o mov1 abre a cadeia);
           ② trocou 1 ninja ou subiu de nível → recalcule (o cache re-roda sozinho); ③ a comp é a melhor PARA SUA CONTA (pool + nível +
           talentos), não um meta global de servidor; ④ prefira a Nº1–Nº3 pela margem — as demais são sidegrades por estilo.
@@ -750,35 +761,35 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
   const gap = above ? rankGap(r, above, rank - 1) : null
 
   return (
-    <div className="rounded-xl border border-stone-700 bg-stone-800/40 p-4 hover:border-emerald-500/40 transition-colors">
+    <div className="tile p-4 hover:border-white/[0.14] transition-colors">
       <div className="flex items-center gap-2 mb-2 flex-wrap">
-        <span className="w-7 h-7 rounded-full bg-emerald-500 text-black font-black text-sm flex items-center justify-center">{rank}</span>
-        <Badge className="bg-emerald-500/15 text-emerald-300 border-emerald-500/40 font-mono">SCORE {r.score}</Badge>
+        <span className="w-7 h-7 rounded-full bg-emerald-500 text-[#09090b] font-semibold text-sm flex items-center justify-center num">{rank}</span>
+        <Badge className="bg-emerald-500/[0.08] text-emerald-300 border-emerald-400/30 font-mono">SCORE {r.score}</Badge>
         {r.simScore > 0 && (
-          <Badge className="bg-red-500/15 text-red-300 border-red-500/40 font-mono" title="Nota da batalha simulada (determinística) contra o adversário de referência do modo">⚔️ SIM {r.simScore}</Badge>
+          <Badge className="bg-red-500/[0.08] text-red-300 border-red-400/30 font-mono" title="Nota da batalha simulada (determinística) contra o adversário de referência do modo">⚔️ SIM {r.simScore}</Badge>
         )}
-        <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40 font-mono" title="Poder médio das 4 unidades (raridade × recência × meta × kit)">🔥 PODER {r.powerAvg}</Badge>
-        <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40">Combo {r.metrics.maxChain}</Badge>
+        <Badge className="bg-amber-500/[0.08] text-amber-300 border-amber-400/30 font-mono" title="Poder médio das 4 unidades (raridade × recência × meta × kit)">🔥 PODER {r.powerAvg}</Badge>
+        <Badge className="bg-amber-500/[0.08] text-amber-300 border-amber-400/30">Combo {r.metrics.maxChain}</Badge>
         {r.petName && (
-          <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40">🐾 {r.petName}</Badge>
+          <Badge className="bg-amber-500/[0.08] text-amber-300 border-amber-400/30">🐾 {r.petName}</Badge>
         )}
         {r.reasons.some(x => x.includes('chase') || x.includes('Salto dos Cinco Montes')) && (
-          <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/40" title="Amplificador de cadeia: +1 chase para o time / dano de campo (Salto dos Cinco Montes)">⚡ AMPLIFICADOR</Badge>
+          <Badge className="bg-amber-500/[0.08] text-amber-300 border-amber-400/30" title="Amplificador de cadeia: +1 chase para o time / dano de campo (Salto dos Cinco Montes)">⚡ AMPLIFICADOR</Badge>
         )}
         {r.metrics.controlCount > 0 && (
-          <Badge className="bg-purple-500/15 text-purple-300 border-purple-500/40">CC {r.metrics.controlCount}</Badge>
+          <Badge className="bg-purple-500/[0.08] text-purple-300 border-purple-400/30">CC {r.metrics.controlCount}</Badge>
         )}
-        <Badge variant="outline" className="border-stone-600 text-slate-400 text-[10px]">
+        <Badge variant="outline" className="border-white/[0.12] text-zinc-400 text-[10px]">
           {r.chainCount} aberturas de cadeia
         </Badge>
-        <Button size="sm" className="ml-auto bg-emerald-500 hover:bg-emerald-600 text-black font-bold"
+        <Button size="sm" className="ml-auto bg-emerald-500 hover:bg-emerald-500/90 text-[#09090b] font-medium"
           onClick={() => onLoadTeam(r.leaderId, r.memberIds, { mystic: r.cfg.mystic, normal: r.cfg.normal, chase: r.cfg.chase }, r.petName ? petIdByName(r.petName) : null, r.petVariantIdx ?? 0)}>
           Simulador →
         </Button>
       </div>
 
       {/* Decomposição do score — transparência total da decisão */}
-      <div className="flex gap-1.5 flex-wrap mb-2 font-mono text-[10px] text-slate-500 max-w-full">
+      <div className="flex gap-1.5 flex-wrap mb-2 font-mono text-[10px] text-zinc-500 max-w-full">
         <span className="text-red-300/90">⚔️ sim {r.breakdown.sim}</span>
         <span>·</span><span className="text-amber-300/90">🔥 poder {r.breakdown.power}</span>
         <span>·</span><span className="text-amber-300/80">⛓️ cadeia {r.breakdown.combo}</span>
@@ -792,40 +803,40 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
       <div className="flex gap-4 flex-wrap">
         {/* Grid OFICIAL 3×3: células 1-3 frente · 4-6 meio · 7-9 fundo (número = slot de ação) */}
         <div>
-          <div className="grid grid-cols-3 gap-1 w-fit p-1.5 rounded-lg bg-stone-900/80 border border-stone-700">
+          <div className="grid grid-cols-3 gap-1 w-fit p-1.5 rounded-lg bg-black/30 border border-white/10">
             {[7, 4, 1, 8, 5, 2, 9, 6, 3].map(cell => {
               if (cell === r.leaderCell) {
                 return (
                   <div key={cell} className="relative w-14 h-14 rounded-md border-2 border-emerald-400/70 overflow-hidden" title={`${leader?.namePt} — Nº${cell} · mov${r.leaderMov} (Main)`}>
                     <img src={leaderAvatarUrl(r.leaderId)} alt={leader?.namePt} className="w-full h-full object-cover" />
-                    <span className="absolute bottom-0 inset-x-0 bg-emerald-500/85 text-black text-[10px] font-black text-center leading-3">Nº{cell}·mov{r.leaderMov}</span>
+                    <span className="absolute bottom-0 inset-x-0 bg-emerald-500/85 text-black text-[10px] font-semibold text-center leading-3">Nº{cell}·mov{r.leaderMov}</span>
                   </div>
                 )
               }
               const m = memberOf(cell)
               const ninja = m ? NINJA_BY_ID[m.id] : null
               if (!ninja) {
-                return <div key={cell} className="w-14 h-14 rounded-md border border-dashed border-stone-700/60" />
+                return <div key={cell} className="w-14 h-14 rounded-md border border-dashed border-white/[0.06]" />
               }
               return (
-                <div key={cell} className="relative w-14 h-14 rounded-md border border-stone-600 overflow-hidden" title={`${ninja.namePt} — Nº${cell} · mov${m!.mov}: ${m!.fitNote}`}>
+                <div key={cell} className="relative w-14 h-14 rounded-md border border-white/[0.12] overflow-hidden" title={`${ninja.namePt} — Nº${cell} · mov${m!.mov}: ${m!.fitNote}`}>
                   <NinjaFace ninja={ninja} size={56} className="!border-0" />
-                  <span className="absolute bottom-0 inset-x-0 bg-black/75 text-emerald-300 text-[10px] font-black text-center leading-3">Nº{cell}·mov{m!.mov}</span>
+                  <span className="absolute bottom-0 inset-x-0 bg-black/75 text-emerald-300 text-[10px] font-semibold text-center leading-3">Nº{cell}·mov{m!.mov}</span>
                 </div>
               )
             })}
           </div>
-          <p className="text-[10px] text-slate-500 text-center mt-1 font-mono">◀ FUNDO (7-8-9) · INIMIGOS à direita · FRENTE (1-2-3) ▶</p>
+          <p className="text-[10px] text-zinc-500 text-center mt-1 font-mono">◀ FUNDO (7-8-9) · INIMIGOS à direita · FRENTE (1-2-3) ▶</p>
           {/* Ordem de ação oficial (número da célula = slot de ação) */}
-          <div className="mt-1.5 rounded-lg bg-stone-900/60 border border-stone-700/70 p-1.5">
-            <p className="text-[10px] uppercase text-slate-500 font-bold mb-1">⚡ Ordem de ação (mov) — célula 1 age primeiro</p>
+          <div className="mt-1.5 tile p-1.5">
+            <p className="text-[10px] uppercase text-zinc-500 font-bold mb-1">⚡ Ordem de ação (mov) — célula 1 age primeiro</p>
             <div className="flex items-center gap-1 flex-wrap">
               {r.order.map(o => (
                 <span key={o.mov} className="inline-flex items-center gap-0.5 text-[10px] font-mono">
-                  <span className="bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 rounded px-1 font-black">mov{o.mov}</span>
-                  <span className="text-slate-300">{o.name.split(' (')[0]}</span>
-                  <span className="text-slate-600">Nº{o.cell}</span>
-                  {o.mov < 4 && <span className="text-slate-600">→</span>}
+                  <span className="bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 rounded px-1 font-semibold">mov{o.mov}</span>
+                  <span className="text-zinc-300">{o.name.split(' (')[0]}</span>
+                  <span className="text-zinc-600">Nº{o.cell}</span>
+                  {o.mov < 4 && <span className="text-zinc-600">→</span>}
                 </span>
               ))}
             </div>
@@ -834,20 +845,20 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
 
         {/* Composição + talentos + cadeias */}
         <div className="flex-1 min-w-[240px]">
-          <p className="text-xs text-slate-300 mb-2">
+          <p className="text-xs text-zinc-300 mb-2">
             <b className="text-emerald-300">{leader?.elementIcon} {leader?.namePt}</b>
-            <span className="text-slate-500"> + </span>
+            <span className="text-zinc-500"> + </span>
             {r.memberIds.map(id => {
               const n = NINJA_BY_ID[id]
               if (!n) return null
               const isCarry = r.carries.includes(n.namePt)
-              const gradeColor = n.grade === 'SS' ? 'text-amber-300' : n.grade === 'S' ? 'text-amber-300' : n.grade === 'A' ? 'text-slate-400' : 'text-stone-500'
+              const gradeColor = n.grade === 'SS' ? 'text-amber-300' : n.grade === 'S' ? 'text-amber-300' : n.grade === 'A' ? 'text-zinc-400' : 'text-zinc-500'
               return (
                 <span key={id}>
                   <span className={isCarry ? 'text-amber-300 font-bold' : ''}>{n.elementIcon} {n.namePt}</span>
                   {isCarry && <span title="Carry validado do meta atual (meta_tiers T1 ou solo-carry medido)">⭐</span>}
                   <span className={`font-mono text-[10px] ${gradeColor}`}> [{n.grade}]</span>
-                  <span className="text-slate-500">, </span>
+                  <span className="text-zinc-500">, </span>
                 </span>
               )
             })}
@@ -856,25 +867,25 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
           {/* TALENTOS DO MAIN — qual slot usar nesta composição */}
           <TalentStrip leaderId={r.leaderId} cfg={r.cfg} />
           {r.bestChain && (
-            <div className="rounded-lg bg-stone-900/60 border border-stone-700 p-2 mb-2">
-              <p className="text-[10px] uppercase text-slate-500 mb-1">
+            <div className="tile p-2 mb-2">
+              <p className="text-[10px] uppercase text-zinc-500 mb-1">
                 Melhor cadeia ({r.bestChain.length} golpes)
                 {typeof r.chainMin === 'number' && r.chainMin > 0 && r.chainMin < r.bestChain.length && (
                   <span className="text-amber-300/80 normal-case"> · piso {r.chainMin} se 一定概率 falhar</span>
                 )}
               </p>
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-xs text-slate-300">
+                <span className="text-xs text-zinc-300">
                   {r.bestChain.memberIdx === 0
                     ? leader?.namePt.split(' (')[0]
                     : NINJA_BY_ID[r.memberIds[r.bestChain.memberIdx - 1]]?.namePt.split(' (')[0]}:
                 </span>
-                <span className="text-xs text-slate-200 italic">{r.bestChain.skillName.replace(/[【】]/g, '')}</span>
+                <span className="text-xs text-zinc-200 italic">{r.bestChain.skillName.replace(/[【】]/g, '')}</span>
                 {r.bestChain.steps.map((s, i) => (
                   <span key={i} className="inline-flex items-center gap-1">
                     <span className="text-emerald-400">→</span>
                     {s.memberIdx > 0 && <GradeBadge grade={NINJA_BY_ID[r.memberIds[s.memberIdx - 1]]?.grade || 'A'} />}
-                    <span className="text-xs text-slate-300">{s.chase.name.replace(/[【】]/g, '')}</span>
+                    <span className="text-xs text-zinc-300">{s.chase.name.replace(/[【】]/g, '')}</span>
                     <StateFlow from={s.trigger} to={s.caused} />
                   </span>
                 ))}
@@ -894,7 +905,7 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
               <div className="mt-1.5 space-y-1 rounded-lg bg-cyan-500/5 border border-cyan-500/20 p-2">
                 {gap && <p className="text-[11px] text-cyan-200 font-semibold leading-relaxed">{gap}</p>}
                 {why.map((w, i) => (
-                  <p key={i} className="text-[11px] text-slate-400 leading-relaxed">· {w}</p>
+                  <p key={i} className="text-[11px] text-zinc-400 leading-relaxed">· {w}</p>
                 ))}
               </div>
             </details>
@@ -907,8 +918,8 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
           {showAll && (
             <div className="mt-2 space-y-1.5">
               {chains.map((c, i) => (
-                <div key={i} className="text-[11px] text-slate-400 bg-stone-900/50 rounded p-1.5 border border-stone-800">
-                  <b className="text-slate-300">{c.skillName.replace(/[【】]/g, '')}</b> ({c.length} golpes):{' '}
+                <div key={i} className="text-[11px] text-zinc-400 bg-white/[0.02] rounded p-1.5 border border-white/[0.06]">
+                  <b className="text-zinc-300">{c.skillName.replace(/[【】]/g, '')}</b> ({c.length} golpes):{' '}
                   {c.steps.map((s, j) => (
                     <span key={j}>
                       {j > 0 && ' → '}
@@ -932,12 +943,12 @@ function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
   const clean = (s?: string) => (s || '').replace(/[【】]/g, '')
   const slotRow = (icon: string, label: string, list: { name: string; des?: string }[], chosen: number) => (
     <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-      <span className="text-[10px] font-bold text-slate-400 w-[92px] shrink-0">{icon} {label}</span>
+      <span className="text-[10px] font-bold text-zinc-400 w-[92px] shrink-0">{icon} {label}</span>
       <span className="flex gap-0.5 shrink-0">
         {list.map((_, i) => (
           <span key={i} className={`w-[26px] text-center text-[10px] font-mono rounded px-0.5 py-0.5 border ${i === chosen
-            ? 'bg-emerald-500 text-black border-emerald-400 font-black'
-            : 'border-stone-700 text-slate-600'}`}>
+            ? 'bg-emerald-500 text-black border-emerald-400 font-semibold'
+            : 'border-white/10 text-zinc-600'}`}>
             s{i + 1}
           </span>
         ))}
@@ -948,13 +959,13 @@ function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
     </div>
   )
   return (
-    <div className="rounded-lg bg-stone-900/60 border border-amber-500/25 p-2 mb-2 space-y-1">
-      <p className="text-[10px] uppercase tracking-wider text-amber-300/80 font-bold">🎛️ Talentos do Main — use exatamente estes slots</p>
+    <div className="tile border-amber-400/20 p-2 mb-2 space-y-1">
+      <p className="h-overline text-amber-300/80">Talentos do Main — use exatamente estes slots</p>
       {slotRow('⚔️', 'Mística', l.mystics, cfg.mystic)}
       {slotRow('🗡️', 'Normal', l.normals, cfg.normal)}
       {slotRow('⛓️', 'Chase', l.chases, cfg.chase)}
       <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-        <span className="text-[10px] font-bold text-slate-400 w-[92px] shrink-0">📜 Passivas</span>
+        <span className="text-[10px] font-bold text-zinc-400 w-[92px] shrink-0">📜 Passivas</span>
         <span className="text-[10px] text-emerald-300 font-semibold truncate" title={`${clean(l.passivesA[cfg.passA]?.des)}\n${clean(l.passivesB[cfg.passB]?.des)}`}>
           {l.passivesA[cfg.passA]?.name ? ptSkillName(l.passivesA[cfg.passA].name) : '—'} + {l.passivesB[cfg.passB]?.name ? ptSkillName(l.passivesB[cfg.passB].name) : '—'}
         </span>

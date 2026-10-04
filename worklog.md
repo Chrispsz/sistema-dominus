@@ -1089,3 +1089,20 @@ Work Log:
 
 Stage Summary:
 - Site auditado de ponta a ponta: simulador PROVADO perfeito (idempotência bit-a-bit engine↔UI, 12 cenários), 1 bug crítico de robustez corrigido e re-verificado no browser, camada visual unificada (tokens dark, scrollbars, transições, header mobile), repo no GitHub. App = v7.36-AUDITORIA.
+
+---
+Task ID: redesign-visual-v737
+Agent: main (Super Z)
+Task: Jogador cobrou a redesign UI/UX não executada — "não refez a ui/ux com as referências e estilo que pedi" (Stripe: limpeza/bento/transições · Linear: dark impecável/tipografia ultra-nítida · Apple: whitespace · Cal.com: monocromático/hierarquia). Refazer o visual inteiro, auditar, testar e subir no GitHub.
+
+Work Log:
+- DESIGN SYSTEM (globals.css): tokens dark neutros (fundo #09090b, card #0e0f11, bordas white/6-7%) + UM acento esmeralda; utilitários .panel/.panel-hover/.tile/.tile-active, hierarquia tipográfica .h-card/.h-overline/.t-body/.t-dim/.num, pills .pill/.pill-on; scrollbar neutra (Linear), radius 0.75rem, font-feature-settings cv02/cv11 (Geist nítido).
+- SHELL (page.tsx): header 56px com logo emerald + wordmark tracking-tight (fim do mono-cyberpunk), badges discretos; nav segmentada Cal.com com ícones lucide (Zap/Workflow/Package/Radar/BookOpen/GraduationCap — zero emojis no chrome); intro das abas em texto limpo; footer mono estruturado v7.37.
+- COMPONENTES (10 arquivos): passada mecânica scriptada (scripts/redesign_v737_sed.sh) mapeou stone/slate→zinc, cards coloridos→panel neutros, tiles internos→.tile, font-black→font-semibold, tracking-widest→tracking-tight; polimento manual: dominus (hero, prioridade de hoje, veredito, ranking com Trophy, aquisições com Crosshair, TrustPanel/Treino com ShieldCheck/Bot, DominusCard, TalentStrip), simulador (SectionTitle lucide, Stat num, ChainView tile), roster/database/guide/doutrina/intel (relógio, overlines, ranking de mains), ui-bits (chips suaves, faces ring-white/10, SectionTitle com ReactNode).
+- EMOJIS removidos de headings/botões/nav; mantidos apenas como codificação de dados (estados, cenários, breakdowns).
+- BUGS ENCONTRADOS/CORRIGIDOS: (1) TabsList justify-center + overflow-x-auto empurrava o 1º tab para FORA da área clicável no mobile (x=-105px, scrollLeft=0 — clássico bug de centralização com overflow) → justify-start; (2) dialog do ninja quebrado no mobile (stats/botão cortados) → flex-col sm:flex-row + min-w-0 + copy do botão encurtada; (3) falso bug LEADER_BY_ID "corrompido" era artefato do filtro de output do terminal que some com "[m" — arquivo sempre esteve correto (provado por hex dump python).
+- BATERIA DE TESTES: bun run lint EXIT 0; scripts/audit_engine_ui_v736.mts = 0 FALHAS (fukuru #1 181/199/combo 8 bit-a-bit, idempotência 2× idêntica, 12 cenários ok — farm 154/arena/exam reproduzidos); agent-browser: 6 abas desktop 1440px + mobile 390px (13 screenshots em research/audit_v737/), caminho crítico testado (troca de cenário, dialog do ninja, tabs mobile), 0 erros de console, dev.log 200 limpo.
+- GITHUB: commit + push main → repo Chrispsz/sistema-dominus.
+
+Stage Summary:
+- v7.37-REDESIGN entregue: identidade visual inteira reconstruída nas 4 referências (Linear dark neutro + acento único, Cal.com hierarquia mono, Stripe superfícies/transições, Apple whitespace p-5/p-6 + space-y-5), engine provado intacto (0 falhas), 3 bugs de UX corrigidos, site verificado em desktop+mobile e publicado.

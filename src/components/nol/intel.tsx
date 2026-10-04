@@ -105,22 +105,22 @@ export default function Intel({ ownedIds, goToDominus }: {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Relógios + resets */}
-      <Card className="bg-stone-900/70 border-cyan-500/20">
-        <CardContent className="p-4">
-          <h3 className="font-black text-cyan-300 tracking-widest text-sm mb-3">🛰️ RELÓGIO CN ↔ BRASÍLIA</h3>
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-3">Relógio CN ↔ Brasília</h3>
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-3 text-center">
-              <p className="text-[10px] uppercase tracking-wider text-cyan-400 font-bold">Servidor CN (UTC+8)</p>
-              <p className="font-mono text-2xl font-black text-cyan-200">{now?.cn ?? '--:--:--'}</p>
+            <div className="tile p-3 text-center border-cyan-400/25 bg-cyan-500/[0.04]">
+              <p className="h-overline text-cyan-400/90">Servidor CN (UTC+8)</p>
+              <p className="font-mono text-2xl font-semibold text-cyan-200">{now?.cn ?? '--:--:--'}</p>
             </div>
-            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3 text-center">
-              <p className="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">Brasília (UTC-3)</p>
-              <p className="font-mono text-2xl font-black text-emerald-200">{now?.br ?? '--:--:--'}</p>
+            <div className="tile p-3 text-center border-emerald-400/25 bg-emerald-500/[0.04]">
+              <p className="h-overline text-emerald-400/90">Brasília (UTC-3)</p>
+              <p className="font-mono text-2xl font-semibold text-emerald-200">{now?.br ?? '--:--:--'}</p>
             </div>
           </div>
-          <p className="text-xs text-slate-400 mt-3">
+          <p className="text-xs text-zinc-400 mt-3">
             BR = CN − 11h · Reset diário <b className="text-cyan-300">{meta.dailyReset.cn} CN</b> ={' '}
             <b className="text-emerald-300">{meta.dailyReset.br} BR</b> (energias/dailies) · Reset semanal segunda {meta.weeklyReset.cn} CN.
           </p>
@@ -128,30 +128,30 @@ export default function Intel({ ownedIds, goToDominus }: {
       </Card>
 
       {/* MASMORRAS & RENDA — cada modo UMA vez (fusão v7.6: cadeia + abundância) */}
-      <Card className="bg-gradient-to-b from-emerald-950/60 to-stone-900/70 border-emerald-500/40">
-        <CardContent className="p-4">
-          <h3 className="font-black text-emerald-300 tracking-widest text-base mb-1">🗺️ {meta.masmorras.title}</h3>
-          <p className="text-[11px] text-slate-400 mb-2">{meta.masmorras.note}</p>
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-1">{meta.masmorras.title}</h3>
+          <p className="text-[11px] text-zinc-400 mb-2">{meta.masmorras.note}</p>
           <p className="text-[11px] font-bold text-emerald-200 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5 mb-2">{meta.masmorras.order}</p>
           {'dailiesNote' in meta.masmorras && (
-            <p className="text-[10px] text-slate-400 rounded-lg border border-stone-700 bg-stone-900/60 p-2.5 mb-3">{(meta.masmorras as { dailiesNote?: string }).dailiesNote}</p>
+            <p className="text-[10px] text-zinc-400 tile p-2.5 mb-3">{(meta.masmorras as { dailiesNote?: string }).dailiesNote}</p>
           )}
           <div className="space-y-2">
             {meta.masmorras.modes.map((m, i) => {
               const cc = m.ccId ? CC_DUNGEON_LIST.find(d => d.id === m.ccId) : null
               return (
-                <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-3">
+                <div key={i} className="tile p-3">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-base">{m.icon}</span>
-                    <span className="text-xs font-black text-slate-100">{m.name}</span>
+                    <span className="text-xs font-semibold text-zinc-100">{m.name}</span>
                     <Badge className="ml-auto text-[10px] bg-cyan-500/15 text-cyan-300 border-cyan-500/40">{m.cadence}</Badge>
                   </div>
                   <ul className="mt-2 space-y-1 text-[11px]">
-                    <li className="text-slate-300"><b className="text-sky-300">O que pede:</b> {m.req}</li>
-                    <li className="text-slate-300"><b className="text-amber-300">Paga no dia:</b> {m.gain}</li>
-                    <li className="text-slate-300"><b className="text-emerald-300">Vale para a semana:</b> {m.weekly}</li>
+                    <li className="text-zinc-300"><b className="text-sky-300">O que pede:</b> {m.req}</li>
+                    <li className="text-zinc-300"><b className="text-amber-300">Paga no dia:</b> {m.gain}</li>
+                    <li className="text-zinc-300"><b className="text-emerald-300">Vale para a semana:</b> {m.weekly}</li>
                   </ul>
-                  {m.tip && <p className="text-[10px] text-slate-400 mt-1.5">💡 {m.tip}</p>}
+                  {m.tip && <p className="text-[10px] text-zinc-400 mt-1.5">💡 {m.tip}</p>}
                   {m.scId && (
                     <div className="mt-1.5 flex items-center gap-2 flex-wrap">
                       <p className="text-[10px] text-emerald-300/90 font-mono">⚡ Cenário "{m.scenario}" no DOMINUS — busca exaustiva para a comp exata deste modo</p>
@@ -162,20 +162,20 @@ export default function Intel({ ownedIds, goToDominus }: {
                   )}
                   {cc && (
                     <details className="mt-2 rounded-lg border border-amber-500/25 bg-amber-500/5 open:border-amber-500/40">
-                      <summary className="cursor-pointer select-none list-none px-2.5 py-2 text-[11px] font-black text-amber-300">
+                      <summary className="cursor-pointer select-none list-none px-2.5 py-2 text-[11px] font-semibold text-amber-300">
                         👥 Equipes da comunidade · 3 níveis de conta ({CC_META.updatedAt}) — abrir ▾
                       </summary>
                       <div className="px-2.5 pb-2.5 space-y-2">
-                        <p className="text-[10px] text-slate-400"><b className="text-slate-200">Mecânica:</b> {cc.mechanic} · <b className="text-slate-200">Prêmio:</b> {cc.goal}</p>
+                        <p className="text-[10px] text-zinc-400"><b className="text-zinc-200">Mecânica:</b> {cc.mechanic} · <b className="text-zinc-200">Prêmio:</b> {cc.goal}</p>
                         {cc.tiers.map((t, ti) => {
                           const own = t.members.filter(mm => mm.id && ownedIds.includes(mm.id)).length
                           return (
-                            <div key={ti} className="rounded border border-stone-700 bg-stone-900/60 p-2.5">
+                            <div key={ti} className="rounded border border-white/10 bg-white/[0.02] p-2.5">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <Badge className="text-[10px] bg-stone-700/40 text-slate-100 border-stone-600">{t.label}</Badge>
-                                {t.mainPt && <span className="text-[10px] text-slate-400 font-bold">Main: {t.mainPt}</span>}
-                                <span className="text-[10px] text-slate-500">Invocação: {t.summon}</span>
-                                <span className={`ml-auto text-[10px] font-mono font-bold ${own > 0 ? 'text-emerald-300/90' : 'text-slate-500'}`}>{own}/{t.members.length} no seu pool</span>
+                                <Badge className="text-[10px] bg-zinc-700/40 text-zinc-100 border-white/[0.12]">{t.label}</Badge>
+                                {t.mainPt && <span className="text-[10px] text-zinc-400 font-bold">Main: {t.mainPt}</span>}
+                                <span className="text-[10px] text-zinc-500">Invocação: {t.summon}</span>
+                                <span className={`ml-auto text-[10px] font-mono font-bold ${own > 0 ? 'text-emerald-300/90' : 'text-zinc-500'}`}>{own}/{t.members.length} no seu pool</span>
                               </div>
                               <div className="flex items-center gap-1.5 flex-wrap mt-1.5">
                                 {t.members.map((mm, j) => {
@@ -196,13 +196,13 @@ export default function Intel({ ownedIds, goToDominus }: {
                                   )
                                 })}
                               </div>
-                              <p className="text-[11px] text-slate-300 mt-1.5">{t.why}</p>
-                              <p className="text-[10px] text-slate-600 font-mono mt-0.5">📍 {t.src}</p>
+                              <p className="text-[11px] text-zinc-300 mt-1.5">{t.why}</p>
+                              <p className="text-[10px] text-zinc-600 font-mono mt-0.5">📍 {t.src}</p>
                             </div>
                           )
                         })}
-                        {cc.extra && <p className="text-[10px] text-slate-300 rounded border border-cyan-500/20 bg-cyan-500/5 p-2">📌 {cc.extra}</p>}
-                        <p className="text-[10px] text-slate-600 font-mono">Fonte: {CC_META.sourceLabel} · medidas no engine na aba DOMINUS (núcleo travado vs busca exaustiva)</p>
+                        {cc.extra && <p className="text-[10px] text-zinc-300 rounded border border-cyan-500/20 bg-cyan-500/5 p-2">📌 {cc.extra}</p>}
+                        <p className="text-[10px] text-zinc-600 font-mono">Fonte: {CC_META.sourceLabel} · medidas no engine na aba DOMINUS (núcleo travado vs busca exaustiva)</p>
                       </div>
                     </details>
                   )}
@@ -213,32 +213,32 @@ export default function Intel({ ownedIds, goToDominus }: {
           <p className="text-[11px] text-amber-200/90 rounded-lg border border-amber-500/25 bg-amber-500/5 p-2.5 mt-3">
             ⏰ {meta.masmorras.resetNote}
           </p>
-          <p className="text-xs text-slate-200 mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3">
+          <p className="text-xs text-zinc-200 mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3">
             <b className="text-emerald-300">🎯 Veredito de investimento:</b> {meta.masmorras.verdict}
           </p>
         </CardContent>
       </Card>
 
       {/* PRIORIDADES DE INVESTIMENTO — quem buscar primeiro (comunidade set/2026) */}
-      <Card className="bg-gradient-to-b from-purple-950/60 to-stone-900/70 border-purple-500/40">
-        <CardContent className="p-4">
-          <h3 className="font-black text-purple-300 tracking-widest text-base mb-1">{meta.investPriority.title}</h3>
-          <p className="text-[11px] text-slate-400 mb-3">{meta.investPriority.note}</p>
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-1">{meta.investPriority.title}</h3>
+          <p className="text-[11px] text-zinc-400 mb-3">{meta.investPriority.note}</p>
           <div className="grid md:grid-cols-3 gap-2">
             {meta.investPriority.stages.map((st, i) => (
-              <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-3 space-y-2">
-                <p className="text-xs font-black text-purple-200">{st.icon} {st.label}</p>
+              <div key={i} className="tile p-3 space-y-2">
+                <p className="text-xs font-semibold text-purple-200">{st.icon} {st.label}</p>
                 {st.items.map((it, j) => {
                   const n = it.id ? NINJA_BY_ID[it.id] : null
                   return (
-                    <div key={j} className="rounded border border-stone-800 bg-stone-950/40 p-2">
+                    <div key={j} className="rounded border border-white/[0.06] bg-black/30 p-2">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         {n && <NinjaFace ninja={n} size={22} />}
-                        <span className="text-[11px] font-bold text-slate-100">{it.name}</span>
+                        <span className="text-[11px] font-bold text-zinc-100">{it.name}</span>
                         <Badge className="ml-auto text-[10px] bg-purple-500/15 text-purple-300 border-purple-500/40">{it.tag}</Badge>
                       </div>
-                      <p className="text-[11px] text-slate-400 mt-1">{it.why}</p>
-                      {it.note && <p className="text-[10px] text-slate-600 mt-1 italic">⚙️ {it.note}</p>}
+                      <p className="text-[11px] text-zinc-400 mt-1">{it.why}</p>
+                      {it.note && <p className="text-[10px] text-zinc-600 mt-1 italic">⚙️ {it.note}</p>}
                     </div>
                   )
                 })}
@@ -246,17 +246,17 @@ export default function Intel({ ownedIds, goToDominus }: {
             ))}
           </div>
           <div className="rounded-lg border border-cyan-500/25 bg-cyan-500/5 p-3 mt-3">
-            <p className="text-[11px] font-black text-cyan-300 mb-1.5">🎫 {meta.investPriority.expedition.title}</p>
+            <p className="text-[11px] font-semibold text-cyan-300 mb-1.5">🎫 {meta.investPriority.expedition.title}</p>
             <div className="space-y-1">
               {meta.investPriority.expedition.order.map((o, i) => {
                 const n = o.id ? NINJA_BY_ID[o.id] : null
                 return (
                   <div key={i} className="flex items-start gap-1.5 flex-wrap text-[11px]">
-                    <span className="font-mono font-black text-cyan-200">{o.pos}</span>
+                    <span className="font-mono font-semibold text-cyan-200">{o.pos}</span>
                     {n && <NinjaFace ninja={n} size={20} />}
-                    <span className="font-bold text-slate-100">{o.name}</span>
-                    <span className="text-slate-400 min-w-0 flex-1">— {o.why}</span>
-                    {o.note && <span className="text-[10px] text-slate-600 italic">⚙️ {o.note}</span>}
+                    <span className="font-bold text-zinc-100">{o.name}</span>
+                    <span className="text-zinc-400 min-w-0 flex-1">— {o.why}</span>
+                    {o.note && <span className="text-[10px] text-zinc-600 italic">⚙️ {o.note}</span>}
                   </div>
                 )
               })}
@@ -266,22 +266,22 @@ export default function Intel({ ownedIds, goToDominus }: {
       </Card>
 
       {/* REGRAS DE OURO DO RECURSO — f2pEconomy (32k, 220 pulls, Chōji, lojas...) */}
-      <Card className="bg-stone-900/70 border-amber-500/25">
-        <CardContent className="p-4">
-          <h3 className="font-black text-amber-300 tracking-widest text-sm mb-1">💎 {meta.f2pEconomy.title}</h3>
-          <p className="text-[11px] text-slate-400 mb-3">{meta.f2pEconomy.note}</p>
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-1">{meta.f2pEconomy.title}</h3>
+          <p className="text-[11px] text-zinc-400 mb-3">{meta.f2pEconomy.note}</p>
           <div className="grid md:grid-cols-2 gap-2">
             {meta.f2pEconomy.rules.map((r, i) => (
-              <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-2.5">
+              <div key={i} className="tile p-2.5">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <p className="text-[11px] font-bold text-slate-100">{r.name}</p>
+                  <p className="text-[11px] font-bold text-zinc-100">{r.name}</p>
                   <Badge className={`ml-auto text-[10px] border ${r.priority === 'crítica'
                     ? 'bg-red-500/15 text-red-300 border-red-500/40'
                     : r.priority === 'alta'
                       ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
-                      : 'bg-slate-500/15 text-slate-300 border-slate-500/40'}`}>{r.priority}</Badge>
+                      : 'bg-white/[0.04] text-zinc-300 border-white/10'}`}>{r.priority}</Badge>
                 </div>
-                <p className="text-[11px] text-slate-400 mt-1">{r.detail}</p>
+                <p className="text-[11px] text-zinc-400 mt-1">{r.detail}</p>
               </div>
             ))}
           </div>
@@ -289,28 +289,28 @@ export default function Intel({ ownedIds, goToDominus }: {
       </Card>
 
       {/* Painel de eventos */}
-      <Card className="bg-stone-900/70 border-stone-700/60">
-        <CardContent className="p-4">
-          <h3 className="font-black text-slate-100 text-sm mb-1">📅 Eventos da semana do servidor</h3>
-          <p className="text-[11px] text-slate-500 mb-3">
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-1">Eventos da semana do servidor</h3>
+          <p className="text-[11px] text-zinc-500 mb-3">
             conf = <span className="text-emerald-400">oficial</span> ou <span className="text-amber-400">padrão</span> (confirme no anúncio semanal)
           </p>
           <div className="space-y-2">
             {meta.events.map((e, i) => (
-              <div key={i} className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
+              <div key={i} className="tile p-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Badge variant="outline" className="text-[10px] font-black border-stone-600 text-slate-300">{e.day}</Badge>
-                  <p className="text-sm font-bold text-slate-100">{e.name}</p>
+                  <Badge variant="outline" className="text-[10px] font-semibold border-white/[0.12] text-zinc-300">{e.day}</Badge>
+                  <p className="text-sm font-bold text-zinc-100">{e.name}</p>
                   <Badge className={`text-[10px] ${e.conf === 'oficial'
                     ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
                     : 'bg-amber-500/15 text-amber-300 border-amber-500/40'} border`}>
                     {e.conf}
                   </Badge>
                 </div>
-                <p className="text-xs text-slate-400 mt-1 font-mono">
+                <p className="text-xs text-zinc-400 mt-1 font-mono">
                   🇨🇳 {e.cn} <span className="text-emerald-400">→</span> 🇧🇷 {e.br}
                 </p>
-                <p className="text-[11px] text-slate-500 mt-1">{e.tip}</p>
+                <p className="text-[11px] text-zinc-500 mt-1">{e.tip}</p>
               </div>
             ))}
           </div>
@@ -318,26 +318,26 @@ export default function Intel({ ownedIds, goToDominus }: {
       </Card>
 
       {/* CDKeys — modelo de janela */}
-      <Card className="bg-stone-900/70 border-amber-500/20">
-        <CardContent className="p-4">
-          <h3 className="font-black text-amber-300 tracking-widest text-sm mb-1">🎁 CDKEYS — janelas ativas</h3>
-          <p className="text-[11px] text-slate-500 mb-3">
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-1">CDKeys — janelas ativas</h3>
+          <p className="text-[11px] text-zinc-500 mb-3">
             Códigos nascem SÓ no canal oficial do WeChat (火影忍者忍者新世代) após cada manutenção com queda (~12:00 CN / 01:00 BR) e morrem no prazo · 1 resgate por conta.
           </p>
           <div className="grid md:grid-cols-2 gap-2 mb-3 [&>*]:min-w-0">
             {meta.cdkeys.activeWindows.map((w, i) => (
               <div key={i} className="rounded-lg border border-amber-500/25 bg-amber-500/5 p-3 min-w-0 break-words">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-mono font-black text-amber-200 text-sm">{w.label}</span>
-                  <Badge className={`text-[10px] border ${w.status.includes('ATIVA') ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-slate-500/15 text-slate-300 border-slate-500/40'}`}>{w.status}</Badge>
+                  <span className="font-mono font-semibold text-amber-200 text-sm">{w.label}</span>
+                  <Badge className={`text-[10px] border ${w.status.includes('ATIVA') ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-white/[0.04] text-zinc-300 border-white/10'}`}>{w.status}</Badge>
                 </div>
-                <p className="text-xs text-slate-300 mt-1.5">{w.reward}</p>
-                <p className="text-[11px] text-slate-400 mt-1 font-mono">🇨🇳 vale até {w.validUntilCn} <span className="text-emerald-400">→</span> 🇧🇷 até {w.validUntilBr}</p>
+                <p className="text-xs text-zinc-300 mt-1.5">{w.reward}</p>
+                <p className="text-[11px] text-zinc-400 mt-1 font-mono">🇨🇳 vale até {w.validUntilCn} <span className="text-emerald-400">→</span> 🇧🇷 até {w.validUntilBr}</p>
               </div>
             ))}
           </div>
-          <p className="text-[11px] text-slate-400 mb-3">
-            📍 Resgatar: no jogo, <b className="text-slate-200">Benefícios (福利) → Centro de Trocas (兑换中心)</b> · ou no site oficial de CDK (servidor + personagem + código).
+          <p className="text-[11px] text-zinc-400 mb-3">
+            📍 Resgatar: no jogo, <b className="text-zinc-200">Benefícios (福利) → Centro de Trocas (兑换中心)</b> · ou no site oficial de CDK (servidor + personagem + código).
           </p>
           <div className="flex gap-2 flex-wrap">
             {meta.cdkeys.officialChannels.map((o, i) => (
@@ -352,56 +352,56 @@ export default function Intel({ ownedIds, goToDominus }: {
       </Card>
 
       {/* Calendário de lançamentos */}
-      <Card className="bg-stone-900/70 border-purple-500/20">
-        <CardContent className="p-4">
-          <h3 className="font-black text-purple-300 tracking-widest text-sm mb-1">🚀 {meta.releaseCalendar.title}</h3>
-          <p className="text-[11px] text-slate-500 mb-3">{meta.releaseCalendar.note}</p>
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-1">{meta.releaseCalendar.title}</h3>
+          <p className="text-[11px] text-zinc-500 mb-3">{meta.releaseCalendar.note}</p>
           <div className="space-y-1.5">
             {meta.releaseCalendar.entries.map((e, i) => (
-              <div key={i} className="flex items-center gap-2 rounded border border-stone-800 bg-stone-900/50 px-2.5 py-1.5 flex-wrap">
+              <div key={i} className="flex items-center gap-2 tile px-2.5 py-1.5 flex-wrap">
                 <code className="font-mono text-[11px] text-purple-300">{e.date}</code>
                 <GradeDot grade={e.grade} />
-                <span className="text-xs font-bold text-slate-100">{e.pt}</span>
-                <span className="text-[10px] text-slate-500">{e.cn}</span>
-                <Badge variant="outline" className="ml-auto text-[10px] border-stone-600 text-slate-400">{e.how}</Badge>
-                <span className={`text-[10px] font-black font-mono ${e.status.includes('PRÓXIMO') ? 'text-purple-300' : e.status.includes('AO VIVO') ? 'text-emerald-300' : 'text-slate-600'}`}>{e.status}</span>
+                <span className="text-xs font-bold text-zinc-100">{e.pt}</span>
+                <span className="text-[10px] text-zinc-500">{e.cn}</span>
+                <Badge variant="outline" className="ml-auto text-[10px] border-white/[0.12] text-zinc-400">{e.how}</Badge>
+                <span className={`text-[10px] font-semibold font-mono ${e.status.includes('PRÓXIMO') ? 'text-purple-300' : e.status.includes('AO VIVO') ? 'text-emerald-300' : 'text-zinc-600'}`}>{e.status}</span>
               </div>
             ))}
           </div>
           <ul className="mt-3 space-y-1">
             {meta.releaseCalendar.pattern.slice(0, 3).map((p, i) => (
-              <li key={i} className="text-[11px] text-slate-400 flex gap-1.5"><span className="text-purple-400">▸</span>{p}</li>
+              <li key={i} className="text-[11px] text-zinc-400 flex gap-1.5"><span className="text-purple-400">▸</span>{p}</li>
             ))}
           </ul>
         </CardContent>
       </Card>
 
       {/* WAVE NOVA — kits mapeados (colapsado por padrão) */}
-      <Card className="bg-stone-900/70 border-red-500/25">
-        <CardContent className="p-4">
-          <h3 className="font-black text-red-300 tracking-widest text-sm mb-1">🔥 {meta.newNinjas.title}</h3>
-          <p className="text-[11px] text-slate-500 mb-3">{meta.newNinjas.note}</p>
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-1">{meta.newNinjas.title}</h3>
+          <p className="text-[11px] text-zinc-500 mb-3">{meta.newNinjas.note}</p>
           <div className="space-y-2">
             {meta.newNinjas.ninjas.map((n) => (
-              <details key={n.id} className="group rounded-lg border border-stone-700 bg-stone-800/40 open:border-red-500/40">
+              <details key={n.id} className="group tile">
                 <summary className="cursor-pointer list-none px-3 py-2.5 flex items-center gap-2 flex-wrap">
                   <GradeDot grade={n.grade} />
-                  <span className="text-sm font-black text-slate-100">{n.pt}</span>
-                  <span className="text-[10px] text-slate-500">{n.cn}</span>
+                  <span className="text-sm font-semibold text-zinc-100">{n.pt}</span>
+                  <span className="text-[10px] text-zinc-500">{n.cn}</span>
                   <Badge variant="outline" className="text-[10px] border-red-500/40 text-red-300">{n.element}</Badge>
-                  <Badge variant="outline" className="text-[10px] border-stone-600 text-slate-400">{n.release}</Badge>
+                  <Badge variant="outline" className="text-[10px] border-white/[0.12] text-zinc-400">{n.release}</Badge>
                   <span className="ml-auto text-[10px] font-mono text-red-300/70 group-open:hidden">abrir kit ▾</span>
                 </summary>
                 <div className="px-3 pb-3">
-                  <p className="text-[11px] text-slate-400 font-mono mb-2">📍 {n.how}</p>
+                  <p className="text-[11px] text-zinc-400 font-mono mb-2">📍 {n.how}</p>
                   <p className="text-xs text-red-200/90 bg-red-500/5 border border-red-500/20 rounded p-2 mb-2">{n.verdict}</p>
                   <div className="space-y-1">
                     {n.kit.map((k, j) => (
-                      <div key={j} className="rounded border border-stone-800 bg-stone-900/60 px-2.5 py-1.5">
-                        <p className="text-xs font-bold text-slate-200">
-                          <Badge variant="outline" className="mr-1.5 text-[10px] border-stone-600 text-slate-400">{k.slot}</Badge>{k.name}
+                      <div key={j} className="tile px-2.5 py-1.5">
+                        <p className="text-xs font-bold text-zinc-200">
+                          <Badge variant="outline" className="mr-1.5 text-[10px] border-white/[0.12] text-zinc-400">{k.slot}</Badge>{k.name}
                         </p>
-                        <p className="text-[11px] text-slate-400 mt-0.5">{k.des}</p>
+                        <p className="text-[11px] text-zinc-400 mt-0.5">{k.des}</p>
                       </div>
                     ))}
                   </div>
@@ -413,51 +413,51 @@ export default function Intel({ ownedIds, goToDominus }: {
       </Card>
 
       {/* Ranking de mains */}
-      <Card className="bg-stone-900/70 border-emerald-500/20">
-        <CardContent className="p-4">
-          <h3 className="font-black text-emerald-300 tracking-widest text-sm mb-3">👑 RANKING DE MAINS</h3>
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-3">Ranking de Mains</h3>
           <div className="space-y-2">
             {meta.mains.map((m, i) => {
               const l = LEADER_BY_ID[m.id]
               return (
-                <div key={m.id} className={`rounded-lg border p-3 ${i === 0 ? 'border-amber-400/50 bg-amber-500/5' : 'border-stone-700 bg-stone-800/40'}`}>
+                <div key={m.id} className={`tile p-3 ${i === 0 ? 'border-amber-400/30 bg-amber-500/[0.04]' : 'border-white/10 bg-white/[0.025]'}`}>
                   <div className="flex items-center gap-3 flex-wrap">
-                    <span className="font-black text-lg text-slate-500">#{i + 1}</span>
-                    {l && <img src={leaderAvatarUrl(l.id)} alt={m.namePt} className="w-10 h-10 rounded-lg border border-stone-600 object-cover" />}
+                    <span className="font-semibold text-lg text-zinc-500">#{i + 1}</span>
+                    {l && <img src={leaderAvatarUrl(l.id)} alt={m.namePt} className="w-10 h-10 rounded-lg border border-white/[0.12] object-cover" />}
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-slate-100">{m.namePt}</p>
-                      <p className="text-[10px] font-black tracking-wider text-amber-300">{m.verdict}</p>
+                      <p className="text-sm font-bold text-zinc-100">{m.namePt}</p>
+                      <p className="text-[10px] font-semibold tracking-wider text-amber-300">{m.verdict}</p>
                     </div>
                     <div className="ml-auto">
                       <div className="text-center">
-                        <p className="text-[10px] text-slate-500 uppercase">Overall</p>
-                        <p className="font-mono font-black text-emerald-300">{m.overall.toFixed(1)}</p>
+                        <p className="text-[10px] text-zinc-500 uppercase">Overall</p>
+                        <p className="font-mono font-semibold text-emerald-300">{m.overall.toFixed(1)}</p>
                       </div>
                     </div>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-2">{m.why}</p>
+                  <p className="text-[11px] text-zinc-400 mt-2">{m.why}</p>
                 </div>
               )
             })}
           </div>
-          <p className="text-xs text-slate-300 mt-3 rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3">
+          <p className="text-xs text-zinc-300 mt-3 tile tile-active p-3">
             <b className="text-emerald-300">Resumo:</b> comece com <b>Terra</b> (PvE mais barato), migre para <b>Raio</b> quando tiver carries de burst — é o main do meta.
           </p>
         </CardContent>
       </Card>
 
       {/* PROGRESSÃO & GUILDA — caminho de CP + chefes de guilda */}
-      <Card className="bg-stone-900/70 border-cyan-500/20">
-        <CardContent className="p-4">
-          <h3 className="font-black text-cyan-300 tracking-widest text-sm mb-1">{meta.progressao.title}</h3>
-          <p className="text-[11px] text-slate-400 mb-3">{meta.progressao.note}</p>
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-1">{meta.progressao.title}</h3>
+          <p className="text-[11px] text-zinc-400 mb-3">{meta.progressao.note}</p>
           <div className="space-y-1.5 mb-3">
             {meta.progressao.cpPath.map((c, i) => (
-              <div key={i} className="flex items-start gap-2 rounded border border-stone-800 bg-stone-900/50 px-2.5 py-1.5">
-                <span className="font-mono font-black text-cyan-300 text-xs mt-0.5">{c.step}</span>
+              <div key={i} className="flex items-start gap-2 tile px-2.5 py-1.5">
+                <span className="font-mono font-semibold text-cyan-300 text-xs mt-0.5">{c.step}</span>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-slate-100">{c.name}</p>
-                  <p className="text-[11px] text-slate-400">{c.detail}</p>
+                  <p className="text-xs font-bold text-zinc-100">{c.name}</p>
+                  <p className="text-[11px] text-zinc-400">{c.detail}</p>
                 </div>
               </div>
             ))}
@@ -465,12 +465,12 @@ export default function Intel({ ownedIds, goToDominus }: {
           <p className="text-[11px] text-purple-200/90 rounded border border-purple-500/25 bg-purple-500/5 p-2 mb-3">{meta.progressao.sets}</p>
           {meta.progressao.growthAxes && meta.progressao.growthAxes.length > 0 && (
             <>
-              <p className="text-[11px] font-black text-slate-200 mb-1.5">🧬 OS 5 EIXOS DE CRESCIMENTO DE CADA CARTA (fontes CN oficiais)</p>
+              <p className="text-[11px] font-semibold text-zinc-200 mb-1.5">🧬 OS 5 EIXOS DE CRESCIMENTO DE CADA CARTA (fontes CN oficiais)</p>
               <div className="grid md:grid-cols-2 gap-1.5 mb-3">
                 {meta.progressao.growthAxes.map((g, i) => (
-                  <div key={i} className="rounded border border-stone-800 bg-stone-900/50 px-2.5 py-1.5">
+                  <div key={i} className="tile px-2.5 py-1.5">
                     <p className="text-xs font-bold text-sky-200">{g.axis}</p>
-                    <p className="text-[11px] text-slate-400">{g.detail}</p>
+                    <p className="text-[11px] text-zinc-400">{g.detail}</p>
                   </div>
                 ))}
               </div>
@@ -478,12 +478,12 @@ export default function Intel({ ownedIds, goToDominus }: {
           )}
           {meta.progressao.accountBonus && meta.progressao.accountBonus.length > 0 && (
             <>
-              <p className="text-[11px] font-black text-slate-200 mb-1.5">🏦 BÔNUS DE CONTA — somam no esquadrão INTEIRO (8 sistemas)</p>
+              <p className="text-[11px] font-semibold text-zinc-200 mb-1.5">🏦 BÔNUS DE CONTA — somam no esquadrão INTEIRO (8 sistemas)</p>
               <div className="grid md:grid-cols-2 gap-1.5 mb-3">
                 {meta.progressao.accountBonus.map((s, i) => (
-                  <div key={i} className="rounded border border-stone-800 bg-stone-900/50 px-2.5 py-1.5">
+                  <div key={i} className="tile px-2.5 py-1.5">
                     <p className="text-xs font-bold text-amber-200">{s.sys}</p>
-                    <p className="text-[11px] text-slate-400">{s.detail}</p>
+                    <p className="text-[11px] text-zinc-400">{s.detail}</p>
                   </div>
                 ))}
               </div>
@@ -497,7 +497,7 @@ export default function Intel({ ownedIds, goToDominus }: {
           )}
           {gatoCurve && (
             <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-black text-amber-200 mb-1">📊 CURVA DOS CHEFES — GATO ABSORVIDO</p>
+              <p className="text-[11px] font-semibold text-amber-200 mb-1">📊 CURVA DOS CHEFES — GATO ABSORVIDO</p>
               <p className="text-[11px] text-amber-100/85 leading-relaxed">🐱 Menu (29/09): 3 faixas de conta (37 / 47 / 59) × 3 dificuldades (普通 Normal · 困难 Dourado · 极限 Extremo) + 2 infinitos (无限 respawn · 炼狱 combo +40% e abate = +1 普攻) · 2 entradas/dia · perseguição +1000% · 东珠 +20%/+100%.</p>
               <p className="text-[11px] text-amber-100/85 leading-relaxed mt-1 mb-1">📈 HP REAL (pack 2, 29/09) — o alvo da régua:</p>
               <div className="flex flex-wrap gap-1.5 mb-1.5">
@@ -505,7 +505,7 @@ export default function Intel({ ownedIds, goToDominus }: {
                   const [tier, cor] = k.split('/')
                   const flag = gatoRevisar.includes(k) ? ' ⚠' : ''
                   return (
-                    <span key={k} className={`text-[10px] font-mono rounded px-1.5 py-0.5 border ${GATO_COR_CLS[cor] ?? 'text-slate-300 border-stone-600'}`}>
+                    <span key={k} className={`text-[10px] font-mono rounded px-1.5 py-0.5 border ${GATO_COR_CLS[cor] ?? 'text-zinc-300 border-white/[0.12]'}`}>
                       {tier} {GATO_COR_PT[cor] ?? cor} · {(gatoHp[k] as number).toLocaleString('pt-BR')}{flag}
                     </span>
                   )
@@ -523,7 +523,7 @@ export default function Intel({ ownedIds, goToDominus }: {
           )}
           {petTrials && (
             <div className="rounded-lg border border-sky-500/30 bg-sky-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-black text-sky-200 mb-1">🐾 PROVAÇÃO DAS INVOCAÇÕES (通灵兽试炼) — ESTRUTURA ABSORVIDA</p>
+              <p className="text-[11px] font-semibold text-sky-200 mb-1">🐾 PROVAÇÃO DAS INVOCAÇÕES (通灵兽试炼) — ESTRUTURA ABSORVIDA</p>
               <p className="text-[11px] text-sky-100/85 leading-relaxed">3 provas de 7 rodadas: 🐸 体术 dano (estrelas nv5: 52k/108k/160k — popup absorvido 29/09) · 🐍 追打 PERSEGUIÇÕES (60/120/180) · 🐌 异常 ESTADOS (70/150/220) — dificuldade selecionável, marcos 25/50/75/100%, botão 扫荡 nos popups.</p>
               <p className="text-[11px] text-emerald-200/90 leading-relaxed">💡 Perseguições e estados são ESTRUTURAIS (contagem do kit) — o engine pode prever essas estrelas SEM dado de conta; a prova de dano espera a âncora.</p>
               <p className="text-[10px] text-sky-100/60 leading-relaxed">⏳ falta: níveis de dificuldade além do 5.</p>
@@ -531,7 +531,7 @@ export default function Intel({ ownedIds, goToDominus }: {
           )}
           {summonsInfo && (
             <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-black text-emerald-200 mb-1">🔮 INVOCAÇÕES (通灵兽) — BASE OFICIAL NO ENGINE + TELA ABSORVIDA</p>
+              <p className="text-[11px] font-semibold text-emerald-200 mb-1">🔮 INVOCAÇÕES (通灵兽) — BASE OFICIAL NO ENGINE + TELA ABSORVIDA</p>
               <p className="text-[11px] text-emerald-100/85 leading-relaxed">✅ DOR RESOLVIDA: a API oficial (tls_list/list.json) traz as 12 clássicas (6S/5A/1B) com as 4 skills COMPLETAS cada — salvas em summons_official.json; NÃO precisa mais print habilidade por habilidade para as clássicas. As NOVAS (深作, 蛤蟆寅, panda…) não estão na API → 1 print de long-press por invocação nova.</p>
               <p className="text-[11px] text-emerald-100/85 leading-relaxed">🎮 Tela (29/09): ordenar por raridade/追打/造成 · skills só por LONG-PRESS (limitação do jogo) · fragments S 0/40 · 9 S ainda não convocadas · 深作 2★, 蛤蟆寅 2★, 小蛞蝓 4★ de 6.</p>
               <p className="text-[11px] text-amber-200/90 leading-relaxed">⚖️ REGRA DE OURO confirmada pela tela: &lsquo;cada invocação dá bônus a TODOS os ninjas em campo&rsquo; = multiplicador UNIFORME → não muda a ESCOLHA (invariância), entra no k da conta.</p>
@@ -539,7 +539,7 @@ export default function Intel({ ownedIds, goToDominus }: {
           )}
           {chainCalib && (
             <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-black text-emerald-200 mb-1">🧩 AUTO-DERIVAÇÃO v7.30 — o motor fecha as próprias peças (banco oficial + lógica, sem print)</p>
+              <p className="text-[11px] font-semibold text-emerald-200 mb-1">🧩 AUTO-DERIVAÇÃO v7.30 — o motor fecha as próprias peças (banco oficial + lógica, sem print)</p>
               <p className="text-[10px] text-emerald-100/60 leading-relaxed mb-1">“{derivations.diretiva}” · fonte: {derivations.fontePrincipal}</p>
               {derivations.derivacoes.map((d, i) => (
                 <div key={i} className="mb-1.5">
@@ -554,7 +554,7 @@ export default function Intel({ ownedIds, goToDominus }: {
           )}
           {comboDeriv && (
             <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-black text-cyan-200 mb-1">🎮 ESTUDO DOS SIMULADORES (v7.31-SIM-REF) — 连击-link: 59 ninjas + 火主 entram no quebra-cabeça</p>
+              <p className="text-[11px] font-semibold text-cyan-200 mb-1">🎮 ESTUDO DOS SIMULADORES (v7.31-SIM-REF) — 连击-link: 59 ninjas + 火主 entram no quebra-cabeça</p>
               <p className="text-[10px] text-cyan-100/60 leading-relaxed mb-1">🔍 {comboDeriv.inspiracao} · {comboDeriv.fonte}</p>
               <p className="text-[11px] text-cyan-100/90 leading-relaxed">🔸 GATILHO de combo (追打[N连击]): dispara quando o contador DA RODADA atinge N — <b>{comboDeriv.fixed.length}</b> limiares corrigidos/derivados do texto oficial (o scrape colapsava tudo em combo10; o jogo tem 5/10/15/20/25/30) + {comboDeriv.verified} verificados.</p>
               <p className="text-[11px] text-cyan-100/90 leading-relaxed">🔸 GANHO de combo ([N连击] no efeito): o golpe INJETA N hits (八卦六十四掌 = 16) — {comboDeriv.gains.length} chases + {comboDeriv.ninja_gains} normais/místicas.</p>
@@ -564,7 +564,7 @@ export default function Intel({ ownedIds, goToDominus }: {
           )}
           {chainCalib && (
             <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 mb-3">
-              <p className="text-[11px] font-black text-emerald-200 mb-1">🧪 CALIBRAÇÃO DE CADEIA — RESOLVIDA: o motor reproduz o jogo 12/12 (rodapés 追打详情 29/09)</p>
+              <p className="text-[11px] font-semibold text-emerald-200 mb-1">🧪 CALIBRAÇÃO DE CADEIA — RESOLVIDA: o motor reproduz o jogo 12/12 (rodapés 追打详情 29/09)</p>
               {chainCalib.regras.map((r, i) => (
                 <p key={i} className="text-[11px] text-emerald-100/85 leading-relaxed">⚙️ {r}</p>
               ))}
@@ -575,16 +575,16 @@ export default function Intel({ ownedIds, goToDominus }: {
               <p className="text-[10px] text-red-100/60 leading-relaxed">⏳ {chainCalib.revisar.join(' · ')}.</p>
             </div>
           )}
-          <p className="text-[11px] font-black text-slate-200 mb-1.5">🐉 CHEFES DE GUILDA — cada um pontua diferente</p>
+          <p className="text-[11px] font-semibold text-zinc-200 mb-1.5">🐉 CHEFES DE GUILDA — cada um pontua diferente</p>
           <div className="grid md:grid-cols-3 gap-2">
             {meta.progressao.guildBosses.map((b, i) => (
-              <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-2.5">
+              <div key={i} className="tile p-2.5">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <p className="text-[11px] font-bold text-slate-100">{b.boss}</p>
+                  <p className="text-[11px] font-bold text-zinc-100">{b.boss}</p>
                   <Badge className="ml-auto text-[10px] bg-cyan-500/15 text-cyan-300 border-cyan-500/40">{b.goal}</Badge>
                 </div>
-                <p className="text-[11px] text-slate-300 mt-1"><b className="text-emerald-300">Time:</b> {b.team}</p>
-                <p className="text-[11px] text-slate-400 mt-0.5">{b.comp}</p>
+                <p className="text-[11px] text-zinc-300 mt-1"><b className="text-emerald-300">Time:</b> {b.team}</p>
+                <p className="text-[11px] text-zinc-400 mt-0.5">{b.comp}</p>
               </div>
             ))}
           </div>
@@ -592,25 +592,25 @@ export default function Intel({ ownedIds, goToDominus }: {
       </Card>
 
       {/* Rotina semanal */}
-      <Card className="bg-stone-900/70 border-stone-700/60">
-        <CardContent className="p-4">
-          <h3 className="font-black text-slate-100 text-sm mb-3">⏱️ CHECKLIST SEMANAL — a rotina que paga</h3>
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-3">Checklist semanal — a rotina que paga</h3>
           <ul className="space-y-1.5">
             {meta.f2pEconomy.weeklyChecklist.map((c, i) => (
-              <li key={i} className="text-[11px] text-slate-300 flex gap-1.5"><span className="text-emerald-400">▸</span>{c}</li>
+              <li key={i} className="text-[11px] text-zinc-300 flex gap-1.5"><span className="text-emerald-400">▸</span>{c}</li>
             ))}
           </ul>
         </CardContent>
       </Card>
 
       {/* Fontes oficiais — botões compactos */}
-      <Card className="bg-stone-900/70 border-stone-700/60">
-        <CardContent className="p-4">
-          <h3 className="font-black text-slate-100 text-sm mb-3">📡 Fontes oficiais</h3>
+      <Card className="panel">
+        <CardContent className="p-5">
+          <h3 className="h-card mb-3">Fontes oficiais</h3>
           <div className="flex gap-2 flex-wrap">
             {meta.sources.map((s, i) => (
               <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" title={s.desc}>
-                <Badge variant="outline" className={`text-[10px] font-black cursor-pointer hover:opacity-80 ${TAG_STYLE[s.tag] || TAG_STYLE.GUIAS}`}>
+                <Badge variant="outline" className={`text-[10px] font-semibold cursor-pointer hover:opacity-80 ${TAG_STYLE[s.tag] || TAG_STYLE.GUIAS}`}>
                   {s.name}
                 </Badge>
               </a>
@@ -627,9 +627,9 @@ function GradeDot({ grade }: { grade: string }) {
     SS: 'bg-gradient-to-br from-amber-500 to-red-500 text-white',
     S: 'bg-gradient-to-br from-yellow-400 to-amber-500 text-black',
     A: 'bg-gradient-to-br from-purple-500 to-cyan-500 text-white',
-    B: 'bg-gradient-to-br from-slate-500 to-slate-600 text-white',
+    B: 'bg-gradient-to-br from-zinc-500 to-zinc-600 text-white',
   }
   return (
-    <span className={`text-[10px] font-black px-1.5 py-0.5 rounded ${style[grade] || style.B}`}>{grade}</span>
+    <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${style[grade] || style.B}`}>{grade}</span>
   )
 }

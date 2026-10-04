@@ -6,6 +6,7 @@
 import { Card, CardContent } from '@/components/ui/card'
 import { STATES, MOVE_STATES } from '@/lib/nol'
 import { SectionTitle, StateChip } from './ui-bits'
+import { GraduationCap } from 'lucide-react'
 
 const GOLDEN_RULES = [
   ['Banner do dia 1º', 'gaste convocações só nele — decida ANTES, o resto do mês é farm.'],
@@ -43,15 +44,15 @@ const GLOSSARIO_CN: [string, string][] = [
 
 export default function Guide() {
   return (
-    <div className="space-y-4">
-      <Card className="bg-stone-900/70 border-stone-700/60">
-        <CardContent className="p-4">
-          <SectionTitle icon="🎓" title="Guia Rápido — só o essencial" sub="2 minutos de leitura · o resto é com o Dominus" />
+    <div className="space-y-5">
+      <Card className="panel">
+        <CardContent className="p-6">
+          <SectionTitle icon={<GraduationCap />} title="Guia Rápido — só o essencial" sub="2 minutos de leitura · o resto é com o Dominus" />
 
           {/* 1. Batalha em 30 segundos */}
-          <div className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
-            <p className="text-xs font-black text-emerald-300 mb-2">⚔️ BATALHA EM 30 SEGUNDOS</p>
-            <ul className="space-y-1.5 text-xs text-slate-300">
+          <div className="tile p-4">
+            <p className="h-card mb-2 text-emerald-300">Batalha em 30 segundos</p>
+            <ul className="space-y-1.5 text-xs text-zinc-300">
               <li>▸ <b>Ordem:</b> célula 1-3 (frente) age primeiro · 4-6 (meio) · 7-9 (fundo). Tanque no Nº2, abridor de Interrupção no Nº1, cura no Nº9.</li>
               <li>▸ <b>Chakra:</b> 20 inicial + 20/rodada (teto 100). Jutsus místicos custam 20–60 — time bom roda jutsu místico TODO round.</li>
               <li>▸ <b>3 tipos de ação:</b> Jutsu Místico (manual, custo/recarga) · Ataque Normal (automático, dispara cadeias) · Chase (automático, reage a estados).</li>
@@ -59,66 +60,66 @@ export default function Guide() {
           </div>
 
           {/* 2. Estados & cadeias */}
-          <div className="rounded-lg border border-stone-700 bg-stone-800/40 p-3 mt-2">
-            <p className="text-xs font-black text-cyan-300 mb-2">🌀 CADEIA = ESTADO → PERSEGUIÇÃO → ESTADO</p>
+          <div className="tile p-4 mt-2">
+            <p className="h-card mb-2 text-cyan-300">Cadeia = estado → perseguição → estado</p>
             <div className="flex gap-1.5 flex-wrap mb-2">
               {MOVE_STATES.map(s => (
-                <span key={s} className="flex items-center gap-1 text-xs rounded border border-stone-700 bg-stone-900/60 px-2 py-1">
+                <span key={s} className="flex items-center gap-1 text-xs rounded border border-white/10 bg-white/[0.02] px-2 py-1">
                   <StateChip id={s} /> {STATES[s].pt}
                 </span>
               ))}
             </div>
             <div className="flex gap-1.5 flex-wrap mb-2">
               {['40000205', '40000206', '40000203', '40000202', '40000201'].map(s => (
-                <span key={s} className="flex items-center gap-1 text-xs rounded border border-stone-700 bg-stone-900/60 px-2 py-1">
+                <span key={s} className="flex items-center gap-1 text-xs rounded border border-white/10 bg-white/[0.02] px-2 py-1">
                   <StateChip id={s} /> {STATES[s].pt}
                 </span>
               ))}
             </div>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-zinc-300">
               A chase só continua se <b className="text-emerald-300">causar</b> um novo estado de movimento. Chase que causa Queimadura/Veneno encerra o combo (mas aplica dano contínuo). "Até N vezes por rodada" = limite por rodada — chases ×2 formam loops.
             </p>
           </div>
 
           {/* 3. Regras de ouro F2P */}
-          <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3 mt-2">
-            <p className="text-xs font-black text-emerald-300 mb-2">🏆 5 REGRAS DE OURO</p>
-            <ul className="space-y-1.5 text-xs text-slate-300">
+          <div className="tile tile-active p-4 mt-2">
+            <p className="h-card mb-2 text-emerald-300">5 regras de ouro</p>
+            <ul className="space-y-1.5 text-xs text-zinc-300">
               {GOLDEN_RULES.map(([name, detail]) => (
-                <li key={name}>▸ <b className="text-slate-100">{name}:</b> {detail}</li>
+                <li key={name}>▸ <b className="text-zinc-100">{name}:</b> {detail}</li>
               ))}
             </ul>
           </div>
 
           {/* 4. Glossário da ferramenta */}
-          <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3 mt-2">
-            <p className="text-xs font-black text-emerald-300 mb-2">📖 PALAVRAS DA FERRAMENTA (o que cada termo significa)</p>
+          <div className="tile tile-active p-4 mt-2">
+            <p className="h-card mb-2 text-emerald-300">Palavras da ferramenta (o que cada termo significa)</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
               {GLOSSARIO_TOOL.map(([term, def]) => (
-                <div key={term} className="rounded border border-stone-800 bg-stone-900/50 px-2 py-1.5">
+                <div key={term} className="tile px-2 py-1.5">
                   <span className="text-emerald-300 font-bold">{term}</span>
-                  <span className="text-slate-300"> — {def}</span>
+                  <span className="text-zinc-300"> — {def}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* 5. Glossário CN (para ler guias chineses) */}
-          <div className="rounded-lg border border-stone-700 bg-stone-800/40 p-3 mt-2">
-            <p className="text-xs font-black text-slate-200 mb-1">🈶 GLOSSÁRIO CN → PT</p>
-            <p className="text-[10px] text-slate-500 mb-2">Só para quem lê guias chineses (a maior fonte de guias do jogo). A ferramenta inteira já fala português.</p>
+          <div className="tile p-4 mt-2">
+            <p className="h-card mb-1">Glossário CN → PT</p>
+            <p className="text-[10px] text-zinc-500 mb-2">Só para quem lê guias chineses (a maior fonte de guias do jogo). A ferramenta inteira já fala português.</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
               {GLOSSARIO_CN.map(([cn, pt]) => (
-                <div key={cn} className="flex justify-between gap-1 rounded border border-stone-800 bg-stone-900/50 px-2 py-1.5">
-                  <span className="text-slate-300">{cn}</span>
+                <div key={cn} className="flex justify-between gap-1 tile px-2 py-1.5">
+                  <span className="text-zinc-300">{cn}</span>
                   <span className="text-emerald-300 font-medium text-right">{pt}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <p className="text-[11px] text-slate-500 mt-3 font-mono">
-            &gt; Eventos, CDKeys e calendário: aba 🛰️ INTEL · decidir o time: aba ⚡ DOMINUS.
+          <p className="t-dim mt-4">
+            Eventos, CDKeys e calendário: aba Intel · decidir o time: aba Dominus.
           </p>
         </CardContent>
       </Card>
