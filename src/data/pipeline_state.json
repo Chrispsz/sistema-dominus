@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-10-04T14:45:34.064Z",
+ "updatedAt": "2026-10-04T15:11:48.753Z",
  "runs": {
   "sync-official": {
    "at": "2026-09-30T11:22:58.618Z",
@@ -1009,11 +1009,11 @@
    ]
   },
   "selftask-uiux": {
-   "at": "2026-10-04T14:41:46.142Z",
-   "atBrt": "2026-10-04 11:41 BRT",
+   "at": "2026-10-04T15:11:46.069Z",
+   "atBrt": "2026-10-04 12:11 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 1533,
+   "ms": 1744,
    "changes": [
     "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
     "✅ 11 apelidos da comunidade, nenhum órfão",
@@ -1025,6 +1025,22 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-10-04T15:11:46.069Z",
+     "atBrt": "2026-10-04 12:11 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 1744,
+     "changes": [
+      "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
+      "✅ 11 apelidos da comunidade, nenhum órfão",
+      "✅ CDN de imagens saudável (amostra de 8, 2 mortas)",
+      "ℹ️ versão na página: ?",
+      "📝 textos longos candidatos a resumo/collapse: intel.progressao.invariance (787 chars) · intel.progressao.printCalibration (1382 chars)"
+     ],
+     "summary": "uiux: 5 verificações",
+     "error": ""
+    },
     {
      "at": "2026-10-04T14:41:46.142Z",
      "atBrt": "2026-10-04 11:41 BRT",
@@ -1200,31 +1216,15 @@
      ],
      "summary": "uiux: 5 verificações",
      "error": ""
-    },
-    {
-     "at": "2026-09-30T12:30:33.637Z",
-     "atBrt": "2026-09-30 09:30 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 1784,
-     "changes": [
-      "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
-      "✅ 11 apelidos da comunidade, nenhum órfão",
-      "✅ CDN de imagens saudável (amostra de 8, 2 mortas)",
-      "ℹ️ versão na página: v7.33-CL",
-      "📝 textos longos candidatos a resumo/collapse: intel.progressao.invariance (787 chars) · intel.progressao.printCalibration (1382 chars)"
-     ],
-     "summary": "uiux: 5 verificações",
-     "error": ""
     }
    ]
   },
   "selftask-audit": {
-   "at": "2026-10-04T14:41:48.807Z",
-   "atBrt": "2026-10-04 11:41 BRT",
+   "at": "2026-10-04T15:11:48.752Z",
+   "atBrt": "2026-10-04 12:11 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 2664,
+   "ms": 2682,
    "changes": [
     "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
     "✅ invocações: 12 com variantes ≥1",
@@ -1239,6 +1239,25 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-10-04T15:11:48.752Z",
+     "atBrt": "2026-10-04 12:11 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 2682,
+     "changes": [
+      "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
+      "✅ invocações: 12 com variantes ≥1",
+      "✅ comps da comunidade: SEM CLONE no núcleo :: 0 tiers com base repetida",
+      "✅ comps da comunidade: 0 vagas sem id",
+      "✅ cenários: 12 registrados :: arena,exam,farm,guildboss,survival,beginner,fukuru,abWolves,kyuubi1,kyuubi2,kyuubi3,phantom",
+      "✅ engine: determinismo (2 rodadas idênticas)",
+      "✅ engine: SEM CLONE no spot-check",
+      "✅ engine: teto de 5 turnos nos NÍVEIS (spot-check)"
+     ],
+     "summary": "auditoria: 8 checagens, 0 falhas",
+     "error": ""
+    },
     {
      "at": "2026-10-04T14:41:48.807Z",
      "atBrt": "2026-10-04 11:41 BRT",
@@ -1435,25 +1454,6 @@
      "status": "ok",
      "attempts": 1,
      "ms": 2669,
-     "changes": [
-      "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
-      "✅ invocações: 12 com variantes ≥1",
-      "✅ comps da comunidade: SEM CLONE no núcleo :: 0 tiers com base repetida",
-      "✅ comps da comunidade: 0 vagas sem id",
-      "✅ cenários: 12 registrados :: arena,exam,farm,guildboss,survival,beginner,fukuru,abWolves,kyuubi1,kyuubi2,kyuubi3,phantom",
-      "✅ engine: determinismo (2 rodadas idênticas)",
-      "✅ engine: SEM CLONE no spot-check",
-      "✅ engine: teto de 5 turnos nos NÍVEIS (spot-check)"
-     ],
-     "summary": "auditoria: 8 checagens, 0 falhas",
-     "error": ""
-    },
-    {
-     "at": "2026-09-30T12:30:36.482Z",
-     "atBrt": "2026-09-30 09:30 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 2844,
      "changes": [
       "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
       "✅ invocações: 12 com variantes ≥1",
@@ -1668,11 +1668,11 @@
    ]
   },
   "proof-engine": {
-   "at": "2026-10-04T14:41:44.607Z",
-   "atBrt": "2026-10-04 11:41 BRT",
+   "at": "2026-10-04T15:11:44.323Z",
+   "atBrt": "2026-10-04 12:11 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 18443,
+   "ms": 18147,
    "changes": [
     "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
     "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
@@ -1683,6 +1683,21 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-10-04T15:11:44.323Z",
+     "atBrt": "2026-10-04 12:11 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 18147,
+     "changes": [
+      "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
+      "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
+      "BANCO 346/346 kits: 344/344 chases ativos disparam em 2826 builds de cobertura",
+      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
+     ],
+     "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
+     "error": ""
+    },
     {
      "at": "2026-10-04T14:41:44.607Z",
      "atBrt": "2026-10-04 11:41 BRT",
@@ -1839,21 +1854,6 @@
      "status": "ok",
      "attempts": 1,
      "ms": 18229,
-     "changes": [
-      "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
-      "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
-      "BANCO 346/346 kits: 344/344 chases ativos disparam em 2826 builds de cobertura",
-      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
-     ],
-     "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
-     "error": ""
-    },
-    {
-     "at": "2026-09-30T18:14:59.824Z",
-     "atBrt": "2026-09-30 15:14 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 19441,
      "changes": [
       "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
       "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
@@ -3158,9 +3158,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-10-04T14:41:26.164Z",
-  "atBrt": "2026-10-04 11:41 BRT",
+  "at": "2026-10-04T15:11:26.176Z",
+  "atBrt": "2026-10-04 12:11 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-10-04 11:45 BRT"
+ "updatedAtBrt": "2026-10-04 12:11 BRT"
 }

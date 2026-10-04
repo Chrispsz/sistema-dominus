@@ -1106,3 +1106,19 @@ Work Log:
 
 Stage Summary:
 - v7.37-REDESIGN entregue: identidade visual inteira reconstruída nas 4 referências (Linear dark neutro + acento único, Cal.com hierarquia mono, Stripe superfícies/transições, Apple whitespace p-5/p-6 + space-y-5), engine provado intacto (0 falhas), 3 bugs de UX corrigidos, site verificado em desktop+mobile e publicado.
+
+---
+Task ID: analise-recarga-94lives-v737
+Agent: main (Super Z)
+Task: Jogador quer recarregar no site 94lives.com (spuId=2109, Hokage: New Generation CN) para: Rock Lee [杜门] (Portão do Limite, ninja do 首充) + benefícios iniciais + possível veste; perguntou se é seguro, se os bônus de 1ª recarga valem pelo site, e se carteira (福袋)/passe valem mais que recarga alta. Análise pedida AQUI NO CHAT.
+
+Work Log:
+- Prints lidos: perfil (conta 250960660, 434-洪兴社, nick 434-PYZCH, 贵族7 4000/5000, 实名 OK), loja in-game (¥6/¥18/¥30/¥60/¥98/¥198/¥328/¥648, todos 首充翻倍), banner 李洛克[杜门] (首充任意金额赠98元礼包: Lee 2★ + 10 pergaminhos + 20 comidas + 50k moedas; botão 首购福袋领取 AINDA DISPONÍVEL = bônus não resgatado), 每月福袋 (¥30: 300 ing + 70 点券/dia×30; ¥60: 600 ing + 150/dia×30; 1ª compra = S à escolha 蝎/鬼鲛/迪达拉; REGRA 6: 福袋 NÃO conta como recarga), passe 精英远征令 (¥68/¥128), vestes 988 ingotes cada (·雷 = Main Raio).
+- Site navegado (agent-browser): catálogo 180/300/600/980/1980/3280/6480 ingotes — SEM tier de 60 (confirma o jogador). Preços USD subtotal: 180=$2.73, 300=$4.55, 600=$9.11, 980=$14.88, 1980=$30.06, 3280=$49.78, 6480=$98.35; cupom 8% OFF (min $2) ~ anula a taxa (~8.7%). EFICIÊNCIA LINEAR: US$0.0076/ingote em TODOS os tiers (preço já embute o dobro) → zero desconto por volume. Método: "Official recharge — only game account number needed" (não pede senha). Empresa: BRIGHT HUYU (HK) LIMITED, 2018.
+- Reputação: ScamAdviser = legit/good; Trustpilot positivo; app no Google Play; ATENÇÃO: 94lives.TOP (clone) = 35/100 GridinSoft blacklist — usar SOMENTE o .com.
+- Ficha no engine: Rock Lee (Portão do Limite) id 43, A-Terra, 李[杜门], chase 超·表莲华 (Flut.Alta→Derrubado), 2 ataques normais, sinergia 土主/雷主 — encaixa no Main Raio do jogador; pool atual NÃO tem id 43.
+- Câmbio: USD≈R$5,24 comercial → uso R$5,50 efetivo (IOF+spread). Tabela: 180=R$15 · 300=R$25 · 600=R$50 · 980=R$82 · 1980=R$165.
+- RECOMENDAÇÃO: escada mínima por objetivo — (1) 180 agora (R$15): Lee + 98礼包 + 360 ingotes; (2) veste: 600 se dobro aplicar (R$50, total R$65) senão 980 (R$82); (3) 福袋/passe NÃO são vendidos no site (só ingotes; packs RMB in-game) e 福袋 nem dispara 首充; (4) recarga alta desnecessária (linear). Ordem importa: comprar cada tier com dobro ainda ativo. Conferir evento de recarga acumulada de outubro na aba 活动 antes de pagar. Segurança: só nº da conta (nunca senha/OTP), PayPal/cartão, pedido pequeno primeiro, confirmar 首充 no chat do site antes de pagar.
+
+Stage Summary:
+- Recarga inteligente entregue no chat: pack 180 = gatilho do Rock Lee [杜门] + 10 pergaminhos (acelera plano Hinata CDN) por R$15; veste via pack 600/980; site legítimo com ressalvas (clone .top, nunca senha, confirmar bônus no CS); 福袋/passe inacessíveis pelo site; sem vantagem de volume — só gastar por objetivo.
