@@ -1,0 +1,636 @@
+     1→'use client'
+     2→// ============================================================
+     3→// SISTEMA DOMINUS — INTEL (enxuta, tool-first)
+     4→// Blocos acionáveis: relógio, masmorras & renda, prioridades de
+     5→// investimento, regras de recurso, eventos, CDKeys, calendário,
+     6→// wave nova, ranking de mains, progressão & guilda, checklist e fontes.
+     7→// ============================================================
+     8→import { useEffect, useState } from 'react'
+     9→import { Card, CardContent } from '@/components/ui/card'
+    10→import { Badge } from '@/components/ui/badge'
+    11→import { Button } from '@/components/ui/button'
+    12→import intelJson from '@/data/intel.json'
+    13→import bossProgressionJson from '@/data/boss_progression.json'
+    14→import chainCalibJson from '@/data/chain_calibration.json'
+    15→import talentDerivationsJson from '@/data/talent_derivations.json'
+    16→import comboDerivJson from '@/data/combo_derivations.json'
+    17→import ccJson from '@/data/community_comps.json'
+    18→import { leaderAvatarUrl, LEADER_BY_ID, NINJA_BY_ID } from '@/lib/nol'
+    19→import { NinjaFace } from './ui-bits'
+    20→
+    21→interface IntelEvent { day: string; name: string; cn: string; br: string; conf: string; tip: string }
+    22→interface IntelSource { name: string; url: string; desc: string; tag: string }
+    23→interface MainEntry {
+    24→  id: string; namePt: string; verdict: string; overall: number; f2p: number
+    25→  role: string; why: string; signature: string
+    26→}
+    27→interface CCMember { id: string | null; pt: string; note?: string }
+    28→interface CCTier { label: string; mainId: string | null; mainPt: string | null; members: CCMember[]; summon: string; why: string; src: string }
+    29→interface CCDungeon { id: string; icon: string; pt: string; scenarioHint: string; goal: string; mechanic: string; tiers: CCTier[]; extra?: string }
+    30→const CC_META = ccJson as unknown as { updatedAt: string; sourceLabel: string; dungeons: CCDungeon[] }
+    31→const CC_DUNGEON_LIST = CC_META.dungeons
+    32→
+    33→const TAG_STYLE: Record<string, string> = {
+    34→  OFICIAL: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+    35→  DADOS: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
+    36→  WECHAT: 'bg-emerald-600/15 text-emerald-300 border-emerald-600/40',
+    37→  COMUNIDADE: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
+    38→  GUIAS: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
+    39→  FERRAMENTA: 'bg-purple-500/15 text-purple-300 border-purple-500/40',
+    40→}
+    41→
+    42→export default function Intel({ ownedIds, goToDominus }: {
+    43→  ownedIds: string[]
+    44→  goToDominus: (scId?: string) => void
+    45→}) {
+    46→  const [now, setNow] = useState<{ cn: string; br: string } | null>(null)
+    47→
+    48→  useEffect(() => {
+    49→    const tick = () => {
+    50→      const d = new Date()
+    51→      const cn = d.toLocaleTimeString('pt-BR', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    52→      const br = d.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    53→      setNow({ cn, br })
+    54→    }
+    55→    tick()
+    56→    const t = setInterval(tick, 1000)
+    57→    return () => clearInterval(t)
+    58→  }, [])
+    59→
+    60→  const meta = intelJson as unknown as {
+    61→    updated: string; timezone: { cnOffset: string; brOffset: string; rule: string }
+    62→    dailyReset: { cn: string; br: string; desc: string }
+    63→    weeklyReset: { cn: string; br: string; desc: string }
+    64→    events: IntelEvent[]
+    65→    cdkeys: { model: string[]; activeWindows: { label: string; reward: string; validUntilCn: string; validUntilBr: string; status: string; where: string }[]; howTo: string[]; wechatRoutine: string[]; officialChannels: { name: string; url: string; desc: string }[] }
+    66→    releaseCalendar: { title: string; note: string; entries: { date: string; pt: string; cn: string; grade: string; how: string; status: string }[]; pattern: string[] }
+    67→    sources: IntelSource[]
+    68→    mains: MainEntry[]
+    69→    newNinjas: { title: string; note: string; ninjas: { id: string; pt: string; cn: string; grade: string; element: string; how: string; release: string; verdict: string; kit: { slot: string; name: string; des: string }[] }[] }
+    70→    f2pEconomy: { title: string; note: string; rules: { name: string; detail: string; priority: string }[]; weeklyChecklist: string[] }
+    71→    masmorras: {
+    72→      title: string; note: string; order: string; resetNote: string; verdict: string
+    73→      modes: { icon: string; name: string; cadence: string; req: string; gain: string; weekly: string; scenario: string; tip?: string; scId: string | null; ccId: string | null }[]
+    74→    }
+    75→    investPriority: {
+    76→      title: string; note: string
+    77→      stages: { icon: string; label: string; items: { id: string | null; note?: string; name: string; tag: string; why: string }[] }[]
+    78→      expedition: { title: string; order: { id: string | null; note?: string; name: string; pos: string; why: string }[] }
+    79→    }
+    80→    progressao: {
+    81→      title: string; note: string; sets: string
+    82→      cpPath: { step: string; name: string; detail: string }[]
+    83→      guildBosses: { boss: string; goal: string; team: string; comp: string }[]
+    84→      growthAxes?: { axis: string; detail: string }[]
+    85→      accountBonus?: { sys: string; detail: string }[]
+    86→      invariance?: string
+    87→      printCalibration?: string
+    88→    }
+    89→  }
+    90→
+    91→  const gatoCurve = (bossProgressionJson as { gato?: Record<string, unknown>; petTrials?: Record<string, unknown>; summons?: Record<string, unknown> }).gato
+    92→  const petTrials = (bossProgressionJson as { petTrials?: Record<string, unknown> }).petTrials
+    93→  const summonsInfo = (bossProgressionJson as { summons?: Record<string, unknown> }).summons
+    94→  const chainCalib = chainCalibJson as unknown as { titulo: string; regras: string[]; validacao: string[]; diagnosticoAnterior: string[]; revisar: string[] }
+    95→  const derivations = talentDerivationsJson as unknown as { titulo: string; diretiva: string; fontePrincipal: string; derivacoes: { id: string; pendencia: string; resultado: string; evidencia: string; mecanica: string; implementado: string; prova: string }[] }
+    96→  const comboDeriv = comboDerivJson as unknown as { fonte: string; inspiracao: string; fixed: { ninja: string; grade: string; skill: string; antes: string[]; depois: string[] }[]; verified: number; gains: { ninja: string; skill: string; comboGain: number }[]; ninja_gains: number; suspeitos: unknown[] }
+    97→  const gatoHp = ((gatoCurve?.hpByLevel ?? {}) as Record<string, number>)
+    98→  const gatoRevisar = ((gatoCurve?.revisar ?? []) as string[])
+    99→  const GATO_HP_ORDEM = ['37/normal', '37/dificil', '37/extremo', '47/normal', '47/dificil', '47/extremo', '59/normal', '59/dificil', '59/extremo']
+   100→  const GATO_COR_PT: Record<string, string> = { normal: 'Normal', dificil: 'Difícil', extremo: 'Extremo' }
+   101→  const GATO_COR_CLS: Record<string, string> = {
+   102→    normal: 'text-purple-300 border-purple-400/40',
+   103→    dificil: 'text-amber-300 border-amber-400/40',
+   104→    extremo: 'text-red-300 border-red-400/40',
+   105→  }
+   106→
+   107→  return (
+   108→    <div className="space-y-4">
+   109→      {/* Relógios + resets */}
+   110→      <Card className="bg-stone-900/70 border-cyan-500/20">
+   111→        <CardContent className="p-4">
+   112→          <h3 className="font-black text-cyan-300 tracking-widest text-sm mb-3">🛰️ RELÓGIO CN ↔ BRASÍLIA</h3>
+   113→          <div className="grid grid-cols-2 gap-3">
+   114→            <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-3 text-center">
+   115→              <p className="text-[10px] uppercase tracking-wider text-cyan-400 font-bold">Servidor CN (UTC+8)</p>
+   116→              <p className="font-mono text-2xl font-black text-cyan-200">{now?.cn ?? '--:--:--'}</p>
+   117→            </div>
+   118→            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3 text-center">
+   119→              <p className="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">Brasília (UTC-3)</p>
+   120→              <p className="font-mono text-2xl font-black text-emerald-200">{now?.br ?? '--:--:--'}</p>
+   121→            </div>
+   122→          </div>
+   123→          <p className="text-xs text-slate-400 mt-3">
+   124→            BR = CN − 11h · Reset diário <b className="text-cyan-300">{meta.dailyReset.cn} CN</b> ={' '}
+   125→            <b className="text-emerald-300">{meta.dailyReset.br} BR</b> (energias/dailies) · Reset semanal segunda {meta.weeklyReset.cn} CN.
+   126→          </p>
+   127→        </CardContent>
+   128→      </Card>
+   129→
+   130→      {/* MASMORRAS & RENDA — cada modo UMA vez (fusão v7.6: cadeia + abundância) */}
+   131→      <Card className="bg-gradient-to-b from-emerald-950/60 to-stone-900/70 border-emerald-500/40">
+   132→        <CardContent className="p-4">
+   133→          <h3 className="font-black text-emerald-300 tracking-widest text-base mb-1">🗺️ {meta.masmorras.title}</h3>
+   134→          <p className="text-[11px] text-slate-400 mb-2">{meta.masmorras.note}</p>
+   135→          <p className="text-[11px] font-bold text-emerald-200 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5 mb-2">{meta.masmorras.order}</p>
+   136→          {'dailiesNote' in meta.masmorras && (
+   137→            <p className="text-[10px] text-slate-400 rounded-lg border border-stone-700 bg-stone-900/60 p-2.5 mb-3">{(meta.masmorras as { dailiesNote?: string }).dailiesNote}</p>
+   138→          )}
+   139→          <div className="space-y-2">
+   140→            {meta.masmorras.modes.map((m, i) => {
+   141→              const cc = m.ccId ? CC_DUNGEON_LIST.find(d => d.id === m.ccId) : null
+   142→              return (
+   143→                <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-3">
+   144→                  <div className="flex items-center gap-2 flex-wrap">
+   145→                    <span className="text-base">{m.icon}</span>
+   146→                    <span className="text-xs font-black text-slate-100">{m.name}</span>
+   147→                    <Badge className="ml-auto text-[10px] bg-cyan-500/15 text-cyan-300 border-cyan-500/40">{m.cadence}</Badge>
+   148→                  </div>
+   149→                  <ul className="mt-2 space-y-1 text-[11px]">
+   150→                    <li className="text-slate-300"><b className="text-sky-300">O que pede:</b> {m.req}</li>
+   151→                    <li className="text-slate-300"><b className="text-amber-300">Paga no dia:</b> {m.gain}</li>
+   152→                    <li className="text-slate-300"><b className="text-emerald-300">Vale para a semana:</b> {m.weekly}</li>
+   153→                  </ul>
+   154→                  {m.tip && <p className="text-[10px] text-slate-400 mt-1.5">💡 {m.tip}</p>}
+   155→                  {m.scId && (
+   156→                    <div className="mt-1.5 flex items-center gap-2 flex-wrap">
+   157→                      <p className="text-[10px] text-emerald-300/90 font-mono">⚡ Cenário "{m.scenario}" no DOMINUS — busca exaustiva para a comp exata deste modo</p>
+   158→                      <Button size="sm" variant="outline" className="h-6 text-[10px] border-emerald-500/40 text-emerald-300" onClick={() => goToDominus(m.scId || undefined)}>
+   159→                        {m.ccId ? '⚔️ medir no engine' : 'abrir cenário →'}
+   160→                      </Button>
+   161→                    </div>
+   162→                  )}
+   163→                  {cc && (
+   164→                    <details className="mt-2 rounded-lg border border-amber-500/25 bg-amber-500/5 open:border-amber-500/40">
+   165→                      <summary className="cursor-pointer select-none list-none px-2.5 py-2 text-[11px] font-black text-amber-300">
+   166→                        👥 Equipes da comunidade · 3 níveis de conta ({CC_META.updatedAt}) — abrir ▾
+   167→                      </summary>
+   168→                      <div className="px-2.5 pb-2.5 space-y-2">
+   169→                        <p className="text-[10px] text-slate-400"><b className="text-slate-200">Mecânica:</b> {cc.mechanic} · <b className="text-slate-200">Prêmio:</b> {cc.goal}</p>
+   170→                        {cc.tiers.map((t, ti) => {
+   171→                          const own = t.members.filter(mm => mm.id && ownedIds.includes(mm.id)).length
+   172→                          return (
+   173→                            <div key={ti} className="rounded border border-stone-700 bg-stone-900/60 p-2.5">
+   174→                              <div className="flex items-center gap-2 flex-wrap">
+   175→                                <Badge className="text-[10px] bg-stone-700/40 text-slate-100 border-stone-600">{t.label}</Badge>
+   176→                                {t.mainPt && <span className="text-[10px] text-slate-400 font-bold">Main: {t.mainPt}</span>}
+   177→                                <span className="text-[10px] text-slate-500">Invocação: {t.summon}</span>
+   178→                                <span className={`ml-auto text-[10px] font-mono font-bold ${own > 0 ? 'text-emerald-300/90' : 'text-slate-500'}`}>{own}/{t.members.length} no seu pool</span>
+   179→                              </div>
+   180→                              <div className="flex items-center gap-1.5 flex-wrap mt-1.5">
+   181→                                {t.members.map((mm, j) => {
+   182→                                  const n = mm.id ? NINJA_BY_ID[mm.id] : null
+   183→                                  const has = !!mm.id && ownedIds.includes(mm.id)
+   184→                                  if (n) {
+   185→                                    return (
+   186→                                      <span key={j} title={mm.note || n.namePt} className={`flex items-center gap-1 rounded-md border pl-0.5 pr-1.5 py-0.5 ${has ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-red-500/40 bg-red-500/5'}`}>
+   187→                                        <NinjaFace ninja={n} size={22} />
+   188→                                        <span className={`text-[10px] font-bold ${has ? 'text-emerald-200' : 'text-red-300'}`}>{has ? '✔' : '✖'} {n.namePt.split(' (')[0]}</span>
+   189→                                      </span>
+   190→                                    )
+   191→                                  }
+   192→                                  return (
+   193→                                    <span key={j} title={mm.note || 'fora do catálogo do engine'} className="rounded-md border border-red-500/40 bg-red-500/5 px-1.5 py-1 text-[10px] font-bold text-red-300">
+   194→                                      ✖ {mm.pt} (sem dados)
+   195→                                    </span>
+   196→                                  )
+   197→                                })}
+   198→                              </div>
+   199→                              <p className="text-[11px] text-slate-300 mt-1.5">{t.why}</p>
+   200→                              <p className="text-[10px] text-slate-600 font-mono mt-0.5">📍 {t.src}</p>
+   201→                            </div>
+   202→                          )
+   203→                        })}
+   204→                        {cc.extra && <p className="text-[10px] text-slate-300 rounded border border-cyan-500/20 bg-cyan-500/5 p-2">📌 {cc.extra}</p>}
+   205→                        <p className="text-[10px] text-slate-600 font-mono">Fonte: {CC_META.sourceLabel} · medidas no engine na aba DOMINUS (núcleo travado vs busca exaustiva)</p>
+   206→                      </div>
+   207→                    </details>
+   208→                  )}
+   209→                </div>
+   210→              )
+   211→            })}
+   212→          </div>
+   213→          <p className="text-[11px] text-amber-200/90 rounded-lg border border-amber-500/25 bg-amber-500/5 p-2.5 mt-3">
+   214→            ⏰ {meta.masmorras.resetNote}
+   215→          </p>
+   216→          <p className="text-xs text-slate-200 mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3">
+   217→            <b className="text-emerald-300">🎯 Veredito de investimento:</b> {meta.masmorras.verdict}
+   218→          </p>
+   219→        </CardContent>
+   220→      </Card>
+   221→
+   222→      {/* PRIORIDADES DE INVESTIMENTO — quem buscar primeiro (comunidade set/2026) */}
+   223→      <Card className="bg-gradient-to-b from-purple-950/60 to-stone-900/70 border-purple-500/40">
+   224→        <CardContent className="p-4">
+   225→          <h3 className="font-black text-purple-300 tracking-widest text-base mb-1">{meta.investPriority.title}</h3>
+   226→          <p className="text-[11px] text-slate-400 mb-3">{meta.investPriority.note}</p>
+   227→          <div className="grid md:grid-cols-3 gap-2">
+   228→            {meta.investPriority.stages.map((st, i) => (
+   229→              <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-3 space-y-2">
+   230→                <p className="text-xs font-black text-purple-200">{st.icon} {st.label}</p>
+   231→                {st.items.map((it, j) => {
+   232→                  const n = it.id ? NINJA_BY_ID[it.id] : null
+   233→                  return (
+   234→                    <div key={j} className="rounded border border-stone-800 bg-stone-950/40 p-2">
+   235→                      <div className="flex items-center gap-1.5 flex-wrap">
+   236→                        {n && <NinjaFace ninja={n} size={22} />}
+   237→                        <span className="text-[11px] font-bold text-slate-100">{it.name}</span>
+   238→                        <Badge className="ml-auto text-[10px] bg-purple-500/15 text-purple-300 border-purple-500/40">{it.tag}</Badge>
+   239→                      </div>
+   240→                      <p className="text-[11px] text-slate-400 mt-1">{it.why}</p>
+   241→                      {it.note && <p className="text-[10px] text-slate-600 mt-1 italic">⚙️ {it.note}</p>}
+   242→                    </div>
+   243→                  )
+   244→                })}
+   245→              </div>
+   246→            ))}
+   247→          </div>
+   248→          <div className="rounded-lg border border-cyan-500/25 bg-cyan-500/5 p-3 mt-3">
+   249→            <p className="text-[11px] font-black text-cyan-300 mb-1.5">🎫 {meta.investPriority.expedition.title}</p>
+   250→            <div className="space-y-1">
+   251→              {meta.investPriority.expedition.order.map((o, i) => {
+   252→                const n = o.id ? NINJA_BY_ID[o.id] : null
+   253→                return (
+   254→                  <div key={i} className="flex items-start gap-1.5 flex-wrap text-[11px]">
+   255→                    <span className="font-mono font-black text-cyan-200">{o.pos}</span>
+   256→                    {n && <NinjaFace ninja={n} size={20} />}
+   257→                    <span className="font-bold text-slate-100">{o.name}</span>
+   258→                    <span className="text-slate-400 min-w-0 flex-1">— {o.why}</span>
+   259→                    {o.note && <span className="text-[10px] text-slate-600 italic">⚙️ {o.note}</span>}
+   260→                  </div>
+   261→                )
+   262→              })}
+   263→            </div>
+   264→          </div>
+   265→        </CardContent>
+   266→      </Card>
+   267→
+   268→      {/* REGRAS DE OURO DO RECURSO — f2pEconomy (32k, 220 pulls, Chōji, lojas...) */}
+   269→      <Card className="bg-stone-900/70 border-amber-500/25">
+   270→        <CardContent className="p-4">
+   271→          <h3 className="font-black text-amber-300 tracking-widest text-sm mb-1">💎 {meta.f2pEconomy.title}</h3>
+   272→          <p className="text-[11px] text-slate-400 mb-3">{meta.f2pEconomy.note}</p>
+   273→          <div className="grid md:grid-cols-2 gap-2">
+   274→            {meta.f2pEconomy.rules.map((r, i) => (
+   275→              <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-2.5">
+   276→                <div className="flex items-center gap-1.5 flex-wrap">
+   277→                  <p className="text-[11px] font-bold text-slate-100">{r.name}</p>
+   278→                  <Badge className={`ml-auto text-[10px] border ${r.priority === 'crítica'
+   279→                    ? 'bg-red-500/15 text-red-300 border-red-500/40'
+   280→                    : r.priority === 'alta'
+   281→                      ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+   282→                      : 'bg-slate-500/15 text-slate-300 border-slate-500/40'}`}>{r.priority}</Badge>
+   283→                </div>
+   284→                <p className="text-[11px] text-slate-400 mt-1">{r.detail}</p>
+   285→              </div>
+   286→            ))}
+   287→          </div>
+   288→        </CardContent>
+   289→      </Card>
+   290→
+   291→      {/* Painel de eventos */}
+   292→      <Card className="bg-stone-900/70 border-stone-700/60">
+   293→        <CardContent className="p-4">
+   294→          <h3 className="font-black text-slate-100 text-sm mb-1">📅 Eventos da semana do servidor</h3>
+   295→          <p className="text-[11px] text-slate-500 mb-3">
+   296→            conf = <span className="text-emerald-400">oficial</span> ou <span className="text-amber-400">padrão</span> (confirme no anúncio semanal)
+   297→          </p>
+   298→          <div className="space-y-2">
+   299→            {meta.events.map((e, i) => (
+   300→              <div key={i} className="rounded-lg border border-stone-700 bg-stone-800/40 p-3">
+   301→                <div className="flex items-center gap-2 flex-wrap">
+   302→                  <Badge variant="outline" className="text-[10px] font-black border-stone-600 text-slate-300">{e.day}</Badge>
+   303→                  <p className="text-sm font-bold text-slate-100">{e.name}</p>
+   304→                  <Badge className={`text-[10px] ${e.conf === 'oficial'
+   305→                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+   306→                    : 'bg-amber-500/15 text-amber-300 border-amber-500/40'} border`}>
+   307→                    {e.conf}
+   308→                  </Badge>
+   309→                </div>
+   310→                <p className="text-xs text-slate-400 mt-1 font-mono">
+   311→                  🇨🇳 {e.cn} <span className="text-emerald-400">→</span> 🇧🇷 {e.br}
+   312→                </p>
+   313→                <p className="text-[11px] text-slate-500 mt-1">{e.tip}</p>
+   314→              </div>
+   315→            ))}
+   316→          </div>
+   317→        </CardContent>
+   318→      </Card>
+   319→
+   320→      {/* CDKeys — modelo de janela */}
+   321→      <Card className="bg-stone-900/70 border-amber-500/20">
+   322→        <CardContent className="p-4">
+   323→          <h3 className="font-black text-amber-300 tracking-widest text-sm mb-1">🎁 CDKEYS — janelas ativas</h3>
+   324→          <p className="text-[11px] text-slate-500 mb-3">
+   325→            Códigos nascem SÓ no canal oficial do WeChat (火影忍者忍者新世代) após cada manutenção com queda (~12:00 CN / 01:00 BR) e morrem no prazo · 1 resgate por conta.
+   326→          </p>
+   327→          <div className="grid md:grid-cols-2 gap-2 mb-3 [&>*]:min-w-0">
+   328→            {meta.cdkeys.activeWindows.map((w, i) => (
+   329→              <div key={i} className="rounded-lg border border-amber-500/25 bg-amber-500/5 p-3 min-w-0 break-words">
+   330→                <div className="flex items-center gap-2 flex-wrap">
+   331→                  <span className="font-mono font-black text-amber-200 text-sm">{w.label}</span>
+   332→                  <Badge className={`text-[10px] border ${w.status.includes('ATIVA') ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-slate-500/15 text-slate-300 border-slate-500/40'}`}>{w.status}</Badge>
+   333→                </div>
+   334→                <p className="text-xs text-slate-300 mt-1.5">{w.reward}</p>
+   335→                <p className="text-[11px] text-slate-400 mt-1 font-mono">🇨🇳 vale até {w.validUntilCn} <span className="text-emerald-400">→</span> 🇧🇷 até {w.validUntilBr}</p>
+   336→              </div>
+   337→            ))}
+   338→          </div>
+   339→          <p className="text-[11px] text-slate-400 mb-3">
+   340→            📍 Resgatar: no jogo, <b className="text-slate-200">Benefícios (福利) → Centro de Trocas (兑换中心)</b> · ou no site oficial de CDK (servidor + personagem + código).
+   341→          </p>
+   342→          <div className="flex gap-2 flex-wrap">
+   343→            {meta.cdkeys.officialChannels.map((o, i) => (
+   344→              <a key={i} href={o.url} target="_blank" rel="noopener noreferrer">
+   345→                <Button size="sm" variant="outline" className="border-cyan-500/40 text-cyan-300 text-[11px]">
+   346→                  🔗 {o.name}
+   347→                </Button>
+   348→              </a>
+   349→            ))}
+   350→          </div>
+   351→        </CardContent>
+   352→      </Card>
+   353→
+   354→      {/* Calendário de lançamentos */}
+   355→      <Card className="bg-stone-900/70 border-purple-500/20">
+   356→        <CardContent className="p-4">
+   357→          <h3 className="font-black text-purple-300 tracking-widest text-sm mb-1">🚀 {meta.releaseCalendar.title}</h3>
+   358→          <p className="text-[11px] text-slate-500 mb-3">{meta.releaseCalendar.note}</p>
+   359→          <div className="space-y-1.5">
+   360→            {meta.releaseCalendar.entries.map((e, i) => (
+   361→              <div key={i} className="flex items-center gap-2 rounded border border-stone-800 bg-stone-900/50 px-2.5 py-1.5 flex-wrap">
+   362→                <code className="font-mono text-[11px] text-purple-300">{e.date}</code>
+   363→                <GradeDot grade={e.grade} />
+   364→                <span className="text-xs font-bold text-slate-100">{e.pt}</span>
+   365→                <span className="text-[10px] text-slate-500">{e.cn}</span>
+   366→                <Badge variant="outline" className="ml-auto text-[10px] border-stone-600 text-slate-400">{e.how}</Badge>
+   367→                <span className={`text-[10px] font-black font-mono ${e.status.includes('PRÓXIMO') ? 'text-purple-300' : e.status.includes('AO VIVO') ? 'text-emerald-300' : 'text-slate-600'}`}>{e.status}</span>
+   368→              </div>
+   369→            ))}
+   370→          </div>
+   371→          <ul className="mt-3 space-y-1">
+   372→            {meta.releaseCalendar.pattern.slice(0, 3).map((p, i) => (
+   373→              <li key={i} className="text-[11px] text-slate-400 flex gap-1.5"><span className="text-purple-400">▸</span>{p}</li>
+   374→            ))}
+   375→          </ul>
+   376→        </CardContent>
+   377→      </Card>
+   378→
+   379→      {/* WAVE NOVA — kits mapeados (colapsado por padrão) */}
+   380→      <Card className="bg-stone-900/70 border-red-500/25">
+   381→        <CardContent className="p-4">
+   382→          <h3 className="font-black text-red-300 tracking-widest text-sm mb-1">🔥 {meta.newNinjas.title}</h3>
+   383→          <p className="text-[11px] text-slate-500 mb-3">{meta.newNinjas.note}</p>
+   384→          <div className="space-y-2">
+   385→            {meta.newNinjas.ninjas.map((n) => (
+   386→              <details key={n.id} className="group rounded-lg border border-stone-700 bg-stone-800/40 open:border-red-500/40">
+   387→                <summary className="cursor-pointer list-none px-3 py-2.5 flex items-center gap-2 flex-wrap">
+   388→                  <GradeDot grade={n.grade} />
+   389→                  <span className="text-sm font-black text-slate-100">{n.pt}</span>
+   390→                  <span className="text-[10px] text-slate-500">{n.cn}</span>
+   391→                  <Badge variant="outline" className="text-[10px] border-red-500/40 text-red-300">{n.element}</Badge>
+   392→                  <Badge variant="outline" className="text-[10px] border-stone-600 text-slate-400">{n.release}</Badge>
+   393→                  <span className="ml-auto text-[10px] font-mono text-red-300/70 group-open:hidden">abrir kit ▾</span>
+   394→                </summary>
+   395→                <div className="px-3 pb-3">
+   396→                  <p className="text-[11px] text-slate-400 font-mono mb-2">📍 {n.how}</p>
+   397→                  <p className="text-xs text-red-200/90 bg-red-500/5 border border-red-500/20 rounded p-2 mb-2">{n.verdict}</p>
+   398→                  <div className="space-y-1">
+   399→                    {n.kit.map((k, j) => (
+   400→                      <div key={j} className="rounded border border-stone-800 bg-stone-900/60 px-2.5 py-1.5">
+   401→                        <p className="text-xs font-bold text-slate-200">
+   402→                          <Badge variant="outline" className="mr-1.5 text-[10px] border-stone-600 text-slate-400">{k.slot}</Badge>{k.name}
+   403→                        </p>
+   404→                        <p className="text-[11px] text-slate-400 mt-0.5">{k.des}</p>
+   405→                      </div>
+   406→                    ))}
+   407→                  </div>
+   408→                </div>
+   409→              </details>
+   410→            ))}
+   411→          </div>
+   412→        </CardContent>
+   413→      </Card>
+   414→
+   415→      {/* Ranking de mains */}
+   416→      <Card className="bg-stone-900/70 border-emerald-500/20">
+   417→        <CardContent className="p-4">
+   418→          <h3 className="font-black text-emerald-300 tracking-widest text-sm mb-3">👑 RANKING DE MAINS</h3>
+   419→          <div className="space-y-2">
+   420→            {meta.mains.map((m, i) => {
+   421→              const l = LEADER_BY_ID[m.id]
+   422→              return (
+   423→                <div key={m.id} className={`rounded-lg border p-3 ${i === 0 ? 'border-amber-400/50 bg-amber-500/5' : 'border-stone-700 bg-stone-800/40'}`}>
+   424→                  <div className="flex items-center gap-3 flex-wrap">
+   425→                    <span className="font-black text-lg text-slate-500">#{i + 1}</span>
+   426→                    {l && <img src={leaderAvatarUrl(l.id)} alt={m.namePt} className="w-10 h-10 rounded-lg border border-stone-600 object-cover" />}
+   427→                    <div className="min-w-0">
+   428→                      <p className="text-sm font-bold text-slate-100">{m.namePt}</p>
+   429→                      <p className="text-[10px] font-black tracking-wider text-amber-300">{m.verdict}</p>
+   430→                    </div>
+   431→                    <div className="ml-auto">
+   432→                      <div className="text-center">
+   433→                        <p className="text-[10px] text-slate-500 uppercase">Overall</p>
+   434→                        <p className="font-mono font-black text-emerald-300">{m.overall.toFixed(1)}</p>
+   435→                      </div>
+   436→                    </div>
+   437→                  </div>
+   438→                  <p className="text-[11px] text-slate-400 mt-2">{m.why}</p>
+   439→                </div>
+   440→              )
+   441→            })}
+   442→          </div>
+   443→          <p className="text-xs text-slate-300 mt-3 rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3">
+   444→            <b className="text-emerald-300">Resumo:</b> comece com <b>Terra</b> (PvE mais barato), migre para <b>Raio</b> quando tiver carries de burst — é o main do meta.
+   445→          </p>
+   446→        </CardContent>
+   447→      </Card>
+   448→
+   449→      {/* PROGRESSÃO & GUILDA — caminho de CP + chefes de guilda */}
+   450→      <Card className="bg-stone-900/70 border-cyan-500/20">
+   451→        <CardContent className="p-4">
+   452→          <h3 className="font-black text-cyan-300 tracking-widest text-sm mb-1">{meta.progressao.title}</h3>
+   453→          <p className="text-[11px] text-slate-400 mb-3">{meta.progressao.note}</p>
+   454→          <div className="space-y-1.5 mb-3">
+   455→            {meta.progressao.cpPath.map((c, i) => (
+   456→              <div key={i} className="flex items-start gap-2 rounded border border-stone-800 bg-stone-900/50 px-2.5 py-1.5">
+   457→                <span className="font-mono font-black text-cyan-300 text-xs mt-0.5">{c.step}</span>
+   458→                <div className="min-w-0">
+   459→                  <p className="text-xs font-bold text-slate-100">{c.name}</p>
+   460→                  <p className="text-[11px] text-slate-400">{c.detail}</p>
+   461→                </div>
+   462→              </div>
+   463→            ))}
+   464→          </div>
+   465→          <p className="text-[11px] text-purple-200/90 rounded border border-purple-500/25 bg-purple-500/5 p-2 mb-3">{meta.progressao.sets}</p>
+   466→          {meta.progressao.growthAxes && meta.progressao.growthAxes.length > 0 && (
+   467→            <>
+   468→              <p className="text-[11px] font-black text-slate-200 mb-1.5">🧬 OS 5 EIXOS DE CRESCIMENTO DE CADA CARTA (fontes CN oficiais)</p>
+   469→              <div className="grid md:grid-cols-2 gap-1.5 mb-3">
+   470→                {meta.progressao.growthAxes.map((g, i) => (
+   471→                  <div key={i} className="rounded border border-stone-800 bg-stone-900/50 px-2.5 py-1.5">
+   472→                    <p className="text-xs font-bold text-sky-200">{g.axis}</p>
+   473→                    <p className="text-[11px] text-slate-400">{g.detail}</p>
+   474→                  </div>
+   475→                ))}
+   476→              </div>
+   477→            </>
+   478→          )}
+   479→          {meta.progressao.accountBonus && meta.progressao.accountBonus.length > 0 && (
+   480→            <>
+   481→              <p className="text-[11px] font-black text-slate-200 mb-1.5">🏦 BÔNUS DE CONTA — somam no esquadrão INTEIRO (8 sistemas)</p>
+   482→              <div className="grid md:grid-cols-2 gap-1.5 mb-3">
+   483→                {meta.progressao.accountBonus.map((s, i) => (
+   484→                  <div key={i} className="rounded border border-stone-800 bg-stone-900/50 px-2.5 py-1.5">
+   485→                    <p className="text-xs font-bold text-amber-200">{s.sys}</p>
+   486→                    <p className="text-[11px] text-slate-400">{s.detail}</p>
+   487→                  </div>
+   488→                ))}
+   489→              </div>
+   490→            </>
+   491→          )}
+   492→          {meta.progressao.invariance && (
+   493→            <p className="text-[11px] text-emerald-200 rounded border border-emerald-500/30 bg-emerald-500/10 p-2.5 mb-2">🧮 {meta.progressao.invariance}</p>
+   494→          )}
+   495→          {meta.progressao.printCalibration && (
+   496→            <p className="text-[11px] text-cyan-200/90 rounded border border-cyan-500/25 bg-cyan-500/5 p-2.5 mb-3">📸 {meta.progressao.printCalibration}</p>
+   497→          )}
+   498→          {gatoCurve && (
+   499→            <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-2.5 mb-3">
+   500→              <p className="text-[11px] font-black text-amber-200 mb-1">📊 CURVA DOS CHEFES — GATO ABSORVIDO</p>
+   501→              <p className="text-[11px] text-amber-100/85 leading-relaxed">🐱 Menu (29/09): 3 faixas de conta (37 / 47 / 59) × 3 dificuldades (普通 Normal · 困难 Dourado · 极限 Extremo) + 2 infinitos (无限 respawn · 炼狱 combo +40% e abate = +1 普攻) · 2 entradas/dia · perseguição +1000% · 东珠 +20%/+100%.</p>
+   502→              <p className="text-[11px] text-amber-100/85 leading-relaxed mt-1 mb-1">📈 HP REAL (pack 2, 29/09) — o alvo da régua:</p>
+   503→              <div className="flex flex-wrap gap-1.5 mb-1.5">
+   504→                {GATO_HP_ORDEM.filter(k => typeof gatoHp[k] === 'number').map(k => {
+   505→                  const [tier, cor] = k.split('/')
+   506→                  const flag = gatoRevisar.includes(k) ? ' ⚠' : ''
+   507→                  return (
+   508→                    <span key={k} className={`text-[10px] font-mono rounded px-1.5 py-0.5 border ${GATO_COR_CLS[cor] ?? 'text-slate-300 border-stone-600'}`}>
+   509→                      {tier} {GATO_COR_PT[cor] ?? cor} · {(gatoHp[k] as number).toLocaleString('pt-BR')}{flag}
+   510→                    </span>
+   511→                  )
+   512→                })}
+   513→                {['infinito', 'purgatorio'].filter(k => typeof gatoHp[k] === 'number').map(k => (
+   514→                  <span key={k} className="text-[10px] font-mono rounded px-1.5 py-0.5 border text-amber-300 border-amber-500/40">
+   515→                    {k === 'infinito' ? '无限' : '炼狱'} · {(gatoHp[k] as number).toLocaleString('pt-BR')}
+   516→                  </span>
+   517→                ))}
+   518→              </div>
+   519→              <p className="text-[10px] text-amber-100/60 leading-relaxed">37 é aritmética limpa (9.000 × 7/8/9) · 47 sem passo único · ✅ 59 Dourado = 188.000 confirmado pelo jogador (o print de 160k era o roxo repetido) · ⚠ migrou para o 59 EXTREMO (padrão sugere ~215k+, não inventar) · ∞ 无限: renasce MAIS FORTE a cada abate (220k = HP inicial).</p>
+   520→              <p className="text-[11px] text-amber-100/85 leading-relaxed">⚖️ Escala absoluta: top1 do servidor no 炼狱 = 65.9亿 · seus recordes: 炼狱 9487.3万 · 无限 2964.2万.</p>
+   521→              <p className="text-[11px] text-amber-100/60 leading-relaxed">⏳ FALTA: âncora de conta (1 tela de status por conta) → HP real × âncora = viabilidade absoluta (turnos até matar).</p>
+   522→            </div>
+   523→          )}
+   524→          {petTrials && (
+   525→            <div className="rounded-lg border border-sky-500/30 bg-sky-500/5 p-2.5 mb-3">
+   526→              <p className="text-[11px] font-black text-sky-200 mb-1">🐾 PROVAÇÃO DAS INVOCAÇÕES (通灵兽试炼) — ESTRUTURA ABSORVIDA</p>
+   527→              <p className="text-[11px] text-sky-100/85 leading-relaxed">3 provas de 7 rodadas: 🐸 体术 dano (estrelas nv5: 52k/108k/160k — popup absorvido 29/09) · 🐍 追打 PERSEGUIÇÕES (60/120/180) · 🐌 异常 ESTADOS (70/150/220) — dificuldade selecionável, marcos 25/50/75/100%, botão 扫荡 nos popups.</p>
+   528→              <p className="text-[11px] text-emerald-200/90 leading-relaxed">💡 Perseguições e estados são ESTRUTURAIS (contagem do kit) — o engine pode prever essas estrelas SEM dado de conta; a prova de dano espera a âncora.</p>
+   529→              <p className="text-[10px] text-sky-100/60 leading-relaxed">⏳ falta: níveis de dificuldade além do 5.</p>
+   530→            </div>
+   531→          )}
+   532→          {summonsInfo && (
+   533→            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 mb-3">
+   534→              <p className="text-[11px] font-black text-emerald-200 mb-1">🔮 INVOCAÇÕES (通灵兽) — BASE OFICIAL NO ENGINE + TELA ABSORVIDA</p>
+   535→              <p className="text-[11px] text-emerald-100/85 leading-relaxed">✅ DOR RESOLVIDA: a API oficial (tls_list/list.json) traz as 12 clássicas (6S/5A/1B) com as 4 skills COMPLETAS cada — salvas em summons_official.json; NÃO precisa mais print habilidade por habilidade para as clássicas. As NOVAS (深作, 蛤蟆寅, panda…) não estão na API → 1 print de long-press por invocação nova.</p>
+   536→              <p className="text-[11px] text-emerald-100/85 leading-relaxed">🎮 Tela (29/09): ordenar por raridade/追打/造成 · skills só por LONG-PRESS (limitação do jogo) · fragments S 0/40 · 9 S ainda não convocadas · 深作 2★, 蛤蟆寅 2★, 小蛞蝓 4★ de 6.</p>
+   537→              <p className="text-[11px] text-amber-200/90 leading-relaxed">⚖️ REGRA DE OURO confirmada pela tela: &lsquo;cada invocação dá bônus a TODOS os ninjas em campo&rsquo; = multiplicador UNIFORME → não muda a ESCOLHA (invariância), entra no k da conta.</p>
+   538→            </div>
+   539→          )}
+   540→          {chainCalib && (
+   541→            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 mb-3">
+   542→              <p className="text-[11px] font-black text-emerald-200 mb-1">🧩 AUTO-DERIVAÇÃO v7.30 — o motor fecha as próprias peças (banco oficial + lógica, sem print)</p>
+   543→              <p className="text-[10px] text-emerald-100/60 leading-relaxed mb-1">“{derivations.diretiva}” · fonte: {derivations.fontePrincipal}</p>
+   544→              {derivations.derivacoes.map((d, i) => (
+   545→                <div key={i} className="mb-1.5">
+   546→                  <p className="text-[11px] text-emerald-200/95 leading-relaxed">🔸 <b>{d.pendencia}</b> → {d.resultado}</p>
+   547→                  <p className="text-[10px] text-emerald-100/70 leading-relaxed">📋 {d.evidencia}</p>
+   548→                  <p className="text-[10px] text-emerald-100/70 leading-relaxed">⚙️ {d.mecanica}</p>
+   549→                  <p className="text-[10px] text-amber-200/70 leading-relaxed">🧪 {d.prova}</p>
+   550→                </div>
+   551→              ))}
+   552→              <p className="text-[10px] text-red-100/60 leading-relaxed">⏳ Restante: banda do dano absoluto (âncora k — a ordem das comps já é invariante) · 59 EXTREMO do Gato (cosmético).</p>
+   553→            </div>
+   554→          )}
+   555→          {comboDeriv && (
+   556→            <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-2.5 mb-3">
+   557→              <p className="text-[11px] font-black text-cyan-200 mb-1">🎮 ESTUDO DOS SIMULADORES (v7.31-SIM-REF) — 连击-link: 59 ninjas + 火主 entram no quebra-cabeça</p>
+   558→              <p className="text-[10px] text-cyan-100/60 leading-relaxed mb-1">🔍 {comboDeriv.inspiracao} · {comboDeriv.fonte}</p>
+   559→              <p className="text-[11px] text-cyan-100/90 leading-relaxed">🔸 GATILHO de combo (追打[N连击]): dispara quando o contador DA RODADA atinge N — <b>{comboDeriv.fixed.length}</b> limiares corrigidos/derivados do texto oficial (o scrape colapsava tudo em combo10; o jogo tem 5/10/15/20/25/30) + {comboDeriv.verified} verificados.</p>
+   560→              <p className="text-[11px] text-cyan-100/90 leading-relaxed">🔸 GANHO de combo ([N连击] no efeito): o golpe INJETA N hits (八卦六十四掌 = 16) — {comboDeriv.gains.length} chases + {comboDeriv.ninja_gains} normais/místicas.</p>
+   561→              <p className="text-[11px] text-cyan-200/95 leading-relaxed">🔸 PAR DO 火主 desenhado pelo próprio jogo: 苍炎术 [10连击] alimenta 凤仙火之术 追打[10连击] — o motor agora fecha esses pares (R10/R10b: fila de eventos).</p>
+   562→              <p className="text-[10px] text-amber-200/70 leading-relaxed">🧪 Prova: proof_v731 — 11.111.926 asserções · 0 falhas · motor ≡ referência independente com fila (410.400 builds + 1.540 no pool de combo) · batalha real muda (cadeia 15 vs 10 elos).</p>
+   563→            </div>
+   564→          )}
+   565→          {chainCalib && (
+   566→            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 mb-3">
+   567→              <p className="text-[11px] font-black text-emerald-200 mb-1">🧪 CALIBRAÇÃO DE CADEIA — RESOLVIDA: o motor reproduz o jogo 12/12 (rodapés 追打详情 29/09)</p>
+   568→              {chainCalib.regras.map((r, i) => (
+   569→                <p key={i} className="text-[11px] text-emerald-100/85 leading-relaxed">⚙️ {r}</p>
+   570→              ))}
+   571→              {chainCalib.validacao.map((v, i) => (
+   572→                <p key={i} className="text-[11px] text-emerald-200/90 leading-relaxed">✓ {v}</p>
+   573→              ))}
+   574→              <p className="text-[11px] text-amber-200/90 leading-relaxed mt-1">💡 Hipótese do clone (v7.25) substituída: a divergência era ordem de chase + queda do 击退 + normais de Sasuke/Temari — sem clones. {chainCalib.diagnosticoAnterior[1]}</p>
+   575→              <p className="text-[10px] text-red-100/60 leading-relaxed">⏳ {chainCalib.revisar.join(' · ')}.</p>
+   576→            </div>
+   577→          )}
+   578→          <p className="text-[11px] font-black text-slate-200 mb-1.5">🐉 CHEFES DE GUILDA — cada um pontua diferente</p>
+   579→          <div className="grid md:grid-cols-3 gap-2">
+   580→            {meta.progressao.guildBosses.map((b, i) => (
+   581→              <div key={i} className="rounded-lg border border-stone-700 bg-stone-900/60 p-2.5">
+   582→                <div className="flex items-center gap-1.5 flex-wrap">
+   583→                  <p className="text-[11px] font-bold text-slate-100">{b.boss}</p>
+   584→                  <Badge className="ml-auto text-[10px] bg-cyan-500/15 text-cyan-300 border-cyan-500/40">{b.goal}</Badge>
+   585→                </div>
+   586→                <p className="text-[11px] text-slate-300 mt-1"><b className="text-emerald-300">Time:</b> {b.team}</p>
+   587→                <p className="text-[11px] text-slate-400 mt-0.5">{b.comp}</p>
+   588→              </div>
+   589→            ))}
+   590→          </div>
+   591→        </CardContent>
+   592→      </Card>
+   593→
+   594→      {/* Rotina semanal */}
+   595→      <Card className="bg-stone-900/70 border-stone-700/60">
+   596→        <CardContent className="p-4">
+   597→          <h3 className="font-black text-slate-100 text-sm mb-3">⏱️ CHECKLIST SEMANAL — a rotina que paga</h3>
+   598→          <ul className="space-y-1.5">
+   599→            {meta.f2pEconomy.weeklyChecklist.map((c, i) => (
+   600→              <li key={i} className="text-[11px] text-slate-300 flex gap-1.5"><span className="text-emerald-400">▸</span>{c}</li>
+   601→            ))}
+   602→          </ul>
+   603→        </CardContent>
+   604→      </Card>
+   605→
+   606→      {/* Fontes oficiais — botões compactos */}
+   607→      <Card className="bg-stone-900/70 border-stone-700/60">
+   608→        <CardContent className="p-4">
+   609→          <h3 className="font-black text-slate-100 text-sm mb-3">📡 Fontes oficiais</h3>
+   610→          <div className="flex gap-2 flex-wrap">
+   611→            {meta.sources.map((s, i) => (
+   612→              <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" title={s.desc}>
+   613→                <Badge variant="outline" className={`text-[10px] font-black cursor-pointer hover:opacity-80 ${TAG_STYLE[s.tag] || TAG_STYLE.GUIAS}`}>
+   614→                  {s.name}
+   615→                </Badge>
+   616→              </a>
+   617→            ))}
+   618→          </div>
+   619→        </CardContent>
+   620→      </Card>
+   621→    </div>
+   622→  )
+   623→}
+   624→
+   625→function GradeDot({ grade }: { grade: string }) {
+   626→  const style: Record<string, string> = {
+   627→    SS: 'bg-gradient-to-br from-amber-500 to-red-500 text-white',
+   628→    S: 'bg-gradient-to-br from-yellow-400 to-amber-500 text-black',
+   629→    A: 'bg-gradient-to-br from-purple-500 to-cyan-500 text-white',
+   630→    B: 'bg-gradient-to-br from-slate-500 to-slate-600 text-white',
+   631→  }
+   632→  return (
+   633→    <span className={`text-[10px] font-black px-1.5 py-0.5 rounded ${style[grade] || style.B}`}>{grade}</span>
+   634→  )
+   635→}
+   636→

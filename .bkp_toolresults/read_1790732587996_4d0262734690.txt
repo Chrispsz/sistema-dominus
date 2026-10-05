@@ -1,0 +1,633 @@
+     1→     1→// ============================================================
+     2→     2→// SISTEMA DOMINUS — SIMULADOR DE BATALHA v6 (matemática absoluta)
+     3→     3→// Motor determinístico de expectativa (ZERO RNG): reproduz a
+     4→     4→// máquina de estados real do jogo —
+     5→     5→//   rodadas → ORDEM POR CÉLULA OFICIAL (1-9: 123 frente, 456
+     6→     6→//   meio, 789 fundo — a célula É o slot de ação "mov") → chakra
+     7→     7→//   (20 inicial, +20/rodada, teto 100, +passivas do Main) →
+     8→     8→//   mística (custo/cooldown/entrada, INCLUINDO místicas de buff
+     9→     9→//   puro como a 沸遁·怪力无双 do 汉) → normal (frente primeiro) →
+    10→    10→//   RESOLUÇÃO DE PERSEGUIÇÕES (autômato: estado→chase→estado,
+    11→    11→//   com ORÇAMENTO DINÂMICO: 追打次数+1 dobra o orçamento do
+    12→    12→//   esquadrão na rodada) → COMBO → 连击率 (janelas extras de
+    13→    13→//   normal, expectativa determinística fracionária) → pets de
+    14→    14→//   limiar (忍犬 5/10/20 · 蜘蛛/山椒鱼 10/20/30) → 五山跳 (dano
+    15→    15→//   total em TODO o campo carregado pela cadeia própria) →
+    16→    16→//   DoT no fim da rodada.
+    17→    17→// Mecânicas de era: 打断 (ritmo determinístico), 免疫 (self/team),
+    18→    18→//   复活 (1 carga, 30% HP), 必中, 刷新 de cooldown, 成长,
+    19→    19→//   消耗生命, 追加普攻, auras passivas (连击率/忍术 do time),
+    20→    20→//   九面兽 (chase extra após 奥义 inimiga), 治愈之舞 (rodada 3).
+    21→    21→// Escalas CALIBRADAS e documentadas — afetam o valor absoluto,
+    22→    22→// não a ORDENAÇÃO (todos os times passam pela mesma função).
+    23→    23→// ============================================================
+    24→    24→import { KitSkill, UnitKit, relayChases } from './kit'
+    25→    25→import { STATE_KB, STATE_KD, clanMatch } from './nol'
+    26→    26→
+    27→    27→export interface SimUnit {
+    28→    28→  id: string; name: string; row: 0 | 1 | 2 // 0=FRENTE 1=MEIO 2=FUNDO
+    29→    29→  cell: number              // célula oficial 1-9 (1-3 frente, 4-6 meio, 7-9 fundo) = slot de ação
+    30→    30→  hpMax: number; atk: number; nin: number; def: number; res: number
+    31→    31→  isLeader: boolean
+    32→    32→  kit: UnitKit
+    33→    33→  /** v7.27 — tags do ninja (Konoha/Clã Uchiha/Uchiha/Técnicas Secretas/Hiden…):
+    34→    34→   *  necessário para honrar chases condicionais de clã (追打[木叶/宇智波/秘传]). */
+    35→    35→  tags?: string[]
+    36→    36→}
+    37→    37→
+    38→    38→export interface SimSide {
+    39→    39→  units: SimUnit[]
+    40→    40→  chakra: number
+    41→    41→}
+    42→    42→
+    43→    43→export interface EnemySpec {
+    44→    44→  name: string
+    45→    45→  units: SimUnit[]
+    46→    46→  ccImmune: boolean
+    47→    47→  weFirst: boolean
+    48→    48→  maxRounds: number
+    49→    49→  mode: 'kill' | 'damage' | 'survive'
+    50→    50→  interruptRhythm: number // 0 = nunca; N = bloqueia místicas inimigas a cada N rodadas
+    51→    51→  /** AURA de fase (Nove-Caudas): multiplicadores no dano que o chefe RECEBE por tipo.
+    52→    52→   *  chase: 0 = imune a perseguição. chase 6 = perseguição +500%. mystic 11 = mística +1000%. */
+    53→    53→  aura?: { chase?: number; normal?: number; mystic?: number }
+    54→    54→  /** Referência de normalização p/ cenários de DANO ACUMULADO (default = maxHp). */
+    55→    55→  refHp?: number
+    56→    56→}
+    57→    57→
+    58→    58→export interface SimReport {
+    59→    59→  rounds: number
+    60→    60→  enemyHpLostPct: number
+    61→    61→  ourHpLostPct: number
+    62→    62→  ourAlive: number
+    63→    63→  enemyAlive: number
+    64→    64→  ttk: number
+    65→    65→  dmgTotal: number
+    66→    66→  dmgByRound: number[]
+    67→    67→  dmgTypes: { chase: number; normal: number; mystic: number } // nosso dano ao chefe, por tipo
+    68→    68→  refHp: number // referência de normalização (chefe de dano acumulado); default = maxHp real
+    69→    69→  comboPeak: number
+    70→    70→  chainHits: number
+    71→    71→  petTriggers: number
+    72→    72→  campReleases: number     // 五山跳 / dano de campo liberado
+    73→    73→  chaseBonusRounds: number // rodadas com 追打次数+1 ativo
+    74→    74→  ourCcRounds: number
+    75→    75→  enemyCcRounds: number
+    76→    76→  mysticsCast: number
+    77→    77→  /** v7.16 VERDADE-REAL: cura TOTAL aplicada pelo NOSSO lado (dado REAL do
+    78→    78→   *  nosso kit — substitui "X% de vida" nas notas, que dependia do dano
+    79→    79→   *  do inimigo = dado que não possuímos). */
+    80→    80→  healDone: number
+    81→    81→}
+    82→    82→
+    83→    83→// ---------------- Escalas calibradas ----------------
+    84→    84→const ATK_SCALE = 11
+    85→    85→const DEF_SCALE = 6.2
+    86→    86→export const HP_SCALE = 62
+    87→    87→const K_DEF = 900
+    88→    88→const CHAKRA_START = 20
+    89→    89→const CHAKRA_REGEN = 20
+    90→    90→const CHAKRA_CAP = 100
+    91→    91→const HP_COST_PCT = 0.10
+    92→    92→const REVIVE_HP = 0.30
+    93→    93→
+    94→    94→export function scaleStats(
+    95→    95→  s: { life: number; attack: number; defense: number; ninjutsu: number; resistance: number }, f = 1,
+    96→    96→) {
+    97→    97→  return {
+    98→    98→    hpMax: s.life * HP_SCALE * f,
+    99→    99→    atk: s.attack * ATK_SCALE * f,
+   100→   100→    nin: s.ninjutsu * ATK_SCALE * f,
+   101→   101→    def: s.defense * DEF_SCALE * f,
+   102→   102→    res: s.resistance * DEF_SCALE * f,
+   103→   103→  }
+   104→   104→}
+   105→   105→
+   106→   106→const mit = (d: number) => K_DEF / (K_DEF + Math.max(0, d))
+   107→   107→
+   108→   108→// ---------------- Chase com dono e orçamento ----------------
+   109→   109→interface RelChase extends KitSkill { _used: number; _owner: number }
+   110→   110→
+   111→   111→interface LiveState {
+   112→   112→  hp: number; growth: number
+   113→   113→  cc: Map<string, number>
+   114→   114→  dots: { pct: number; rounds: number }[]
+   115→   115→  immune: number
+   116→   116→  revived: boolean
+   117→   117→  mysticCd: number
+   118→   118→  refreshUsed: boolean
+   119→   119→  campCharge: number      // cargas de 五山跳 (própria chase)
+   120→   120→  campReleased: number    // liberações na rodada atual
+   121→   121→  comboFrac: number       // acumulador fracionário de 连击率 (determinístico)
+   122→   122→  taken?: { chase?: number; normal?: number; mystic?: number } // aura do lado DEFENSOR (chefe de fase)
+   123→   123→}
+   124→   124→
+   125→   125→interface PendingState { target: number; state: string; /** v7.26: quedas acumuladas deste elo (REP→DER) */ __drops?: number
+   126→   126→  /** v7.27: índice do unidad NO lado ATACANTE que CAUSOU o estado (p/ condClan). */
+   127→   127→  causer?: number
+   128→   128→  /** v7.28: estado de ABERTURA (normal/mística) NÃO sofre a queda REP→DER
+   129→   129→   *  (print fogo 29/09: 普攻起手 = 1追打 com REP inicial). */
+   130→   130→  initial?: boolean }
+   131→   131→
+   132→   132→interface Tally {
+   133→   133→  dmg: number; combo: number; chainHits: number; petTriggers: number
+   134→   134→  campReleases: number; chaseBonusRounds: number
+   135→   135→  /** v7.26: pico do contador de combo DENTRO de uma rodada (o contador do jogo
+   136→   136→   *  acumula na rodada e zera na próxima — não acumula a batalha inteira).
+   137→   137→   *  v7.27: o contador é de BLOCOS (cada golpe/lançamento soma 1 — normal,
+   138→   138→   *  mística por alvo, chase, pet; comboGain soma os multi-hits declarados)
+   139→   139→   *  — é esse contador que cruza os limiares 追打[N连击]. */
+   140→   140→  comboPeak: number
+   141→   141→  heal: number // v7.16: cura aplicada pelo lado DONO deste tally
+   142→   142→  dmgByRound: number[]
+   143→   143→  dmgTypes: { chase: number; normal: number; mystic: number }
+   144→   144→}
+   145→   145→
+   146→   146→/** Mods do lado na rodada corrente (aura + místicas de buff + condicionais). */
+   147→   147→interface RoundMods {
+   148→   148→  chaseBonus: number    // 追打次数+N do esquadrão NESTA rodada
+   149→   149→  comboRate: number     // 连击率 +N% do esquadrão NESTA rodada
+   150→   150→  normalBonus: number   // 普攻次数+N do esquadrão NESTA rodada
+   151→   151→  enemyMysticSeen: boolean // inimigo JÁ lançou 奥义 na batalha (九面兽, sticky)
+   152→   152→}
+   153→   153→
+   154→   154→const newLive = (u: SimUnit, taken?: LiveState['taken']): LiveState => ({
+   155→   155→  hp: u.hpMax, growth: 0, cc: new Map(), dots: [], immune: 0,
+   156→   156→  revived: false, mysticCd: u.kit.mystic.entryCd || 0, refreshUsed: false,
+   157→   157→  campCharge: 0, campReleased: 0, comboFrac: 0, taken,
+   158→   158→})
+   159→   159→
+   160→   160→const blocksAction = (cc: Map<string, number>) =>
+   161→   161→  ['40000204', '40000205', '40000202'].some(id => (cc.get(id) || 0) > 0)
+   162→   162→
+   163→   163→function actionOrder(units: SimUnit[]): number[] {
+   164→   164→  // ORDEM OFICIAL: número da célula = slot de ação (1 age primeiro)
+   165→   165→  return units
+   166→   166→    .map((u, i) => ({ i, u }))
+   167→   167→    .filter(x => x.u.hpMax > 0)
+   168→   168→    .sort((a, b) =>
+   169→   169→      a.u.cell - b.u.cell ||
+   170→   170→      (a.u.isLeader ? 0 : 1) - (b.u.isLeader ? 0 : 1))
+   171→   171→    .map(x => x.i)
+   172→   172→}
+   173→   173→
+   174→   174→function frontMostIdx(units: SimUnit[], live: LiveState[]): number {
+   175→   175→  for (const row of [0, 1, 2] as const) {
+   176→   176→    for (let i = 0; i < units.length; i++) {
+   177→   177→      if (units[i].hpMax > 0 && live[i].hp > 0 && units[i].row === row) return i
+   178→   178→    }
+   179→   179→  }
+   180→   180→  return -1
+   181→   181→}
+   182→   182→
+   183→   183→function aliveIdxs(units: SimUnit[], live: LiveState[]): number[] {
+   184→   184→  const out: number[] = []
+   185→   185→  for (const row of [0, 1, 2] as const) {
+   186→   186→    for (let i = 0; i < units.length; i++) {
+   187→   187→      if (units[i].hpMax > 0 && live[i].hp > 0 && units[i].row === row) out.push(i)
+   188→   188→    }
+   189→   189→  }
+   190→   190→  return out
+   191→   191→}
+   192→   192→
+   193→   193→function applyDamage(live: LiveState, raw: number, tally: Tally, type?: 'chase' | 'normal' | 'mystic'): void {
+   194→   194→  // aura de fase do defensor (Nove-Caudas): multiplica o dano recebido por tipo
+   195→   195→  const mult = type && live.taken ? (live.taken[type] ?? 1) : 1
+   196→   196→  const dmg = raw * mult
+   197→   197→  live.hp -= dmg
+   198→   198→  tally.dmg += dmg
+   199→   199→  if (type) tally.dmgTypes[type] += dmg
+   200→   200→}
+   201→   201→
+   202→   202→function checkDeaths(units: SimUnit[], live: LiveState[]): void {
+   203→   203→  live.forEach((st, i) => {
+   204→   204→    const u = units[i]
+   205→   205→    if (u.hpMax <= 0) return
+   206→   206→    if (st.hp <= 0 && !st.revived && u.kit.reviveCharges > 0) {
+   207→   207→      st.revived = true
+   208→   208→      st.hp = u.hpMax * REVIVE_HP
+   209→   209→    }
+   210→   210→  })
+   211→   211→}
+   212→   212→
+   213→   213→function applyLethalChecks(units: SimUnit[], live: LiveState[]): void {
+   214→   214→  live.forEach((st, i) => {
+   215→   215→    if (st.hp < 0) st.hp = Math.min(st.hp, 0)
+   216→   216→    void units
+   217→   217→  })
+   218→   218→}
+   219→   219→
+   220→   220→/** Mística tem efeito executável (inclui buffs puros — v3). */
+   221→   221→function mysticHasEffect(m: KitSkill): boolean {
+   222→   222→  return m.dmg + m.heal > 0 ||
+   223→   223→    (m.chaseBonusTeam || 0) > 0 || (m.chaseBonusSelf || 0) > 0 ||
+   224→   224→    (m.normalBonusTeam || 0) > 0 || (m.normalBonusSelf || 0) > 0 ||
+   225→   225→    (m.comboRateTeam || 0) > 0 || (m.comboRateSelf || 0) > 0 ||
+   226→   226→    m.growth > 0 || m.flags.includes('refresh') || m.flags.includes('immune')
+   227→   227→}
+   228→   228→
+   229→   229→export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
+   230→   230→  // v7.26: o relay segue a ORDEM DE AÇÃO (célula 1 age primeiro) — regra do jogo
+   231→   231→  // decifrada nos rodapés 追打详情: o chase resolve no 1手位→4手位, não líder-primeiro.
+   232→   232→  const mkRelay = (units: SimUnit[]): RelChase[] =>
+   233→   233→    units
+   234→   234→      .map((u, oi) => ({ u, oi }))
+   235→   235→      .sort((a, b) => (a.u.cell - b.u.cell) || (a.u.isLeader ? 0 : 1) - (b.u.isLeader ? 0 : 1))
+   236→   236→      .flatMap(({ u, oi }) => relayChases([u.kit]).map(c => ({ ...c, _used: 0, _owner: oi })))
+   237→   237→  const ourChases = mkRelay(ours.units)
+   238→   238→  const enemyChases = mkRelay(enemy.units)
+   239→   239→  const ourLive = ours.units.map(u => newLive(u))
+   240→   240→  const enemyLive = enemy.units.map(u => newLive(u, enemy.aura))
+   241→   241→
+   242→   242→  // auras passivas de 连击率/忍术 do time (enquanto o dono está vivo)
+   243→   243→  const auraCombo = (units: SimUnit[], live: LiveState[]) =>
+   244→   244→    units.reduce((a, u, i) => a + (live[i].hp > 0 ? u.kit.aura.comboRate : 0), 0)
+   245→   245→  const auraNin = (units: SimUnit[], live: LiveState[]) =>
+   246→   246→    units.reduce((a, u, i) => a + (live[i].hp > 0 ? u.kit.aura.teamNinPct : 0), 0)
+   247→   247→  const auraChase = (units: SimUnit[], live: LiveState[]) =>
+   248→   248→    units.reduce((a, u, i) => a + (live[i].hp > 0 ? u.kit.aura.chaseBonus : 0), 0)
+   249→   249→  // 九面兽: bônus condicionado a 奥义 inimiga na rodada anterior
+   250→   250→  const condChase = (units: SimUnit[], live: LiveState[]) =>
+   251→   251→    units.some((u, i) => live[i].hp > 0 && u.kit.onEnemyMysticChaseBonus > 0)
+   252→   252→      ? Math.max(...units.map(u => u.kit.onEnemyMysticChaseBonus || 0))
+   253→   253→      : 0
+   254→   254→
+   255→   255→  const ourTally: Tally = { dmg: 0, combo: 0, comboPeak: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, heal: 0, dmgByRound: [], dmgTypes: { chase: 0, normal: 0, mystic: 0 } }
+   256→   256→  const enemyTally: Tally = { dmg: 0, combo: 0, comboPeak: 0, chainHits: 0, petTriggers: 0, campReleases: 0, chaseBonusRounds: 0, heal: 0, dmgByRound: [], dmgTypes: { chase: 0, normal: 0, mystic: 0 } }
+   257→   257→  let ourCcRounds = 0
+   258→   258→  let enemyCcRounds = 0
+   259→   259→  let mysticsCast = 0
+   260→   260→
+   261→   261→  // mods da rodada (mutáveis — místicas de buff alteram NO meio da rodada)
+   262→   262→  const ourMods: RoundMods = { chaseBonus: 0, comboRate: 0, normalBonus: 0, enemyMysticSeen: false }
+   263→   263→  const enemyMods: RoundMods = { chaseBonus: 0, comboRate: 0, normalBonus: 0, enemyMysticSeen: false }
+   264→   264→
+   265→   265→  // ritmos de 打断 determinísticos: 2+ fontes → a cada 2 rodadas, 1 → a cada 3
+   266→   266→  const rhythmOf = (units: SimUnit[]) => {
+   267→   267→    const n = units.filter(u => u.hpMax > 0 && u.kit.hasInterrupt).length
+   268→   268→    return n >= 2 ? 2 : n === 1 ? 3 : 0
+   269→   269→  }
+   270→   270→  const ourRhythm = rhythmOf(ours.units)
+   271→   271→  const enemyRhythm = enemy.interruptRhythm
+   272→   272→
+   273→   273→  // dispara pets de limiar de combo (cada limiar 1×/rodada por pet)
+   274→   274→  // v7.27: cruza pelo contador ATUAL (tally.combo = blocos da rodada), no
+   275→   275→  // instante do cruzamento, e o estado causado pelo pet ENTRA na fila (pending).
+   276→   276→  const fireThresholds = (
+   277→   277→    relay: RelChase[], tally: Tally,
+   278→   278→    foeUnits: SimUnit[], foeLive: LiveState[], target: number, ccImmune: boolean,
+   279→   279→    pending: PendingState[], selfUnits: SimUnit[], selfLive: LiveState[],
+   280→   280→  ): void => {
+   281→   281→    let again = true
+   282→   282→    while (again) {
+   283→   283→      again = false
+   284→   284→      for (const pet of relay) {
+   285→   285→        if (!pet.flags.includes('comboCount') || !pet.threshold) continue
+   286→   286→        if (pet._used >= pet.times) continue
+   287→   287→        if (tally.combo >= pet.threshold) {
+   288→   288→          pet._used++
+   289→   289→          tally.petTriggers++
+   290→   290→          tally.combo += 1 // o pet é 1 bloco no contador
+   291→   291→          const pow = selfUnits[pet._owner].atk * (1 + selfLive[pet._owner].growth / 100)
+   292→   292→          const victims = aliveIdxs(foeUnits, foeLive).slice(0, Math.max(1, Math.min(pet.targets, 4)))
+   293→   293→          for (const v of victims) {
+   294→   294→            applyDamage(foeLive[v], (pet.dmg / 100) * pow * mit(foeUnits[v].def), tally, 'chase')
+   295→   295→            for (const id of pet.cc) {
+   296→   296→              if (!ccImmune && foeLive[v].immune <= 0) foeLive[v].cc.set(id, Math.max(foeLive[v].cc.get(id) || 0, 1))
+   297→   297→            }
+   298→   298→          }
+   299→   299→          // v7.27: estado de movimento do pet continua a cadeia
+   300→   300→          for (const s of pet.moveStates) pending.push({ target: victims[0] ?? target, state: s, causer: pet._owner })
+   301→   301→          again = true // cascade: o hit do pet pode cruzar outro limiar
+   302→   302→        }
+   303→   303→      }
+   304→   304→    }
+   305→   305→  }
+   306→   306→
+   307→   307→  // 五山跳: dano total em TODO o campo, carregado pela própria cadeia
+   308→   308→  const tryCampRelease = (
+   309→   309→    selfUnits: SimUnit[], selfLive: LiveState[], owner: number,
+   310→   310→    foeUnits: SimUnit[], foeLive: LiveState[], tally: Tally,
+   311→   311→  ): void => {
+   312→   312→    const u = selfUnits[owner]
+   313→   313→    const st = selfLive[owner]
+   314→   314→    const cd = u.kit.campDmg
+   315→   315→    if (!cd || st.hp <= 0) return
+   316→   316→    if (st.campReleased >= cd.capPerRound) return
+   317→   317→    if (st.campCharge < cd.threshold) return
+   318→   318→    st.campCharge = 0
+   319→   319→    st.campReleased++
+   320→   320→    tally.campReleases++
+   321→   321→    const pow = u.atk * (1 + st.growth / 100)
+   322→   322→    const victims = aliveIdxs(foeUnits, foeLive)
+   323→   323→    if (!victims.length) return
+   324→   324→    // "总计200%": total dividido entre os vivos (contra o Gato = hit único de 200%)
+   325→   325→    // 老紫[四尾]: dobra contra alvos com 点燃 (DoT ativo)
+   326→   326→    const per = victims.map(v => ((cd.total / 100) * pow * mit(foeUnits[v].def)) *
+   327→   327→      (cd.igniteDouble && foeLive[v].dots.length > 0 ? 2 : 1))
+   328→   328→      .reduce((a, b) => a + b, 0) / victims.length
+   329→   329→    for (const v of victims) applyDamage(foeLive[v], per, tally, 'chase')
+   330→   330→  }
+   331→   331→
+   332→   332→  // resolução do autômato de perseguições (com orçamento dinâmico)
+   333→   333→  const resolveChases = (
+   334→   334→    selfUnits: SimUnit[], selfLive: LiveState[], selfRelay: RelChase[],
+   335→   335→    foeUnits: SimUnit[], foeLive: LiveState[], pending: PendingState[],
+   336→   336→    tally: Tally, ccImmuneFoe: boolean, mods: RoundMods, foeTally: Tally,
+   337→   337→  ): void => {
+   338→   338→    let guard = 0
+   339→   339→    // v7.27: o golpe que criou estes pendings pode ter cruzado um limiar
+   340→   340→    fireThresholds(selfRelay, tally, foeUnits, foeLive, pending[0]?.target ?? 0, ccImmuneFoe, pending, selfUnits, selfLive)
+   341→   341→    while (pending.length && guard++ < 96) {
+   342→   342→      const p = pending.shift()!
+   343→   343→      if (foeLive[p.target].hp <= 0) continue
+   344→   344→      let fired = false
+   345→   345→      for (const ch of selfRelay) {
+   346→   346→        if (!ch.triggers.includes(p.state)) continue
+   347→   347→        if (ch.flags.includes('comboCount')) continue
+   348→   348→        // v7.27: chase de clã só persegue estado causado por ninja do clã
+   349→   349→        if (ch.condClan && !clanMatch(p.causer !== undefined ? selfUnits[p.causer]?.tags : undefined, ch.condClan)) continue
+   350→   350→        // orçamento dinâmico: 追打次数+1 (esquadrão) + auras próprias do dono
+   351→   351→        const owner = selfUnits[ch._owner]
+   352→   352→        const ownerLive = selfLive[ch._owner]
+   353→   353→        const selfBonus = ownerLive.hp > 0 ? (owner.kit.aura.chaseBonusSelf || 0) : 0
+   354→   354→        const effTimes = ch.times + selfBonus + mods.chaseBonus
+   355→   355→        if (ch._used >= effTimes) continue
+   356→   356→        ch._used++
+   357→   357→        fired = true
+   358→   358→        const u = selfUnits[ch._owner]
+   359→   359→        const st = selfLive[ch._owner]
+   360→   360→        const ninAura = ch.ninjutsuBased ? (1 + auraNin(selfUnits, selfLive) / 100) : 1
+   361→   361→        const pow = (ch.ninjutsuBased ? u.nin : u.atk) * ninAura * (1 + st.growth / 100)
+   362→   362→        const defPow = ch.ninjutsuBased ? foeUnits[p.target].res : foeUnits[p.target].def
+   363→   363→        applyDamage(foeLive[p.target], (ch.dmg / 100) * pow * mit(defPow), tally, 'chase')
+   364→   364→        tally.combo += ch.comboGain || 1 // v7.27: contador de blocos (multi-hit declarado soma N)
+   365→   365→        tally.chainHits++
+   366→   366→        for (const id of ch.cc) {
+   367→   367→          if (!ccImmuneFoe && foeLive[p.target].immune <= 0) foeLive[p.target].cc.set(id, Math.max(foeLive[p.target].cc.get(id) || 0, 1))
+   368→   368→        }
+   369→   369→        if (ch.dot > 0) foeLive[p.target].dots.push({ pct: ch.dot, rounds: 2 })
+   370→   370→        for (const s of ch.moveStates) pending.push({ target: p.target, state: s, causer: ch._owner })
+   371→   371→        // 五山跳: cada chase PRÓPRIA carrega a transformação (汉: 2 cargas → 1 liberação/rodada)
+   372→   372→        if (selfUnits[ch._owner].kit.campDmg) selfLive[ch._owner].campCharge++
+   373→   373→        tryCampRelease(selfUnits, selfLive, ch._owner, foeUnits, foeLive, tally)
+   374→   374→        fireThresholds(selfRelay, tally, foeUnits, foeLive, p.target, ccImmuneFoe, pending, selfUnits, selfLive)
+   375→   375→        break // um estado → uma chase por vez
+   376→   376→      }
+   377→   377→      if (!fired) {
+   378→   378→        // v7.26 REGRA DO JOGO: 击退 (REP) não perseguido → o alvo CAI e fica 倒地
+   379→   379→        // (DER) e a cadeia continua — elo invisível (sem golpe, sem dano, sem combo).
+   380→   380→        // v7.28 R8: a ABERTURA (normal/mística) NÃO cai — print 29/09 (fogo: 普攻起手 = 1追打 com REP).
+   381→   381→        if (p.state === STATE_KB && !p.initial) {
+   382→   382→          const drops = p.__drops || 0
+   383→   383→          if (drops < 3) { pending.unshift({ target: p.target, state: STATE_KD, __drops: drops + 1, causer: p.causer }); continue }
+   384→   384→        }
+   385→   385→        // v7.27: fim de ramo — limiar pode estar cruzado e sem estado pendente
+   386→   386→        fireThresholds(selfRelay, tally, foeUnits, foeLive, p.target, ccImmuneFoe, pending, selfUnits, selfLive)
+   387→   387→      }
+   388→   388→    }
+   389→   389→    void foeTally
+   390→   390→  }
+   391→   391→
+   392→   392→  const execUnit = (
+   393→   393→    selfUnits: SimUnit[], selfLive: LiveState[], selfRelay: RelChase[], selfChakraBox: { v: number },
+   394→   394→    foeUnits: SimUnit[], foeLive: LiveState[], foeRelay: RelChase[],
+   395→   395→    tally: Tally, foeTally: Tally, i: number,
+   396→   396→    mysticBlocked: boolean, ccImmuneFoe: boolean,
+   397→   397→    mods: RoundMods, foeMods: RoundMods,
+   398→   398→  ): void => {
+   399→   399→    const u = selfUnits[i]
+   400→   400→    const st = selfLive[i]
+   401→   401→    if (u.hpMax <= 0 || st.hp <= 0) return
+   402→   402→    if (blocksAction(st.cc)) return
+   403→   403→
+   404→   404→    // ---- mística (agora INCLUSIVE buffs puros: 沸遁·怪力无双 etc.) ----
+   405→   405→    const m = u.kit.mystic
+   406→   406→    const payByHp = m.flags.includes('hpCost')
+   407→   407→    const canPay = selfChakraBox.v >= m.chakra || (payByHp && st.hp > u.hpMax * HP_COST_PCT)
+   408→   408→    if (!mysticBlocked && st.mysticCd <= 0 && !st.cc.has('40000203') && mysticHasEffect(m) && canPay) {
+   409→   409→      if (selfChakraBox.v >= m.chakra) selfChakraBox.v -= m.chakra
+   410→   410→      else st.hp -= u.hpMax * HP_COST_PCT
+   411→   411→      st.mysticCd = m.cooldown
+   412→   412→      if (selfUnits === ours.units) mysticsCast++
+   413→   413→      else foeMods.enemyMysticSeen = true // 九面兽: alimenta o bônus condicional do lado oposto (sticky)
+   414→   414→      if (m.flags.includes('refresh') && !st.refreshUsed) {
+   415→   415→        st.refreshUsed = true
+   416→   416→        selfLive.forEach(ls => { ls.mysticCd = 0 })
+   417→   417→      }
+   418→   418→      if (m.flags.includes('immune')) {
+   419→   419→        const team = m.immuneScope === 'team'
+   420→   420→        selfLive.forEach((ls, k) => {
+   421→   421→          if (team || k === i) ls.immune = 1
+   422→   422→        })
+   423→   423→      }
+   424→   424→      if (m.growth > 0) {
+   425→   425→        const teamWide = m.targets >= 999 || m.heal > 0
+   426→   426→        if (teamWide) selfLive.forEach(ls => { if (ls.hp > 0) ls.growth += m.growth })
+   427→   427→        else st.growth += m.growth
+   428→   428→      }
+   429→   429→      // ---- AMPLIFICADORES (v3): entram em vigor IMEDIATAMENTE ----
+   430→   430→      if (m.chaseBonusTeam) mods.chaseBonus += m.chaseBonusTeam
+   431→   431→      if (m.comboRateTeam) mods.comboRate += m.comboRateTeam
+   432→   432→      if (m.normalBonusTeam) mods.normalBonus += m.normalBonusTeam
+   433→   433→      if (m.heal > 0) {
+   434→   434→        const healVal = (m.heal / 100) * u.nin
+   435→   435→        const wounded = selfLive.map((ls, k) => ({ ls, k }))
+   436→   436→          .filter(x => selfUnits[x.k].hpMax > 0 && x.ls.hp > 0)
+   437→   437→          .sort((a, b) => (a.ls.hp / selfUnits[a.k].hpMax) - (b.ls.hp / selfUnits[b.k].hpMax))
+   438→   438→        const n = m.targets >= 999 ? wounded.length : 1
+   439→   439→        // v7.16: cura REAL aplicada entra no tally do lado que curou
+   440→   440→        let healed = 0
+   441→   441→        wounded.slice(0, n).forEach(x => {
+   442→   442→          const before = x.ls.hp
+   443→   443→          x.ls.hp = Math.min(selfUnits[x.k].hpMax, x.ls.hp + healVal)
+   444→   444→          healed += x.ls.hp - before
+   445→   445→        })
+   446→   446→        tally.heal += healed
+   447→   447→      }
+   448→   448→      if (m.dmg > 0) {
+   449→   449→        const pow = (m.ninjutsuBased ? u.nin : u.atk) * (1 + st.growth / 100) *
+   450→   450→          (m.ninjutsuBased ? (1 + auraNin(selfUnits, selfLive) / 100) : 1)
+   451→   451→        const victims = aliveIdxs(foeUnits, foeLive).slice(0, Math.max(1, Math.min(m.targets, 4)))
+   452→   452→        for (const v of victims) {
+   453→   453→          const defPow = m.ninjutsuBased ? foeUnits[v].res : foeUnits[v].def
+   454→   454→          applyDamage(foeLive[v], (m.dmg / 100) * pow * mit(defPow), tally, 'mystic')
+   455→   455→          tally.combo += 1 // v7.27: cada alvo atingido = 1 bloco no contador
+   456→   456→          for (const id of m.cc) {
+   457→   457→            if (!ccImmuneFoe && foeLive[v].immune <= 0) foeLive[v].cc.set(id, Math.max(foeLive[v].cc.get(id) || 0, 1))
+   458→   458→          }
+   459→   459→          if (m.dot > 0) foeLive[v].dots.push({ pct: m.dot, rounds: 2 })
+   460→   460→          const pend = m.moveStates.map(s => ({ target: v, state: s, causer: i, initial: true }))
+   461→   461→          resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
+   462→   462→        }
+   463→   463→      }
+   464→   464→    }
+   465→   465→    if (st.hp <= 0) return
+   466→   466→
+   467→   467→    // ---- normal (1 + extras + bônus de 连击率 fracionário) ----
+   468→   468→    const normals = 1 + u.kit.extraNormals + mods.normalBonus
+   469→   469→    for (let n = 0; n < normals; n++) {
+   470→   470→      if (st.cc.get('40000201')) break // 目盲: normal erra
+   471→   471→      if (st.cc.get('40000206')) { // 混乱: ataca aliado
+   472→   472→        const ally = aliveIdxs(selfUnits, selfLive).find(k => k !== i)
+   473→   473→        if (ally !== undefined) {
+   474→   474→          applyDamage(selfLive[ally], (u.kit.normal.dmg / 100) * u.atk * mit(selfUnits[ally].def), foeTally)
+   475→   475→          const pend = u.kit.normal.moveStates.map(s => ({ target: ally, state: s, causer: i, initial: true }))
+   476→   476→          resolveChases(selfUnits, selfLive, selfRelay, selfUnits, selfLive, pend, foeTally, false, mods, foeTally)
+   477→   477→        }
+   478→   478→        break
+   479→   479→      }
+   480→   480→      const v = frontMostIdx(foeUnits, foeLive)
+   481→   481→      if (v < 0) return
+   482→   482→      applyDamage(foeLive[v], (u.kit.normal.dmg / 100) * u.atk * (1 + st.growth / 100) * mit(foeUnits[v].def), tally, 'normal')
+   483→   483→      tally.combo += 1 // v7.27: o golpe inicial é 1 bloco no contador (regra N追打 = inicial + chases)
+   484→   484→      const pend = u.kit.normal.moveStates.map(s => ({ target: v, state: s, causer: i, initial: true }))
+   485→   485→      resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
+   486→   486→    }
+   487→   487→    // 连击率 → janela extra de normal (expectativa determinística fracionária)
+   488→   488→    const rate = (u.kit.aura.comboRate + mods.comboRate) / 100
+   489→   489→    if (rate > 0 && st.hp > 0 && !st.cc.get('40000201') && !st.cc.get('40000206')) {
+   490→   490→      st.comboFrac += rate
+   491→   491→      while (st.comboFrac >= 1) {
+   492→   492→        st.comboFrac -= 1
+   493→   493→        const v = frontMostIdx(foeUnits, foeLive)
+   494→   494→        if (v < 0) break
+   495→   495→        applyDamage(foeLive[v], (u.kit.normal.dmg / 100) * u.atk * (1 + st.growth / 100) * mit(foeUnits[v].def), tally, 'normal')
+   496→   496→        tally.combo += 1 // v7.27: normal extra também é bloco
+   497→   497→        const pend = u.kit.normal.moveStates.map(s => ({ target: v, state: s, causer: i, initial: true }))
+   498→   498→        resolveChases(selfUnits, selfLive, selfRelay, foeUnits, foeLive, pend, tally, ccImmuneFoe, mods, foeTally)
+   499→   499→      }
+   500→   500→    }
+   501→   501→  }
+   502→   502→
+   503→   503→  let round = 0
+   504→   504→  const enemyMaxHp = enemy.units.reduce((a, u) => a + (u.hpMax > 0 ? u.hpMax : 0), 0) || 1
+   505→   505→  const ourMaxHp = ours.units.reduce((a, u) => a + u.hpMax, 0) || 1
+   506→   506→
+   507→   507→  while (round < enemy.maxRounds) {
+   508→   508→    round++
+   509→   509→    // ---- início de rodada: chakra (base + passivas do Main), resets ----
+   510→   510→    const leaderUs = ours.units.find(u => u.isLeader && u.hpMax > 0)
+   511→   511→    const leaderFoe = enemy.units.find(u => u.isLeader && u.hpMax > 0)
+   512→   512→    const ourChakra = { v: Math.min(CHAKRA_CAP, CHAKRA_START + round * CHAKRA_REGEN + (leaderUs?.kit.leaderPassive?.chakraPerRound || 0) * 1) }
+   513→   513→    const enemyChakra = { v: Math.min(CHAKRA_CAP, CHAKRA_START + round * CHAKRA_REGEN + (leaderFoe?.kit.leaderPassive?.chakraPerRound || 0) * 1) }
+   514→   514→    ourChases.forEach(c => { c._used = 0 })
+   515→   515→    enemyChases.forEach(c => { c._used = 0 })
+   516→   516→    // v7.26: o contador de combo do jogo ACUMULA NA RODADA e zera na próxima —
+   517→   517→    // o "pico 60" antigo acumulava a batalha inteira (conceito sem correspondência).
+   518→   518→    ourTally.comboPeak = Math.max(ourTally.comboPeak, ourTally.combo)
+   519→   519→    enemyTally.comboPeak = Math.max(enemyTally.comboPeak, enemyTally.combo)
+   520→   520→    ourTally.combo = 0
+   521→   521→    enemyTally.combo = 0
+   522→   522→    ourLive.forEach(ls => { ls.campReleased = 0 })
+   523→   523→    enemyLive.forEach(ls => { ls.campReleased = 0 })
+   524→   524→    const dmgBefore = ourTally.dmg
+   525→   525→
+   526→   526→    // mods de rodada: auras + condicional 九面兽 (sticky desde a 1ª 奥义 inimiga)
+   527→   527→    ourMods.chaseBonus = auraChase(ours.units, ourLive) + (ourMods.enemyMysticSeen ? condChase(ours.units, ourLive) : 0)
+   528→   528→    enemyMods.chaseBonus = auraChase(enemy.units, enemyLive) + (enemyMods.enemyMysticSeen ? condChase(enemy.units, enemyLive) : 0)
+   529→   529→    ourMods.comboRate = auraCombo(ours.units, ourLive)
+   530→   530→    enemyMods.comboRate = auraCombo(enemy.units, enemyLive)
+   531→   531→    ourMods.normalBonus = 0
+   532→   532→    enemyMods.normalBonus = 0
+   533→   533→
+   534→   534→    // 治愈之舞 (Main Vento): rodada 3 — cura em área + limpa CC
+   535→   535→    for (const [side, live, units] of [[ours, ourLive, ours.units], [enemy, enemyLive, enemy.units]] as [SimSide, LiveState[], SimUnit[]][]) {
+   536→   536→      if (round !== 3) continue
+   537→   537→      const lp = units.find(u => u.isLeader)?.kit.leaderPassive
+   538→   538→      if (!lp || !lp.round3HealPct) continue
+   539→   539→      const ln = units.find(u => u.isLeader)!.nin
+   540→   540→      live.forEach((ls, k) => {
+   541→   541→        if (ls.hp <= 0 || units[k].hpMax <= 0) return
+   542→   542→        ls.hp = Math.min(units[k].hpMax, ls.hp + (lp.round3HealPct / 100) * ln)
+   543→   543→        if (lp.round3Cleanse) ls.cc.clear()
+   544→   544→      })
+   545→   545→    }
+   546→   546→
+   547→   547→    const actUs = () => {
+   548→   548→      for (const i of actionOrder(ours.units)) {
+   549→   549→        execUnit(ours.units, ourLive, ourChases, ourChakra, enemy.units, enemyLive, enemyChases,
+   550→   550→          ourTally, enemyTally, i, enemyRhythm > 0 && round % enemyRhythm === 0, enemy.ccImmune,
+   551→   551→          ourMods, enemyMods)
+   552→   552→        applyLethalChecks(enemy.units, enemyLive)
+   553→   553→        checkDeaths(enemy.units, enemyLive)
+   554→   554→      }
+   555→   555→    }
+   556→   556→    const actEnemy = () => {
+   557→   557→      for (const i of actionOrder(enemy.units)) {
+   558→   558→        execUnit(enemy.units, enemyLive, enemyChases, enemyChakra, ours.units, ourLive, ourChases,
+   559→   559→          enemyTally, ourTally, i, ourRhythm > 0 && round % ourRhythm === 0, false,
+   560→   560→          enemyMods, ourMods)
+   561→   561→        applyLethalChecks(ours.units, ourLive)
+   562→   562→        checkDeaths(ours.units, ourLive)
+   563→   563→      }
+   564→   564→    }
+   565→   565→    if (!enemy.weFirst) { actUs(); actEnemy() } else { actEnemy(); actUs() }
+   566→   566→
+   567→   567→    // tally do amplificador: valor da rodada DEPOIS das ações (místicas de buff entram no meio)
+   568→   568→    if (ourMods.chaseBonus > 0) ourTally.chaseBonusRounds++
+   569→   569→    if (enemyMods.chaseBonus > 0) enemyTally.chaseBonusRounds++
+   570→   570→
+   571→   571→    // fim de rodada: DoT, durações, cooldowns
+   572→   572→    // DoT = % do HP MÁXIMO da vítima (jogo real) — o dano é atribuído ao TALLY
+   573→   573→    // do lado que APLICOU (nossos venenos/ignições no chefe = nosso dano).
+   574→   574→    for (const [side, live, units] of [[0, ourLive, ours.units], [1, enemyLive, enemy.units]] as [0 | 1, LiveState[], SimUnit[]][]) {
+   575→   575→      const dotTally = side === 0 ? enemyTally : ourTally // dots em NOSSO lado foram causados pelo inimigo e vice-versa
+   576→   576→      live.forEach((st, k) => {
+   577→   577→        if (st.hp <= 0 || units[k].hpMax <= 0) return
+   578→   578→        if (st.dots.length) {
+   579→   579→          const dotDmg = st.dots.reduce((a, d) => a + (d.pct / 100) * units[k].hpMax, 0)
+   580→   580→          st.hp -= dotDmg
+   581→   581→          dotTally.dmg += dotDmg
+   582→   582→          st.dots = st.dots.map(d => ({ ...d, rounds: d.rounds - 1 })).filter(d => d.rounds > 0)
+   583→   583→        }
+   584→   584→        st.cc.forEach((v, id) => { if (v <= 1) st.cc.delete(id); else st.cc.set(id, v - 1) })
+   585→   585→        if (st.immune > 0) st.immune--
+   586→   586→        if (st.mysticCd > 0) st.mysticCd--
+   587→   587→      })
+   588→   588→      checkDeaths(units, live)
+   589→   589→    }
+   590→   590→    ourCcRounds += ourLive.filter(st => st.hp > 0 && blocksAction(st.cc)).length
+   591→   591→    enemyCcRounds += enemyLive.filter((st, k) => st.hp > 0 && enemy.units[k].hpMax > 0 && blocksAction(st.cc)).length
+   592→   592→    ourTally.dmgByRound.push(ourTally.dmg - dmgBefore)
+   593→   593→
+   594→   594→    const enemyDead = enemyLive.every((st, k) => st.hp <= 0 || enemy.units[k].hpMax <= 0)
+   595→   595→    const weDead = ourLive.every((st, k) => st.hp <= 0 || ours.units[k].hpMax <= 0)
+   596→   596→    if (enemy.mode === 'damage') { if (round >= enemy.maxRounds) break }
+   597→   597→    else if (enemy.mode === 'survive') { if (round >= enemy.maxRounds || weDead) break }
+   598→   598→    else if (enemyDead || weDead) break
+   599→   599→  }
+   600→   600→
+   601→   601→  const enemyHpLeft = enemyLive.reduce((a, st, k) => a + (enemy.units[k].hpMax > 0 ? Math.max(0, st.hp) : 0), 0)
+   602→   602→  const ourHpLeft = ourLive.reduce((a, st) => a + Math.max(0, st.hp), 0)
+   603→   603→  const enemyAlive = enemyLive.filter((st, k) => st.hp > 0 && enemy.units[k].hpMax > 0).length
+   604→   604→  const ourAlive = ourLive.filter(st => st.hp > 0).length
+   605→   605→  let ttk = enemy.maxRounds
+   606→   606→  let acc = 0
+   607→   607→  for (let r = 0; r < ourTally.dmgByRound.length; r++) {
+   608→   608→    acc += ourTally.dmgByRound[r]
+   609→   609→    if (acc >= enemyMaxHp) { ttk = r + 1; break }
+   610→   610→  }
+   611→   611→  return {
+   612→   612→    rounds: round,
+   613→   613→    enemyHpLostPct: (100 * (enemyMaxHp - enemyHpLeft)) / enemyMaxHp,
+   614→   614→    ourHpLostPct: (100 * (ourMaxHp - ourHpLeft)) / ourMaxHp,
+   615→   615→    ourAlive,
+   616→   616→    enemyAlive,
+   617→   617→    ttk,
+   618→   618→    dmgTotal: ourTally.dmg,
+   619→   619→    dmgByRound: ourTally.dmgByRound,
+   620→   620→    dmgTypes: ourTally.dmgTypes,
+   621→   621→    refHp: enemy.refHp || enemyMaxHp,
+   622→   622→    comboPeak: ourTally.comboPeak,
+   623→   623→    chainHits: ourTally.chainHits,
+   624→   624→    petTriggers: ourTally.petTriggers,
+   625→   625→    campReleases: ourTally.campReleases,
+   626→   626→    chaseBonusRounds: ourTally.chaseBonusRounds,
+   627→   627→    ourCcRounds,
+   628→   628→    enemyCcRounds,
+   629→   629→    mysticsCast,
+   630→   630→    healDone: ourTally.heal,
+   631→   631→  }
+   632→   632→}
+   633→   633→
