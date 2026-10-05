@@ -1,6 +1,6 @@
 {
- "ranAt": "2026-10-04T15:41:57.475Z",
- "ranAtBrt": "2026-10-04 12:41 BRT",
+ "ranAt": "2026-10-05T22:04:15.192Z",
+ "ranAtBrt": "2026-10-05 19:04 BRT",
  "mode": "full",
  "agents": [
   {
@@ -26,13 +26,11 @@
   },
   {
    "id": "selftask-train",
-   "ok": false,
-   "attempts": 2,
+   "ok": true,
+   "attempts": 1,
    "summary": "treino: 144 campeões · 7.935 batalhas",
    "error": ""
   }
  ],
- "failed": [
-  "selftask-train"
- ]
+ "failed": []
 }
