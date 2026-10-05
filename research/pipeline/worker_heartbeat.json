@@ -1,8 +1,6 @@
 {
- "state": "idle",
- "at": "2026-10-05T22:04:15.203Z",
+ "state": "running",
+ "at": "2026-10-05T22:30:03.179Z",
  "pid": 1077,
- "round": 1,
- "lastMs": 252024,
- "lastCode": 0
+ "round": 2
 }
