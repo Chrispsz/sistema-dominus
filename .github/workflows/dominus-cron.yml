@@ -34,11 +34,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Instalar dependencias (gate tsc dos agentes)
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts
+          npx prisma generate --schema prisma/schema.prisma || echo "prisma generate pulado"
       - name: Rodar agentes DOMINUS (retry embutido)
         run: node scripts/pipeline/run.mjs
         env:
           DOMINUS_HOST: github-actions
       - name: Persistir ledger + dados novos (se houver)
+        if: always()  # dados do feed nao podem se perder por falha de polimento
         run: |
           git config user.name "dominus-agent"
           git config user.email "agent@dominus.local"
