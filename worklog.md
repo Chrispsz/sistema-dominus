@@ -1157,3 +1157,19 @@ Work Log:
 
 Stage Summary:
 - Veredito: comp do comentário é REAL e o nosso simulador concorda no que consegue medir — Hanabi Nº1 abrindo confirmada por busca exaustiva (+16 arena mesmo sem modelar o crítico), build full-left confirmado, mas a régua SUBESTIMA a comp (3 mecânicas de burst não computadas). Na conta: Hinata (Jovem) é a cadeira fraca — Temari/Kakashi/Kankurō superam; com Hinata (CDN) a comp vira 177/181/119, a melhor família Hanabi já medida. Shippuden como "peça de buff de raio" não pontua na régua atual (mecânica fora do motor) — não recomendar por enquanto.
+
+---
+Task ID: git-sync-ativado-v739
+Agent: main (Super Z)
+Task: Jogador enviou o GitHub PAT (fine-grained) — ativar o fluxo "dados novos → GitHub → Vercel re-deploya" que o git_sync.sh aguardava desde a v7.35.
+
+Work Log:
+- Token identificado (Chrispsz) → repo Chrispsz/sistema-dominus (PRIVADO, main). Remote configurado + .env (GIT_PUSH_KEY/GIT_REPO, fora do repo).
+- HISTÓRIAS DIVERGIDAS (fork em 1fbae2a): local = 7-8 commits de pipeline 05-06/10; remoto = 14 commits com v7.36-AUDITORIA, v7.37-REDESIGN, v7.38-MINIMAL + docs. Reconciliação: backup/local-divergida + rebase com autostash (55 colisões untracked movidas p/ .bkp_toolresults; 4 conflitos de dados de pipeline resolvidos com LOCAL vencendo por ser mais novo; autostash reposto).
+- CORREÇÃO PÓS-REBASE: worklog do HEAD havia perdido as 4 entradas da linhagem remota → worklog fundido (remoto canônico + entrada comp-hanabi desta sessão). Conferido: src/lib e src/app do HEAD == remoto byte-a-byte (motor e UI v7.38 intactos); bun.lock/prisma/next.config idênticos (build da Vercel seguro).
+- LIMPEZA DO ÍNDICE (o add -A do rebase engoliu lixo): ninja_data_fresh_0930 (343 dumps), tool-results (transitórios) e .bkp_toolresults removidos do repo; automation.tsx/recommender.tsx (mortos no v7.38, sem import) ficam só no disco.
+- SEGURANÇA: .env estava RASTREADO no repo → untracked num commit dedicado ANTES do push; token NUNCA entrou no histórico (verificado por grep em git log --all). Falsos positivos de secrets = tokens.css de design (inofensivos).
+- PUSH: 0a9709d..6197f3f main→main ✓ upstream travado. git_sync.sh validado ("nada de novo" = comportamento correto; empurra sozinho a cada rodada com commit novo). Próximo sync do worker já vai com a chave.
+
+Stage Summary:
+- Fluxo data→GitHub→Vercel ATIVO e provado. Repo privado em v7.38 + sync de pipeline + análise Hanabi. Backup da linhagem antiga em backup/local-divergida (pode apagar após confiança). Token no chat = recomendar revogação/regeneração no GitHub após confirmar o deploy.
