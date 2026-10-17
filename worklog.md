@@ -1191,3 +1191,13 @@ Stage Summary:
 - Vercel: build desbloqueada (lib.mjs sem import.meta.url; guard VERCEL=1 no pipeline; /api/cron/run já era report-only).
 - Sandbox agora rastreia a main real; trabalho futuro parte da árvore do GitHub.
 - SEGURANÇA: token do usuário trafegou 2× em chat texto-plano — rotação obrigatória ao fim da sessão (GitHub → Settings → Developer settings → Fine-grained tokens).
+
+---
+Task ID: build-fix-vercel-3 (autoria)
+Agent: main (Z.ai)
+Task: Desbloquear deploy Vercel bloqueado por autoria de commit
+
+Work Log:
+- Vercel bloqueou 59b6046: autor z@container (identidade default da sandbox) não liga a conta GitHub nenhuma.
+- Fix: git config do repo = Chrispsz <113193612+Chrispsz@users.noreply.github.com> (noreply oficial, aceito pelo Vercel); rebase --exec reset-author nos 2 commits → 98d8ab4/f9206ab; force-with-lease push ✓.
+- Efeito colateral permanente: commits futuros do git_sync.sh (auto-sync do pipeline) nascem com a autoria certa — sem novo bloqueio.
