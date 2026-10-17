@@ -3771,5 +3771,18 @@
   "howPt": "?",
   "desc": "",
   "f2p": false
+ },
+ {
+  "id": "11147101",
+  "name": "三代风影[秽土转生]",
+  "namePt": "三代Kazekage 秽土转生 [Edo Tensei]",
+  "grade": "SS",
+  "release": "2026-10-16",
+  "how": "强忍降临",
+  "howPt": "",
+  "desc": "砂铁洪流，碾压一切防御。",
+  "f2p": false,
+  "pending": true,
+  "machineTranslated": true
  }
 ]

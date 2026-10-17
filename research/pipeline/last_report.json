@@ -1,8 +1,50 @@
 {
- "ranAt": "2026-10-17T05:25:47.032Z",
- "ranAtBrt": "2026-10-17 02:25 BRT",
+ "ranAt": "2026-10-17T15:40:21.054Z",
+ "ranAtBrt": "2026-10-17 12:40 BRT",
  "mode": "full",
  "agents": [
+  {
+   "id": "sync-official",
+   "ok": true,
+   "attempts": 1,
+   "summary": "calendário admin 344 · releases 344 · zlk 255 · pets 12",
+   "error": ""
+  },
+  {
+   "id": "sync-news",
+   "ok": true,
+   "attempts": 1,
+   "summary": "3 nova(s) notícia(s) em 9 canais",
+   "error": ""
+  },
+  {
+   "id": "sync-codes",
+   "ok": true,
+   "attempts": 1,
+   "summary": "0 sinal(is), 0 com códigos",
+   "error": ""
+  },
+  {
+   "id": "qa-tests",
+   "ok": true,
+   "attempts": 1,
+   "summary": "11 checks · 0 problema(s)",
+   "error": ""
+  },
+  {
+   "id": "translate-audit",
+   "ok": true,
+   "attempts": 1,
+   "summary": "nomes 100% · releases 100% · kits 99%",
+   "error": ""
+  },
+  {
+   "id": "completeness-scan",
+   "ok": true,
+   "attempts": 1,
+   "summary": "em jogo: 100 · fora: 43 · maior cobertura: 379 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
+   "error": ""
+  },
   {
    "id": "proof-engine",
    "ok": true,
@@ -19,18 +61,45 @@
   },
   {
    "id": "selftask-audit",
-   "ok": true,
-   "attempts": 1,
-   "summary": "auditoria: 8 checagens, 0 falhas",
+   "ok": false,
+   "attempts": 3,
+   "summary": "auditoria: 0 checagens, ? falhas",
    "error": ""
   },
   {
    "id": "selftask-train",
-   "ok": true,
-   "attempts": 1,
+   "ok": false,
+   "attempts": 3,
    "summary": "treino: 144 campeões · 7.935 batalhas",
    "error": ""
+  },
+  {
+   "id": "selftask-detox",
+   "ok": false,
+   "attempts": 3,
+   "summary": "",
+   "error": "POLUIÇÃO ACIMA DO ORÇAMENTO: 9 famílias de cor (orçamento: 8)"
+  },
+  {
+   "id": "selftask-redesign",
+   "ok": false,
+   "attempts": 3,
+   "summary": "",
+   "error": "REDESIGN incompleto: classes de glow/sigil ainda referenciadas"
+  },
+  {
+   "id": "selftask-polish",
+   "ok": false,
+   "attempts": 3,
+   "summary": "",
+   "error": "agentes com falha consecutiva: selftask-audit, selftask-train, selftask-detox, selftask-redesign"
   }
  ],
- "failed": []
+ "failed": [
+  "selftask-audit",
+  "selftask-train",
+  "selftask-detox",
+  "selftask-redesign",
+  "selftask-polish"
+ ]
 }
