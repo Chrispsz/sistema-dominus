@@ -1,14 +1,14 @@
 {
  "version": "v7.15",
- "updatedAt": "2026-10-17T03:55:56.538Z",
- "updatedAtBrt": "2026-10-17 00:55 BRT",
+ "updatedAt": "2026-10-17T04:25:40.698Z",
+ "updatedAtBrt": "2026-10-17 01:25 BRT",
  "battles": 7935,
- "ms": 226683,
+ "ms": 218214,
  "failures": 0,
  "buckets": 144,
  "saturation": 19,
  "translation": {
-  "desResidualPct": 3.6,
+  "desResidualPct": 2.8,
   "desTotalChars": 74484
  },
  "champions": [
