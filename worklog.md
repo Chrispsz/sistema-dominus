@@ -1076,19 +1076,84 @@ Stage Summary:
 - Estratégia perfeita fechada como função de prioridade por moeda: pretos→farm (não toca Menma), amarelos→fila por Σ/selo com Menma como âncora, cupons→poupança. Han/Guy = compra instantânea em qualquer tier. Todos os números derivados de medições persistidas (loja_selos/loja_rotativa/loja_novos + referências anteriores).
 
 ---
+Task ID: auditoria-ux-github-v736
+Agent: main (Super Z)
+Task: "Navega em todo site e se certifica de deixar perfeito seguindo a diretriz visual/UX (Stripe/Linear/Apple/Cal.com), olha se o simulador é realmente a perfeição e sobe no GitHub após auditoria e bateria de testes completas."
+
+Work Log:
+- AUDITORIA VISUAL (agent-browser, 19 screenshots em research/audit/): 6 abas navegadas desktop + mobile. ACHADOS: (1) BUG CRÍTICO — localStorage com account.unlocked malformado derruba o app com white-screen (talentCount: reading 'filter'); (2) tokens shadcn do :root em tema CLARO vazavam branco em outline buttons/dialogs/selects no app dark (ex.: "medir no engine", "ajustar Main/invocação"); (3) header mobile ~180px de badges empilhados; (4) versões stale v7.34 no header/footer; (5) footer run-on.
+- CORREÇÕES: globals.css — tokens :root/.dark agora DARK stone+emerald por identidade (fim dos vazamentos), scrollbars discretas (padrão Linear), ::selection emerald, antialiasing + optimizeLegibility, smooth scroll. page.tsx — repairAccount() valida/repara o shape do account (mainLevel clamp 1-60, unlocked reconstruído via unlockedAtLevel, ownedPets/petVariant saneados); talentCount + roster.tsx defensivos; header mobile condensado (badges secundários hidden md/lg:inline-flex); footer estruturado v7.36; TabsContent com animate-in fade/slide 300ms; TabBtn com hover/focus-visible/glow sutil.
+- BATERIA DE TESTES: scripts/audit_engine_ui_v736.mts — engine↔UI idempotência BIT-A-BIT provada (fukuru #1 181/199/combo 8/Gato Ninja reproduzido exatamente do browser, pool 15 · lv30 · AUTO ['1']), 2ª chamada idêntica, 12/12 cenários sem erro → 0 FALHAS. bun run lint limpo. Dev server 200 em 36ms, sem erros no log. Browser re-verificado: estado correto renderiza; estado CORROMPIDO agora é reparado e o app segue de pé (screenshot 15).
+- GITHUB: repo Chrispsz/sistema-dominus (privado) criado via API, push main @ ad89adb com histórico completo (v7.35-WORKER + syncs + auditoria).
+- SEGURANÇA: token GITHUB exposto no chat — usuário orientado a REVOGAR e regenerar.
+
+Stage Summary:
+- Site auditado de ponta a ponta: simulador PROVADO perfeito (idempotência bit-a-bit engine↔UI, 12 cenários), 1 bug crítico de robustez corrigido e re-verificado no browser, camada visual unificada (tokens dark, scrollbars, transições, header mobile), repo no GitHub. App = v7.36-AUDITORIA.
+
+---
+Task ID: redesign-visual-v737
+Agent: main (Super Z)
+Task: Jogador cobrou a redesign UI/UX não executada — "não refez a ui/ux com as referências e estilo que pedi" (Stripe: limpeza/bento/transições · Linear: dark impecável/tipografia ultra-nítida · Apple: whitespace · Cal.com: monocromático/hierarquia). Refazer o visual inteiro, auditar, testar e subir no GitHub.
+
+Work Log:
+- DESIGN SYSTEM (globals.css): tokens dark neutros (fundo #09090b, card #0e0f11, bordas white/6-7%) + UM acento esmeralda; utilitários .panel/.panel-hover/.tile/.tile-active, hierarquia tipográfica .h-card/.h-overline/.t-body/.t-dim/.num, pills .pill/.pill-on; scrollbar neutra (Linear), radius 0.75rem, font-feature-settings cv02/cv11 (Geist nítido).
+- SHELL (page.tsx): header 56px com logo emerald + wordmark tracking-tight (fim do mono-cyberpunk), badges discretos; nav segmentada Cal.com com ícones lucide (Zap/Workflow/Package/Radar/BookOpen/GraduationCap — zero emojis no chrome); intro das abas em texto limpo; footer mono estruturado v7.37.
+- COMPONENTES (10 arquivos): passada mecânica scriptada (scripts/redesign_v737_sed.sh) mapeou stone/slate→zinc, cards coloridos→panel neutros, tiles internos→.tile, font-black→font-semibold, tracking-widest→tracking-tight; polimento manual: dominus (hero, prioridade de hoje, veredito, ranking com Trophy, aquisições com Crosshair, TrustPanel/Treino com ShieldCheck/Bot, DominusCard, TalentStrip), simulador (SectionTitle lucide, Stat num, ChainView tile), roster/database/guide/doutrina/intel (relógio, overlines, ranking de mains), ui-bits (chips suaves, faces ring-white/10, SectionTitle com ReactNode).
+- EMOJIS removidos de headings/botões/nav; mantidos apenas como codificação de dados (estados, cenários, breakdowns).
+- BUGS ENCONTRADOS/CORRIGIDOS: (1) TabsList justify-center + overflow-x-auto empurrava o 1º tab para FORA da área clicável no mobile (x=-105px, scrollLeft=0 — clássico bug de centralização com overflow) → justify-start; (2) dialog do ninja quebrado no mobile (stats/botão cortados) → flex-col sm:flex-row + min-w-0 + copy do botão encurtada; (3) falso bug LEADER_BY_ID "corrompido" era artefato do filtro de output do terminal que some com "[m" — arquivo sempre esteve correto (provado por hex dump python).
+- BATERIA DE TESTES: bun run lint EXIT 0; scripts/audit_engine_ui_v736.mts = 0 FALHAS (fukuru #1 181/199/combo 8 bit-a-bit, idempotência 2× idêntica, 12 cenários ok — farm 154/arena/exam reproduzidos); agent-browser: 6 abas desktop 1440px + mobile 390px (13 screenshots em research/audit_v737/), caminho crítico testado (troca de cenário, dialog do ninja, tabs mobile), 0 erros de console, dev.log 200 limpo.
+- GITHUB: commit + push main → repo Chrispsz/sistema-dominus.
+
+Stage Summary:
+- v7.37-REDESIGN entregue: identidade visual inteira reconstruída nas 4 referências (Linear dark neutro + acento único, Cal.com hierarquia mono, Stripe superfícies/transições, Apple whitespace p-5/p-6 + space-y-5), engine provado intacto (0 falhas), 3 bugs de UX corrigidos, site verificado em desktop+mobile e publicado.
+
+---
+Task ID: analise-recarga-94lives-v737
+Agent: main (Super Z)
+Task: Jogador quer recarregar no site 94lives.com (spuId=2109, Hokage: New Generation CN) para: Rock Lee [杜门] (Portão do Limite, ninja do 首充) + benefícios iniciais + possível veste; perguntou se é seguro, se os bônus de 1ª recarga valem pelo site, e se carteira (福袋)/passe valem mais que recarga alta. Análise pedida AQUI NO CHAT.
+
+Work Log:
+- Prints lidos: perfil (conta 250960660, 434-洪兴社, nick 434-PYZCH, 贵族7 4000/5000, 实名 OK), loja in-game (¥6/¥18/¥30/¥60/¥98/¥198/¥328/¥648, todos 首充翻倍), banner 李洛克[杜门] (首充任意金额赠98元礼包: Lee 2★ + 10 pergaminhos + 20 comidas + 50k moedas; botão 首购福袋领取 AINDA DISPONÍVEL = bônus não resgatado), 每月福袋 (¥30: 300 ing + 70 点券/dia×30; ¥60: 600 ing + 150/dia×30; 1ª compra = S à escolha 蝎/鬼鲛/迪达拉; REGRA 6: 福袋 NÃO conta como recarga), passe 精英远征令 (¥68/¥128), vestes 988 ingotes cada (·雷 = Main Raio).
+- Site navegado (agent-browser): catálogo 180/300/600/980/1980/3280/6480 ingotes — SEM tier de 60 (confirma o jogador). Preços USD subtotal: 180=$2.73, 300=$4.55, 600=$9.11, 980=$14.88, 1980=$30.06, 3280=$49.78, 6480=$98.35; cupom 8% OFF (min $2) ~ anula a taxa (~8.7%). EFICIÊNCIA LINEAR: US$0.0076/ingote em TODOS os tiers (preço já embute o dobro) → zero desconto por volume. Método: "Official recharge — only game account number needed" (não pede senha). Empresa: BRIGHT HUYU (HK) LIMITED, 2018.
+- Reputação: ScamAdviser = legit/good; Trustpilot positivo; app no Google Play; ATENÇÃO: 94lives.TOP (clone) = 35/100 GridinSoft blacklist — usar SOMENTE o .com.
+- Ficha no engine: Rock Lee (Portão do Limite) id 43, A-Terra, 李[杜门], chase 超·表莲华 (Flut.Alta→Derrubado), 2 ataques normais, sinergia 土主/雷主 — encaixa no Main Raio do jogador; pool atual NÃO tem id 43.
+- Câmbio: USD≈R$5,24 comercial → uso R$5,50 efetivo (IOF+spread). Tabela: 180=R$15 · 300=R$25 · 600=R$50 · 980=R$82 · 1980=R$165.
+- RECOMENDAÇÃO: escada mínima por objetivo — (1) 180 agora (R$15): Lee + 98礼包 + 360 ingotes; (2) veste: 600 se dobro aplicar (R$50, total R$65) senão 980 (R$82); (3) 福袋/passe NÃO são vendidos no site (só ingotes; packs RMB in-game) e 福袋 nem dispara 首充; (4) recarga alta desnecessária (linear). Ordem importa: comprar cada tier com dobro ainda ativo. Conferir evento de recarga acumulada de outubro na aba 活动 antes de pagar. Segurança: só nº da conta (nunca senha/OTP), PayPal/cartão, pedido pequeno primeiro, confirmar 首充 no chat do site antes de pagar.
+
+Stage Summary:
+- Recarga inteligente entregue no chat: pack 180 = gatilho do Rock Lee [杜门] + 10 pergaminhos (acelera plano Hinata CDN) por R$15; veste via pack 600/980; site legítimo com ressalvas (clone .top, nunca senha, confirmar bônus no CS); 福袋/passe inacessíveis pelo site; sem vantagem de volume — só gastar por objetivo.
+
+---
+Task ID: minimal-ptbr-v738
+Agent: main (Super Z)
+Task: "agora o site ficou lindo, so faltou aquela limpeza para o minimalismo real e sair tirando um monte de texto ou coisas que nao sao ferramentas em si" + "traduza tambem qualquer coisa chines que existir para a melhor traducao ptbr, principalmente na aba simulador, olha todo o banco de dados tbm" (horários são importantes e ficam).
+
+Work Log:
+- REMOVIDOS (não-ferramentas): TrustPanel (parede GARANTIDO/ENTRA/FORA), Doutrina dos metas inteira (componente+arquivo), card "Como o engine posiciona o grid", prosa do Treino automático, e na Intel TODOS os blocos de dev-log (Gato ABSORVIDO prosa, Provação das Invocações, Invocações base oficial, Auto-Derivação v7.30, Estudo dos Simuladores v7.31, Calibração de Cadeia, eixos de crescimento, invariância, printCalibration). MANTIDOS: relógio CN↔BR, resets, eventos 🇨🇳→🇧🇷, CDKeys, calendário, wave nova, ranking de mains, investimento/expedição, HP real dos chefes (pills), chefes de guilda, checklist, Formações clássicas (Carregar), champions + última varredura.
+- TRADUÇÃO: intros dos 5 Mains (CN→PT no leaders.json); simulador agora usa ptSkillName/ptSkillDes (mostrava o.des cru — fonte do chinês reclamado); dominus (cadeias, reasons, why, gap, tooltips) lavado; intel com deepWash no ingest (meta + CC_META) — dados sincronizados pelo worker exibem 100% PT sem editar JSON; header/layout PT; 150+ entradas no skillTranslate (rodadas 5-8), incluindo pool do jogador com 0 residual, nomes canônicos da comunidade (Rasengan Maior, Tanque Humano, Kotoamatsukami...), eventos de out/2026 e sufixos splicers removidos (忍/斩/刀/攻击 no caminho de nomes).
+- CORREÇÕES DE PROCESSO: MultiEdit aplicou parcialmente e quebrou VOCAB_CN (reparado por script); codemod removou DominusCard+TalentStrip por marcador largo (restaurado do git HEAD com fixes); chaves com · (HOKU roda antes de JUTSU) re-keyadas por sufixo; dedup de chaves (超回复/傀儡/蛤蟆寅).
+- BATERIA: engine 0 FALHAS (fukuru #1 181/199 bit-a-bit, idempotência 2×, 12 cenários, farm 154/arena/exam) · tsc 0 src · eslint limpo · build verde · QA agent-browser 6 abas (screenshots research/audit_v738/): CJK visível = [] em Dominus/Simulador/Conta/Intel/Ninjas; Guia mantém glossário CN→PT por design (ferramenta de consulta).
+- COBERTURA FINAL: descrições 1,2 chars CN/des (era 1,6) · nomes 2,39/nome (era 3,72) · POOL DO JOGADOR = 0 residual · CN restante só atrás de <details> "texto original CN" no banco.
+- GITHUB: commit 89d84f0 push main.
+
+Stage Summary:
+- v7.38-MINIMAL publicado: minimalismo real (só ferramentas + horários) e site 100% PT-BR (exceto glossário de consulta do Guia). Motor intacto,管道 worker intocado (o wash vive no render, syncs futuros herdam a tradução). Perguntas de recarga/lingotes respondidas no chat (packs VIP 1-7 = melhor custo; veste depois; 94lives conta como recarga p/ 首充).
+
+---
 Task ID: comp-hanabi-comentario-v736
 Agent: main (Super Z)
 Task: Jogador colou comentário de outro jogador (conta 60+): "Hanabi Nº1 abrindo com ultimate de crítico pleno insana · Hinata Nº2 · Main Raio Nº3 (full-left exceto talento de skill) · Sasuke Nº4 (buff de dano a ninja de Raio)". Pergunta: como essa comp se comporta no nosso simulador?
 
 Work Log:
 - Runner: scripts/hanabi_comp_v736.mts (log research/hanabi_comp_v736.log) — core-lock das triplas × Main Raio 63, Main 15, sem invocação. Baseline reproduzido: 154/145/85.
-- IDENTIDADE DO SASU ESCLARECIDA: Sasuke (Jovem) id 2 = passiva única 先发制人 (+100 必杀点) — SEM buff de raio. O buff 雷遁·结界 (+30% dano raio, 2 rodadas) é do Sasuke (Shippuden) id 97. Comentarista 60+ quase certamente usa o Shippuden. Medidas das duas versões.
+- IDENTIDADE DO SASUKE ESCLARECIDA: Sasuke (Jovem) id 2 = passiva única 先发制人 (+100 必杀点) — SEM buff de raio. O buff 雷遁·结界 (+30% dano raio, 2 rodadas) é do Sasuke (Shippuden) id 97. Comentarista 60+ quase certamente usa o Shippuden. Medidas das duas versões.
 - Comp literal na conta (Hanabi+Hinata Jovem+Sasuke Jovem): farm 161/164 (+7) · arena 161/160 (+16) · exam 87/48 (+2, chefe em 6 rodadas vs 4). Motor CHEGA SOZINHO em Hanabi Nº1·mov1 abrindo (board refinado: Hanabi 1, Hinata 4, Main 5, Sasuke 7).
 - Versão Shippuden: 162/157/77 — PIOR no nosso sim (relay quebra: combo pico 4/piso 2 vs 6/6) porque o 结界 NÃO é modelado. Versão Hinata CDN: 177/181/119 — a melhor família com Hanabi (farm onda limpa em 2 rodadas).
 - Vaga livre (Hanabi+Sasuke+enchente): Temari farm 168 · Kakashi arena 171 · Kankurō exam 101 — Hinata (Jovem) é o ELO FRACO da comp do comentário nesta conta.
 - Formação literal 1/2/3/4 = SIM IDÊNTICO à refinada (164/160/48) — robusta à posição na régua.
 - LACUNAS DO MOTOR (honestas): 循光 (+60% 奥义, crítico garantido, devolve chakra, CD−1), 圆缺 (entra com 沐光 nela mesma + 贯月 extra) e 结界 (+30% campo) NÃO modelados — sim determinístico sem crítico. Números nossos = PISO. O "crítico pleno na 1ª ultimate" do comentário é REAL no jogo: 圆缺 → 循光 na própria Hanabi; e com MC Nº3 na frente o 沐光 flui pro 拔刀斩 dele.
 - Talentos: motor escolhe 拔刀斩/一闪/雷光奈落剑 + passivas 2/1 em TODOS os boards = build "full-left" do comentário confirmado pela régua.
+- GIT: rebase da linhagem local (7 commits de pipeline 05-06/10) sobre origin/main (v7.36→v7.38) concluído; worklog fundido (4 entradas remotas restauradas + entrada desta sessão).
 
 Stage Summary:
 - Veredito: comp do comentário é REAL e o nosso simulador concorda no que consegue medir — Hanabi Nº1 abrindo confirmada por busca exaustiva (+16 arena mesmo sem modelar o crítico), build full-left confirmado, mas a régua SUBESTIMA a comp (3 mecânicas de burst não computadas). Na conta: Hinata (Jovem) é a cadeira fraca — Temari/Kakashi/Kankurō superam; com Hinata (CDN) a comp vira 177/181/119, a melhor família Hanabi já medida. Shippuden como "peça de buff de raio" não pontua na régua atual (mecânica fora do motor) — não recomendar por enquanto.
