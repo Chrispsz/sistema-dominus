@@ -10,6 +10,9 @@
 // ============================================================
 export async function register() {
   if (process.env.NEXT_RUNTIME !== 'nodejs') return;
+  // Vercel: FS read-only + função efêmera — o worker long-running não
+  // sobrevive lá. Os dados já vão compilados em src/data/*.json no deploy.
+  if (process.env.VERCEL === '1') return;
   try {
     const { startScheduler } = await import('../scripts/pipeline/scheduler_core.mjs');
     if (startScheduler()) {

@@ -9,6 +9,14 @@ import { NextResponse } from 'next/server'
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
+  // Vercel: FS read-only + função efêmera — worker long-running é
+  // ferramenta do sandbox/máquina local (spawn de node, escrita em research/).
+  if (process.env.VERCEL === '1') {
+    return NextResponse.json(
+      { ok: false, error: 'Pipeline long-running roda apenas local (sandbox). No Vercel os dados já vão compilados em src/data/*.json.' },
+      { status: 501 },
+    )
+  }
   try {
     const { startWorker } = await import('../../../../scripts/pipeline/worker_core.mjs')
     const started = startWorker()

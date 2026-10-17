@@ -7,9 +7,25 @@
 import fs from 'fs';
 import path from 'path';
 
-// Funciona em qualquer máquina: raiz do repositório = 2 níveis acima deste
-// arquivo (scripts/pipeline/). DOMINUS_ROOT permite override explícito.
-export const ROOT = process.env.DOMINUS_ROOT ?? new URL('../../', import.meta.url).pathname;
+// ROOT portátil e SEGURO PARA O TURBOPACK (fix build Vercel, commit aef1b80):
+// NÃO usar new URL('../../', import.meta.url) — o Turbopack do Next 16 tenta
+// resolver a URL relativa em TEMPO DE BUILD ("Can't resolve '../../'") e a
+// build morre. A resolução abaixo é 100% runtime:
+//  1) DOMINUS_ROOT explícito (override em qualquer máquina);
+//  2) sobe a partir do cwd até achar src/data/ninjas.json (marcador da raiz);
+//  3) fallback: cwd (Next dev/prod e run.mjs sempre rodam da raiz do repo).
+function findRoot() {
+  if (process.env.DOMINUS_ROOT) return process.env.DOMINUS_ROOT;
+  let dir = process.cwd();
+  for (let i = 0; i < 6; i += 1) {
+    if (fs.existsSync(`${dir}/src/data/ninjas.json`)) return dir;
+    const up = path.dirname(dir);
+    if (up === dir) break;
+    dir = up;
+  }
+  return process.cwd();
+}
+export const ROOT = findRoot();
 export const DATA = `${ROOT}/src/data`;
 export const RESEARCH = `${ROOT}/research`;
 export const PIPE = `${RESEARCH}/pipeline`;
