@@ -1173,3 +1173,21 @@ Work Log:
 
 Stage Summary:
 - Fluxo data→GitHub→Vercel ATIVO e provado. Repo privado em v7.38 + sync de pipeline + análise Hanabi. Backup da linhagem antiga em backup/local-divergida (pode apagar após confiança). Token no chat = recomendar revogação/regeneração no GitHub após confirmar o deploy.
+
+---
+Task ID: build-fix-vercel-2 (push + reunificação)
+Agent: main (Z.ai)
+Task: Push do fix de build para Chrispsz/sistema-dominus + alinhamento sandbox↔GitHub
+
+Work Log:
+- Fetch da main com token fino do usuário; merge-base 1fbae2a; GitHub AHEAD do sandbox (aef1b80 fix EACCES, 856d754 CI tsc gate, b20e369 sync — UI/data 537 arquivos mais novos que o sandbox).
+- Cherry-pick de b98698d sobre b20e369 → 59b6046. Conflitos: lib.mjs (≈minha versão walk-up venceu — Turbopack-safe), worker/scheduler (≈versão GitHub venceu — já usavam ROOT).
+- Build local pós-resolução: ✓ Compiled successfully in 9.6s (Turbopack/Next 16.1.3).
+- PUSH b20e369..59b6046 → main ✓ — Vercel re-deploya sozinha.
+- Achado: GitHub é a FONTE VIVA (usuário desenvolve na própria máquina); sandbox era espelho defasado + artifacts de runtime. Decisão: sandbox main resetado --hard para 59b6046; backup integral em branch sandbox-backup-20251017.
+- origin configurado (x-access-token) + .env GIT_PUSH_KEY/GIT_REPO (gitignored) → git_sync.sh agora commita E pusha a cada rodada do pipeline.
+
+Stage Summary:
+- Vercel: build desbloqueada (lib.mjs sem import.meta.url; guard VERCEL=1 no pipeline; /api/cron/run já era report-only).
+- Sandbox agora rastreia a main real; trabalho futuro parte da árvore do GitHub.
+- SEGURANÇA: token do usuário trafegou 2× em chat texto-plano — rotação obrigatória ao fim da sessão (GitHub → Settings → Developer settings → Fine-grained tokens).
