@@ -7,7 +7,9 @@
 import fs from 'fs';
 import path from 'path';
 
-export const ROOT = '/home/z/my-project';
+// Funciona em qualquer máquina: raiz do repositório = 2 níveis acima deste
+// arquivo (scripts/pipeline/). DOMINUS_ROOT permite override explícito.
+export const ROOT = process.env.DOMINUS_ROOT ?? new URL('../../', import.meta.url).pathname;
 export const DATA = `${ROOT}/src/data`;
 export const RESEARCH = `${ROOT}/research`;
 export const PIPE = `${RESEARCH}/pipeline`;
