@@ -1,6 +1,6 @@
 {
- "ranAt": "2026-10-23T23:58:26.712Z",
- "ranAtBrt": "2026-10-23 20:58 BRT",
+ "ranAt": "2026-10-24T13:31:09.561Z",
+ "ranAtBrt": "2026-10-24 10:31 BRT",
  "mode": "full",
  "agents": [
   {
@@ -55,7 +55,7 @@
   {
    "id": "selftask-uiux",
    "ok": true,
-   "attempts": 1,
+   "attempts": 2,
    "summary": "uiux: 5 verificações",
    "error": ""
   },
