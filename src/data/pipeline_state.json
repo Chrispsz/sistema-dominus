@@ -1,13 +1,13 @@
 {
  "version": 2,
- "updatedAt": "2026-10-27T15:55:49.139Z",
+ "updatedAt": "2026-10-27T20:13:18.067Z",
  "runs": {
   "sync-official": {
-   "at": "2026-10-27T15:53:06.315Z",
-   "atBrt": "2026-10-27 12:53 BRT",
+   "at": "2026-10-27T20:10:54.385Z",
+   "atBrt": "2026-10-27 17:10 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 1866,
+   "ms": 2840,
    "changes": [
     "calendário admin: nenhum ninja novo"
    ],
@@ -15,6 +15,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-10-27T20:10:54.385Z",
+     "atBrt": "2026-10-27 17:10 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 2840,
+     "changes": [
+      "calendário admin: nenhum ninja novo"
+     ],
+     "summary": "calendário admin 344 · releases 344 · zlk 255 · pets 12",
+     "error": ""
+    },
     {
      "at": "2026-10-27T15:53:06.315Z",
      "atBrt": "2026-10-27 12:53 BRT",
@@ -147,27 +159,15 @@
      ],
      "summary": "calendário admin 344 · releases 344 · zlk 255 · pets 12",
      "error": ""
-    },
-    {
-     "at": "2026-10-24T23:31:08.137Z",
-     "atBrt": "2026-10-24 20:31 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 2854,
-     "changes": [
-      "calendário admin: nenhum ninja novo"
-     ],
-     "summary": "calendário admin 344 · releases 344 · zlk 255 · pets 12",
-     "error": ""
     }
    ]
   },
   "sync-news": {
-   "at": "2026-10-27T15:53:10.342Z",
-   "atBrt": "2026-10-27 12:53 BRT",
+   "at": "2026-10-27T20:10:58.635Z",
+   "atBrt": "2026-10-27 17:10 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 4026,
+   "ms": 4228,
    "changes": [
     "canal 5687: status -2",
     "canal 5688: status -2",
@@ -179,6 +179,22 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-10-27T20:10:58.635Z",
+     "atBrt": "2026-10-27 17:10 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 4228,
+     "changes": [
+      "canal 5687: status -2",
+      "canal 5688: status -2",
+      "canal 18703: status -2",
+      "canal 18705: status -2",
+      "nenhuma notícia nova"
+     ],
+     "summary": "0 nova(s) notícia(s) em 9 canais",
+     "error": ""
+    },
     {
      "at": "2026-10-27T15:53:10.342Z",
      "atBrt": "2026-10-27 12:53 BRT",
@@ -354,31 +370,15 @@
      ],
      "summary": "0 nova(s) notícia(s) em 9 canais",
      "error": ""
-    },
-    {
-     "at": "2026-10-24T23:31:13.645Z",
-     "atBrt": "2026-10-24 20:31 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 5507,
-     "changes": [
-      "canal 5687: status -2",
-      "canal 5688: status -2",
-      "canal 18703: status -2",
-      "canal 18705: status -2",
-      "nenhuma notícia nova"
-     ],
-     "summary": "0 nova(s) notícia(s) em 9 canais",
-     "error": ""
     }
    ]
   },
   "sync-codes": {
-   "at": "2026-10-27T15:53:10.346Z",
-   "atBrt": "2026-10-27 12:53 BRT",
+   "at": "2026-10-27T20:10:58.641Z",
+   "atBrt": "2026-10-27 17:10 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 3,
+   "ms": 4,
    "changes": [
     "nenhum sinal de código novo no feed"
    ],
@@ -386,6 +386,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-10-27T20:10:58.641Z",
+     "atBrt": "2026-10-27 17:10 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 4,
+     "changes": [
+      "nenhum sinal de código novo no feed"
+     ],
+     "summary": "0 sinal(is), 0 com códigos",
+     "error": ""
+    },
     {
      "at": "2026-10-27T15:53:10.346Z",
      "atBrt": "2026-10-27 12:53 BRT",
@@ -517,27 +529,15 @@
      ],
      "summary": "0 sinal(is), 0 com códigos",
      "error": ""
-    },
-    {
-     "at": "2026-10-24T23:31:13.648Z",
-     "atBrt": "2026-10-24 20:31 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 2,
-     "changes": [
-      "nenhum sinal de código novo no feed"
-     ],
-     "summary": "0 sinal(is), 0 com códigos",
-     "error": ""
     }
    ]
   },
   "qa-tests": {
-   "at": "2026-10-27T15:53:10.365Z",
-   "atBrt": "2026-10-27 12:53 BRT",
+   "at": "2026-10-27T20:10:58.657Z",
+   "atBrt": "2026-10-27 17:10 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 18,
+   "ms": 14,
    "changes": [
     "todos os checks passaram"
    ],
@@ -545,6 +545,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-10-27T20:10:58.657Z",
+     "atBrt": "2026-10-27 17:10 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 14,
+     "changes": [
+      "todos os checks passaram"
+     ],
+     "summary": "11 checks · 0 problema(s)",
+     "error": ""
+    },
     {
      "at": "2026-10-27T15:53:10.365Z",
      "atBrt": "2026-10-27 12:53 BRT",
@@ -676,27 +688,15 @@
      ],
      "summary": "11 checks · 0 problema(s)",
      "error": ""
-    },
-    {
-     "at": "2026-10-24T23:31:13.669Z",
-     "atBrt": "2026-10-24 20:31 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 19,
-     "changes": [
-      "todos os checks passaram"
-     ],
-     "summary": "11 checks · 0 problema(s)",
-     "error": ""
     }
    ]
   },
   "translate-audit": {
-   "at": "2026-10-27T15:53:10.379Z",
-   "atBrt": "2026-10-27 12:53 BRT",
+   "at": "2026-10-27T20:10:58.663Z",
+   "atBrt": "2026-10-27 17:10 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 12,
+   "ms": 5,
    "changes": [
     "cobertura de tradução estável"
    ],
@@ -704,6 +704,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-10-27T20:10:58.663Z",
+     "atBrt": "2026-10-27 17:10 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 5,
+     "changes": [
+      "cobertura de tradução estável"
+     ],
+     "summary": "nomes 100% · releases 100% · kits 99%",
+     "error": ""
+    },
     {
      "at": "2026-10-27T15:53:10.379Z",
      "atBrt": "2026-10-27 12:53 BRT",
@@ -835,27 +847,15 @@
      ],
      "summary": "nomes 100% · releases 100% · kits 99%",
      "error": ""
-    },
-    {
-     "at": "2026-10-24T23:31:13.683Z",
-     "atBrt": "2026-10-24 20:31 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 12,
-     "changes": [
-      "cobertura de tradução estável"
-     ],
-     "summary": "nomes 100% · releases 100% · kits 99%",
-     "error": ""
     }
    ]
   },
   "completeness-scan": {
-   "at": "2026-10-27T15:53:10.399Z",
-   "atBrt": "2026-10-27 12:53 BRT",
+   "at": "2026-10-27T20:10:58.677Z",
+   "atBrt": "2026-10-27 17:10 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 19,
+   "ms": 13,
    "changes": [
     "checklist da obra: 100/143 presentes no jogo CN"
    ],
@@ -863,6 +863,18 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-10-27T20:10:58.677Z",
+     "atBrt": "2026-10-27 17:10 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 13,
+     "changes": [
+      "checklist da obra: 100/143 presentes no jogo CN"
+     ],
+     "summary": "em jogo: 100 · fora: 43 · maior cobertura: 379 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
+     "error": ""
+    },
     {
      "at": "2026-10-27T15:53:10.399Z",
      "atBrt": "2026-10-27 12:53 BRT",
@@ -994,27 +1006,15 @@
      ],
      "summary": "em jogo: 100 · fora: 43 · maior cobertura: 379 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
      "error": ""
-    },
-    {
-     "at": "2026-10-24T23:31:13.703Z",
-     "atBrt": "2026-10-24 20:31 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 19,
-     "changes": [
-      "checklist da obra: 100/143 presentes no jogo CN"
-     ],
-     "summary": "em jogo: 100 · fora: 43 · maior cobertura: 379 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
-     "error": ""
     }
    ]
   },
   "selftask-uiux": {
-   "at": "2026-10-27T15:53:46.321Z",
-   "atBrt": "2026-10-27 12:53 BRT",
+   "at": "2026-10-27T20:11:29.379Z",
+   "atBrt": "2026-10-27 17:11 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 6211,
+   "ms": 7557,
    "changes": [
     "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
     "✅ 11 apelidos da comunidade, nenhum órfão",
@@ -1026,6 +1026,22 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-10-27T20:11:29.379Z",
+     "atBrt": "2026-10-27 17:11 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 7557,
+     "changes": [
+      "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
+      "✅ 11 apelidos da comunidade, nenhum órfão",
+      "✅ CDN de imagens saudável (amostra de 8, 2 mortas)",
+      "ℹ️ versão na página: ?",
+      "📝 textos longos candidatos a resumo/collapse: intel.progressao.invariance (787 chars) · intel.progressao.printCalibration (1382 chars)"
+     ],
+     "summary": "uiux: 5 verificações",
+     "error": ""
+    },
     {
      "at": "2026-10-27T15:53:46.321Z",
      "atBrt": "2026-10-27 12:53 BRT",
@@ -1201,28 +1217,12 @@
      ],
      "summary": "uiux: 5 verificações",
      "error": ""
-    },
-    {
-     "at": "2026-10-24T23:31:52.165Z",
-     "atBrt": "2026-10-24 20:31 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 10141,
-     "changes": [
-      "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
-      "✅ 11 apelidos da comunidade, nenhum órfão",
-      "✅ CDN de imagens saudável (amostra de 8, 2 mortas)",
-      "ℹ️ versão na página: ?",
-      "📝 textos longos candidatos a resumo/collapse: intel.progressao.invariance (787 chars) · intel.progressao.printCalibration (1382 chars)"
-     ],
-     "summary": "uiux: 5 verificações",
-     "error": ""
     }
    ]
   },
   "selftask-audit": {
-   "at": "2026-10-27T15:54:00.341Z",
-   "atBrt": "2026-10-27 12:54 BRT",
+   "at": "2026-10-27T20:11:43.401Z",
+   "atBrt": "2026-10-27 17:11 BRT",
    "status": "falha",
    "attempts": 3,
    "ms": 3,
@@ -1231,8 +1231,20 @@
    ],
    "summary": "auditoria: 0 checagens, ? falhas",
    "error": "",
-   "consecutiveFails": 42,
+   "consecutiveFails": 43,
    "history": [
+    {
+     "at": "2026-10-27T20:11:43.401Z",
+     "atBrt": "2026-10-27 17:11 BRT",
+     "status": "falha",
+     "attempts": 3,
+     "ms": 3,
+     "changes": [
+      ""
+     ],
+     "summary": "auditoria: 0 checagens, ? falhas",
+     "error": ""
+    },
     {
      "at": "2026-10-27T15:54:00.341Z",
      "atBrt": "2026-10-27 12:54 BRT",
@@ -1364,24 +1376,12 @@
      ],
      "summary": "auditoria: 0 checagens, ? falhas",
      "error": ""
-    },
-    {
-     "at": "2026-10-24T23:32:06.186Z",
-     "atBrt": "2026-10-24 20:32 BRT",
-     "status": "falha",
-     "attempts": 3,
-     "ms": 3,
-     "changes": [
-      ""
-     ],
-     "summary": "auditoria: 0 checagens, ? falhas",
-     "error": ""
     }
    ]
   },
   "selftask-train": {
-   "at": "2026-10-27T15:54:14.377Z",
-   "atBrt": "2026-10-27 12:54 BRT",
+   "at": "2026-10-27T20:11:57.426Z",
+   "atBrt": "2026-10-27 17:11 BRT",
    "status": "falha",
    "attempts": 3,
    "ms": 3,
@@ -1393,8 +1393,23 @@
    ],
    "summary": "treino: 144 campeões · 7.935 batalhas",
    "error": "",
-   "consecutiveFails": 42,
+   "consecutiveFails": 43,
    "history": [
+    {
+     "at": "2026-10-27T20:11:57.426Z",
+     "atBrt": "2026-10-27 17:11 BRT",
+     "status": "falha",
+     "attempts": 3,
+     "ms": 3,
+     "changes": [
+      "⚔️ 7.935 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
+      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
+      "📖 tradução das descrições: 97.2% em PT-BR",
+      "🧩 saturação de nota em 19 buckets — acima dela o ganho é medido pela curva crua"
+     ],
+     "summary": "treino: 144 campeões · 7.935 batalhas",
+     "error": ""
+    },
     {
      "at": "2026-10-27T15:54:14.377Z",
      "atBrt": "2026-10-27 12:54 BRT",
@@ -1559,30 +1574,15 @@
      ],
      "summary": "treino: 144 campeões · 7.935 batalhas",
      "error": ""
-    },
-    {
-     "at": "2026-10-24T23:32:20.212Z",
-     "atBrt": "2026-10-24 20:32 BRT",
-     "status": "falha",
-     "attempts": 3,
-     "ms": 3,
-     "changes": [
-      "⚔️ 7.935 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
-      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
-      "📖 tradução das descrições: 97.2% em PT-BR",
-      "🧩 saturação de nota em 19 buckets — acima dela o ganho é medido pela curva crua"
-     ],
-     "summary": "treino: 144 campeões · 7.935 batalhas",
-     "error": ""
     }
    ]
   },
   "proof-engine": {
-   "at": "2026-10-27T15:53:40.108Z",
-   "atBrt": "2026-10-27 12:53 BRT",
+   "at": "2026-10-27T20:11:21.800Z",
+   "atBrt": "2026-10-27 17:11 BRT",
    "status": "ok",
    "attempts": 1,
-   "ms": 29708,
+   "ms": 23122,
    "changes": [
     "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
     "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
@@ -1593,6 +1593,21 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2026-10-27T20:11:21.800Z",
+     "atBrt": "2026-10-27 17:11 BRT",
+     "status": "ok",
+     "attempts": 1,
+     "ms": 23122,
+     "changes": [
+      "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
+      "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
+      "BANCO 346/346 kits: 344/344 chases ativos disparam em 2826 builds de cobertura",
+      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
+     ],
+     "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
+     "error": ""
+    },
     {
      "at": "2026-10-27T15:53:40.108Z",
      "atBrt": "2026-10-27 12:53 BRT",
@@ -1757,38 +1772,36 @@
      ],
      "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
      "error": ""
-    },
-    {
-     "at": "2026-10-24T23:31:42.023Z",
-     "atBrt": "2026-10-24 20:31 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 28319,
-     "changes": [
-      "motor ≡ referência independente (R1-R10b): 11.115.457 asserções · 0 falhas",
-      "410.400 builds enumeradas + 1540 do pool de combo (77 ninjas)",
-      "BANCO 346/346 kits: 344/344 chases ativos disparam em 2826 builds de cobertura",
-      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
-     ],
-     "summary": "prova mecânica 0 falhas — 11.115.457 asserções",
-     "error": ""
     }
    ]
   },
   "selftask-detox": {
-   "at": "2026-10-27T15:54:39.257Z",
-   "atBrt": "2026-10-27 12:54 BRT",
+   "at": "2026-10-27T20:12:18.961Z",
+   "atBrt": "2026-10-27 17:12 BRT",
    "status": "falha",
    "attempts": 3,
-   "ms": 4,
+   "ms": 3,
    "changes": [
     "sem codemods pendentes (idempotente — já aplicados)",
     "📊 poluição: 0 fontes <10px · 9 famílias de cor [amber,cyan,emerald,orange,purple,red,sky,slate,yellow] · 214 emojis · 0 textos-parede"
    ],
    "summary": "",
    "error": "POLUIÇÃO ACIMA DO ORÇAMENTO: 9 famílias de cor (orçamento: 8)",
-   "consecutiveFails": 43,
+   "consecutiveFails": 44,
    "history": [
+    {
+     "at": "2026-10-27T20:12:18.961Z",
+     "atBrt": "2026-10-27 17:12 BRT",
+     "status": "falha",
+     "attempts": 3,
+     "ms": 3,
+     "changes": [
+      "sem codemods pendentes (idempotente — já aplicados)",
+      "📊 poluição: 0 fontes <10px · 9 famílias de cor [amber,cyan,emerald,orange,purple,red,sky,slate,yellow] · 214 emojis · 0 textos-parede"
+     ],
+     "summary": "",
+     "error": "POLUIÇÃO ACIMA DO ORÇAMENTO: 9 famílias de cor (orçamento: 8)"
+    },
     {
      "at": "2026-10-27T15:54:39.257Z",
      "atBrt": "2026-10-27 12:54 BRT",
@@ -1931,28 +1944,15 @@
      ],
      "summary": "",
      "error": "POLUIÇÃO ACIMA DO ORÇAMENTO: 9 famílias de cor (orçamento: 8)"
-    },
-    {
-     "at": "2026-10-24T23:32:45.173Z",
-     "atBrt": "2026-10-24 20:32 BRT",
-     "status": "falha",
-     "attempts": 3,
-     "ms": 3,
-     "changes": [
-      "sem codemods pendentes (idempotente — já aplicados)",
-      "📊 poluição: 0 fontes <10px · 9 famílias de cor [amber,cyan,emerald,orange,purple,red,sky,slate,yellow] · 214 emojis · 0 textos-parede"
-     ],
-     "summary": "",
-     "error": "POLUIÇÃO ACIMA DO ORÇAMENTO: 9 famílias de cor (orçamento: 8)"
     }
    ]
   },
   "selftask-redesign": {
-   "at": "2026-10-27T15:55:03.229Z",
-   "atBrt": "2026-10-27 12:55 BRT",
+   "at": "2026-10-27T20:12:40.566Z",
+   "atBrt": "2026-10-27 17:12 BRT",
    "status": "falha",
    "attempts": 3,
-   "ms": 8,
+   "ms": 6,
    "changes": [
     "sem codemods pendentes (idempotente)",
     "⚠️ classes de glow/sigil ainda referenciadas",
@@ -1960,8 +1960,22 @@
    ],
    "summary": "",
    "error": "REDESIGN incompleto: classes de glow/sigil ainda referenciadas",
-   "consecutiveFails": 43,
+   "consecutiveFails": 44,
    "history": [
+    {
+     "at": "2026-10-27T20:12:40.566Z",
+     "atBrt": "2026-10-27 17:12 BRT",
+     "status": "falha",
+     "attempts": 3,
+     "ms": 6,
+     "changes": [
+      "sem codemods pendentes (idempotente)",
+      "⚠️ classes de glow/sigil ainda referenciadas",
+      "🎨 paleta: 8 famílias [amber,cyan,emerald,purple,red,sky,slate,yellow]"
+     ],
+     "summary": "",
+     "error": "REDESIGN incompleto: classes de glow/sigil ainda referenciadas"
+    },
     {
      "at": "2026-10-27T15:55:03.229Z",
      "atBrt": "2026-10-27 12:55 BRT",
@@ -2115,29 +2129,15 @@
      ],
      "summary": "",
      "error": "REDESIGN incompleto: classes de glow/sigil ainda referenciadas"
-    },
-    {
-     "at": "2026-10-24T23:33:09.006Z",
-     "atBrt": "2026-10-24 20:33 BRT",
-     "status": "falha",
-     "attempts": 3,
-     "ms": 8,
-     "changes": [
-      "sem codemods pendentes (idempotente)",
-      "⚠️ classes de glow/sigil ainda referenciadas",
-      "🎨 paleta: 8 famílias [amber,cyan,emerald,purple,red,sky,slate,yellow]"
-     ],
-     "summary": "",
-     "error": "REDESIGN incompleto: classes de glow/sigil ainda referenciadas"
     }
    ]
   },
   "selftask-polish": {
-   "at": "2026-10-27T15:55:48.437Z",
-   "atBrt": "2026-10-27 12:55 BRT",
+   "at": "2026-10-27T20:13:17.392Z",
+   "atBrt": "2026-10-27 17:13 BRT",
    "status": "falha",
    "attempts": 3,
-   "ms": 10484,
+   "ms": 7540,
    "changes": [
     "✅ tsc --noEmit: 0 erros",
     "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
@@ -2145,8 +2145,22 @@
    ],
    "summary": "",
    "error": "agentes com falha consecutiva: selftask-audit, selftask-train, selftask-detox, selftask-redesign",
-   "consecutiveFails": 43,
+   "consecutiveFails": 44,
    "history": [
+    {
+     "at": "2026-10-27T20:13:17.392Z",
+     "atBrt": "2026-10-27 17:13 BRT",
+     "status": "falha",
+     "attempts": 3,
+     "ms": 7540,
+     "changes": [
+      "✅ tsc --noEmit: 0 erros",
+      "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
+      "✅ âncoras: 0 href=\"#…\" com destino válido"
+     ],
+     "summary": "",
+     "error": "agentes com falha consecutiva: selftask-audit, selftask-train, selftask-detox, selftask-redesign"
+    },
     {
      "at": "2026-10-27T15:55:48.437Z",
      "atBrt": "2026-10-27 12:55 BRT",
@@ -2293,20 +2307,6 @@
      "status": "falha",
      "attempts": 3,
      "ms": 7776,
-     "changes": [
-      "✅ tsc --noEmit: 0 erros",
-      "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
-      "✅ âncoras: 0 href=\"#…\" com destino válido"
-     ],
-     "summary": "",
-     "error": "agentes com falha consecutiva: selftask-audit, selftask-train, selftask-detox, selftask-redesign"
-    },
-    {
-     "at": "2026-10-24T23:33:53.782Z",
-     "atBrt": "2026-10-24 20:33 BRT",
-     "status": "falha",
-     "attempts": 3,
-     "ms": 9924,
      "changes": [
       "✅ tsc --noEmit: 0 erros",
       "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
@@ -2645,7 +2645,7 @@
   "autofixedThisRun": 0
  },
  "qa": {
-  "ranAt": "2026-10-27 12:53 BRT",
+  "ranAt": "2026-10-27 17:10 BRT",
   "total": 11,
   "issues": 0,
   "checks": [
@@ -2708,7 +2708,7 @@
   "topIssues": []
  },
  "completeness": {
-  "ranAt": "2026-10-27 12:53 BRT",
+  "ranAt": "2026-10-27 17:10 BRT",
   "checklistSize": 143,
   "inGame": 100,
   "missing": 43,
@@ -3038,9 +3038,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2026-10-27T15:53:04.447Z",
-  "atBrt": "2026-10-27 12:53 BRT",
+  "at": "2026-10-27T20:10:51.545Z",
+  "atBrt": "2026-10-27 17:10 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2026-10-27 12:55 BRT"
+ "updatedAtBrt": "2026-10-27 17:13 BRT"
 }
