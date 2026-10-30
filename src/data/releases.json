@@ -3784,5 +3784,18 @@
   "f2p": false,
   "pending": true,
   "machineTranslated": true
+ },
+ {
+  "id": "11053501",
+  "name": "重吾[化妆舞会]",
+  "namePt": "重吾 化妆舞会",
+  "grade": "S",
+  "release": "2026-11-01",
+  "how": "活动招募",
+  "howPt": "Evento (F2P)",
+  "desc": "咒印暴走，月光下的灾厄！",
+  "f2p": true,
+  "pending": true,
+  "machineTranslated": true
  }
 ]
