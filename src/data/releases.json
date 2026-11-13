@@ -3797,5 +3797,31 @@
   "f2p": true,
   "pending": true,
   "machineTranslated": true
+ },
+ {
+  "id": "11129401",
+  "name": "宇智波斑[终焉之战]",
+  "namePt": "UchihaMadara 终焉之战",
+  "grade": "SS",
+  "release": "2026-11-13",
+  "how": "封印招募",
+  "howPt": "",
+  "desc": "寄宿在双眼的真正[写轮眼]，成为危害木叶忍者村的灾祸。",
+  "f2p": false,
+  "pending": true,
+  "machineTranslated": true
+ },
+ {
+  "id": "11123301",
+  "name": "长门[少年]",
+  "namePt": "Nagato 少年 [Jovem]",
+  "grade": "A",
+  "release": "0000-00-00",
+  "how": "庆典活动",
+  "howPt": "Evento (F2P)",
+  "desc": "轮回眼中的痛苦之子，为和平扛起命运。",
+  "f2p": true,
+  "pending": true,
+  "machineTranslated": true
  }
 ]
