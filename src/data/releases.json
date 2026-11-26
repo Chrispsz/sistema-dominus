@@ -3823,5 +3823,18 @@
   "f2p": true,
   "pending": true,
   "machineTranslated": true
+ },
+ {
+  "id": "11080701",
+  "name": "小金老师",
+  "namePt": "小金老师",
+  "grade": "S",
+  "release": "2026-12-01",
+  "how": "限定招募",
+  "howPt": "Recrutamento Limitado (banner)",
+  "desc": "演歌臻至的指引者。",
+  "f2p": false,
+  "pending": true,
+  "machineTranslated": true
  }
 ]
