@@ -1,12 +1,12 @@
 {
- "ranAt": "2026-12-11T11:03:25.069Z",
- "ranAtBrt": "2026-12-11 08:03 BRT",
+ "ranAt": "2026-12-12T02:44:30.582Z",
+ "ranAtBrt": "2026-12-11 23:44 BRT",
  "mode": "full",
  "agents": [
   {
    "id": "sync-official",
    "ok": true,
-   "attempts": 1,
+   "attempts": 2,
    "summary": "calendário admin 348 · releases 348 · zlk 255 · pets 12",
    "error": ""
   },
