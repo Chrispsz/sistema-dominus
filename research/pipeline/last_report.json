@@ -1,14 +1,14 @@
 {
- "ranAt": "2026-12-15T06:59:04.313Z",
- "ranAtBrt": "2026-12-15 03:59 BRT",
+ "ranAt": "2026-12-15T07:36:54.133Z",
+ "ranAtBrt": "2026-12-15 04:36 BRT",
  "mode": "full",
  "agents": [
   {
    "id": "sync-official",
-   "ok": false,
-   "attempts": 3,
-   "summary": "",
-   "error": "fetch failed"
+   "ok": true,
+   "attempts": 1,
+   "summary": "calendário admin 348 · releases 348 · zlk 255 · pets 12",
+   "error": ""
   },
   {
    "id": "sync-news",
@@ -55,7 +55,7 @@
   {
    "id": "selftask-uiux",
    "ok": true,
-   "attempts": 2,
+   "attempts": 1,
    "summary": "uiux: 5 verificações",
    "error": ""
   },
@@ -92,11 +92,10 @@
    "ok": false,
    "attempts": 3,
    "summary": "",
-   "error": "agentes com falha consecutiva: sync-official, selftask-audit, selftask-train, selftask-detox, selftask-redesign"
+   "error": "agentes com falha consecutiva: selftask-audit, selftask-train, selftask-detox, selftask-redesign"
   }
  ],
  "failed": [
-  "sync-official",
   "selftask-audit",
   "selftask-train",
   "selftask-detox",
