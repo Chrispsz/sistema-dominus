@@ -1,6 +1,6 @@
 {
- "ranAt": "2026-12-16T09:36:54.635Z",
- "ranAtBrt": "2026-12-16 06:36 BRT",
+ "ranAt": "2026-12-16T19:36:28.255Z",
+ "ranAtBrt": "2026-12-16 16:36 BRT",
  "mode": "full",
  "agents": [
   {
@@ -14,7 +14,7 @@
    "id": "sync-news",
    "ok": true,
    "attempts": 1,
-   "summary": "1 nova(s) notícia(s) em 9 canais",
+   "summary": "0 nova(s) notícia(s) em 9 canais",
    "error": ""
   },
   {
