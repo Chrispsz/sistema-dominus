@@ -3836,5 +3836,18 @@
   "f2p": false,
   "pending": true,
   "machineTranslated": true
+ },
+ {
+  "id": "11024601",
+  "name": "猿飞日斩[金刚乱棒]",
+  "namePt": "猿飞日斩 金刚乱棒",
+  "grade": "SS",
+  "release": "2026-12-18",
+  "how": "远征战令",
+  "howPt": "",
+  "desc": "木叶忍者村的守护者。",
+  "f2p": true,
+  "pending": true,
+  "machineTranslated": true
  }
 ]
