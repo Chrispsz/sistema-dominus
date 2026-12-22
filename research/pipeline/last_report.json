@@ -1,12 +1,12 @@
 {
- "ranAt": "2026-12-22T17:07:12.255Z",
- "ranAtBrt": "2026-12-22 14:07 BRT",
+ "ranAt": "2026-12-22T17:33:21.954Z",
+ "ranAtBrt": "2026-12-22 14:33 BRT",
  "mode": "full",
  "agents": [
   {
    "id": "sync-official",
    "ok": true,
-   "attempts": 2,
+   "attempts": 1,
    "summary": "calendário admin 349 · releases 349 · zlk 255 · pets 12",
    "error": ""
   },
@@ -55,7 +55,7 @@
   {
    "id": "selftask-uiux",
    "ok": true,
-   "attempts": 2,
+   "attempts": 1,
    "summary": "uiux: 5 verificações",
    "error": ""
   },
