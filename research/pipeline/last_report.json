@@ -1,12 +1,12 @@
 {
- "ranAt": "2026-12-30T02:04:19.019Z",
- "ranAtBrt": "2026-12-29 23:04 BRT",
+ "ranAt": "2026-12-30T17:15:30.380Z",
+ "ranAtBrt": "2026-12-30 14:15 BRT",
  "mode": "full",
  "agents": [
   {
    "id": "sync-official",
    "ok": true,
-   "attempts": 2,
+   "attempts": 1,
    "summary": "calendário admin 349 · releases 349 · zlk 255 · pets 12",
    "error": ""
   },
@@ -14,7 +14,7 @@
    "id": "sync-news",
    "ok": true,
    "attempts": 1,
-   "summary": "0 nova(s) notícia(s) em 9 canais",
+   "summary": "1 nova(s) notícia(s) em 9 canais",
    "error": ""
   },
   {
@@ -55,7 +55,7 @@
   {
    "id": "selftask-uiux",
    "ok": true,
-   "attempts": 2,
+   "attempts": 1,
    "summary": "uiux: 5 verificações",
    "error": ""
   },
