@@ -1,14 +1,14 @@
 {
  "version": 2,
- "updatedAt": "2027-01-02T16:31:54.409Z",
+ "updatedAt": "2027-01-02T16:55:32.956Z",
  "runs": {
   "sync-official": {
-   "at": "2027-01-02T16:29:53.956Z",
-   "atBrt": "2027-01-02 13:29 BRT",
+   "at": "2027-01-02T16:53:43.606Z",
+   "atBrt": "2027-01-02 13:53 BRT",
    "status": "ok",
    "skipped": "",
-   "attempts": 2,
-   "ms": 14859,
+   "attempts": 1,
+   "ms": 2734,
    "changes": [
     "calendário admin: nenhum ninja novo"
    ],
@@ -16,6 +16,19 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2027-01-02T16:53:43.606Z",
+     "atBrt": "2027-01-02 13:53 BRT",
+     "status": "ok",
+     "skipped": "",
+     "attempts": 1,
+     "ms": 2734,
+     "changes": [
+      "calendário admin: nenhum ninja novo"
+     ],
+     "summary": "calendário admin 349 · releases 349 · zlk 255 · pets 12",
+     "error": ""
+    },
     {
      "at": "2027-01-02T16:29:53.956Z",
      "atBrt": "2027-01-02 13:29 BRT",
@@ -150,28 +163,16 @@
      ],
      "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T20:19:37.718Z",
-     "atBrt": "2026-09-27 17:19 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 445,
-     "changes": [
-      "calendário admin: nenhum ninja novo"
-     ],
-     "summary": "calendário admin 343 · releases 343 · zlk 255 · pets 12",
-     "error": ""
     }
    ]
   },
   "sync-news": {
-   "at": "2027-01-02T16:29:58.136Z",
-   "atBrt": "2027-01-02 13:29 BRT",
+   "at": "2027-01-02T16:53:48.474Z",
+   "atBrt": "2027-01-02 13:53 BRT",
    "status": "ok",
    "skipped": "",
    "attempts": 1,
-   "ms": 4179,
+   "ms": 4867,
    "changes": [
     "canal 5687: status -2",
     "canal 5688: status -2",
@@ -183,6 +184,23 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2027-01-02T16:53:48.474Z",
+     "atBrt": "2027-01-02 13:53 BRT",
+     "status": "ok",
+     "skipped": "",
+     "attempts": 1,
+     "ms": 4867,
+     "changes": [
+      "canal 5687: status -2",
+      "canal 5688: status -2",
+      "canal 18703: status -2",
+      "canal 18705: status -2",
+      "nenhuma notícia nova"
+     ],
+     "summary": "0 nova(s) notícia(s) em 9 canais",
+     "error": ""
+    },
     {
      "at": "2027-01-02T16:29:58.136Z",
      "atBrt": "2027-01-02 13:29 BRT",
@@ -360,28 +378,12 @@
      ],
      "summary": "0 nova(s) notícia(s) em 9 canais",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T20:19:39.274Z",
-     "atBrt": "2026-09-27 17:19 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 1555,
-     "changes": [
-      "canal 5687: status -2",
-      "canal 5688: status -2",
-      "canal 18703: status -2",
-      "canal 18705: status -2",
-      "nenhuma notícia nova"
-     ],
-     "summary": "0 nova(s) notícia(s) em 9 canais",
-     "error": ""
     }
    ]
   },
   "sync-codes": {
-   "at": "2027-01-02T16:29:58.138Z",
-   "atBrt": "2027-01-02 13:29 BRT",
+   "at": "2027-01-02T16:53:48.476Z",
+   "atBrt": "2027-01-02 13:53 BRT",
    "status": "ok",
    "skipped": "",
    "attempts": 1,
@@ -393,6 +395,19 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2027-01-02T16:53:48.476Z",
+     "atBrt": "2027-01-02 13:53 BRT",
+     "status": "ok",
+     "skipped": "",
+     "attempts": 1,
+     "ms": 1,
+     "changes": [
+      "nenhum sinal de código novo no feed"
+     ],
+     "summary": "0 sinal(is), 0 com códigos",
+     "error": ""
+    },
     {
      "at": "2027-01-02T16:29:58.138Z",
      "atBrt": "2027-01-02 13:29 BRT",
@@ -526,28 +541,16 @@
      ],
      "summary": "0 sinal(is), 0 com códigos",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T20:19:39.276Z",
-     "atBrt": "2026-09-27 17:19 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 1,
-     "changes": [
-      "nenhum sinal de código novo no feed"
-     ],
-     "summary": "0 sinal(is), 0 com códigos",
-     "error": ""
     }
    ]
   },
   "qa-tests": {
-   "at": "2027-01-02T16:29:58.145Z",
-   "atBrt": "2027-01-02 13:29 BRT",
+   "at": "2027-01-02T16:53:48.486Z",
+   "atBrt": "2027-01-02 13:53 BRT",
    "status": "ok",
    "skipped": "",
    "attempts": 1,
-   "ms": 6,
+   "ms": 9,
    "changes": [
     "todos os checks passaram"
    ],
@@ -555,6 +558,19 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2027-01-02T16:53:48.486Z",
+     "atBrt": "2027-01-02 13:53 BRT",
+     "status": "ok",
+     "skipped": "",
+     "attempts": 1,
+     "ms": 9,
+     "changes": [
+      "todos os checks passaram"
+     ],
+     "summary": "11 checks · 0 problema(s)",
+     "error": ""
+    },
     {
      "at": "2027-01-02T16:29:58.145Z",
      "atBrt": "2027-01-02 13:29 BRT",
@@ -688,24 +704,12 @@
      ],
      "summary": "11 checks · 0 problema(s)",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T20:19:39.285Z",
-     "atBrt": "2026-09-27 17:19 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 8,
-     "changes": [
-      "todos os checks passaram"
-     ],
-     "summary": "11 checks · 0 problema(s)",
-     "error": ""
     }
    ]
   },
   "translate-audit": {
-   "at": "2027-01-02T16:29:58.151Z",
-   "atBrt": "2027-01-02 13:29 BRT",
+   "at": "2027-01-02T16:53:48.491Z",
+   "atBrt": "2027-01-02 13:53 BRT",
    "status": "ok",
    "skipped": "",
    "attempts": 1,
@@ -717,6 +721,19 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2027-01-02T16:53:48.491Z",
+     "atBrt": "2027-01-02 13:53 BRT",
+     "status": "ok",
+     "skipped": "",
+     "attempts": 1,
+     "ms": 5,
+     "changes": [
+      "cobertura de tradução estável"
+     ],
+     "summary": "nomes 100% · releases 100% · kits 99%",
+     "error": ""
+    },
     {
      "at": "2027-01-02T16:29:58.151Z",
      "atBrt": "2027-01-02 13:29 BRT",
@@ -850,28 +867,16 @@
      ],
      "summary": "nomes 100% · releases 100% · kits 99%",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T20:19:39.293Z",
-     "atBrt": "2026-09-27 17:19 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 8,
-     "changes": [
-      "cobertura de tradução estável"
-     ],
-     "summary": "nomes 100% · releases 100% · kits 99%",
-     "error": ""
     }
    ]
   },
   "completeness-scan": {
-   "at": "2027-01-02T16:29:58.169Z",
-   "atBrt": "2027-01-02 13:29 BRT",
+   "at": "2027-01-02T16:53:48.509Z",
+   "atBrt": "2027-01-02 13:53 BRT",
    "status": "ok",
    "skipped": "",
    "attempts": 1,
-   "ms": 15,
+   "ms": 17,
    "changes": [
     "checklist da obra: 100/143 presentes no jogo CN",
     "régua de VARIANTE: 0 variante(s) oficial(is) ausente(s) do banco — banco em paridade com simulador+admin"
@@ -880,6 +885,20 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2027-01-02T16:53:48.509Z",
+     "atBrt": "2027-01-02 13:53 BRT",
+     "status": "ok",
+     "skipped": "",
+     "attempts": 1,
+     "ms": 17,
+     "changes": [
+      "checklist da obra: 100/143 presentes no jogo CN",
+      "régua de VARIANTE: 0 variante(s) oficial(is) ausente(s) do banco — banco em paridade com simulador+admin"
+     ],
+     "summary": "em jogo: 100 · fora: 43 · variantes: 385 · régua variante: 0 buraco",
+     "error": ""
+    },
     {
      "at": "2027-01-02T16:29:58.169Z",
      "atBrt": "2027-01-02 13:29 BRT",
@@ -1015,28 +1034,16 @@
      ],
      "summary": "em jogo: 99 · fora: 44 · maior cobertura: 377 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
      "error": ""
-    },
-    {
-     "at": "2026-09-27T20:19:39.304Z",
-     "atBrt": "2026-09-27 17:19 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 10,
-     "changes": [
-      "checklist da obra: 99/143 presentes no jogo CN"
-     ],
-     "summary": "em jogo: 99 · fora: 44 · maior cobertura: 377 variantes · ausentes notáveis: Hiashi Hyūga, Kaguya Ōtsutsuki, Hagoromo, Hamura, Sound Four, Dosu",
-     "error": ""
     }
    ]
   },
   "selftask-uiux": {
-   "at": "2027-01-02T16:30:36.881Z",
-   "atBrt": "2027-01-02 13:30 BRT",
+   "at": "2027-01-02T16:54:10.767Z",
+   "atBrt": "2027-01-02 13:54 BRT",
    "status": "ok",
    "skipped": "",
-   "attempts": 2,
-   "ms": 25635,
+   "attempts": 1,
+   "ms": 6808,
    "changes": [
     "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
     "✅ 12 apelidos da comunidade, nenhum órfão",
@@ -1048,6 +1055,23 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2027-01-02T16:54:10.767Z",
+     "atBrt": "2027-01-02 13:54 BRT",
+     "status": "ok",
+     "skipped": "",
+     "attempts": 1,
+     "ms": 6808,
+     "changes": [
+      "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
+      "✅ 12 apelidos da comunidade, nenhum órfão",
+      "✅ CDN de imagens saudável (amostra de 8, 2 mortas)",
+      "ℹ️ versão na página: ?",
+      "📝 textos longos candidatos a resumo/collapse: intel.progressao.invariance (787 chars) · intel.progressao.printCalibration (1382 chars)"
+     ],
+     "summary": "uiux: 5 verificações",
+     "error": ""
+    },
     {
      "at": "2027-01-02T16:30:36.881Z",
      "atBrt": "2027-01-02 13:30 BRT",
@@ -1233,32 +1257,16 @@
      ],
      "summary": "uiux: 5 verificações",
      "error": ""
-    },
-    {
-     "at": "2027-01-01T14:26:14.160Z",
-     "atBrt": "2027-01-01 11:26 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 2452,
-     "changes": [
-      "✅ fotos dos 5 mains batem com o elemento (mapa pinyin f/l/s/h/t verificado)",
-      "✅ 12 apelidos da comunidade, nenhum órfão",
-      "✅ CDN de imagens saudável (amostra de 8, 2 mortas)",
-      "ℹ️ versão na página: ?",
-      "📝 textos longos candidatos a resumo/collapse: intel.progressao.invariance (787 chars) · intel.progressao.printCalibration (1382 chars)"
-     ],
-     "summary": "uiux: 5 verificações",
-     "error": ""
     }
    ]
   },
   "selftask-audit": {
-   "at": "2027-01-02T16:30:36.884Z",
-   "atBrt": "2027-01-02 13:30 BRT",
+   "at": "2027-01-02T16:54:10.771Z",
+   "atBrt": "2027-01-02 13:54 BRT",
    "status": "pulado",
    "skipped": "bun ausente no PATH — a auditoria de verdade exige o runtime bun (capacidade, não defeito)",
    "attempts": 1,
-   "ms": 2,
+   "ms": 3,
    "changes": [
     "⏭️ PULADO por capacidade: bun não instalado neste host — instalar bun restaura a execução real"
    ],
@@ -1266,6 +1274,19 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2027-01-02T16:54:10.771Z",
+     "atBrt": "2027-01-02 13:54 BRT",
+     "status": "pulado",
+     "skipped": "bun ausente no PATH — a auditoria de verdade exige o runtime bun (capacidade, não defeito)",
+     "attempts": 1,
+     "ms": 3,
+     "changes": [
+      "⏭️ PULADO por capacidade: bun não instalado neste host — instalar bun restaura a execução real"
+     ],
+     "summary": "pulado (motivo): bun ausente no PATH",
+     "error": ""
+    },
     {
      "at": "2027-01-02T16:30:36.884Z",
      "atBrt": "2027-01-02 13:30 BRT",
@@ -1470,31 +1491,12 @@
      ],
      "summary": "auditoria: 8 checagens, 0 falhas",
      "error": ""
-    },
-    {
-     "at": "2027-01-01T14:26:17.508Z",
-     "atBrt": "2027-01-01 11:26 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 3347,
-     "changes": [
-      "✅ banco: todos os 346 com stats+místico+normal :: 0 incompletos",
-      "✅ invocações: 12 com variantes ≥1",
-      "✅ comps da comunidade: SEM CLONE no núcleo :: 0 tiers com base repetida",
-      "✅ comps da comunidade: 0 vagas sem id",
-      "✅ cenários: 12 registrados :: arena,exam,farm,guildboss,survival,beginner,fukuru,abWolves,kyuubi1,kyuubi2,kyuubi3,phantom",
-      "✅ engine: determinismo (2 rodadas idênticas)",
-      "✅ engine: SEM CLONE no spot-check",
-      "✅ engine: teto de 5 turnos nos NÍVEIS (spot-check)"
-     ],
-     "summary": "auditoria: 8 checagens, 0 falhas",
-     "error": ""
     }
    ]
   },
   "selftask-train": {
-   "at": "2027-01-02T16:30:36.887Z",
-   "atBrt": "2027-01-02 13:30 BRT",
+   "at": "2027-01-02T16:54:10.774Z",
+   "atBrt": "2027-01-02 13:54 BRT",
    "status": "pulado",
    "skipped": "bun ausente no PATH — a matriz de auto-treino exige o runtime bun (capacidade, não defeito)",
    "attempts": 1,
@@ -1506,6 +1508,19 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2027-01-02T16:54:10.774Z",
+     "atBrt": "2027-01-02 13:54 BRT",
+     "status": "pulado",
+     "skipped": "bun ausente no PATH — a matriz de auto-treino exige o runtime bun (capacidade, não defeito)",
+     "attempts": 1,
+     "ms": 2,
+     "changes": [
+      "⏭️ PULADO por capacidade: bun não instalado neste host — instalar bun restaura a execução real"
+     ],
+     "summary": "pulado (motivo): bun ausente no PATH",
+     "error": ""
+    },
     {
      "at": "2027-01-02T16:30:36.887Z",
      "atBrt": "2027-01-02 13:30 BRT",
@@ -1674,31 +1689,16 @@
      ],
      "summary": "treino: 144 campeões · 7.932 batalhas",
      "error": ""
-    },
-    {
-     "at": "2027-01-01T14:29:57.661Z",
-     "atBrt": "2027-01-01 11:29 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 220152,
-     "changes": [
-      "⚔️ 7.932 batalhas simuladas na matriz (12 cenários × níveis × modos × pools)",
-      "🏆 144 campeões medidos e gravados (o site exibe em 🤖 TREINO AUTOMÁTICO)",
-      "📖 tradução das descrições: 97.1% em PT-BR",
-      "🧩 saturação de nota em 20 buckets — acima dela o ganho é medido pela curva crua"
-     ],
-     "summary": "treino: 144 campeões · 7.932 batalhas",
-     "error": ""
     }
    ]
   },
   "proof-engine": {
-   "at": "2027-01-02T16:30:11.245Z",
-   "atBrt": "2027-01-02 13:30 BRT",
+   "at": "2027-01-02T16:54:03.959Z",
+   "atBrt": "2027-01-02 13:54 BRT",
    "status": "ok",
    "skipped": "",
    "attempts": 1,
-   "ms": 13075,
+   "ms": 15449,
    "changes": [
     "motor ≡ referência independente (R1-R10b): 11.115.626 asserções · 0 falhas",
     "410.400 builds enumeradas + 1580 do pool de combo (79 ninjas)",
@@ -1709,6 +1709,22 @@
    "error": "",
    "consecutiveFails": 0,
    "history": [
+    {
+     "at": "2027-01-02T16:54:03.959Z",
+     "atBrt": "2027-01-02 13:54 BRT",
+     "status": "ok",
+     "skipped": "",
+     "attempts": 1,
+     "ms": 15449,
+     "changes": [
+      "motor ≡ referência independente (R1-R10b): 11.115.626 asserções · 0 falhas",
+      "410.400 builds enumeradas + 1580 do pool de combo (79 ninjas)",
+      "BANCO 352/346 kits: 350/350 chases ativos disparam em 2874 builds de cobertura",
+      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
+     ],
+     "summary": "prova mecânica 0 falhas — 11.115.626 asserções",
+     "error": ""
+    },
     {
      "at": "2027-01-02T16:30:11.245Z",
      "atBrt": "2027-01-02 13:30 BRT",
@@ -1883,31 +1899,16 @@
      ],
      "summary": "prova mecânica 0 falhas — 11.115.626 asserções",
      "error": ""
-    },
-    {
-     "at": "2027-01-01T14:26:11.703Z",
-     "atBrt": "2027-01-01 11:26 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 29892,
-     "changes": [
-      "motor ≡ referência independente (R1-R10b): 11.115.626 asserções · 0 falhas",
-      "410.400 builds enumeradas + 1580 do pool de combo (79 ninjas)",
-      "BANCO 352/346 kits: 350/350 chases ativos disparam em 2874 builds de cobertura",
-      "top1 = 2+16+35 cadeia 7 · cadeia 7 = máximo do espaço ✓"
-     ],
-     "summary": "prova mecânica 0 falhas — 11.115.626 asserções",
-     "error": ""
     }
    ]
   },
   "selftask-detox": {
-   "at": "2027-01-02T16:31:02.485Z",
-   "atBrt": "2027-01-02 13:31 BRT",
+   "at": "2027-01-02T16:54:37.815Z",
+   "atBrt": "2027-01-02 13:54 BRT",
    "status": "falha",
    "skipped": "",
    "attempts": 3,
-   "ms": 3869,
+   "ms": 4255,
    "changes": [
     "src/components/nol/database.tsx · \"text-[9px]\" ×1 — legibilidade: piso de 10px",
     "src/components/nol/dominus.tsx · \"text-[9px]\" ×2 — legibilidade: piso de 10px",
@@ -1916,8 +1917,24 @@
    ],
    "summary": "",
    "error": "codemods REVERTIDOS pelo gate tsc: src/components/ui/accordion.tsx(4,37): error TS2307: Cannot find module '@radix-ui/react-accordion' or its corresponding type declarations. src/components/ui/alert-dialog.tsx(4,39): error TS2307: Cannot find module '@radix-ui/react-alert-dialog' or its corresponding type declarations. src/components/ui/aspect-ratio.tsx(3,39): error TS2307: Cannot find module '@ra",
-   "consecutiveFails": 2,
+   "consecutiveFails": 3,
    "history": [
+    {
+     "at": "2027-01-02T16:54:37.815Z",
+     "atBrt": "2027-01-02 13:54 BRT",
+     "status": "falha",
+     "skipped": "",
+     "attempts": 3,
+     "ms": 4255,
+     "changes": [
+      "src/components/nol/database.tsx · \"text-[9px]\" ×1 — legibilidade: piso de 10px",
+      "src/components/nol/dominus.tsx · \"text-[9px]\" ×2 — legibilidade: piso de 10px",
+      "src/components/nol/roster.tsx · \"text-[9px]\" ×2 — legibilidade: piso de 10px",
+      "src/components/nol/simulator.tsx · \"text-[9px]\" ×1 — legibilidade: piso de 10px"
+     ],
+     "summary": "",
+     "error": "codemods REVERTIDOS pelo gate tsc: src/components/ui/accordion.tsx(4,37): error TS2307: Cannot find module '@radix-ui/react-accordion' or its corresponding type declarations. src/components/ui/alert-dialog.tsx(4,39): error TS2307: Cannot find module '@radix-ui/react-alert-dialog' or its corresponding type declarations. src/components/ui/aspect-ratio.tsx(3,39): error TS2307: Cannot find module '@ra"
+    },
     {
      "at": "2027-01-02T16:31:02.485Z",
      "atBrt": "2027-01-02 13:31 BRT",
@@ -2066,29 +2083,16 @@
      ],
      "summary": "detox: 8 famílias de cor · 0 fontes ilegíveis · 0 autofix",
      "error": ""
-    },
-    {
-     "at": "2026-09-30T15:59:59.328Z",
-     "atBrt": "2026-09-30 12:59 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 6,
-     "changes": [
-      "sem codemods pendentes (idempotente — já aplicados)",
-      "📊 poluição: 0 fontes <10px · 8 famílias de cor [amber,cyan,emerald,purple,red,sky,slate,yellow] · 335 emojis · 2 textos-parede"
-     ],
-     "summary": "detox: 8 famílias de cor · 0 fontes ilegíveis · 0 autofix",
-     "error": ""
     }
    ]
   },
   "selftask-redesign": {
-   "at": "2027-01-02T16:31:28.414Z",
-   "atBrt": "2027-01-02 13:31 BRT",
+   "at": "2027-01-02T16:55:05.122Z",
+   "atBrt": "2027-01-02 13:55 BRT",
    "status": "falha",
    "skipped": "",
    "attempts": 3,
-   "ms": 4117,
+   "ms": 4476,
    "changes": [
     "src/components/nol/ui-bits.tsx · \"violet-\" ×3 — paleta restrita: violet converge para purple (controle)",
     "src/components/nol/database.tsx · \"orange-\" ×12 — paleta restrita: orange converge para amber",
@@ -2101,8 +2105,28 @@
    ],
    "summary": "",
    "error": "codemods REVERTIDOS pelo gate tsc: src/components/ui/accordion.tsx(4,37): error TS2307: Cannot find module '@radix-ui/react-accordion' or its corresponding type declarations. src/components/ui/alert-dialog.tsx(4,39): error TS2307: Cannot find module '@radix-ui/react-alert-dialog' or its corresponding type declarations. src/components/ui/aspect-ratio.tsx(3,39): error TS2307: Cannot find module '@ra",
-   "consecutiveFails": 2,
+   "consecutiveFails": 3,
    "history": [
+    {
+     "at": "2027-01-02T16:55:05.122Z",
+     "atBrt": "2027-01-02 13:55 BRT",
+     "status": "falha",
+     "skipped": "",
+     "attempts": 3,
+     "ms": 4476,
+     "changes": [
+      "src/components/nol/ui-bits.tsx · \"violet-\" ×3 — paleta restrita: violet converge para purple (controle)",
+      "src/components/nol/database.tsx · \"orange-\" ×12 — paleta restrita: orange converge para amber",
+      "src/components/nol/dominus.tsx · \"orange-\" ×33 — paleta restrita: orange converge para amber",
+      "src/components/nol/intel.tsx · \"orange-\" ×32 — paleta restrita: orange converge para amber",
+      "src/components/nol/roster.tsx · \"orange-\" ×12 — paleta restrita: orange converge para amber",
+      "src/components/nol/simulator.tsx · \"orange-\" ×10 — paleta restrita: orange converge para amber",
+      "src/components/nol/ui-bits.tsx · \"orange-\" ×10 — paleta restrita: orange converge para amber",
+      "src/app/page.tsx · \"orange-\" ×3 — paleta restrita: orange converge para amber"
+     ],
+     "summary": "",
+     "error": "codemods REVERTIDOS pelo gate tsc: src/components/ui/accordion.tsx(4,37): error TS2307: Cannot find module '@radix-ui/react-accordion' or its corresponding type declarations. src/components/ui/alert-dialog.tsx(4,39): error TS2307: Cannot find module '@radix-ui/react-alert-dialog' or its corresponding type declarations. src/components/ui/aspect-ratio.tsx(3,39): error TS2307: Cannot find module '@ra"
+    },
     {
      "at": "2027-01-02T16:31:28.414Z",
      "atBrt": "2027-01-02 13:31 BRT",
@@ -2268,37 +2292,36 @@
      ],
      "summary": "redesign: paleta 8 famílias · 0 trocas",
      "error": ""
-    },
-    {
-     "at": "2026-09-30T15:59:59.338Z",
-     "atBrt": "2026-09-30 12:59 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 9,
-     "changes": [
-      "sem codemods pendentes (idempotente)",
-      "✅ efeitos cyberpunk fora — base minimalista (1 acento, fundo limpo)",
-      "🎨 paleta: 8 famílias [amber,cyan,emerald,purple,red,sky,slate,yellow]"
-     ],
-     "summary": "redesign: paleta 8 famílias · 0 trocas",
-     "error": ""
     }
    ]
   },
   "selftask-polish": {
-   "at": "2027-01-02T16:31:53.720Z",
-   "atBrt": "2027-01-02 13:31 BRT",
+   "at": "2027-01-02T16:55:32.331Z",
+   "atBrt": "2027-01-02 13:55 BRT",
    "status": "falha",
    "skipped": "",
    "attempts": 3,
-   "ms": 3751,
+   "ms": 4364,
    "changes": [
     "❌ TypeScript quebrado"
    ],
    "summary": "",
    "error": "tsc --noEmit: src/components/ui/accordion.tsx(4,37): error TS2307: Cannot find module '@radix-ui/react-accordion' or its corresponding type declarations. src/components/ui/alert-dialog.tsx(4,39): error TS2307: Cannot find module '@radix-ui/react-alert-dialog' or its corresponding type declarations. src/components",
-   "consecutiveFails": 2,
+   "consecutiveFails": 3,
    "history": [
+    {
+     "at": "2027-01-02T16:55:32.331Z",
+     "atBrt": "2027-01-02 13:55 BRT",
+     "status": "falha",
+     "skipped": "",
+     "attempts": 3,
+     "ms": 4364,
+     "changes": [
+      "❌ TypeScript quebrado"
+     ],
+     "summary": "",
+     "error": "tsc --noEmit: src/components/ui/accordion.tsx(4,37): error TS2307: Cannot find module '@radix-ui/react-accordion' or its corresponding type declarations. src/components/ui/alert-dialog.tsx(4,39): error TS2307: Cannot find module '@radix-ui/react-alert-dialog' or its corresponding type declarations. src/components"
+    },
     {
      "at": "2027-01-02T16:31:53.720Z",
      "atBrt": "2027-01-02 13:31 BRT",
@@ -2467,23 +2490,6 @@
      "status": "ok",
      "attempts": 1,
      "ms": 14963,
-     "changes": [
-      "✅ tsc --noEmit: 0 erros",
-      "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
-      "✅ âncoras: 0 href=\"#…\" com destino válido",
-      "✅ ledger: nenhum agente em falha consecutiva",
-      "✅ git_sync: carimbo de commit em BRT (America/Sao_Paulo)",
-      "ℹ️ eslint: sem resumo (informativo)"
-     ],
-     "summary": "polish: tsc 0 erros · chaves ok · âncoras ok · ledger ok · carimbo BRT ok",
-     "error": ""
-    },
-    {
-     "at": "2026-09-30T16:00:14.588Z",
-     "atBrt": "2026-09-30 13:00 BRT",
-     "status": "ok",
-     "attempts": 1,
-     "ms": 15248,
      "changes": [
       "✅ tsc --noEmit: 0 erros",
       "✅ localStorage: só chaves da allowlist (nol-owned-v1, nol-account-v1, nol-ui-v1)",
@@ -2816,7 +2822,7 @@
   "autofixedThisRun": 0
  },
  "qa": {
-  "ranAt": "2027-01-02 13:29 BRT",
+  "ranAt": "2027-01-02 13:53 BRT",
   "total": 11,
   "issues": 0,
   "checks": [
@@ -2879,7 +2885,7 @@
   "topIssues": []
  },
  "completeness": {
-  "ranAt": "2027-01-02 13:29 BRT",
+  "ranAt": "2027-01-02 13:53 BRT",
   "checklistSize": 143,
   "inGame": 100,
   "missing": 43,
@@ -3087,7 +3093,7 @@
   ],
   "variantsSum": 385,
   "variantRule": {
-   "ranAt": "2027-01-02 13:29 BRT",
+   "ranAt": "2027-01-02 13:53 BRT",
    "missingFromBank": [],
    "missingCount": 0,
    "ok": true,
@@ -3216,9 +3222,9 @@
   }
  ],
  "heartbeat": {
-  "at": "2027-01-02T16:29:39.096Z",
-  "atBrt": "2027-01-02 13:29 BRT",
+  "at": "2027-01-02T16:53:40.872Z",
+  "atBrt": "2027-01-02 13:53 BRT",
   "host": "local"
  },
- "updatedAtBrt": "2027-01-02 13:31 BRT"
+ "updatedAtBrt": "2027-01-02 13:55 BRT"
 }
