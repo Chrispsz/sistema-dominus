@@ -1,8 +1,50 @@
 {
- "ranAt": "2027-01-02T01:15:40.728Z",
- "ranAtBrt": "2027-01-01 22:15 BRT",
+ "ranAt": "2027-01-02T02:08:52.456Z",
+ "ranAtBrt": "2027-01-01 23:08 BRT",
  "mode": "full",
  "agents": [
+  {
+   "id": "sync-official",
+   "ok": true,
+   "attempts": 1,
+   "summary": "calendário admin 349 · releases 349 · zlk 255 · pets 12",
+   "error": ""
+  },
+  {
+   "id": "sync-news",
+   "ok": true,
+   "attempts": 1,
+   "summary": "1 nova(s) notícia(s) em 9 canais",
+   "error": ""
+  },
+  {
+   "id": "sync-codes",
+   "ok": true,
+   "attempts": 1,
+   "summary": "0 sinal(is), 0 com códigos",
+   "error": ""
+  },
+  {
+   "id": "qa-tests",
+   "ok": true,
+   "attempts": 1,
+   "summary": "11 checks · 0 problema(s)",
+   "error": ""
+  },
+  {
+   "id": "translate-audit",
+   "ok": true,
+   "attempts": 1,
+   "summary": "nomes 100% · releases 100% · kits 99%",
+   "error": ""
+  },
+  {
+   "id": "completeness-scan",
+   "ok": true,
+   "attempts": 1,
+   "summary": "em jogo: 100 · fora: 43 · variantes: 385 · régua variante: 0 buraco",
+   "error": ""
+  },
   {
    "id": "proof-engine",
    "ok": true,
@@ -21,16 +63,41 @@
    "id": "selftask-audit",
    "ok": true,
    "attempts": 1,
-   "summary": "auditoria: 8 checagens, 0 falhas",
+   "summary": "pulado (motivo): bun ausente no PATH",
    "error": ""
   },
   {
    "id": "selftask-train",
    "ok": true,
    "attempts": 1,
-   "summary": "treino: 144 campeões · 7.942 batalhas",
+   "summary": "pulado (motivo): bun ausente no PATH",
    "error": ""
+  },
+  {
+   "id": "selftask-detox",
+   "ok": false,
+   "attempts": 3,
+   "summary": "",
+   "error": "codemods REVERTIDOS pelo gate tsc: src/components/ui/accordion.tsx(4,37): error TS2307: Cannot find module '@radix-ui/react-accordion' or its corresponding type declarations. src/components/ui/alert-d"
+  },
+  {
+   "id": "selftask-redesign",
+   "ok": false,
+   "attempts": 3,
+   "summary": "",
+   "error": "codemods REVERTIDOS pelo gate tsc: src/components/ui/accordion.tsx(4,37): error TS2307: Cannot find module '@radix-ui/react-accordion' or its corresponding type declarations. src/components/ui/alert-d"
+  },
+  {
+   "id": "selftask-polish",
+   "ok": false,
+   "attempts": 3,
+   "summary": "",
+   "error": "tsc --noEmit: src/components/ui/accordion.tsx(4,37): error TS2307: Cannot find module '@radix-ui/react-accordion' or its corresponding type declarations. src/components/ui/alert-dialog.tsx(4,39): erro"
   }
  ],
- "failed": []
+ "failed": [
+  "selftask-detox",
+  "selftask-redesign",
+  "selftask-polish"
+ ]
 }
