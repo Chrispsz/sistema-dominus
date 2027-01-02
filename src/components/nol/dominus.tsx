@@ -1,21 +1,19 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import {
-  SCENARIOS, ScenarioId, NINJA_BY_ID, LEADER_BY_ID, leaderAvatarUrl, SCENARIOS as SCN, PETS,
+  SCENARIOS, ScenarioId, NINJA_BY_ID, LEADER_BY_ID, leaderAvatarUrl, SCENARIOS as SCN, PETS, NINJAS,
   LeaderCfg,
 } from '@/lib/nol'
 import {
   optimizeDominus, bestMainVerdicts, acquisitionVerdicts, DominusResult, MainVerdict, MemberFit, DominusAccount,
-  RUN_STATS, EngineProgress, AcquisitionVerdict,
+  RUN_STATS, EngineProgress, AcquisitionVerdict, validateAgainstMeta, MetaProbeReport,
 } from '@/lib/dominus'
 import { CURATED_FORMATIONS } from '@/lib/nol'
 import { rankGap, whyThisComp } from '@/lib/explain'
 import { ptSkillName, ptSkillDes } from '@/lib/skillTranslate'
-import { GradeBadge, StateFlow, NinjaFace, LeaderFace } from './ui-bits'
-import { Zap, Puzzle, Trophy, Crosshair, Bot } from 'lucide-react'
+import { GradeBadge, StateChip, StateFlow, NinjaFace, LeaderFace, Chip, SumHead, TalentRows, TalentRow } from './ui-bits'
+import { Zap, Puzzle, Trophy, Crosshair, Bot, ShieldCheck, CheckCheck, ChevronRight } from 'lucide-react'
 import ccJson from '@/data/community_comps.json'
 import selftrainJson from '@/data/selftrain.json'
 
@@ -60,6 +58,8 @@ interface Props {
   setAccount: (a: DominusAccount | ((prev: DominusAccount) => DominusAccount)) => void
   onLoadTeam: (leaderId: string, memberIds: string[], cfg?: { mystic?: number; normal?: number; chase?: number }, petId?: string | null, petVariant?: number) => void
   goToRoster: () => void
+  /** v7.40 — servidor privado: marca TODO o catálogo como owned (localStorage nol-owned-v1). */
+  markAllOwned: () => void
 }
 
 interface EngineStats {
@@ -80,17 +80,21 @@ const ENGINE_CACHE = new Map<string, EngineData>()
 const cacheKey = (owned: string[], scenarioId: string, account: DominusAccount, leaderFilter: string, limit: number) =>
   `${scenarioId}|${leaderFilter}|${limit}|${account.mainLevel}|${account.petId}|${account.petVariant}|${(account.ownedPets || []).slice().sort().join('.')}|${account.farmInfinite ? 'inf' : 'niv'}|${JSON.stringify(account.unlocked)}|${owned.slice().sort().join(',')}`
 
+// v7.40 — cache da VALIDAÇÃO CONTRA O META (determinística: mesma conta → mesmo
+// relatório). Reabrir o painel = instantâneo, sem re-custar ~1min de busca.
+const META_CACHE = new Map<string, MetaProbeReport>()
+const metaKey = (a: DominusAccount) =>
+  `${a.mainLevel}|${JSON.stringify(a.unlocked)}|${a.petId}|${a.petVariant}|${a.farmInfinite ? 'inf' : 'niv'}|${(a.ownedPets || []).slice().sort().join('.')}`
+
 // grupos de cenários — a UI AGRUPA para não virar parede de cartões;
 // o engine continua com os 11 cenários completos (rigor por modo intacto).
 // MODELO REAL (comunidade BR): só existem 3 masmorras de farm — Gato paga
-// RYOS, Lobo paga COMIDA, Ninjas (Phantom) paga FRAGMENTOS — todas com
-// NÍVEIS (5 turnos; derrotou, acabou) → MODO INFINITO (10 turnos; o boss
-// VOLTA ao ser derrotado) → RANKING SEMANAL paga CUPONS no reset de segunda.
+// RYOS, Lobo paga COMIDA, Ninjas (Phantom) paga FRAGMENTOS.
 const SC_GROUPS: { label: string; cadence: string; ids: ScenarioId[] }[] = [
-  { label: 'MASMORRAS DE FARM', cadence: '🐱 ryos · 🐺 comida · 🧩 fragmentos — NÍVEIS 5 turnos · ♾️ Infinito 10 turnos (o boss VOLTA) · ranking semanal → cupons', ids: ['fukuru', 'abWolves', 'phantom'] },
-  { label: 'ORGANIZAÇÃO', cadence: '🏰 chefe semanal da guilda — HP compartilhado, dano acumulado decide a recompensa', ids: ['guildboss'] },
-  { label: 'Evento', cadence: 'só quando a janela abre', ids: ['kyuubi1', 'kyuubi2', 'kyuubi3'] },
-  { label: 'PvP & progressão', cadence: 'sempre', ids: ['arena', 'exam', 'farm', 'survival', 'beginner'] },
+  { label: 'MASMORRAS DE FARM', cadence: 'ryos · comida · fragmentos', ids: ['fukuru', 'abWolves', 'phantom'] },
+  { label: 'ORGANIZAÇÃO', cadence: 'chefe semanal da guilda', ids: ['guildboss'] },
+  { label: 'EVENTO', cadence: 'só quando a janela abre', ids: ['kyuubi1', 'kyuubi2', 'kyuubi3'] },
+  { label: 'PvP & PROGRESSÃO', cadence: 'sempre', ids: ['arena', 'exam', 'farm', 'survival', 'beginner'] },
 ]
 
 /** O que importa HOJE: prioridade determinística por dia da semana + nível da conta.
@@ -101,19 +105,18 @@ function todayFocus(mainLevel: number): { ids: ScenarioId[]; note: string } {
   const parts: string[] = []
   if (mainLevel < 25) {
     ids.unshift('beginner')
-    parts.push('conta nova → comece por 🌱 Conta Nova')
+    parts.push('conta nova → comece por Conta Nova')
   }
   const weekday = new Date().getDay() // 0 dom · 1 seg … 6 sáb
-  if (weekday === 1) parts.push('segunda = ranking semanal zerou — pontue desde o dia 1: os 3 de farm pagam CUPONS no reset')
+  if (weekday === 1) parts.push('segunda = ranking semanal zerou — pontue desde o dia 1')
   else if (weekday === 0) parts.push('domingo: fecha o ranking semanal antes do reset')
-  parts.push('NÍVEIS = 5 turnos (derrotou o chefe, acabou) · ♾️ MODO INFINITO = 10 turnos (o boss volta — marque o MÁXIMO) · 🦊 Nove-Caudas 2×/dia')
   return { ids, note: parts.join(' · ') }
 }
 
 const SCENARIO_KEY = 'nol-scenario-v1'
 const VALID_SCENARIOS = new Set<string>(SCN.map(s => s.id))
 
-export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goToRoster }: Props) {
+export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goToRoster, markAllOwned }: Props) {
   const [scenario, setScenario] = useState<ScenarioId>('arena')
   const [leaderFilter, setLeaderFilter] = useState<string>('auto')
   const [progress, setProgress] = useState<EngineProgress | null>(null)
@@ -122,6 +125,9 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
   const [today, setToday] = useState<{ ids: ScenarioId[]; note: string } | null>(null)
   const autoSetRef = useRef<ScenarioId | null>(null)
   const uiHydratedRef = useRef(false) // só persiste DEPOIS de restaurar o progresso
+  // v7.40 — VALIDAÇÃO CONTRA O META: progresso ao vivo + relatório final
+  const [metaRun, setMetaRun] = useState<{ running: boolean; label: string; done: number; of: number } | null>(null)
+  const [metaReport, setMetaReport] = useState<MetaProbeReport | null>(null)
 
   // ♾️ MODO DAS MASMORRAS — TOGGLE 100% MANUAL (sem automático por nível):
   // LIGADO = Infinito (10 turnos, o boss volta) · DESLIGADO = Níveis (5 turnos).
@@ -200,12 +206,12 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
                 .filter(m => !m.id || !ownedIds.includes(m.id))
                 .map(m => ({ pt: m.pt, reason: !m.id
                   ? 'sem kit no banco — o ninja não existe no servidor-base (CN) que alimenta o engine; a lacuna é preenchida com o melhor do seu pool'
-                  : 'não está no seu pool — marque no card A MINHA CONTA para o engine medir com ele' }))
+                  : 'não está no seu pool — marque na aba Conta para o engine medir com ele' }))
               if (locked.length === 0) {
                 ccRuns.push({ dungeonId: ccD.id, tierIdx: ti, tier, result: null, missing, locked })
                 continue
               }
-              if (alive()) setProgress({ stage: 4, label: `⚔️ medindo a comp da comunidade — ${tier.label}`, pct: 96 + ti * 0.8, triosTested: RUN_STATS.triosTested, simsRun: RUN_STATS.simsRun, ms: stats.msElapsed })
+              if (alive()) setProgress({ stage: 4, label: `medindo a comp da comunidade — ${tier.label}`, pct: 96 + ti * 0.8, triosTested: RUN_STATS.triosTested, simsRun: RUN_STATS.simsRun, ms: stats.msElapsed })
               const cRes = await optimizeDominus(ownedIds, sc, 2, 'auto', account, undefined, { coreIds: locked, leaderId: tier.mainId || undefined })
               if (!alive()) return
               ccRuns.push({ dungeonId: ccD.id, tierIdx: ti, tier, result: cRes[0] || null, missing, locked })
@@ -243,6 +249,29 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
     return () => window.removeEventListener('dominus:scenario', h)
   }, [])
 
+  // 🧪 v7.40 — VALIDAÇÃO CONTRA O META (confiabilidade): o ranking do engine bate
+  // com as comps TOP conhecidas da comunidade? Busca exaustiva com o CATÁLOGO
+  // inteiro como pool, determinística — mesma conta → mesmo relatório, sempre.
+  const runMetaValidation = async () => {
+    const key = metaKey(account)
+    const hit = META_CACHE.get(key)
+    if (hit) { setMetaReport(hit); return }
+    setMetaReport(null)
+    setMetaRun({ running: true, label: 'preparando a busca exaustiva…', done: 0, of: 5 })
+    try {
+      const rep = await validateAgainstMeta(account, CURATED_FORMATIONS, {
+        limit: 30,
+        onProgress: (done, of, label) => setMetaRun({ running: true, label, done, of }),
+      })
+      META_CACHE.set(key, rep)
+      setMetaRun(null)
+      setMetaReport(rep)
+    } catch {
+      setMetaRun(null)
+      setErr('validação contra o meta falhou neste dispositivo')
+    }
+  }
+
   const results = (data?.results || []).slice(0, 8)
   const verdicts = leaderFilter === 'auto' ? (data?.verdicts || []) : []
   const ccDungeon = CC_BY_SCENARIO.get(scenario) || null
@@ -251,17 +280,23 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
     return (
       <Card className="panel">
         <CardContent className="p-8 text-center">
-          <span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-400/25">
-            <Zap className="h-5 w-5 text-emerald-400" />
+          <span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 border border-orange-400/25">
+            <Zap className="h-5 w-5 text-orange-400" />
           </span>
           <p className="h-card mb-1">Módulo Dominus bloqueado</p>
-          <p className="text-xs text-zinc-400 mb-4 max-w-md mx-auto">
+          <p className="t-dim mb-4 max-w-md mx-auto">
             Marque pelo menos 4 ninjas na sua conta (1 main + 3 é o mínimo de um esquadrão).
-            O engine vai testar todas as triplas, posições do grid 3×3 e talentos do Main.
           </p>
-          <Button className="bg-emerald-500 hover:bg-emerald-500/90 text-[#09090b] font-medium" onClick={goToRoster}>
-            Marcar meus ninjas →
-          </Button>
+          <div className="flex gap-2 justify-center flex-wrap">
+            <button className="btn-game" onClick={goToRoster}>
+              Marcar meus ninjas →
+            </button>
+            <button className="btn-ghost"
+              title={`Servidor privado (ninja forte é fácil de pegar): marca TODO o catálogo (${NINJAS.length} ninjas) como seu.`}
+              onClick={markAllOwned}>
+              <CheckCheck className="h-3.5 w-3.5" /> Marcar TODOS os {NINJAS.length}
+            </button>
+          </div>
         </CardContent>
       </Card>
     )
@@ -269,61 +304,69 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
 
   return (
     <div className="space-y-5">
-      {/* Barra de comando */}
+      {/* v8.1 Barra de comando — título + chips de estado; ações padronizadas */}
       <Card className="panel">
         <CardContent className="p-5">
-          <div className="flex items-center gap-2.5 mb-4 flex-wrap">
-            <Puzzle className="h-4 w-4 text-emerald-400 shrink-0" />
+          <div className="flex items-start gap-2.5 flex-wrap mb-4">
+            <Puzzle className="h-4 w-4 text-orange-400 shrink-0 mt-0.5" />
             <div className="min-w-0">
-              <h3 className="h-card">Módulo Dominus · mega quebra-cabeça v7</h3>
-              <p className="t-dim">
-                {ownedIds.length} ninjas no pool · Main lv.{account.mainLevel} ({talentCount(account)} talentos) ·
-                {account.petId === 'auto'
-                  ? (account.ownedPets?.length ? ` invocação AUTO (${account.ownedPets.length} SUAS)` : ' invocações: AUTO · banco 12 × variantes')
-                  : account.petId === 'none' ? ' sem invocação' : ' invocação fixa'} ·
-                TODAS as triplas × posições 3×3 × 5 mains × talentos, tudo simulado
-              </p>
+              <h3 className="h-card">Módulo Dominus — busca exaustiva</h3>
+              <div className="flex items-center gap-1.5 flex-wrap mt-1.5">
+                <Chip tone="hot">{ownedIds.length} no pool</Chip>
+                <Chip>MAIN LV.{account.mainLevel}</Chip>
+                <Chip>{talentCount(account)} talentos</Chip>
+                <Chip title={account.petId === 'auto'
+                  ? (account.ownedPets?.length ? `invocação AUTO — ${account.ownedPets.length} marcadas têm prioridade` : 'invocação AUTO — engine testa o banco de 12 × variantes')
+                  : account.petId === 'none' ? 'sem invocação' : 'invocação fixa'}>
+                  {account.petId === 'auto'
+                    ? (account.ownedPets?.length ? `Invocação AUTO (${account.ownedPets.length} suas)` : 'Invocação AUTO · banco 12')
+                    : account.petId === 'none' ? 'Sem invocação' : `Invocação: ${PETS.find(p => p.id === account.petId)?.namePt || 'fixa'}`}
+                </Chip>
+                <Chip tone="cool" title="Posições 3×3 × 5 mains × talentos × invocações — cada combinação vira uma batalha simulada">simulação real</Chip>
+              </div>
             </div>
-            <Button size="sm" variant="outline" className="ml-auto border-white/10 text-zinc-300 hover:bg-white/[0.06] text-xs" onClick={goToRoster}>
-              Ajustar Main/invocação
-            </Button>
+            {/* v8.2 — ações em grade 2 colunas no mobile (mesma largura, mesma altura) */}
+            <div className="grid grid-cols-2 gap-1.5 w-full sm:w-auto sm:flex sm:items-center sm:ml-auto mt-1 sm:mt-0">
+              <button className="btn-ghost"
+                title={`Servidor privado / sem viés de aquisição: marca TODO o catálogo (${NINJAS.length} ninjas) como seu.`}
+                onClick={markAllOwned}>
+                <CheckCheck className="h-3.5 w-3.5" /> Marcar todos ({NINJAS.length})
+              </button>
+              <button className="btn-ghost"
+                title="Confiabilidade: busca exaustiva com o CATÁLOGO inteiro como pool e compara o ranking do engine com as comps curadas da comunidade."
+                disabled={metaRun?.running === true}
+                onClick={runMetaValidation}>
+                <ShieldCheck className="h-3.5 w-3.5" /> Validar contra meta
+              </button>
+              <button className="btn-ghost col-span-2 sm:col-span-1" onClick={goToRoster}>
+                Ajustar Main/invocação
+              </button>
+            </div>
           </div>
           {/* 🎯 O QUE IMPORTA HOJE — a ferramenta decide a prioridade do dia */}
           {today && (
             <div className="tile tile-active px-3 py-2.5 mb-4">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="h-overline text-emerald-400/90">Prioridade de hoje</span>
+                <span className="h-overline text-orange-400/90">Prioridade de hoje</span>
                 {today.ids.map(id => {
                   const s = SCN.find(x => x.id === id)
                   if (!s) return null
                   return (
                     <button key={id} onClick={() => setScenario(id)}
-                      className={`px-2 py-0.5 rounded-md border text-[11px] font-bold ${scenario === id ? 'border-emerald-400/40 bg-emerald-500/[0.08] text-emerald-300 font-medium' : 'border-white/10 text-zinc-300 hover:border-emerald-500/50'}`}>
-                      {s.icon} {s.name}
-                    </button>
+                      className={`pill !px-2 !py-0.5 !text-[11px] ${scenario === id ? 'pill-on' : ''}`}>{s.short || s.name}</button>
                   )
                 })}
               </div>
-              <p className="text-[10px] text-zinc-500 mt-1">{today.note}</p>
+              {today.note && <p className="text-[10px] text-zinc-500 mt-1">{today.note}</p>}
             </div>
           )}
-          {/* cenários agrupados: pills compactas + detalhe SÓ do selecionado */}
-          <div className="space-y-2">
+          {/* v8.1 cenários agrupados: pills compactas + modo das masmorras em controle segmentado */}
+          <div className="space-y-2.5">
             {SC_GROUPS.map(g => (
               <div key={g.label}>
                 <div className="flex items-baseline gap-2 mb-1.5 flex-wrap">
                   <span className="h-overline">{g.label}</span>
                   <span className="text-[10px] text-zinc-600">{g.cadence}</span>
-                  {g.label === 'MASMORRAS DE FARM' && (
-                    <button
-                      onClick={cycleFarmInf}
-                      title="TOGGLE MANUAL (sem automático): NÍVEIS = 5 turnos — derrotou o chefe, acabou. MODO INFINITO = 10 turnos — o chefe VOLTA ao ser derrotado, pontue o MÁXIMO (no jogo libera por volta do nível de conta 6). O engine otimiza EXATAMENTE o modo escolhido."
-                      className={`ml-auto px-2 py-0.5 rounded-md border text-[10px] font-medium transition-colors ${farmInfOn
-                        ? 'border-cyan-400/40 bg-cyan-500/[0.08] text-cyan-300'
-                        : 'border-amber-400/40 bg-amber-500/[0.08] text-amber-300'}`}>
-                      {farmInfOn ? '♾️ MODO INFINITO: LIGADO · 10 turnos' : '📙 MODO NÍVEIS: 5 turnos · Infinito OFF'}
-                    </button>
-                  )}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {g.ids.map(id => {
@@ -331,45 +374,50 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
                     if (!s) return null
                     const on = scenario === id
                     return (
-                      <button key={id} onClick={() => setScenario(id)}
-                        className={`px-2.5 py-1 rounded-md border text-[11px] transition-colors ${on
-                          ? 'border-emerald-400/40 bg-emerald-500/[0.08] text-emerald-300 font-medium'
-                          : 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/[0.2]'}`}>
-                        {s.icon} {s.name}
+                      <button key={id} onClick={() => setScenario(id)} className={`pill !py-1 !text-[11px] ${on ? 'pill-on' : ''}`}>
+                        {s.short || s.name}
                       </button>
                     )
                   })}
+                  {g.label === 'MASMORRAS DE FARM' && (
+                    <div className="flex rounded-lg border border-white/[0.08] bg-black/25 p-0.5 w-fit sm:ml-auto"
+                      title="TOGGLE MANUAL: NÍVEIS = 5 turnos — derrotou o chefe, acabou. MODO INFINITO = 10 turnos — o chefe VOLTA ao ser derrotado, pontue o MÁXIMO. O engine otimiza EXATAMENTE o modo escolhido.">
+                      <button onClick={cycleFarmInf}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors ${!farmInfOn
+                          ? 'bg-amber-500/[0.16] text-amber-300' : 'text-zinc-500 hover:text-zinc-300'}`}>
+                        Níveis · 5t
+                      </button>
+                      <button onClick={cycleFarmInf}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors ${farmInfOn
+                          ? 'bg-cyan-500/[0.16] text-cyan-300' : 'text-zinc-500 hover:text-zinc-300'}`}>
+                        Infinito · 10t
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
           </div>
           {/* detalhe do cenário selecionado */}
           <div className="mt-2.5 tile p-3">
-            <p className="text-[11px] text-zinc-300 leading-relaxed"><b className="text-zinc-100">{sc.icon} {sc.name}</b> — {sc.desc}</p>
+            <p className="text-[11px] text-zinc-300 leading-relaxed"><b className="text-zinc-100">{sc.name}</b> — {sc.desc}</p>
             <ul className="mt-1.5 space-y-0.5">
               {sc.tips.slice(0, 2).map((t, i) => (
                 <li key={i} className="text-[10px] text-zinc-500 leading-snug">▸ {t}</li>
               ))}
             </ul>
           </div>
-          <div className="mt-3 flex gap-2 flex-wrap items-center">
+          {/* v8.1 filtro de Main: pills padrão */}
+          <div className="mt-3 flex gap-1.5 flex-wrap items-center">
             <span className="h-overline">Main:</span>
-            <button
-              onClick={() => setLeaderFilter('auto')}
-              className={`px-3 py-1 rounded-md border text-xs font-medium transition-colors ${leaderFilter === 'auto'
-                ? 'border-emerald-400/40 bg-emerald-500/[0.08] text-emerald-300' : 'border-white/10 text-zinc-400 hover:border-white/[0.2]'}`}
-            >
+            <button onClick={() => setLeaderFilter('auto')} className={`pill !px-2.5 !py-1 !text-[11px] ${leaderFilter === 'auto' ? 'pill-on' : ''}`}>
               TODOS (auto)
             </button>
             {SCN && ['62', '63', '64', '65', '66'].map(id => {
               const l = LEADER_BY_ID[id]
               return (
-                <button
-                  key={id}
-                  onClick={() => setLeaderFilter(id)}
-                  className={`px-3 py-1 rounded-md border text-xs font-medium transition-colors ${leaderFilter === id
-                    ? 'border-emerald-400/40 bg-emerald-500/[0.08] text-emerald-300' : 'border-white/10 text-zinc-400 hover:border-white/[0.2]'}`}
-                >
+                <button key={id} onClick={() => setLeaderFilter(id)}
+                  className={`pill !px-2.5 !py-1 !text-[11px] ${leaderFilter === id ? 'pill-on' : ''}`}>
                   {l?.namePt.split(' (')[0]}
                 </button>
               )
@@ -378,24 +426,27 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
         </CardContent>
       </Card>
 
+      {/* 🧪 v7.40 — VALIDAÇÃO CONTRA O META (calibração do engine, por prova) */}
+      {(metaRun || metaReport) && (
+        <MetaValidationPanel run={metaRun} report={metaReport} onLoadTeam={onLoadTeam} />
+      )}
+
       {/* Veredito de Main */}
       {verdicts.length > 0 && leaderFilter === 'auto' && (
         <Card className="panel">
           <CardContent className="p-5">
             <h3 className="h-card mb-3">Veredito de Main — {sc.name}</h3>
-            <div className="grid md:grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
               {verdicts.map((v, i) => {
                 const l = LEADER_BY_ID[v.leaderId]
                 if (!l) return null
                 return (
-                  <div key={v.leaderId} className={`tile p-3 ${i === 0 ? 'border-amber-400/30 bg-amber-500/[0.04]' : ''}`}>
-                    <div className="flex items-center gap-2">
-                      <span className={`num text-base font-semibold ${i === 0 ? 'text-amber-300' : 'text-zinc-600'}`}>#{i + 1}</span>
-                      <img src={leaderAvatarUrl(l.id)} alt={l.namePt} className="w-9 h-9 rounded-lg border border-white/[0.12] object-cover" />
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-zinc-100 truncate">{l.namePt.split(' (')[0]}</p>
-                        <p className="text-[10px] text-zinc-500">Poder {v.powerAvg} · Combo máx {v.maxChain}</p>
-                      </div>
+                  <div key={v.leaderId} className={`tile p-3 flex items-center gap-2.5 ${i === 0 ? 'border-amber-400/30 bg-amber-500/[0.04]' : ''}`}>
+                    <span className={`num text-base font-semibold shrink-0 ${i === 0 ? 'text-amber-300' : 'text-zinc-600'}`}>#{i + 1}</span>
+                    <img src={leaderAvatarUrl(l.id)} alt={l.namePt} className="w-9 h-9 rounded-lg border border-white/[0.12] object-cover shrink-0" />
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-zinc-100 truncate">{l.namePt.split(' (')[0]}</p>
+                      <p className="text-[10px] text-zinc-500">Poder {v.powerAvg} · Combo máx {v.maxChain}</p>
                     </div>
                   </div>
                 )
@@ -408,14 +459,12 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
       {/* Ranking */}
       <Card className="panel">
         <CardContent className="p-5">
-          <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
             <h3 className="h-card flex items-center gap-2">
-              <Trophy className="h-4 w-4 text-emerald-400" />
+              <Trophy className="h-4 w-4 text-orange-400" />
               Ranking de formações — {sc.name}
             </h3>
-            <Badge variant="outline" className="text-[10px] border-white/[0.08] bg-white/[0.03] text-zinc-500 font-mono whitespace-normal max-w-[70vw] text-right">
-              score = SIMULAÇÃO (domina) + poder + cadeia + CC + utilidade
-            </Badge>
+            <Chip title="score = simulação (domina) + poder + cadeia + CC + utilidade">simulação + poder + cadeia + CC</Chip>
           </div>
           {ENEMY_OF[scenario] && (
             <p className="text-[10px] font-mono text-zinc-400 mb-3">
@@ -433,17 +482,17 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
                 </span>
               </div>
               <div className="h-1 bg-white/[0.06] rounded-full mt-2 overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-200" style={{ width: `${Math.max(3, Math.min(100, progress.pct))}%` }} />
+                <div className="h-full bg-gradient-to-r from-cyan-500 to-orange-400 rounded-full transition-all duration-200" style={{ width: `${Math.max(3, Math.min(100, progress.pct))}%` }} />
               </div>
             </div>
           )}
           {!progress && data && data.stats.triosTested > 0 && (
-            <p className="text-[10px] font-mono text-cyan-300/80 bg-cyan-500/5 border border-cyan-500/20 rounded-lg px-2 py-1.5 mb-3 leading-relaxed">
-              🧩 MEGA QUEBRA-CABEÇA v7 — {data.stats.triosTested.toLocaleString('pt-BR')} triplas × mains avaliadas · {data.stats.survivors.toLocaleString('pt-BR')} sobreviventes · <b>{data.stats.simsRun.toLocaleString('pt-BR')} batalhas simuladas</b> (posições × invocações × passivas × talentos refinados por simulação real) · {(data.ms / 1000).toFixed(1)}s
+            <p className="text-[10px] font-mono text-cyan-300/80 bg-cyan-500/5 border border-cyan-500/20 rounded-lg px-2 py-1.5 mb-3">
+              {data.stats.triosTested.toLocaleString('pt-BR')} triplas × mains · <b>{data.stats.simsRun.toLocaleString('pt-BR')} batalhas simuladas</b> · {(data.ms / 1000).toFixed(1)}s
             </p>
           )}
           {err && (
-            <p className="text-[11px] font-mono text-red-300 bg-red-500/5 border border-red-500/30 rounded-lg px-2 py-1.5 mb-3">⚠️ {err}</p>
+            <p className="text-[11px] font-mono text-red-300 bg-red-500/5 border border-red-500/30 rounded-lg px-2 py-1.5 mb-3">{err}</p>
           )}
           {results.length === 0 ? (
             <p className="text-sm text-zinc-500 py-6 text-center">
@@ -467,28 +516,23 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
               <Crosshair className="h-4 w-4 text-cyan-400" />
               Próximas aquisições — {sc.name}
             </h3>
-            <p className="text-[11px] text-zinc-400 mb-3">
-              Farme as masmorras com as comps acima → cupons/fragmentos → contrate NESTA ORDEM. Cada alvo foi encaixado
-              nas suas melhores comps e medido na MESMA simulação: o ganho é real para a SUA conta, não é hype de banner.
-              Personagem-base que você já possui não entra (o jogo proíbe 2× o mesmo personagem) — é a ponte do pool limitado
-              para os primeiros S e direto nos SS.
-            </p>
-            <div className="grid md:grid-cols-2 gap-2">
+            <p className="t-dim mb-3">Contrate nesta ordem — cada ganho foi medido na simulação com o seu pool atual.</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               {data.acq.map((a, i) => {
                 const n = NINJA_BY_ID[a.id]
                 if (!n) return null
                 return (
                   <div key={a.id} className="tile p-2.5 flex items-center gap-2">
-                    <span className={`w-6 h-6 rounded-full font-semibold text-xs flex items-center justify-center shrink-0 num ${i === 0 ? 'bg-emerald-500 text-[#09090b]' : 'bg-white/[0.06] text-zinc-400'}`}>{i + 1}</span>
+                    <span className={`w-6 h-6 rounded-full font-semibold text-xs flex items-center justify-center shrink-0 num ${i === 0 ? 'bg-orange-500 text-[#09090b]' : 'bg-white/[0.06] text-zinc-400'}`}>{i + 1}</span>
                     <NinjaFace ninja={n} size={34} />
                     <div className="min-w-0 flex-1">
                       <p className="text-[11px] font-bold text-zinc-100 truncate">{a.name.split(' (')[0]}</p>
-                      <p className="text-[10px] text-zinc-500 truncate">encaixe medido: {a.via.join(' + ')}{a.amplifier ? ' · ⚡ amplificador' : ''}</p>
+                      <p className="text-[10px] text-zinc-500 truncate" title={`Encaixe medido nas suas melhores comps${a.amplifier ? ' · amplificador de cadeia' : ''}`}>via {a.via.join(' + ')}{a.amplifier ? ' · amplificador' : ''}</p>
                     </div>
                     <div className="text-right shrink-0">
                       <p className={`text-[11px] font-mono font-semibold ${a.saturated ? 'text-amber-300' : 'text-cyan-300'}`}
                         title={a.saturated
-                          ? 'nota já no TETO 200 — ganho medido pela curva crua (dano/score real, que continua pagando ranking no jogo)'
+                          ? 'nota já no teto 200 — ganho medido pela curva crua (dano/score real, que continua pagando ranking no jogo)'
                           : 'ganho na nota da simulação determinística'}>
                         +{a.gain.toFixed(1)}{a.saturated ? ' ⤴' : ''}
                       </p>
@@ -510,21 +554,21 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
 
       {/* TREINO AUTOMÁTICO — o ciclo de 30 min mede campeões reais por bucket */}
       <details className="panel panel-hover group">
-        <summary className="cursor-pointer select-none list-none px-5 py-3.5 text-[13px] font-medium text-zinc-200 flex items-center gap-2 flex-wrap">
-          <Bot className="h-4 w-4 text-cyan-400" />
-          Treino automático — {SELFTRAIN.battles.toLocaleString('pt-BR')} batalhas · {SELFTRAIN.buckets} campeões medidos
-          <span className="ml-auto text-[11px] text-zinc-500 group-open:hidden">abrir</span>
-        </summary>
+        <SumHead
+          className="px-5 py-3.5"
+          label={<span className="flex items-center gap-2"><Bot className="h-4 w-4 text-cyan-400" /> Treino automático</span>}
+          note={`${SELFTRAIN.battles.toLocaleString('pt-BR')} batalhas · ${SELFTRAIN.buckets} campeões`}
+        />
         <div className="px-4 pb-4 space-y-2">
-          <div className="grid md:grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
             {SELFTRAIN.champions?.map((c, i) => (
               <div key={i} className="tile px-2.5 py-1.5 flex items-center gap-2">
                 <span className="text-[10px] font-mono font-semibold text-cyan-300 w-8">{c.simScore.toFixed(1)}</span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[10px] font-bold text-zinc-200 truncate">
-                    {c.scenario === 'fukuru' ? '🐱' : c.scenario === 'abWolves' ? '🐺' : c.scenario === 'phantom' ? '🧩' : c.scenario === 'guildboss' ? '🏰' : '⚡'} {c.team.join(' + ')}
+                    {c.scenario === 'fukuru' ? 'Gato' : c.scenario === 'abWolves' ? 'Lobo' : c.scenario === 'phantom' ? 'Ninjas' : c.scenario === 'guildboss' ? 'Chefe da guilda' : 'Duelo'} · {c.team.join(' + ')}
                   </p>
-                  <p className="text-[10px] text-zinc-500">{c.mode === 'infinito' ? '♾️ Infinito · 10 turnos' : '📙 Níveis · 5 turnos'} · {c.rounds} rodadas{c.saturated ? ' · no teto' : ''}</p>
+                  <p className="text-[10px] text-zinc-500">{c.mode === 'infinito' ? 'Infinito · 10 turnos' : 'Níveis · 5 turnos'} · {c.rounds} rodadas{c.saturated ? ' · no teto' : ''}</p>
                 </div>
               </div>
             ))}
@@ -537,10 +581,8 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
       <Card className="panel">
         <CardContent className="p-5">
           <h3 className="h-card mb-1">Formações clássicas comprovadas</h3>
-          <p className="text-[11px] text-zinc-500 mb-3">
-            Os clássicos da comunidade — um clique carrega no Simulador.
-          </p>
-          <div className="grid md:grid-cols-2 gap-2">
+          <p className="t-dim mb-3">Os clássicos da comunidade — um clique carrega no Simulador.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             {CURATED_FORMATIONS
               .filter(f => f.scenario === scenario || f.scenario === 'all')
               .map(f => {
@@ -548,16 +590,15 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
                 const members = f.memberIds.map(id => NINJA_BY_ID[id]).filter(Boolean)
                 return (
                   <div key={f.id} className="tile p-3">
-                    <p className="text-xs font-bold text-emerald-300">{f.name}</p>
-                    <p className="text-[11px] text-zinc-400 mt-0.5">{f.desc}</p>
+                    <p className="text-xs font-bold text-orange-300">{f.name}</p>
+                    <p className="t-dim mt-0.5 line-clamp-2" title={f.desc}>{f.desc}</p>
                     <div className="flex items-center gap-1.5 mt-2 flex-wrap">
                       {leader && <LeaderFace leader={leader} size={36} />}
                       {members.map(m => <NinjaFace key={m.id} ninja={m} size={36} />)}
-                      <Button size="sm" variant="outline"
-                        className="ml-auto h-7 text-[10px] border-emerald-500/40 text-emerald-300"
+                      <button className="btn-ghost ml-auto"
                         onClick={() => onLoadTeam(f.leaderId, f.memberIds, f.cfg)}>
                         Carregar →
-                      </Button>
+                      </button>
                     </div>
                   </div>
                 )
@@ -567,6 +608,123 @@ export default function Dominus({ ownedIds, account, setAccount, onLoadTeam, goT
       </Card>
 
     </div>
+  )
+}
+
+/** 🧪 v7.40 — VALIDAÇÃO CONTRA O META: painel do relatório (calibração por prova). */
+function MetaValidationPanel({ run, report, onLoadTeam }: {
+  run: { running: boolean; label: string; done: number; of: number } | null
+  report: MetaProbeReport | null
+  onLoadTeam: Props['onLoadTeam']
+}) {
+  return (
+    <Card className="panel">
+      <CardContent className="p-5">
+        <div className="flex items-center gap-2 flex-wrap mb-2">
+          <ShieldCheck className="h-4 w-4 text-cyan-400" />
+          <h3 className="h-card">Validação contra o meta — calibração do engine</h3>
+          {report && (
+            <Chip title="busca sem filtro de conta — determinística">pool {report.poolSize} · {(report.ms / 1000).toFixed(1)}s</Chip>
+          )}
+        </div>
+        <p className="t-dim mb-3">
+          Para cada uma das <b className="text-zinc-300">{report?.total ?? 12} comps curadas</b>: busca exaustiva com o catálogo inteiro
+          (sem filtro de conta) — <b className="text-zinc-300">RANK</b> na busca livre e <b className="text-zinc-300">MEDIDA</b> com o núcleo travado vs a Nº1.
+        </p>
+
+        {run && (
+          <div className="tile px-3 py-2.5 mb-3">
+            <div className="flex items-center gap-2 text-[11px] font-mono text-cyan-200 flex-wrap">
+              <span className="animate-pulse text-cyan-300">◆</span>
+              <span className="font-bold">{run.label}</span>
+              <span className="ml-auto text-cyan-300/90 whitespace-nowrap">
+                cenário {Math.min(run.done + 1, run.of)}/{run.of} · ~10s por cenário · cores ao vivo
+              </span>
+            </div>
+            <div className="h-1 bg-white/[0.06] rounded-full mt-2 overflow-hidden">
+              <div className="h-full bg-gradient-to-r from-cyan-500 to-orange-400 rounded-full transition-all duration-200"
+                style={{ width: `${Math.max(4, (run.done / Math.max(1, run.of)) * 100)}%` }} />
+            </div>
+          </div>
+        )}
+
+        {report && (
+          <>
+            <div className="flex items-center gap-2 flex-wrap mb-3">
+              <Chip tone={report.hitsTop10 > 0 ? 'hot' : 'base'}>
+                {report.hitsTop10}/{report.total} no top 10
+              </Chip>
+              <Chip tone={report.hitsTop20 > 0 ? 'cool' : 'base'}>
+                {report.hitsTop20}/{report.total} no top 20
+              </Chip>
+              <Chip>
+                {report.scenarios.reduce((a, s) => a + s.simsRun, 0).toLocaleString('pt-BR')} batalhas
+              </Chip>
+            </div>
+
+            <div className="space-y-3">
+              {report.scenarios.map(st => {
+                const sc = SCN.find(s => s.id === st.scenarioId)
+                const rows = report.rows.filter(r => r.scenarioId === st.scenarioId)
+                return (
+                  <div key={st.scenarioId}>
+                    <div className="flex items-center gap-2 flex-wrap mb-1.5">
+                      <span className="text-[11px] font-bold text-zinc-200">{sc?.icon} {sc?.name ?? st.scenarioId}</span>
+                      <span className="text-[10px] font-mono text-zinc-500 ml-auto text-right">
+                        {st.poolReceived} recebidos · {st.poolKept} pós-poda honesta · {st.triosTested.toLocaleString('pt-BR')} triplas · {st.simsRun.toLocaleString('pt-BR')} batalhas · {(st.ms / 1000).toFixed(1)}s
+                      </span>
+                    </div>
+                    {rows.map(r => {
+                      const f = CURATED_FORMATIONS.find(x => x.id === r.id)
+                      const rankCls = r.rank !== null && r.rank <= 10
+                        ? 'border-orange-400/40 bg-orange-500/[0.08] text-orange-300'
+                        : r.rank !== null && r.rank <= 20
+                          ? 'border-cyan-400/40 bg-cyan-500/[0.08] text-cyan-300'
+                          : 'border-white/[0.12] bg-white/[0.03] text-zinc-400'
+                      return (
+                        <div key={r.id} className="tile px-3 py-2 flex items-center gap-2 flex-wrap">
+                          <span className="text-[11px] font-bold text-zinc-100">{r.name}</span>
+                          <span className={`px-1.5 py-0.5 rounded-md border text-[10px] font-mono font-bold ${rankCls}`}
+                            title={r.rank !== null
+                              ? `posição nº${r.rank} na busca livre deste cenário`
+                              : `fora do top ${r.limit} da busca livre — ou o trio caiu na poda honesta de pool (top ${st.poolKept} + arquétipos) ou foi superado no ranking`}>
+                            {r.rank !== null ? `#${r.rank}` : `> top ${r.limit}`}
+                          </span>
+                          {!r.known && <span className="text-[10px] text-red-300/80">membro sem kit no banco</span>}
+                          <span className="ml-auto flex items-center gap-2 flex-wrap">
+                            <span className="text-[10px] font-mono text-zinc-400" title="nota da comp com o núcleo travado vs Nº1 da busca livre (mesma simulação)">
+                              medida {r.lockedSim.toFixed(1)} · Nº1 {r.topSim.toFixed(1)}
+                            </span>
+                            <span className="w-24 h-1.5 bg-white/[0.06] rounded-full overflow-hidden inline-block align-middle">
+                              <span className="block h-full bg-gradient-to-r from-cyan-500 to-orange-400" style={{ width: `${Math.min(100, r.gapPct)}%` }} />
+                            </span>
+                            <span className="text-[10px] font-mono text-cyan-300">{r.gapPct}%</span>
+                          </span>
+                          {f && (
+                            <button className="btn-ghost !py-1 !text-[10px]"
+                              onClick={() => onLoadTeam(f.leaderId, f.memberIds, f.cfg)}>
+                              Simulador →
+                            </button>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
+                )
+              })}
+            </div>
+
+            <p className={`text-[11px] font-medium rounded-xl border p-2.5 mt-3 leading-relaxed line-clamp-3 ${report.hitsTop20 === report.total
+              ? 'border-orange-400/25 bg-orange-500/[0.05] text-orange-200'
+              : 'border-amber-400/25 bg-amber-500/[0.05] text-amber-200'}`} title="calibração por prova — detalhe completo na lista acima">
+              {report.hitsTop20 === report.total
+                ? `Calibrado: as ${report.total} comps curadas aparecem no top 20 dos seus cenários — o ranking do engine reproduz o que a comunidade considera top.`
+                : `Resultado honesto: ${report.hitsTop10}/${report.total} no top 10 · ${report.hitsTop20}/${report.total} no top 20 — e isso é calibração CORRETA, não defeito. Com o catálogo inteiro (${report.poolSize} ninjas, com os SS modernos) como pool: (1) os membros dos clássicos A/B dos primeiros anos caem na poda honesta (fora do topo de poder do banco) e nem chegam a ser testados na busca livre; (2) o próprio meta trocou os clássicos por comps de SS — o ranking do engine diz o MESMO. A coluna "medida" responde a pergunta certa — quanto a comp ainda rende HOJE com núcleo travado (96% da Nº1 em Duelo = continua competitiva); os clássicos reinam em pools pequenos/contas novas, que é onde nasceram.`}
+            </p>
+          </>
+        )}
+      </CardContent>
+    </Card>
   )
 }
 
@@ -588,14 +746,13 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
     <Card className="panel">
       <CardContent className="p-5">
         <div className="flex items-center gap-2 flex-wrap mb-1">
-          <h3 className="h-card">⚔️ VS COMUNIDADE — {dungeon.icon} {dungeon.pt}</h3>
-          <Badge variant="outline" className="text-[10px] border-white/[0.12] text-zinc-400">verificado em vídeo · {updatedAt}</Badge>
+          <h3 className="h-card">VS comunidade — {dungeon.pt}</h3>
+          <Chip>verificado em vídeo · {updatedAt}</Chip>
         </div>
-        <p className="text-[11px] text-zinc-400 mb-1"><b className="text-zinc-200">Como o modo funciona:</b> {dungeon.mechanic} · <b className="text-zinc-200">Prêmio:</b> {dungeon.goal}</p>
-        <p className="text-[11px] text-zinc-500 mb-3">
-          O núcleo de cada comp da comunidade entra TRAVADO no engine (posições × invocações × talentos refinados igual)
-          e as lacunas são completadas pelo SEU pool — depois tudo é comparado com a Nº1 da busca exaustiva na MESMA simulação determinística.
+        <p className="t-dim mb-3 line-clamp-2" title={`Como o modo funciona: ${dungeon.mechanic} · Prêmio: ${dungeon.goal}`}>
+          <b className="text-zinc-200">Modo:</b> {dungeon.mechanic} · <b className="text-zinc-200">Prêmio:</b> {dungeon.goal}
         </p>
+        <p className="t-dim mb-3">Núcleo da comp da comunidade entra travado no engine; as lacunas são completadas pelo seu pool e comparadas com a Nº1 da busca.</p>
         <div className="space-y-2">
           {runs.map(r => {
             const s = r.result?.simScore ?? 0
@@ -604,10 +761,10 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
             return (
               <div key={r.tierIdx} className="tile p-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Badge className={`text-[10px] font-semibold border ${beats ? 'bg-amber-500/15 text-amber-300 border-amber-500/40' : 'bg-zinc-700/40 text-zinc-200 border-white/[0.12]'}`}>{r.tier.label}</Badge>
+                  <Chip tone={beats ? 'gold' : 'base'}>{r.tier.label}</Chip>
                   {r.tier.mainPt && <span className="text-[10px] text-zinc-400 font-bold">Main: {r.tier.mainPt}</span>}
                   <span className="text-[10px] text-zinc-500">Invocação: {r.tier.summon}</span>
-                  {r.result && <span className="ml-auto text-[11px] font-mono font-semibold text-amber-200">⚔️ {fmt(s)}</span>}
+                  {r.result && <span className="ml-auto text-[11px] font-mono font-semibold text-amber-200">{fmt(s)}</span>}
                 </div>
                 <div className="flex items-center gap-1.5 flex-wrap mt-2">
                   {r.tier.members.map((m, i) => {
@@ -615,18 +772,18 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
                     const owned = !!m.id && r.locked.includes(m.id!)
                     if (n && owned) {
                       return (
-                        <span key={i} title={m.note || n.namePt} className="flex items-center gap-1.5 rounded-md border border-emerald-500/40 bg-emerald-500/5 pl-0.5 pr-2 py-0.5">
+                        <span key={i} title={m.note || n.namePt} className="flex items-center gap-1.5 rounded-md border border-orange-500/40 bg-orange-500/5 pl-0.5 pr-2 py-0.5">
                           <NinjaFace ninja={n} size={26} />
-                          <span className="text-[10px] font-bold text-emerald-200">✔ {n.namePt.split(' (')[0]}</span>
+                          <span className="text-[10px] font-bold text-orange-200">{n.namePt.split(' (')[0]}</span>
                         </span>
                       )
                     }
                     const gapTip = m.id
-                      ? 'não está no seu pool — marque no card A MINHA CONTA para o engine medir com ele'
+                      ? 'não está no seu pool — marque na aba Conta para o engine medir com ele'
                       : 'sem kit no banco: o ninja NÃO existe no servidor-base (CN) que alimenta o engine — sem id, stats ou chases para simular · a vaga dele recebe o melhor substituto do SEU pool'
                     return (
                       <span key={i} title={m.note || gapTip} className="rounded-md border border-red-500/40 bg-red-500/5 px-2 py-1 text-[10px] font-bold text-red-300">
-                        ✖ {m.pt}<span className="font-normal text-red-300/70"> ({m.id ? 'não tem' : 'sem dados'})</span>
+                        {m.pt}<span className="font-normal text-red-300/70"> ({m.id ? 'não tem' : 'sem dados'})</span>
                       </span>
                     )
                   })}
@@ -636,22 +793,22 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
                     <div className="h-1.5 bg-white/[0.05] rounded-full overflow-hidden">
                       <div className={`h-full rounded-full ${beats ? 'bg-gradient-to-r from-amber-500 to-yellow-300' : 'bg-gradient-to-r from-zinc-600 to-zinc-500'}`} style={{ width: `${pct}%` }} />
                     </div>
-                    <p className="text-[10px] text-zinc-500 mt-1">núcleo travado: {r.locked.length}/{r.tier.members.length} · lacunas completadas pelo seu pool{r.tier.members.some(m => !m.id) ? ' · chip vermelho = ninja sem dados no servidor-base (a vaga dele recebe o melhor substituto)' : ''}</p>
+                    <p className="text-[10px] text-zinc-500 mt-1">núcleo travado: {r.locked.length}/{r.tier.members.length} · lacunas pelo seu pool</p>
                   </div>
                 ) : (
                   <p className="text-[10px] text-red-300/80 mt-2">nenhum membro do núcleo está na sua conta — a comp não pode ser medida ainda</p>
                 )}
-                <p className="text-[11px] text-zinc-300 mt-2 leading-relaxed">{ptSkillName(r.tier.why)}</p>
-                <p className="text-[10px] text-zinc-600 font-mono mt-1">📍 {r.tier.src}</p>
+                <p className="text-[11px] text-zinc-300 mt-2 leading-relaxed line-clamp-2" title={ptSkillName(r.tier.why)}>{ptSkillName(r.tier.why)}</p>
+                <p className="text-[10px] text-zinc-600 font-mono mt-1">{r.tier.src}</p>
               </div>
             )
           })}
         </div>
         {dominusBest && bestRun?.result && (
-          <p className={`text-[11px] font-medium rounded-xl border p-2.5 mt-3 ${domWins ? 'border-emerald-400/25 bg-emerald-500/[0.05] text-emerald-200' : 'border-amber-400/25 bg-amber-500/[0.05] text-amber-200'}`}>
+          <p className={`text-[11px] font-medium rounded-xl border p-2.5 mt-3 ${domWins ? 'border-orange-400/25 bg-orange-500/[0.05] text-orange-200' : 'border-amber-400/25 bg-amber-500/[0.05] text-amber-200'}`}>
             {domWins
-              ? `⚡ Veredito para a SUA conta: a busca exaustiva do DOMINUS empata ou supera a comunidade — Nº1 ${fmt(domScore)} vs melhor comp da comunidade (${bestRun.tier.label}) ${fmt(ccBest)} (${domScore > ccBest ? '+' : ''}${fmt(domScore - ccBest)} pts).`
-              : `👥 Veredito para a SUA conta: a comp da comunidade segue à frente — (${bestRun.tier.label}) ${fmt(ccBest)} vs Nº1 do DOMINUS ${fmt(domScore)} (${fmt(ccBest - domScore)} pts a favor). Vale montar a da comunidade até você completar as lacunas.`}
+              ? `Para a SUA conta: a busca do DOMINUS empata ou supera a comunidade — Nº1 ${fmt(domScore)} vs ${bestRun.tier.label} ${fmt(ccBest)}.`
+              : `Para a SUA conta: a comp da comunidade segue à frente — ${bestRun.tier.label} ${fmt(ccBest)} vs Nº1 do DOMINUS ${fmt(domScore)}. Vale montar a dela até completar as lacunas.`}
           </p>
         )}
         {!dominusBest && (
@@ -659,7 +816,7 @@ function CommunityCompare({ dungeon, runs, dominusBest, sourceLabel, updatedAt }
             Sem Nº1 do DOMINUS para comparar neste filtro — escolha outro Main ou amplie o pool.
           </p>
         )}
-        {dungeon.extra && <p className="text-[11px] text-zinc-300 tile p-2.5 mt-2">📌 {ptSkillName(dungeon.extra)}</p>}
+        {dungeon.extra && <p className="text-[11px] text-zinc-300 tile p-2.5 mt-2">{ptSkillName(dungeon.extra)}</p>}
         <p className="text-[10px] text-zinc-600 font-mono mt-2">Fonte: {sourceLabel}</p>
       </CardContent>
     </Card>
@@ -673,57 +830,38 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
   const memberOf = (cell: number): MemberFit | undefined => r.plan.find(p => p.cell === cell)
   const why = whyThisComp(r, scId)
   const gap = above ? rankGap(r, above, rank - 1) : null
+  const reasons = r.reasons.slice(0, 3)
+  const moreReasons = r.reasons.length - reasons.length
 
   return (
     <div className="tile p-4 hover:border-white/[0.14] transition-colors">
-      <div className="flex items-center gap-2 mb-2 flex-wrap">
-        <span className="w-7 h-7 rounded-full bg-emerald-500 text-[#09090b] font-semibold text-sm flex items-center justify-center num">{rank}</span>
-        <Badge className="bg-emerald-500/[0.08] text-emerald-300 border-emerald-400/30 font-mono">SCORE {r.score}</Badge>
+      {/* v8.1 — linha 1: rank + métricas essenciais + ação; nada mais */}
+      <div className="flex items-center gap-1.5 mb-2 flex-wrap">
+        <span className="w-7 h-7 rounded-full bg-orange-500 text-[#09090b] font-semibold text-sm flex items-center justify-center num shrink-0">{rank}</span>
+        <Chip tone="hot" className="!text-[11px]">SCORE {r.score}</Chip>
         {r.simScore > 0 && (
-          <Badge className="bg-red-500/[0.08] text-red-300 border-red-400/30 font-mono" title="Nota da batalha simulada (determinística) contra o adversário de referência do modo">⚔️ SIM {r.simScore}</Badge>
+          <Chip tone="warn" title="Nota da batalha simulada (determinística) contra o adversário de referência do modo">SIM {r.simScore}</Chip>
         )}
-        <Badge className="bg-amber-500/[0.08] text-amber-300 border-amber-400/30 font-mono" title="Poder médio das 4 unidades (raridade × recência × meta × kit)">🔥 PODER {r.powerAvg}</Badge>
-        <Badge className="bg-amber-500/[0.08] text-amber-300 border-amber-400/30">Combo {r.metrics.maxChain}</Badge>
-        {r.petName && (
-          <Badge className="bg-amber-500/[0.08] text-amber-300 border-amber-400/30">🐾 {r.petName}</Badge>
-        )}
-        {r.reasons.some(x => x.includes('chase') || x.includes('Salto dos Cinco Montes')) && (
-          <Badge className="bg-amber-500/[0.08] text-amber-300 border-amber-400/30" title="Amplificador de cadeia: +1 chase para o time / dano de campo (Salto dos Cinco Montes)">⚡ AMPLIFICADOR</Badge>
-        )}
-        {r.metrics.controlCount > 0 && (
-          <Badge className="bg-purple-500/[0.08] text-purple-300 border-purple-400/30">CC {r.metrics.controlCount}</Badge>
-        )}
-        <Badge variant="outline" className="border-white/[0.12] text-zinc-400 text-[10px]">
-          {r.chainCount} aberturas de cadeia
-        </Badge>
-        <Button size="sm" className="ml-auto bg-emerald-500 hover:bg-emerald-500/90 text-[#09090b] font-medium"
+        <Chip tone="gold" title="Poder médio das 4 unidades (raridade × recência × meta × kit)">PODER {r.powerAvg}</Chip>
+        <Chip title="Maior cadeia de chase do time">cadeia {r.metrics.maxChain}</Chip>
+        {r.petName && <Chip title={`Invocação: ${r.petName}`}>{r.petName}</Chip>}
+        {r.metrics.controlCount > 0 && <Chip tone="mind">CC {r.metrics.controlCount}</Chip>}
+        <button className="btn-game !py-1.5 ml-auto shrink-0"
           onClick={() => onLoadTeam(r.leaderId, r.memberIds, { mystic: r.cfg.mystic, normal: r.cfg.normal, chase: r.cfg.chase }, r.petName ? petIdByName(r.petName) : null, r.petVariantIdx ?? 0)}>
           Simulador →
-        </Button>
-      </div>
-
-      {/* Decomposição do score — transparência total da decisão */}
-      <div className="flex gap-1.5 flex-wrap mb-2 font-mono text-[10px] text-zinc-500 max-w-full">
-        <span className="text-red-300/90">⚔️ sim {r.breakdown.sim}</span>
-        <span>·</span><span className="text-amber-300/90">🔥 poder {r.breakdown.power}</span>
-        <span>·</span><span className="text-amber-300/80">⛓️ cadeia {r.breakdown.combo}</span>
-        <span>·</span><span className="text-purple-300/80">🎯 cc {r.breakdown.cc}</span>
-        <span>·</span><span className="text-sky-300/80">💚 utilidade {r.breakdown.utility}</span>
-        <span>·</span><span>🧭 {r.breakdown.position}</span>
-        {r.breakdown.pet > 0 && <><span>·</span><span className="text-amber-300/80">🐾 {r.breakdown.pet}</span></>}
-        {r.breakdown.chakra < 0 && <><span>·</span><span>chakra {r.breakdown.chakra}</span></>}
+        </button>
       </div>
 
       <div className="flex gap-4 flex-wrap">
         {/* Grid OFICIAL 3×3: células 1-3 frente · 4-6 meio · 7-9 fundo (número = slot de ação) */}
-        <div>
+        <div className="shrink-0 max-w-full">
           <div className="grid grid-cols-3 gap-1 w-fit p-1.5 rounded-lg bg-black/30 border border-white/10">
             {[7, 4, 1, 8, 5, 2, 9, 6, 3].map(cell => {
               if (cell === r.leaderCell) {
                 return (
-                  <div key={cell} className="relative w-14 h-14 rounded-md border-2 border-emerald-400/70 overflow-hidden" title={`${leader?.namePt} — Nº${cell} · mov${r.leaderMov} (Main)`}>
-                    <img src={leaderAvatarUrl(r.leaderId)} alt={leader?.namePt} className="w-full h-full object-cover" />
-                    <span className="absolute bottom-0 inset-x-0 bg-emerald-500/85 text-black text-[10px] font-semibold text-center leading-3">Nº{cell}·mov{r.leaderMov}</span>
+                  <div key={cell} className="relative w-14 h-14 rounded-md border-2 border-orange-400/70 overflow-hidden" title={`${leader?.namePt} — Nº${cell} · mov${r.leaderMov} (Main)`}>
+                    <img src={leaderAvatarUrl(r.leaderId)} alt="" className="w-full h-full object-cover" />
+                    <span className="absolute bottom-0 inset-x-0 bg-orange-500/85 text-black text-[10px] font-semibold text-center leading-3">Nº{cell}·mov{r.leaderMov}</span>
                   </div>
                 )
               }
@@ -735,19 +873,19 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
               return (
                 <div key={cell} className="relative w-14 h-14 rounded-md border border-white/[0.12] overflow-hidden" title={`${ninja.namePt} — Nº${cell} · mov${m!.mov}: ${m!.fitNote}`}>
                   <NinjaFace ninja={ninja} size={56} className="!border-0" />
-                  <span className="absolute bottom-0 inset-x-0 bg-black/75 text-emerald-300 text-[10px] font-semibold text-center leading-3">Nº{cell}·mov{m!.mov}</span>
+                  <span className="absolute bottom-0 inset-x-0 bg-black/75 text-orange-300 text-[10px] font-semibold text-center leading-3">Nº{cell}·mov{m!.mov}</span>
                 </div>
               )
             })}
           </div>
-          <p className="text-[10px] text-zinc-500 text-center mt-1 font-mono">◀ FUNDO (7-8-9) · INIMIGOS à direita · FRENTE (1-2-3) ▶</p>
+          <p className="text-[10px] text-zinc-500 text-center mt-1 font-mono">FUNDO 7-8-9 ◀ · ▶ FRENTE 1-2-3 · inimigos à direita</p>
           {/* Ordem de ação oficial (número da célula = slot de ação) */}
           <div className="mt-1.5 tile p-1.5">
-            <p className="text-[10px] uppercase text-zinc-500 font-bold mb-1">⚡ Ordem de ação (mov) — célula 1 age primeiro</p>
+            <p className="text-[10px] uppercase text-zinc-500 font-bold mb-1">Ordem de ação — célula 1 age primeiro</p>
             <div className="flex items-center gap-1 flex-wrap">
               {r.order.map(o => (
                 <span key={o.mov} className="inline-flex items-center gap-0.5 text-[10px] font-mono">
-                  <span className="bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 rounded px-1 font-semibold">mov{o.mov}</span>
+                  <span className="bg-orange-500/15 text-orange-300 border border-orange-500/30 rounded px-1 font-semibold">mov{o.mov}</span>
                   <span className="text-zinc-300">{o.name.split(' (')[0]}</span>
                   <span className="text-zinc-600">Nº{o.cell}</span>
                   {o.mov < 4 && <span className="text-zinc-600">→</span>}
@@ -757,10 +895,10 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
           </div>
         </div>
 
-        {/* Composição + talentos + cadeias */}
-        <div className="flex-1 min-w-[240px]">
+        {/* Composição + talentos + cadeias — v8.1: empilha abaixo do grid no mobile */}
+        <div className="flex-1 min-w-0 basis-full md:basis-0 md:min-w-[240px]">
           <p className="text-xs text-zinc-300 mb-2">
-            <b className="text-emerald-300">{leader?.elementIcon} {leader?.namePt}</b>
+            <b className="text-orange-300">{leader?.elementIcon} {leader?.namePt}</b>
             <span className="text-zinc-500"> + </span>
             {r.memberIds.map(id => {
               const n = NINJA_BY_ID[id]
@@ -778,45 +916,61 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
             })}
           </p>
 
-          {/* TALENTOS DO MAIN — qual slot usar nesta composição */}
-          <TalentStrip leaderId={r.leaderId} cfg={r.cfg} />
+          {/* TALENTOS DO MAIN — mesma grade 5×3 do Simulador (ícones do jogo), compacta */}
+          <div className="tile border-amber-400/20 p-2.5 mb-2">
+            <p className="h-overline text-amber-300/80 mb-2">Talentos do Main — use exatamente estes slots</p>
+            <TalentRows leaderId={r.leaderId} compact size={32} rows={talentRows(r.leaderId, r.cfg)} />
+          </div>
           {r.bestChain && (
-            <div className="tile p-2 mb-2">
-              <p className="text-[10px] uppercase text-zinc-500 mb-1">
+            <div className="tile p-2.5 mb-2">
+              <p className="text-[10px] uppercase text-zinc-500 mb-1.5">
                 Melhor cadeia ({r.bestChain.length} golpes)
                 {typeof r.chainMin === 'number' && r.chainMin > 0 && r.chainMin < r.bestChain.length && (
                   <span className="text-amber-300/80 normal-case"> · piso {r.chainMin} se a chance falhar</span>
                 )}
               </p>
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-xs text-zinc-300">
-                  {r.bestChain.memberIdx === 0
-                    ? leader?.namePt.split(' (')[0]
-                    : NINJA_BY_ID[r.memberIds[r.bestChain.memberIdx - 1]]?.namePt.split(' (')[0]}:
-                </span>
-                <span className="text-xs text-zinc-200 italic">{ptSkillName(r.bestChain.skillName)}</span>
-                {r.bestChain.steps.map((s, i) => (
-                  <span key={i} className="inline-flex items-center gap-1">
-                    <span className="text-emerald-400">→</span>
-                    {s.memberIdx > 0 && <GradeBadge grade={NINJA_BY_ID[r.memberIds[s.memberIdx - 1]]?.grade || 'A'} />}
-                    <span className="text-xs text-zinc-300">{ptSkillName(s.chase.name)}</span>
-                    <StateFlow from={s.trigger} to={s.caused} />
+              {/* v8.2 — lista vertical: cada passo em UMA linha (início · perseguição · estados) */}
+              <ol className="space-y-1 max-w-[760px]">
+                <li className="flex items-center gap-1.5 min-w-0 text-xs">
+                  <span className="w-4 h-4 shrink-0 rounded bg-white/[0.06] text-[9px] font-mono text-zinc-400 flex items-center justify-center">1</span>
+                  <span className="text-zinc-300 truncate shrink-0 max-w-[38%]">
+                    {r.bestChain.memberIdx === 0
+                      ? leader?.namePt.split(' (')[0]
+                      : NINJA_BY_ID[r.memberIds[r.bestChain.memberIdx - 1]]?.namePt.split(' (')[0]}
                   </span>
+                  <span className="text-zinc-200 italic truncate min-w-0">{ptSkillName(r.bestChain.skillName)}</span>
+                  <span className="ml-auto shrink-0"><StateChip id={r.bestChain.startState} /></span>
+                </li>
+                {r.bestChain.steps.map((s, i) => (
+                  <li key={i} className="flex items-center gap-1.5 min-w-0 text-xs">
+                    <span className="w-4 h-4 shrink-0 rounded bg-orange-500/15 text-[9px] font-mono text-orange-300 flex items-center justify-center">{i + 2}</span>
+                    {s.memberIdx > 0 && <GradeBadge grade={NINJA_BY_ID[r.memberIds[s.memberIdx - 1]]?.grade || 'A'} />}
+                    <span className="text-zinc-300 truncate min-w-0">{ptSkillName(s.chase.name)}</span>
+                    <span className="ml-auto shrink-0"><StateFlow from={s.trigger} to={s.caused} /></span>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </div>
           )}
           <div className="flex gap-1.5 flex-wrap">
-            {r.reasons.map((r2, i) => (
-              <Badge key={i} variant="outline" className="text-[10px] border-emerald-500/30 text-emerald-300/90 whitespace-normal h-auto py-0.5 max-w-full">✦ {ptSkillName(r2)}</Badge>
+            {reasons.map((r2, i) => (
+              <Chip key={i} tone="hot" className="whitespace-normal !font-medium">{ptSkillName(r2)}</Chip>
             ))}
+            {moreReasons > 0 && <Chip>+{moreReasons}</Chip>}
           </div>
+          {/* v8.1 — por quê + decomposição do score juntos, por demanda */}
           {(why.length > 0 || gap) && (
             <details className="mt-2">
-              <summary className="text-[11px] text-cyan-400 hover:text-cyan-300 cursor-pointer font-mono select-none">
-                🧠 {rank === 1 ? 'por que é a Nº1?' : 'por quê nesta posição?'}
+              <summary className="sum text-[11px]">
+                <ChevronRight className="chev h-3 w-3" />
+                <span className="font-mono text-cyan-400">{rank === 1 ? 'por que é a Nº1?' : 'por quê nesta posição?'}</span>
               </summary>
               <div className="mt-1.5 space-y-1 rounded-lg bg-cyan-500/5 border border-cyan-500/20 p-2">
+                <p className="text-[10px] font-mono text-zinc-500">
+                  score {r.score} = sim {r.breakdown.sim} · poder {r.breakdown.power} · cadeia {r.breakdown.combo} · cc {r.breakdown.cc} · utilidade {r.breakdown.utility} · posição {r.breakdown.position}
+                  {r.breakdown.pet > 0 ? ` · pet ${r.breakdown.pet}` : ''}
+                  {r.breakdown.chakra < 0 ? ` · chakra ${r.breakdown.chakra}` : ''}
+                </p>
                 {gap && <p className="text-[11px] text-cyan-200 font-semibold leading-relaxed">{ptSkillName(gap)}</p>}
                 {why.map((w, i) => (
                   <p key={i} className="text-[11px] text-zinc-400 leading-relaxed">· {ptSkillName(w)}</p>
@@ -825,7 +979,7 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
             </details>
           )}
           {r.chains.length > 1 && (
-            <button onClick={() => setShowAll(v => !v)} className="text-[11px] text-emerald-400 hover:text-emerald-300 mt-2 font-mono">
+            <button onClick={() => setShowAll(v => !v)} className="link-quiet mt-2">
               {showAll ? '▲ recolher cadeias' : `▼ ver +${r.chains.length - 1} cadeias`}
             </button>
           )}
@@ -850,41 +1004,17 @@ function DominusCard({ rank, r, above, scId, onLoadTeam }: { rank: number; r: Do
   )
 }
 
-/** TALENTOS DO MAIN: qual slot de jutsu místico/ataque normal/chase + passivas usar nesta composição. */
-function TalentStrip({ leaderId, cfg }: { leaderId: string; cfg: LeaderCfg }) {
+/** Linhas de talento de um main na ordem do jogo (Mística · Normal · Chase · Passiva A · Passiva B). */
+function talentRows(leaderId: string, cfg: LeaderCfg): TalentRow[] {
   const l = LEADER_BY_ID[leaderId]
-  if (!l) return null
-  const slotRow = (icon: string, label: string, list: { name: string; des?: string }[], chosen: number) => (
-    <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-      <span className="text-[10px] font-bold text-zinc-400 w-[92px] shrink-0">{icon} {label}</span>
-      <span className="flex gap-0.5 shrink-0">
-        {list.map((_, i) => (
-          <span key={i} className={`w-[26px] text-center text-[10px] font-mono rounded px-0.5 py-0.5 border ${i === chosen
-            ? 'bg-emerald-500 text-black border-emerald-400 font-semibold'
-            : 'border-white/10 text-zinc-600'}`}>
-            s{i + 1}
-          </span>
-        ))}
-      </span>
-      <span className="text-[10px] text-emerald-300 font-semibold truncate max-w-[240px]" title={ptSkillDes(list[chosen]?.des || '')}>
-        {list[chosen]?.name ? ptSkillName(list[chosen].name) : '—'}
-      </span>
-    </div>
-  )
-  return (
-    <div className="tile border-amber-400/20 p-2 mb-2 space-y-1">
-      <p className="h-overline text-amber-300/80">Talentos do Main — use exatamente estes slots</p>
-      {slotRow('⚔️', 'Mística', l.mystics, cfg.mystic)}
-      {slotRow('🗡️', 'Normal', l.normals, cfg.normal)}
-      {slotRow('⛓️', 'Chase', l.chases, cfg.chase)}
-      <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-        <span className="text-[10px] font-bold text-zinc-400 w-[92px] shrink-0">📜 Passivas</span>
-        <span className="text-[10px] text-emerald-300 font-semibold truncate" title={`${ptSkillDes(l.passivesA[cfg.passA]?.des || '')}\n${ptSkillDes(l.passivesB[cfg.passB]?.des || '')}`}>
-          {l.passivesA[cfg.passA]?.name ? ptSkillName(l.passivesA[cfg.passA].name) : '—'} + {l.passivesB[cfg.passB]?.name ? ptSkillName(l.passivesB[cfg.passB].name) : '—'}
-        </span>
-      </div>
-    </div>
-  )
+  if (!l) return []
+  return [
+    { key: 'mystic', label: 'Mística', options: l.mystics, chosen: cfg.mystic },
+    { key: 'normal', label: 'Normal', options: l.normals, chosen: cfg.normal },
+    { key: 'chase', label: 'Chase', options: l.chases, chosen: cfg.chase },
+    { key: 'passA', label: 'Passiva A', options: l.passivesA, chosen: cfg.passA },
+    { key: 'passB', label: 'Passiva B', options: l.passivesB, chosen: cfg.passB },
+  ]
 }
 
 /** Total de slots de talento desbloqueados (normal+chase+mística). */

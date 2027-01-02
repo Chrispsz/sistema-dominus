@@ -1,14 +1,13 @@
 {
- "atBrt": "2027-01-01 18:46 BRT",
+ "atBrt": "2026-12-29 21:40 BRT",
  "smallSizes": 0,
- "emojis": 214,
+ "emojis": 234,
  "longTexts": 0,
- "colorFamilies": 9,
+ "colorFamilies": 8,
  "families": [
   "amber",
   "cyan",
   "emerald",
-  "orange",
   "purple",
   "red",
   "sky",

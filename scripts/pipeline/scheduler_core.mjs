@@ -10,16 +10,16 @@
 import { spawn } from 'child_process';
 import fs from 'fs';
 import { SCHEDULE } from './run.mjs';
-import { ROOT, PIPE, loadLive } from './lib.mjs';
+import { loadLive } from './lib.mjs';
 
-const LOG = `${PIPE}/scheduler.log`;
+const LOG = '/home/z/my-project/research/pipeline/scheduler.log';
 const lastFired = {}; // job -> 'YYYY-MM-DD HH:MM' BRT
 let busy = false; // nunca dois run.mjs concorrentes
 
 function log(msg) {
   const line = `[${new Date().toISOString()}] ${msg}`;
   if (process.stdout.isTTY) console.log(line);
-  fs.mkdirSync(PIPE, { recursive: true });
+  fs.mkdirSync('/home/z/my-project/research/pipeline', { recursive: true });
   fs.appendFileSync(LOG, line + '\n');
 }
 
@@ -67,7 +67,7 @@ function fire(job) {
   log(`⏰ job ${job.job} venceu (${job.timesBrt.join('/')} BRT)${lv?.campaign ? ` · CAMPANHA ${lv.campaign.firesDone ?? 0}/${lv.campaign.of} · restam ${lv.campaign.left}` : ''} → node ${args.join(' ')}`);
   busy = true;
   const out = fs.openSync(LOG, 'a');
-  const child = spawn('node', args, { cwd: ROOT, stdio: ['ignore', out, out] });
+  const child = spawn('node', args, { cwd: '/home/z/my-project', stdio: ['ignore', out, out] });
   child.on('exit', (code) => { busy = false; fs.closeSync(out); log(`job ${job.job} terminou com código ${code}`); });
 }
 

@@ -16,6 +16,39 @@ const GOLDEN_RULES = [
   ['Cadeia > raridade', 'time A/B com combo de 6 vence time S aleatório sem sinergia.'],
 ]
 
+// v7.46 BLOCO 4 — progressão da conta em 3 fases, 100% números MEDIDOS pelo
+// engine v7.46 (conta real: Main Raio nv19 sem invocação · Obito[沼之矛] · talentos
+// 拔刀斩/一闪/雷光奈落剑 · passivas A2/B1). % = nota / teto do cenário.
+const FASES: { titulo: string; quando: string; pool: string; linhas: [string, string, string][] }[] = [
+  {
+    titulo: 'FASE 1 — A/B fáceis + Obito (início, 56-81% do teto)',
+    quando: 'Servidor recém-aberto: 30 tiros no baú NORMAL liberam o baú de SS — guarde os demais (60 no total planejado).',
+    pool: 'Obito Lança do Pântano + Naruto B + Sakura B + Sasuke A + Shikamaru A',
+    linhas: [
+      ['Arena · Exame', 'Obito + Sasuke + Shikamaru', '166 · 84 (79% · 56%)'],
+      ['Farm · Guilda', 'Obito + Naruto + Sasuke', '167 · 164 (81% · 73%)'],
+    ],
+  },
+  {
+    titulo: 'FASE 2 — os S do baú por cenário (83-90% do teto)',
+    quando: 'Asuma[Kimono] (resgatado) + Konan sobe os 4 cenários · Deidara é ESPECIALISTA de Exame — os 2 S da caixa (160 frag).',
+    pool: 'Fase 1 + Asuma + Asuma[Kimono] + Konan + Deidara',
+    linhas: [
+      ['Arena · Farm · Guilda', 'Obito + Asuma[Kimono] + Konan', '181 · 181 · 203 (86% · 88% · 90%)'],
+      ['Exame', 'Obito + Konan + Deidara', '125 (83%)'],
+    ],
+  },
+  {
+    titulo: 'FASE 3 — SS do baú (100% do teto em 3 cenários)',
+    quando: 'Madara[终焉之战] vem GRÁTIS com qualquer SS · 1ª escolha = Menma · 2ª escolha = Pain[Seis Caminhos] · na guilda o Pain senta e entra o Asuma[Kimono] (S no lugar do SS!).',
+    pool: 'Fase 2 + Madara (grátis) + Menma + Pain[Seis Caminhos]',
+    linhas: [
+      ['Arena · Exame · Farm', 'Obito + Menma + Pain[Seis] — cadeia 13', '211 · 151 · 206 (100% ×3)'],
+      ['Guilda', 'Obito + Asuma[Kimono] + Menma', '219 (97% — teto 226 é com Madara[Edo·Liberado])'],
+    ],
+  },
+]
+
 const GLOSSARIO_TOOL: [string, string][] = [
   ['Chase', 'o golpe que "emenda" o combo quando um estado de movimento acontece (o jogo também chama de perseguição)'],
   ['Jutsu Místico', 'a habilidade FORTE do ninja — manual, custa chakra, tem recarga'],
@@ -89,6 +122,30 @@ export default function Guide() {
                 <li key={name}>▸ <b className="text-zinc-100">{name}:</b> {detail}</li>
               ))}
             </ul>
+          </div>
+
+          {/* v7.46 BLOCO 4 — progressão medida em 3 fases (Main Raio nv19 · Obito · sem invocação) */}
+          <div className="tile tile-active p-4 mt-2">
+            <p className="h-card mb-1">Progressão da conta — 3 fases (números medidos pelo engine)</p>
+            <p className="text-[10px] text-zinc-500 mb-3">Conta real modelada: Main Raio nv19 sem invocação · Obito Lança do Pântano · talentos 拔刀斩 / 一闪 / 雷光奈落剑 (passivas A2/B1) · posições Nº1-9 medidas, não inferidas · nota / teto por cenário.</p>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-2">
+              {FASES.map(f => (
+                <div key={f.titulo} className="tile p-3">
+                  <p className="text-[11px] font-bold text-emerald-300 leading-snug">{f.titulo}</p>
+                  <p className="text-[10px] text-zinc-400 mt-1 leading-snug">{f.quando}</p>
+                  <p className="text-[10px] text-zinc-600 mt-1 font-mono leading-snug">pool: {f.pool}</p>
+                  <div className="mt-2 space-y-1.5">
+                    {f.linhas.map(([cen, time, nota]) => (
+                      <div key={cen + time} className="rounded border border-white/[0.07] bg-white/[0.02] px-2 py-1.5">
+                        <p className="text-[10px] uppercase tracking-wider text-zinc-500">{cen}</p>
+                        <p className="text-[11px] text-zinc-200 font-medium leading-snug">{time}</p>
+                        <p className="text-[11px] text-amber-300 font-mono">{nota}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* 4. Glossário da ferramenta */}

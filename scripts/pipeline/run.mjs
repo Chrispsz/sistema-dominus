@@ -199,7 +199,7 @@ async function mainInner() {
     const r = await runAgent(state, id, AGENTS[id].fn);
     results.push(r);
     saveState(state); // persiste a cada agente (progresso parcial sobrevive a crashes)
-    const tag = r.ok ? '✓' : '✗';
+    const tag = r.skipped ? '~' : (r.ok ? '✓' : '✗');
     console.log(`[${tag}] ${id} (${r.attempts} tentativa(s)) — ${r.summary || r.error}`);
     for (const c of (r.changes || []).slice(0, 6)) console.log(`     · ${c}`);
   }

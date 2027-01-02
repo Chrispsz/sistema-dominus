@@ -18,6 +18,7 @@ const ROLE_META: Record<string, { icon: string }> = {
 function statusDot(run: Any) {
   if (!run) return <span className="text-slate-600 text-[10px]">aguardando</span>
   if (run.status === 'ok') return <span className="text-emerald-400 text-[10px] font-bold">✓ ok</span>
+  if (run.status === 'pulado') return <span className="text-sky-300 text-[10px] font-bold" title={run.skipped || 'capacidade ausente'}>~ pulado</span>
   return <span className="text-red-400 text-[10px] font-bold animate-pulse">✗ falha ×{run.consecutiveFails}</span>
 }
 
@@ -42,7 +43,7 @@ export default function Automation() {
 
   const runs = state.runs || {}
   const agents = Object.entries(runs)
-  const failing = agents.filter(([, r]) => (r as Any).status !== 'ok')
+  const failing = agents.filter(([, r]) => !['ok', 'pulado'].includes((r as Any).status))
   const cov = state.coverage || {}
   const qa = state.qa || { checks: [], total: 0, issues: 0 }
   const inbox = state.inbox || { news: [], codes: [], newNinjas: [] }
@@ -51,10 +52,10 @@ export default function Automation() {
   return (
     <div className="space-y-5">
       {/* Status — uma linha */}
-      <div className="border border-emerald-500/30 rounded-lg p-3 bg-stone-900/60 dominus-glow-line">
+      <div className="border border-emerald-500/30 rounded-lg p-3 bg-stone-900/60">
         <div className="flex flex-wrap items-center gap-2 justify-between">
           <div className="flex items-center gap-2 flex-wrap">
-            <h2 className="font-black font-mono tracking-wider text-emerald-400 dominus-glow text-sm">🤖 SISTEMA AUTÔNOMO</h2>
+            <h2 className="font-black font-mono tracking-wider text-emerald-400 text-sm">🤖 SISTEMA AUTÔNOMO</h2>
             {failing.length === 0 ? (
               <Badge className="bg-emerald-500 text-black font-black text-[10px]">OPERACIONAL</Badge>
             ) : (
@@ -79,13 +80,13 @@ export default function Automation() {
             const run = run0 as Any
             const role = ROLE_META[run.role?.toLowerCase?.() || ''] || ROLE_META['alimentação']
             return (
-              <div key={id} className={`border rounded-lg p-2.5 bg-stone-900/60 ${run.status === 'ok' ? 'border-stone-700/70' : 'border-red-500/40'}`}>
+              <div key={id} className={`border rounded-lg p-2.5 bg-stone-900/60 ${run.status === 'ok' || run.status === 'pulado' ? 'border-stone-700/70' : 'border-red-500/40'}`}>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-bold text-slate-100 truncate">{role.icon} {id}</span>
                   {statusDot(run)}
                 </div>
                 <p className="text-[10px] text-slate-400 leading-snug mt-0.5">{AGENT_DESC[id]}</p>
-                <p className="text-[9px] font-mono text-slate-500 mt-1 truncate">
+                <p className="text-[10px] font-mono text-slate-500 mt-1 truncate">
                   {run.atBrt} · {run.ms ? `${(run.ms / 1000).toFixed(1)}s` : '—'}{(run.changes || [])[0] ? ` · ${run.changes[0]}` : ''}
                 </p>
               </div>
@@ -101,7 +102,7 @@ export default function Automation() {
           {(state.jobs || []).map((j: Any) => (
             <div key={j.job} className="rounded-lg border border-stone-700 bg-stone-800/40 px-2.5 py-1.5">
               <p className="text-[11px] font-bold text-emerald-300 font-mono">{j.job}</p>
-              <p className="text-[9px] text-slate-500 font-mono">{j.timesBrt.join(' · ')}</p>
+              <p className="text-[10px] text-slate-500 font-mono">{j.timesBrt.join(' · ')}</p>
             </div>
           ))}
         </div>

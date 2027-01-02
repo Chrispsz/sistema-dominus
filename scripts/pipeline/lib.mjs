@@ -107,10 +107,14 @@ export function saveState(state) {
 
 /** Registra o resultado de um agente no ledger (histórico de 12 execuções) */
 export function recordRun(state, agentId, result, attempts) {
+  // v7.37 — status 'pulado': capacidade ausente (ex.: bun não instalado no
+  // host) NÃO é defeito. O agente retorna { ok: true, skipped: 'motivo' } e o
+  // ledger registra 'pulado' com o motivo nomeado — zero falha consecutiva.
   const run = {
     at: new Date().toISOString(),
     atBrt: brtNow(),
-    status: result.ok ? 'ok' : 'falha',
+    status: result.skipped ? 'pulado' : (result.ok ? 'ok' : 'falha'),
+    skipped: result.skipped || '',
     attempts,
     ms: result.ms || 0,
     changes: result.changes || [],

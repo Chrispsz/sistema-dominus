@@ -170,6 +170,7 @@ export function leaderChases(team: Team): ChaseSkill[] {
 
 export const STATE_KD = '30000053' // 倒地 DER
 export const STATE_KB = '30000056' // 击退 REP
+export const STATE_FLA = '30000055' // 大浮空 FLA
 
 /**
  * v7.33-CLÃ — gatilho de CLÃ/秘传 decifrado do TEXTO OFICIAL (5 chases no banco):
@@ -304,6 +305,9 @@ export function buildChains(team: Team, extraChaseBudget = 0, actionOrder: numbe
         if (chainDied) break
         if (!fired) {
           // QUEDA: 击退 sem perseguidor → o alvo bate no chão e fica 倒地 (elo invisível).
+          // v7.54 (31/12) — HIPÓTESE R11 TESTADA E REFUTADA: “大浮空 sem perseguidor cai → 倒地”
+          // quebraria o rodapé real [14,35,2] (jogo mostra 3: 一闪→奈落剑→吹飞(FLA)→FIM,
+          // sem queda). 小浮空/大浮空 sem perseguidor = o alvo se levanta e a cadeia MORRE.
           if (ev.s === STATE_KB && drops < 3) { drops++; queue.unshift({ s: STATE_KD, clans: ev.clans }) }
         }
       }
@@ -387,6 +391,7 @@ export type ScenarioId =
   | 'abWolves' | 'kyuubi1' | 'kyuubi2' | 'kyuubi3' | 'phantom' | 'guildboss'
 export interface Scenario {
   id: ScenarioId; name: string; icon: string; desc: string
+  short?: string // rótulo compacto p/ pills (mobile)
   modes: string[]; tips: string[]
   weights: { chain: number; hits: number; control: number; dot: number; aoe: number; heal: number; chakra: number; power: number }
   gradeCap?: string[] // restrição de raridade p/ iniciante
@@ -394,6 +399,7 @@ export interface Scenario {
 export const SCENARIOS: Scenario[] = [
   {
     id: 'arena', name: 'Duelo (PvP)', icon: '⚔️',
+    short: 'Duelo (PvP)',
     desc: 'Arena, Duelo Ranqueado e confrontos contra outros jogadores.',
     modes: ['Arena', 'Duelo Ranqueado', 'Guerra de Vilas', 'Org. Confronto'],
     tips: ['Controle (Imobilizado/Confusão/Selo) decide lutas', 'Cadeias curtas e rápidas com pouco custo de chakra', 'Deixe o iniciador mais rápido com o golpe inicial'],
@@ -401,6 +407,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'exam', name: 'Exame Ninja / Chefe', icon: '🏆',
+    short: 'Exame / Chefe',
     desc: 'Torre do Exame Ninja, Bosses de mundo e chefes de elite (alvo único).',
     modes: ['Exame Ninja', 'Boss Mundial', 'Elite das Sombras', 'Invasão de Organização'],
     tips: ['Máxima cadeia de perseguições no alvo único', 'Dano concentrado > área', 'Ignição/Veneno escalam bem em lutas longas'],
@@ -408,6 +415,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'farm', name: 'PvE / Eventos', icon: '🌀',
+    short: 'PvE / Eventos',
     desc: 'Limpeza de fases, elites diários e eventos com vários inimigos.',
     modes: ['Campanha', 'Elite Diário', 'Eventos de Horda', 'Missões Diárias'],
     tips: ['ÓTIMAs em área (小队/全体) limpam ondas inteiras', 'Cadeias com múltiplos alvos rendem estrelas', 'Priorize custo baixo de chakra para virar o round'],
@@ -415,20 +423,23 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'guildboss', name: 'Chefe da Guilda', icon: '🏰',
-    desc: 'Chefe semanal da organização: HP gigante COMPARTILHADO pelos membros — o dano acumulado do time decide a recompensa da semana.',
-    modes: ['Chefe da Organização', 'Invasão da Guilda', 'Guerra de Organizações'],
+    short: 'Chefe da Guilda',
+    desc: 'Chefe semanal da organização: HP gigante COMPARTILHADO pelos membros — o dano acumulado do time decide a recompensa da semana. ATENÇÃO: NÃO é a GGN (Grande Guerra Ninja) — a GGN é o PVP da guilda (times de 3 lutando por cada espaço, espírito de arena); aqui é o CHEFE único de HP compartilhado.',
+    modes: ['Chefe da Organização (HP compartilhado)', 'GGN = PVP de guilda (use Duelo)', 'Invasão da Guilda'],
     tips: ['Dano ACUMULADO rege — sustain para sobreviver os 10 turnos vale tanto quanto dano bruto', 'Veneno/Ignição e crescimento por rodada (Svaha, 仙法) brilham em lutas longas', 'Imune a controle: cadeia de chase + mística frequente é o caminho'],
     weights: { chain: 2.2, hits: 1.0, control: 3, dot: 9, aoe: 0, heal: 6, chakra: 0.2, power: 7 },
   },
   {
     id: 'survival', name: 'Sobrevivência', icon: '🛡️',
-    desc: 'Prova de Sobrevivência: várias lutas seguidas com a vida mantida.',
+    short: 'Sobrevivência',
+    desc: 'Prova de Sobrevivência (生存探险 — Exploração de Sobrevivência): várias lutas seguidas com a vida mantida — NINGUÉM pode morrer, resistência e cura seguram o time.',
     modes: ['Prova de Sobrevivência', 'Defesa Infinita', 'Expedições'],
     tips: ['Cura e escudos valem mais que dano bruto', 'Controle evita dano desnecessário entre rounds', 'Veneno/Ignição matam sem gastar recursos'],
     weights: { chain: 1.2, hits: 0.5, control: 10, dot: 6, aoe: 2, heal: 16, chakra: 0.2, power: 4 },
   },
   {
     id: 'beginner', name: 'Conta Nova', icon: '🌱',
+    short: 'Conta Nova',
     desc: 'Melhor formação com o pool restrito do começo (B/A que a conta já tem). O teste é a ARENA de iniciante: espelho do meta com iniciativa ida e volta — NÃO a onda de PVE. Para campanha/story, use a aba PvE / Eventos.',
     modes: ['Primeiros dias', 'Conta nova', 'Poucos ninjas'],
     tips: ['O engine escolhe o ABSOLUTO melhor dentro do que a conta possui', 'Time 7 (Naruto/Sasuke/Sakura) é a base perfeita de partida', 'Foque em 1 líder e evolua os talentos dele'],
@@ -437,13 +448,15 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'fukuru', name: 'Masmorra do Gato (Fukurukumaru)', icon: '🐱',
+    short: 'Gato',
     desc: 'Masmorra do Gato — paga RYOS (dinheiro). NÍVEIS (5 TURNOS): derrotou o gato, acabou (sem score). Liberado o MODO INFINITO (10 TURNOS): o gato VOLTA ao ser derrotado — 10 turnos para o MÁXIMO de dano no chefe de HP gigante (imune a controle), e no topo ainda vem o INFERNO (Purgatório). RANKING SEMANAL paga CUPONS no reset de segunda. Só o combo infinito vence.',
     modes: ['Níveis (5 turnos) → Infinito (10 turnos) → Inferno', 'Infinito = 10 turnos de score', 'Ranking semanal → cupons'],
     tips: ['Combo infinito = autômato fechado: a cadeia volta ao mesmo estado e recomeça com relés sobrando', 'Invocações de limiar (5/10/20/30 combos) convertem volume de hits em dano em área', 'Amplicadores de chase (+N) e crescimento por rodada escalam cada rodada — controle é inútil aqui'],
     weights: { chain: 3.0, hits: 1.4, control: 0.5, dot: 5, aoe: 2, heal: 1, chakra: 0.2, power: 5 },
   },
   {
-    id: 'abWolves', name: 'Masmorra do Lobo (Infinito)', icon: '🐺',
+    id: 'abWolves', name: 'Masmorra do Lobo', icon: '🐺',
+    short: 'Lobo',
     desc: 'Masmorra do Lobo — paga COMIDA (no jogo CN é a "prova de EXP": comida é o EXP dos ninjas — não existe masmorra de EXP separada). NÍVEIS (5 TURNOS): derrotou o lobo, acabou (sem score). MODO INFINITO (10 TURNOS): cada lobo abatido é seguido de outro — 10 turnos para abater o MÁXIMO com o time de pé, e no topo ainda vem o INFERNO (Purgatório). RANKING SEMANAL paga CUPONS no reset de segunda. Doutrina BR: carry POR ÚLTIMO, suportes buffando antes.',
     modes: ['Níveis (5 turnos) → Infinito (10 turnos) → Inferno', 'Infinito = 10 turnos de score', 'Ranking semanal → cupons'],
     tips: ['Carry (estilo Gengetsu) entra POR ÚLTIMO: recebe os buffs dos suportes e carrega o placar', 'Matilha batendo junto: quem AGUENTA pontua, não quem mata 1 lobo rápido', 'ÓTIMAs em área atinge o bando inteiro; invocação Panda amplifica o farm (Cão p/ iniciantes)'],
@@ -451,6 +464,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'kyuubi1', name: 'Nove-Caudas · Fase 1', icon: '🦊',
+    short: 'Nove-Caudas F1',
     desc: 'Batalha das Nove-Caudas (2 tentativas/dia, dano ACUMULADO = recompensa + ranking). AURA da fase 1: dano de PERSEGUIÇÃO +500% — cadeia enorme é o único caminho.',
     modes: ['Fase 1 · chase +500%', 'Dano acumulado', 'Ranking por fase'],
     tips: ['REQUISITO da fase: perseguições em volume — quem tem +chases no time multiplica tudo por 6', 'Ninjas que AUMENTAM perseguições do esquadrão (chase +N) valem ouro aqui', 'Mata a fase 1 rápido: cada fase muda a regra do jogo'],
@@ -458,6 +472,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'kyuubi2', name: 'Nove-Caudas · Fase 2', icon: '🥊',
+    short: 'Nove-Caudas F2',
     desc: 'AURA da fase 2: ATAQUE NORMAL +100% e o chefe fica IMUNE a chase — a cadeia causa ZERO. Times de normais extras (e quem cresce) vencem.',
     modes: ['Fase 2 · normal +100%', 'Imune a chase', 'Troca de doutrina'],
     tips: ['REQUISITO da fase: chase NÃO funciona — leve o time de normais extras', 'Amplicadores de ataque normal (normal +N do esquadrão) dobram o fluxo', 'Suportes que crescem o ataque próprio continuam escalando'],
@@ -465,6 +480,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'kyuubi3', name: 'Nove-Caudas · Fase 3', icon: '💥',
+    short: 'Nove-Caudas F3',
     desc: 'AURA da fase 3: JUTSU MÍSTICO +1000% e imune a chase — estourar o jutsu místico de maior coeficiente (e fazê-lo crescer) é o único caminho para o topo do ranking.',
     modes: ['Fase 3 · jutsu místico +1000%', 'Imune a chase', 'Burst de jutsu místico'],
     tips: ['REQUISITO da fase: jutsu místico de alto coeficiente disparando TODO round', 'Chakra enxuto + recargas baixas mantêm o ritmo de jutsu místico', 'Crescimento (acúmulo) empilha com a aura — cada rodada vale mais'],
@@ -472,6 +488,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'phantom', name: 'Masmorra dos Ninjas (Phantom)', icon: '🧩',
+    short: 'Ninjas (Phantom)',
     desc: 'Masmorra dos Ninjas — paga FRAGMENTOS de ninja. NÍVEIS (5 TURNOS): derrotou, acabou (sem score). MODO INFINITO (10 TURNOS): ondas de elite não param — a próxima entra na hora que cai a anterior, 10 turnos para limpar o MÁXIMO (ideal 1 turno por onda), e no topo ainda vem o INFERNO (Purgatório). RANKING SEMANAL paga CUPONS no reset.',
     modes: ['Níveis (5 turnos) → Infinito (10 turnos) → Inferno', 'Infinito = 10 turnos de score', 'Ranking semanal → cupons'],
     tips: ['Elite com chase de verdade: cadeia e interrupt dos dois lados', 'Limpar a onda no 1º turno mantém a pontuação no teto — tempo é score', 'Fragmentos compram NINJA: priorize os que completam o seu time de farm'],

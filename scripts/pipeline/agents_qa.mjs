@@ -2,10 +2,11 @@
 // DOMINUS AGENTS — parte 2: POLIMENTO E QUALIDADE
 //  - qa-tests          : valida schemas, integridade do grafo de chases, consistência
 //  - translate-audit   : cobertura CN→PT + autopreenchimento conservador de nomes
-//  - completeness-scan : personagens da OBRA vs banco do jogo (checklist fixo)
+//  - completeness-scan : régua de VARIANTE (simulador oficial + estação admin vs banco)
+//                        + checklist informativo da OBRA vs banco do jogo
 // ============================================================
 import fs from 'fs';
-import { readJson, writeJson, brtNow, brief, PIPE, DATA } from './lib.mjs';
+import { readJson, writeJson, brtNow, brief, PIPE, DATA, RESEARCH, exists } from './lib.mjs';
 
 // ==================================================================
 // AGENTE 4 — qa-tests
@@ -194,6 +195,57 @@ const FRANCHISE = [
   ['Denki', '电气'], ['Iwabee', '岩部'], ['Metal Lee', '金属李'], ['Sumire', '堇'],
 ];
 
+// v7.46 — normalização de nome CN: 【】≡[], NFKC, sem espaços (a régua de
+// variante depende disso: "迈特凯[忍界大战]" (print) ≡ "凯【忍界大战】" (banco)
+// já que o prefixo de sobrenome não faz parte do nome oficial do jogo).
+const normName = (s) => String(s || '').replace(/[【】]/g, (m) => (m === '【' ? '[' : ']')).normalize('NFKC').replace(/\s+/g, '');
+
+// v7.46 BLOCO 1 — régua de VARIANTE. A régua antiga checava PERSONAGEM
+// ("凯" existe? sim → Guy coberto) e nunca alarmava uma VARIANTE nova.
+// A nova régua diffa a lista completa do SIMULADOR OFICIAL (mesma fonte que o
+// motor espelha: getFormList) e da ESTAÇÃO ADMIN (getNinjaList, mais recente)
+// contra o banco, VARIANTE A VARIANTE, por id oficial (ingameId) e por nome.
+function variantRuler(ninjas) {
+  const leaders = readJson(`${DATA}/leaders.json`);
+  const byIngame = new Map(), byName = new Map(), byBankId = new Map();
+  for (const n of ninjas) {
+    if (n.ingameId) byIngame.set(String(n.ingameId), n);
+    byName.set(normName(n.name), n);
+    byBankId.set(String(n.id), n);
+  }
+  const leaderIds = new Set(leaders.map((l) => String(l.id)));
+
+  const missing = [], nameFixes = [];
+  // ---- fonte 1: estação admin (getNinjaList · research/pipeline) ----
+  const adminFile = `${PIPE}/admin_ninja_list_latest.jsonp`;
+  if (exists(adminFile)) {
+    const raw = fs.readFileSync(adminFile, 'utf8');
+    const m = raw.match(/getNinjaList\((.*)\)\s*$/s);
+    const list = m ? JSON.parse(m[1]).list : [];
+    for (const e of list) {
+      const oid = String(e.rzwyID || '');
+      const nm = normName(e.rzmc);
+      if (byIngame.has(oid) || byName.has(nm)) continue;
+      if (leaderIds.has(oid)) continue; // mains vivem em leaders.json
+      missing.push({ source: 'admin', id: oid, name: e.rzmc, grade: e.rzpj || '', release: e.rzsxsj || '' });
+    }
+  }
+  // ---- fonte 2: simulador oficial (getFormList · research/ninja_list_clean.json) ----
+  const simFile = `${RESEARCH}/ninja_list_clean.json`;
+  if (exists(simFile)) {
+    const sim = readJson(simFile);
+    for (const e of sim) {
+      const sid = String(e.id || '');
+      const nm = normName(e.name);
+      if (byBankId.has(sid) || byName.has(nm)) continue;
+      if (leaderIds.has(sid)) continue; // 5 mains (62-66): 疾风舞者/黑夜之刃/碧蓝之牙/红莲之瞳/赤色岩拳
+      missing.push({ source: 'sim', id: sid, name: e.name, grade: e.game_grade || '', release: '' });
+    }
+  }
+  // ---- resgate de nome: variante com nome ≡ mas sobrenome à frente? (nada automático: só reportar) ----
+  return { missing, nameFixes };
+}
+
 export async function completenessScan(state) {
   const ninjas = readJson(`${DATA}/ninjas.json`);
   const releases = readJson(`${DATA}/releases.json`);
@@ -209,19 +261,37 @@ export async function completenessScan(state) {
       inGame.push({ pt, cn, variants: Math.max(variants, 1) });
     } else missing.push({ pt, cn, inCalendar: cn ? relBlob.includes(cn) : false });
   }
+
+  // ---- v7.46: régua de VARIANTE (a régua que fecha a classe de buraco) ----
+  const variant = variantRuler(ninjas);
+  const variantMissing = variant.missing;
+  const variantOk = variantMissing.length === 0;
+
   const report = {
     ranAt: brtNow(), checklistSize: FRANCHISE.length,
     inGame: inGame.length, missing: missing.length,
     missingList: missing.slice(0, 40),
     variantsSum: inGame.reduce((s, x) => s + x.variants, 0),
+    // régua nova — toda variante oficial ausente do banco, com ID e nome CN
+    variantRule: {
+      ranAt: brtNow(),
+      missingFromBank: variantMissing,
+      missingCount: variantMissing.length,
+      ok: variantOk,
+      note: 'régua por VARIANTE contra a lista do simulador oficial (getFormList) + estação admin (getNinjaList) · mains (62-66) contam em leaders.json, não no banco',
+    },
   };
   state.completeness = report;
   writeJson(`${PIPE}/completeness_report.json`, report);
 
   const notable = missing.filter((m) => !m.inCalendar).slice(0, 6).map((m) => m.pt);
+  const vList = variantMissing.slice(0, 8).map((v) => `${v.id} ${v.name}`).join(' · ');
   return {
-    ok: true,
-    changes: [`checklist da obra: ${inGame.length}/${FRANCHISE.length} presentes no jogo CN`],
-    summary: `em jogo: ${inGame.length} · fora: ${missing.length} · maior cobertura: ${report.variantsSum} variantes${notable.length ? ` · ausentes notáveis: ${notable.join(', ')}` : ''}`,
+    ok: variantOk, // régua de variante é o gate; checklist da obra segue informativo
+    changes: [
+      `checklist da obra: ${inGame.length}/${FRANCHISE.length} presentes no jogo CN`,
+      `régua de VARIANTE: ${variantMissing.length} variante(s) oficial(is) ausente(s) do banco${vList ? ` — ${vList}` : ' — banco em paridade com simulador+admin'}`,
+    ],
+    summary: `em jogo: ${inGame.length} · fora: ${missing.length} · variantes: ${report.variantsSum} · régua variante: ${variantOk ? '0 buraco' : `${variantMissing.length} ausente(s)`}`,
   };
 }

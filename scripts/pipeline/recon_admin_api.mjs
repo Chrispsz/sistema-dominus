@@ -106,7 +106,6 @@ const report = {
   totalAtivos: Object.keys(hits).length,
   endpoints: found,
 };
-const REPO_ROOT = new URL('../../', import.meta.url).pathname;
-fs.writeFileSync(`${REPO_ROOT}research/admin_api_recon.json`, JSON.stringify(report, null, 1));
+fs.writeFileSync('/home/z/my-project/research/admin_api_recon.json', JSON.stringify(report, null, 1));
 console.log(`sondados: ${seen.size} | ativos: ${Object.keys(hits).length}`);
 for (const [u, v] of Object.entries(hits)) console.log(`  [${v.kind}] ${v.size}B ${u}`);

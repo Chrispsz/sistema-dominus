@@ -170,8 +170,40 @@
  },
  "releaseCalendar": {
   "title": "Calendário oficial de lançamentos 2026 (fonte: estação oficial do jogo)",
-  "note": "Datas CN; subtraia 11h para Brasília. hqfs = método de obtenção.",
+  "note": "Datas CN; subtraia 11h para Brasília. hqfs = método de obtenção. 合服 (fusão de servidores) em 28/12 — RESETA o ranking: relevante para o meta da arena.",
   "entries": [
+   {
+    "date": "18/12/2026",
+    "pt": "Hiruzen Sarutobi (Bastões Vajra)",
+    "cn": "猿飞日斩[金刚乱棒]",
+    "grade": "SS",
+    "how": "Expedição Ninja — passe (远征战令 · anúncio pub. 30/11)",
+    "status": "AO VIVO"
+   },
+   {
+    "date": "01/12/2026",
+    "pt": "Mestre Xiao Jin (小金老师)",
+    "cn": "小金老师",
+    "grade": "S",
+    "how": "Recrutamento Limitado (banner de dezembro)",
+    "status": "encerrado"
+   },
+   {
+    "date": "13/11/2026",
+    "pt": "Madara Uchiha (Batalha Final)",
+    "cn": "宇智波斑[终焉之战]",
+    "grade": "SS",
+    "how": "Recrutamento do Selo",
+    "status": "encerrado"
+   },
+   {
+    "date": "01/11/2026",
+    "pt": "Jūgo (Baile de Máscaras)",
+    "cn": "重吾[化妆舞会]",
+    "grade": "S",
+    "how": "Recrutamento de Evento",
+    "status": "encerrado"
+   },
    {
     "date": "01/10/2026",
     "pt": "Hanabi Hyuga [Fada]",

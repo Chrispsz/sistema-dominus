@@ -14,7 +14,7 @@
 // ============================================================
 import { spawn } from 'child_process';
 import fs from 'fs';
-import { ROOT, PIPE, loadLive } from './lib.mjs';
+import { PIPE, loadLive } from './lib.mjs';
 
 const LOG = `${PIPE}/worker.log`;
 const HB = `${PIPE}/worker_heartbeat.json`;
@@ -41,7 +41,7 @@ function fireRound() {
     const t0 = Date.now();
     let out;
     try { out = fs.openSync(LOG, 'a'); } catch { out = 'ignore'; }
-    const child = spawn('node', args, { cwd: ROOT, stdio: ['ignore', out, out], env: { ...process.env, DOMINUS_WORKER: '1' } });
+    const child = spawn('node', args, { cwd: '/home/z/my-project', stdio: ['ignore', out, out], env: { ...process.env, DOMINUS_WORKER: '1' } });
     child.on('exit', (code) => {
       const secs = Math.round((Date.now() - t0) / 1000);
       log(`■ rodada terminou em ${secs}s (código ${code})`);

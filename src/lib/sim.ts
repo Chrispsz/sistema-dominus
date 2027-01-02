@@ -22,7 +22,7 @@
 // não a ORDENAÇÃO (todos os times passam pela mesma função).
 // ============================================================
 import { KitSkill, UnitKit, relayChases } from './kit'
-import { STATE_KB, STATE_KD } from './nol'
+import { STATE_KB, STATE_KD, STATE_FLA } from './nol'
 
 export interface SimUnit {
   id: string; name: string; row: 0 | 1 | 2 // 0=FRENTE 1=MEIO 2=FUNDO
@@ -51,6 +51,10 @@ export interface EnemySpec {
   aura?: { chase?: number; normal?: number; mystic?: number }
   /** Referência de normalização p/ cenários de DANO ACUMULADO (default = maxHp). */
   refHp?: number
+  /** v8.4 — HORDAS QUE SE REERGUEM (Lobo/Phantom INFINITO do jogo): a cada
+   *  pacote derrotado, um novo pacote completo entra no turno seguinte até
+   *  acabarem os pacotes ou os turnos. 0/undefined = comportamento antigo. */
+  respawnPacks?: number
 }
 
 export interface SimReport {
@@ -76,6 +80,9 @@ export interface SimReport {
    *  nosso kit — substitui "X% de vida" nas notas, que dependia do dano
    *  do inimigo = dado que não possuímos). */
   healDone: number
+  /** v8.4 — inimigos ABATIDOS na batalha inteira (soma dos pacotes de horda;
+   *  sem hordas = os mortos do pacote único). Régua de volume do Lobo/Phantom. */
+  killsTotal: number
 }
 
 // ---------------- Escalas calibradas ----------------
@@ -232,6 +239,10 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
   const enemyChases = mkRelay(enemy.units)
   const ourLive = ours.units.map(u => newLive(u))
   const enemyLive = enemy.units.map(u => newLive(u, enemy.aura))
+  // v8.4 — hordas que se reerguem (Lobo/Phantom INFINITO): pacotes extras + abates
+  const packSize = enemy.units.reduce((a, u) => a + (u.hpMax > 0 ? 1 : 0), 0)
+  let packsLeft = enemy.respawnPacks ?? 0
+  let hordeKills = 0
 
   // auras passivas de 连击率/忍术 do time (enquanto o dono está vivo)
   const auraCombo = (units: SimUnit[], live: LiveState[]) =>
@@ -389,6 +400,8 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
       if (!fired) {
         // v7.26 REGRA DO JOGO: 击退 (REP) não perseguido → o alvo CAI e fica 倒地
         // (DER) e a cadeia continua — elo invisível (sem golpe, sem dano, sem combo).
+        // v7.54 (31/12): hipótese “大浮空 também cai” TESTADA E REFUTADA pelo rodapé
+        // real [14,35,2] (jogo: 3 golpes, FLA sem perseguidor encerra). Só REP cai.
         if (p.state === STATE_KB) {
           const drops = p.__drops || 0
           if (drops < 3) { pending.unshift({ target: p.target, state: STATE_KD, __drops: drops + 1, clans: p.clans }); continue }
@@ -639,7 +652,15 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
 
     const enemyDead = enemyLive.every((st, k) => st.hp <= 0 || enemy.units[k].hpMax <= 0)
     const weDead = ourLive.every((st, k) => st.hp <= 0 || ours.units[k].hpMax <= 0)
-    if (enemy.mode === 'damage') { if (round >= enemy.maxRounds) break }
+    // v8.5 — VERDADE-JOGO da tela 赏金试炼 (print 01/01/2027): no 无限/炼狱 o
+    // 福禄丸 VOLTA a cada derrota (“福禄丸会不断刷新，共10回合”). O respawn agora
+    // vale para TODO modo com respawnPacks — incluindo 'damage' (o Gato).
+    if (enemyDead && packsLeft > 0) {
+      packsLeft--
+      hordeKills += packSize
+      for (let i = 0; i < enemyLive.length; i++) enemyLive[i] = newLive(enemy.units[i], enemy.aura)
+    }
+    else if (enemy.mode === 'damage') { if (round >= enemy.maxRounds) break }
     else if (enemy.mode === 'survive') { if (round >= enemy.maxRounds || weDead) break }
     else if (enemyDead || weDead) break
   }
@@ -674,5 +695,6 @@ export function simulateBattle(ours: SimSide, enemy: EnemySpec): SimReport {
     enemyCcRounds,
     mysticsCast,
     healDone: ourTally.heal,
+    killsTotal: hordeKills + enemyLive.filter((st, k) => st.hp <= 0 && enemy.units[k].hpMax > 0).length,
   }
 }

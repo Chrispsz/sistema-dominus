@@ -1,5 +1,5 @@
 {
- "ranAt": "2027-01-01 18:45 BRT",
+ "ranAt": "2026-12-29 21:45 BRT",
  "checklistSize": 143,
  "inGame": 100,
  "missing": 43,
@@ -205,5 +205,12 @@
    "inCalendar": false
   }
  ],
- "variantsSum": 379
+ "variantsSum": 385,
+ "variantRule": {
+  "ranAt": "2026-12-29 21:45 BRT",
+  "missingFromBank": [],
+  "missingCount": 0,
+  "ok": true,
+  "note": "régua por VARIANTE contra a lista do simulador oficial (getFormList) + estação admin (getNinjaList) · mains (62-66) contam em leaders.json, não no banco"
+ }
 }

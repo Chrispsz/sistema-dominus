@@ -1,14 +1,12 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Badge } from '@/components/ui/badge'
-import { Zap, LayoutGrid, Workflow, Package, Radar, BookOpen, GraduationCap, HardDrive } from 'lucide-react'
+import { Zap, Workflow, Package, Radar, BookOpen } from 'lucide-react'
 import Simulator from '@/components/nol/simulator'
 import Roster from '@/components/nol/roster'
 import Dominus from '@/components/nol/dominus'
 import Intel from '@/components/nol/intel'
 import NinjaDatabase from '@/components/nol/database'
-import Guide from '@/components/nol/guide'
 import { Team, LEADERS, DEFAULT_LEADER_CFG, NINJA_BY_ID, NINJAS, PETS } from '@/lib/nol'
 import { DominusAccount, DEFAULT_ACCOUNT, unlockedAtLevel } from '@/lib/dominus'
 
@@ -58,12 +56,11 @@ function makeTeam(
 }
 
 const TAB_META: Record<string, { icon: React.ReactNode; label: string }> = {
-  dominus: { icon: <Zap className="h-3.5 w-3.5" />, label: 'Dominus' },
-  sim: { icon: <Workflow className="h-3.5 w-3.5" />, label: 'Simulador' },
-  roster: { icon: <Package className="h-3.5 w-3.5" />, label: 'Minha Conta' },
-  intel: { icon: <Radar className="h-3.5 w-3.5" />, label: 'Intel' },
-  db: { icon: <BookOpen className="h-3.5 w-3.5" />, label: 'Ninjas' },
-  guide: { icon: <GraduationCap className="h-3.5 w-3.5" />, label: 'Guia' },
+  dominus: { icon: <Zap className="h-4 w-4" />, label: 'Dominus' },
+  sim: { icon: <Workflow className="h-4 w-4" />, label: 'Simulador' },
+  roster: { icon: <Package className="h-4 w-4" />, label: 'Conta' },
+  intel: { icon: <Radar className="h-4 w-4" />, label: 'Intel' },
+  db: { icon: <BookOpen className="h-4 w-4" />, label: 'Ninjas' },
 }
 
 export default function Home() {
@@ -71,6 +68,9 @@ export default function Home() {
   const [team, setTeam] = useState<Team>(() => makeTeam('63', ['1', '2', '3']))
   const [ownedIds, setOwnedIds] = useState<string[]>([])
   const [account, setAccount] = useState<DominusAccount>(DEFAULT_ACCOUNT)
+  // v7.46 BLOCO 3 — presets nomeados do pool (viajam dentro de nol-ui-v1:
+  // allowlist de chaves preservada — nada de chave nova no localStorage)
+  const [presets, setPresets] = useState<Record<string, string[]>>({})
   const [loaded, setLoaded] = useState(false)
   const uiHydratedRef = useRef(false)
 
@@ -95,8 +95,9 @@ export default function Home() {
         // contínuo, você só atualiza o que mudou na conta.
         const ui = localStorage.getItem(UI_KEY)
         if (ui) {
-          const parsed = JSON.parse(ui) as { tab?: string }
+          const parsed = JSON.parse(ui) as { tab?: string; presets?: Record<string, string[]> }
           if (parsed?.tab) setTab(parsed.tab)
+          if (parsed?.presets && typeof parsed.presets === 'object') setPresets(parsed.presets)
         }
       } catch { /* ignore */ }
       uiHydratedRef.current = true
@@ -115,9 +116,17 @@ export default function Home() {
 
   useEffect(() => {
     if (uiHydratedRef.current) {
-      try { localStorage.setItem(UI_KEY, JSON.stringify({ tab })) } catch { /* ignore */ }
+      try { localStorage.setItem(UI_KEY, JSON.stringify({ tab, presets })) } catch { /* ignore */ }
     }
-  }, [tab])
+  }, [tab, presets])
+
+  // Servidor privado: ninja forte é fácil de pegar — marca TODO o catálogo como
+  // seu de uma vez (352 ids → localStorage nol-owned-v1). O engine fica sem
+  // filtro de aquisição: pool = banco inteiro, como o dono pediu (v7.40).
+  const markAllOwned = () => setOwnedIds(NINJAS.map(n => n.id))
+
+  // v7.46 BLOCO 3 — preset do pool: salva o snapshot atual com nome amigável
+  const savePreset = (name: string, ids: string[]) => setPresets(p => ({ ...p, [name]: ids }))
 
   const setMainLevel = (lv: number) => {
     setAccount(a => ({ ...a, mainLevel: lv, unlocked: unlockedAtLevel(lv) }))
@@ -142,43 +151,36 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground dominus-bg">
-      {/* Header — Linear: uma linha, hairline border, foco no conteúdo */}
+      {/* v8.1 Header — uma linha, um chip de status: o resto vive nas abas */}
       <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-background/80 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-4 md:px-6 h-14 flex items-center gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500 shadow-[0_0_16px_rgba(16,185,129,0.35)]">
-              <Zap className="h-4 w-4 text-background" strokeWidth={2.5} />
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-orange-500 shadow-[0_0_16px_rgba(224,127,63,0.45)]">
+              <Zap className="h-4 w-4 text-[#1a0f06]" strokeWidth={2.5} />
             </span>
             <div className="leading-none min-w-0">
               <h1 className="text-[15px] font-semibold tracking-[-0.01em] text-zinc-100 truncate">
-                Sistema <span className="text-emerald-400">Dominus</span>
+                Sistema <span className="text-orange-300">Dominus</span>
               </h1>
-              <p className="hidden sm:block text-[10px] text-zinc-500 tracking-wide mt-1 font-mono">
-                CHASE ENGINE · INTEL · META — NARUTO OL (CN)
+              <p className="hidden sm:block text-[10px] text-zinc-500 tracking-wide mt-1 font-mono truncate">
+                CHASE ENGINE · INTEL · META — NARUTO OL
               </p>
             </div>
           </div>
-          <div className="ml-auto flex items-center gap-1.5">
-            <Badge variant="outline" className="hidden lg:inline-flex border-white/[0.08] bg-white/[0.03] text-zinc-400 text-[10px] font-medium rounded-md">
-              {NINJAS.length} NINJAS · DADOS OFICIAIS CN
-            </Badge>
-            {ownedIds.length > 0 && (
-              <Badge variant="outline" className="hidden md:inline-flex border-emerald-400/25 bg-emerald-500/[0.06] text-emerald-300 text-[10px] font-medium rounded-md">
-                POOL: {ownedIds.length}
-              </Badge>
-            )}
+          <div className="ml-auto flex items-center gap-1.5 min-w-0">
+            <span
+              className="chip chip-gold whitespace-nowrap"
+              title={`Main lv.${account.mainLevel} · ${
+                account.petId === 'auto' ? 'invocação AUTO' : account.petId === 'none' ? 'sem invocação' : 'invocação fixa'
+              } — ajuste na aba Conta`}
+            >
+              MAIN LV.{account.mainLevel}
+            </span>
             {loaded && ownedIds.length > 0 && (
-              <Badge variant="outline"
-                className="hidden md:inline-flex border-white/[0.08] bg-white/[0.03] text-zinc-400 text-[10px] font-medium rounded-md gap-1"
-                title="Seu progresso está salvo neste navegador: pool, nível do Main, talentos, invocações e a última tela usada. Só atualize o que mudou na conta.">
-                <HardDrive className="h-3 w-3" /> SALVO
-              </Badge>
+              <span className="chip whitespace-nowrap hidden sm:inline-flex" title="Ninjas marcados como seus (aba Ninjas) — é o pool do engine">
+                POOL {ownedIds.length}/{NINJAS.length}
+              </span>
             )}
-            <Badge variant="outline" className="border-amber-400/25 bg-amber-500/[0.06] text-amber-300 text-[10px] font-medium rounded-md whitespace-nowrap">
-              MAIN LV.{account.mainLevel} {account.petId === 'auto'
-                ? `· KUCHIYOSE AUTO${account.ownedPets?.length ? ` (${account.ownedPets.length}/12 SUAS)` : ' · BANCO 12 × VARIANTES'}`
-                : account.petId === 'none' ? '· SEM INVOCACAO' : `· ${PETS.find(p => p.id === account.petId)?.namePt || ''}`}
-            </Badge>
           </div>
         </div>
       </header>
@@ -186,34 +188,35 @@ export default function Home() {
       {/* Conteúdo — Apple: whitespace generoso, largura focada */}
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-8">
         <Tabs value={tab} onValueChange={setTab}>
-          <TabsList className="bg-white/[0.03] border border-white/[0.06] mb-6 h-auto gap-0.5 p-1 w-fit max-w-full overflow-x-auto justify-start rounded-xl">
+          {/* v8.2 — as 5 abas cabem em 360px: sem ícone no mobile, largura distribuída;
+              acima de sm volta o padrão compacto à esquerda */}
+          <TabsList className="bg-white/[0.03] border border-white/[0.06] mb-6 h-auto gap-0.5 sm:gap-1 p-1 w-full justify-between sm:w-fit sm:justify-start max-w-full overflow-x-auto no-scrollbar rounded-xl">
             {Object.entries(TAB_META).map(([value, meta]) => (
               <TabBtn key={value} value={value} icon={meta.icon}>{meta.label}</TabBtn>
             ))}
           </TabsList>
 
           <TabsContent value="dominus" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
-            <p className="t-body mb-4 max-w-2xl">
-              O engine testa <span className="text-zinc-200 font-medium">todas</span> as triplas × posições × talentos ×
-              invocações e simula cada batalha — a nota mede só o que o <span className="text-zinc-200 font-medium">seu</span> time produz (dado real).
+            <p className="t-dim mb-4 max-w-2xl">
+              Testa todas as combinações do seu pool e simula cada batalha — a nota é o que o seu time produz de verdade.
             </p>
-            <Dominus ownedIds={ownedIds} account={account} setAccount={setAccount} onLoadTeam={loadTeam} goToRoster={() => setTab('roster')} />
+            <Dominus ownedIds={ownedIds} account={account} setAccount={setAccount} onLoadTeam={loadTeam} goToRoster={() => setTab('roster')} markAllOwned={markAllOwned} />
           </TabsContent>
 
           <TabsContent value="sim" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
-            <p className="t-body mb-4 max-w-2xl">
-              Monte o time e veja as cadeias de chase — fio a fio, igual ao servidor.
+            <p className="t-dim mb-4 max-w-2xl">
+              Monte o time e veja as cadeias de chase fio a fio, igual ao servidor.
             </p>
             <Simulator team={team} setTeam={setTeam} ownedIds={ownedIds} />
           </TabsContent>
 
           <TabsContent value="roster" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
-            <Roster ownedIds={ownedIds} setOwned={setOwnedIds} account={account} setAccount={setAccount} setMainLevel={setMainLevel} goToDb={() => setTab('db')} />
+            <Roster ownedIds={ownedIds} setOwned={setOwnedIds} account={account} setAccount={setAccount} setMainLevel={setMainLevel} goToDb={() => setTab('db')} presets={presets} savePreset={savePreset} />
           </TabsContent>
 
           <TabsContent value="intel" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
-            <p className="t-body mb-4 max-w-2xl">
-              Lançamentos, CDKeys e rotina CN → horário de Brasília, sempre atualizado pelos agents.
+            <p className="t-dim mb-4 max-w-2xl">
+              Lançamentos, CDKeys e rotina do servidor — no horário de Brasília, sempre atualizado.
             </p>
             <Intel ownedIds={ownedIds} goToDominus={goToDominus} />
           </TabsContent>
@@ -221,24 +224,17 @@ export default function Home() {
           <TabsContent value="db" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
             <NinjaDatabase ownedIds={ownedIds} setOwned={setOwnedIds} />
           </TabsContent>
-
-          <TabsContent value="guide" className="animate-in fade-in slide-in-from-bottom-1 duration-300">
-            <Guide />
-          </TabsContent>
         </Tabs>
       </main>
 
-      {/* Footer — Cal.com: mono, uma linha, hierarquia por opacidade */}
+      {/* v8.1 Footer — uma linha, hierarquia por opacidade */}
       <footer className="mt-auto border-t border-white/[0.06] bg-background/60">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-x-3 gap-y-1 justify-between text-[11px] text-zinc-500">
-          <p className="num leading-relaxed">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 justify-between text-[11px] text-zinc-500">
+          <p className="num">
             <span className="text-zinc-300 font-medium">Sistema Dominus</span>
-            <span className="mx-2 text-zinc-700">/</span>engine v7.37
-            <span className="mx-2 text-zinc-700">·</span>{NINJAS.length} ninjas · banco {NINJAS.length}/{NINJAS.length} kits
-            <span className="mx-2 text-zinc-700">·</span>dados oficiais hyrzol.qq.com
-            <span className="mx-2 text-zinc-700">·</span><span className="text-zinc-600">prova 11.115.457 asserções / 0 falhas</span>
+            <span className="mx-2 text-zinc-700">/</span>engine v8.1 · {NINJAS.length} ninjas · dados oficiais CN
           </p>
-          <p className="num text-zinc-600">INFORMAÇÃO É PODER · 12 cenários · re-verificação contínua (15 min)</p>
+          <p className="num text-zinc-600">INFORMAÇÃO É PODER</p>
         </div>
       </footer>
     </div>
@@ -249,12 +245,13 @@ function TabBtn({ value, children, icon }: { value: string; children: React.Reac
   return (
     <TabsTrigger
       value={value}
-      className="gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium text-zinc-400 transition-all duration-150
+      className="gap-1.5 rounded-lg px-2 sm:px-3 py-2 text-[12px] sm:text-[13px] font-medium text-zinc-400 transition-all duration-150
+        flex-1 sm:flex-none justify-center whitespace-nowrap
         hover:text-zinc-200 hover:bg-white/[0.04]
         data-[state=active]:bg-white/[0.08] data-[state=active]:text-zinc-100 data-[state=active]:shadow-[0_1px_2px_rgba(0,0,0,0.4)]
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/50 [&>svg]:text-current"
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/50 shrink-0"
     >
-      {icon}
+      <span className="hidden sm:inline-flex [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-current">{icon}</span>
       {children}
     </TabsTrigger>
   )

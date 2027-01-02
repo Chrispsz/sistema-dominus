@@ -37,11 +37,11 @@ export default function Recommender({ ownedIds, onLoadTeam, goToRoster }: Props)
             <div className="text-center py-6">
               <p className="text-2xl mb-2">📦</p>
               <p className="text-sm text-slate-300 mb-3">
-                Você ainda não marcou seus ninjas! Vá em <b>Minha Conta</b> e marque os ninjas que você tem
+                Você ainda não marcou seus ninjas! Vá em <b>Conta</b> e marque os ninjas que você tem
                 (ou use o pacote de iniciante F2P).
               </p>
-              <Button className="bg-orange-500 hover:bg-orange-600 text-white" onClick={goToRoster}>
-                Ir para Minha Conta
+              <Button className="bg-amber-500 hover:bg-amber-600 text-white" onClick={goToRoster}>
+                Ir para Conta
               </Button>
             </div>
           ) : (
@@ -50,10 +50,10 @@ export default function Recommender({ ownedIds, onLoadTeam, goToRoster }: Props)
                 <button
                   key={s.id}
                   onClick={() => setScenario(s.id)}
-                  className={`rounded-lg border p-3 text-left transition-colors ${scenario === s.id ? 'border-orange-400 bg-orange-500/10' : 'border-stone-700 bg-stone-800/50 hover:border-stone-500'}`}
+                  className={`rounded-lg border p-3 text-left transition-colors ${scenario === s.id ? 'border-amber-400 bg-amber-500/10' : 'border-stone-700 bg-stone-800/50 hover:border-stone-500'}`}
                 >
                   <span className="text-xl">{s.icon}</span>
-                  <p className={`text-sm font-bold mt-1 ${scenario === s.id ? 'text-orange-300' : 'text-slate-200'}`}>{s.name}</p>
+                  <p className={`text-sm font-bold mt-1 ${scenario === s.id ? 'text-amber-300' : 'text-slate-200'}`}>{s.name}</p>
                   <p className="text-[10px] text-slate-500 leading-tight mt-0.5">{s.desc}</p>
                 </button>
               ))}
@@ -86,7 +86,7 @@ export default function Recommender({ ownedIds, onLoadTeam, goToRoster }: Props)
             <Card className="bg-stone-900/70 border-stone-700/60">
               <CardContent className="p-4">
                 <SectionTitle icon="📜" title="Formações clássicas comprovadas para este cenário" sub="Curadas a partir de guias da comunidade e verificadas nos dados" />
-                <div className="grid md:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {curated.map(f => <CuratedCard key={f.id} f={f} onLoadTeam={onLoadTeam} />)}
                 </div>
               </CardContent>
@@ -99,7 +99,7 @@ export default function Recommender({ ownedIds, onLoadTeam, goToRoster }: Props)
               <ul className="space-y-1">
                 {sc.tips.map((t, i) => (
                   <li key={i} className="text-sm text-slate-300 flex gap-2">
-                    <span className="text-orange-400">▸</span> {t}
+                    <span className="text-amber-400">▸</span> {t}
                   </li>
                 ))}
               </ul>
@@ -118,11 +118,11 @@ function ResultCard({ r, result, onLoadTeam }: { r: number; result: TeamResult; 
   return (
     <div className="rounded-xl border border-stone-700 bg-stone-800/40 p-4">
       <div className="flex items-center gap-2 mb-3 flex-wrap">
-        <span className="w-7 h-7 rounded-full bg-orange-500 text-white font-black text-sm flex items-center justify-center">{r}</span>
-        <Badge className="bg-orange-500/20 text-orange-300 border-orange-500/40">Score {result.score}</Badge>
+        <span className="w-7 h-7 rounded-full bg-amber-500 text-white font-black text-sm flex items-center justify-center">{r}</span>
+        <Badge className="bg-amber-500/20 text-amber-300 border-amber-500/40">Score {result.score}</Badge>
         <Badge className="bg-emerald-500/15 text-emerald-300 border-emerald-500/40">Combo {metrics.maxChain}</Badge>
         <Badge variant="outline" className="border-stone-600 text-slate-400">{team.leader.namePt}</Badge>
-        <Button size="sm" className="ml-auto bg-orange-500 hover:bg-orange-600 text-white"
+        <Button size="sm" className="ml-auto bg-amber-500 hover:bg-amber-600 text-white"
           onClick={() => onLoadTeam(team.leader.id, team.members.map(m => m!.id), { mystic: team.cfg.mystic, normal: team.cfg.normal, chase: team.cfg.chase })}>
           Abrir no Simulador →
         </Button>
@@ -147,7 +147,7 @@ function ResultCard({ r, result, onLoadTeam }: { r: number; result: TeamResult; 
             <span className="text-xs text-slate-300">{memberName(bestChain.memberIdx)}: <i>{bestChain.skillName.replace(/[【】]/g, '')}</i></span>
             {bestChain.steps.map((s, i) => (
               <span key={i} className="inline-flex items-center gap-1">
-                <span className="text-orange-400">→</span>
+                <span className="text-amber-400">→</span>
                 <img src={memberImg(s.memberIdx)} alt="" className="w-4 h-4 rounded object-cover" />
                 <span className="text-xs text-slate-300">{s.chase.name.replace(/[【】]/g, '')}</span>
                 <StateFlow from={s.trigger} to={s.caused} />
@@ -173,15 +173,15 @@ function CuratedCard({ f, onLoadTeam }: { f: (typeof CURATED_FORMATIONS)[number]
       <p className="font-bold text-slate-100 mb-1">{f.name}</p>
       <p className="text-xs text-slate-400 mb-3">{f.desc}</p>
       <div className="flex gap-2 items-center mb-3 flex-wrap">
-        <img src={leaderAvatarUrl(leader.id)} alt={leader.namePt} className="w-10 h-10 rounded-lg border-2 border-orange-400/60 object-cover" />
-        <span className="text-xs font-semibold text-orange-300">{leader.namePt}</span>
+        <img src={leaderAvatarUrl(leader.id)} alt={leader.namePt} className="w-10 h-10 rounded-lg border-2 border-amber-400/60 object-cover" />
+        <span className="text-xs font-semibold text-amber-300">{leader.namePt}</span>
         <span className="text-slate-600 text-xs">+</span>
         {members.map(m => <NinjaFace key={m.id} ninja={m} size={40} />)}
       </div>
       <ul className="text-[11px] text-slate-400 space-y-0.5 mb-3">
         {f.howto.map((h, i) => <li key={i}>• {h}</li>)}
       </ul>
-      <Button size="sm" variant="outline" className="border-orange-500/50 text-orange-300"
+      <Button size="sm" variant="outline" className="border-amber-500/50 text-amber-300"
         onClick={() => onLoadTeam(f.leaderId, f.memberIds, f.cfg)}>
         Carregar no Simulador →
       </Button>

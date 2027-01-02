@@ -68,5 +68,18 @@
    "Hidan Gênese"
   ],
   "note": "Linha 创生 (fundação da Akatsuki) — a comunidade BR chama as cartas Gênese de 'jovens' (terminologia confirmada pelo jogador). Kit completo no banco (S)."
+ },
+ "AD0101": {
+  "alias": "Madara Final",
+  "also": [
+   "Madara Batalha Final",
+   "Madara Uchiha (Batalha Final)",
+   "Madara[终焉之战]",
+   "Madara [终焉之战]",
+   "Madara|终焉之战",
+   "终焉斑",
+   "威装斑"
+  ],
+  "note": "SS do 8º aniversário (2026-11-13, 封印招募) — 宇智波斑[终焉之战], o 'Madara' do plano nv20 (威装九尾 vs Hashirama). v7.57: o dono buscou 'Madara[终焉之战]' no site e não achou — a carta era 1 dos 6 kits ainda não deployados (AD0100-0105) e o namePt antigo 'Madara Uchiha (Batalha Final)' não casava com a busca; aliases adicionados."
  }
 }

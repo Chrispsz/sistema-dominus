@@ -173,10 +173,16 @@ export interface DominusAccount {
   ownedPets?: string[]
 }
 
+// v7.54 (31/12) — CORRIGIDO pelo print do dono (主角天赋 nv5, conta nova):
+//   a 2ª opção de CADA categoria (奥义/普攻/追打) já está LIBERADA no nv5; a 3ª
+//   travada; passivas (2 fileiras) TODAS travadas no nv5; 通灵兽 selada (封).
+//   Ladder antigo (normal 20/45 · chase 15/40 · mystic 25/50) estava ERRADO —
+//   subestimava o espaço de talentos pré-20. 99 = nível desconhecido → NÃO
+//   recomendar até o print do dono mostrar o nível exato (protocolo v754).
 export const TALENT_LADDER = {
-  normal: [1, 20, 45],
-  chase: [1, 15, 40],
-  mystic: [1, 25, 50],
+  normal: [1, 5, 99],
+  chase: [1, 5, 99],
+  mystic: [1, 5, 99],
 } as const
 
 export function unlockedAtLevel(level: number): DominusAccount['unlocked'] {
@@ -375,7 +381,7 @@ export function simLine(sc: string, r: SimReport): string {
   }
   if (sc === 'fukuru')
     return inf
-      ? `⚔️ SIM: ${Math.round(r.enemyHpLostPct)}% de dano no Gato de referência em ${r.rounds}/10 turnos · ${r.petTriggers} gatilhos de invocação · pico ${r.comboPeak} combos${r.campReleases > 0 ? ` · campo ×${r.campReleases}` : ''}${r.chaseBonusRounds > 0 ? ` · chase+1 em ${r.chaseBonusRounds} rodadas` : ''}`
+      ? `⚔️ SIM: ${(r.dmgTotal / Math.max(1, r.refHp)).toFixed(1)} barras de HP do Gato (${r.killsTotal} abate${r.killsTotal === 1 ? '' : 's'}) em ${r.rounds}/10 turnos · ${r.petTriggers} gatilhos de invocação · pico ${r.comboPeak} combos${r.campReleases > 0 ? ` · campo ×${r.campReleases}` : ''}${r.chaseBonusRounds > 0 ? ` · chase+1 em ${r.chaseBonusRounds} rodadas` : ''}`
       : r.enemyAlive === 0
         ? `⚔️ SIM: gato do nível derrotado em ${r.ttk}/5 turnos · pico ${r.comboPeak} combos · ${r.mysticsCast} místicos lançados`
         : `⚔️ SIM: ${Math.round(r.enemyHpLostPct)}% de dano no gato do nível após os 5 turnos`
@@ -673,7 +679,7 @@ export async function optimizeDominus(
   leaderFilter: string = 'auto',
   account: DominusAccount = DEFAULT_ACCOUNT,
   onProgress?: ProgressCb,
-  opts?: { coreIds?: string[]; leaderId?: string },
+  opts?: { coreIds?: string[]; leaderId?: string; diversityCap?: number },
 ): Promise<DominusResult[]> {
   const t0 = Date.now()
   t0_GLOBAL = t0
@@ -961,7 +967,9 @@ export async function optimizeDominus(
     tick(4, `refinando finalista ${i + 1}/${n} (posições × invocações × passivas)`, 92 + ((i + 1) / n) * 7))
   head.sort(cmpDominusResult)
 
-  // Diversidade: máx. 3 por main, trio único
+  // Diversidade: máx. 3 por main (default de UI; análises batch podem pedir
+  // mais via opts.diversityCap), trio único
+  const divCap = opts?.diversityCap ?? 3
   const perLeader: Record<string, number> = {}
   const perTrio = new Set<string>()
   const final: DominusResult[] = []
@@ -969,7 +977,7 @@ export async function optimizeDominus(
     const trio = [...r.memberIds].sort().join('+')
     if (perTrio.has(trio)) continue
     const c = perLeader[r.leaderId] || 0
-    if (c >= 3) continue
+    if (c >= divCap) continue
     perLeader[r.leaderId] = c + 1
     perTrio.add(trio)
     // v7.30: piso 一定概率 só para os FINALISTAS (custo zero na varredura)
@@ -1446,6 +1454,129 @@ export function cmpDominusResult(a: DominusResult, b: DominusResult): number {
   const kb = [...b.memberIds].sort().join('+')
   if (ka !== kb) return ka < kb ? -1 : 1
   return a.leaderId < b.leaderId ? -1 : a.leaderId > b.leaderId ? 1 : 0
+}
+
+// ---------------- v7.40 — VALIDAÇÃO CRUZADA CONTRA O META (confiabilidade) ----------------
+// O engine provou equivalência mecânica (proof-engine, 11M+ asserções); o que falta
+// é CALIBRAÇÃO: o ranking que ele produz bate com as comps TOP conhecidas da
+// comunidade? A validação é uma PROVA, não opinião — para cada cenário das comps
+// curadas, roda a busca EXAUSTIVA completa com o CATÁLOGO INTEIRO como pool
+// (todos os ninjas do banco, sem filtro de conta — "servidor privado") e mede:
+//   1. RANK da comp curada na busca livre (em que posição ela aparece no ranking);
+//   2. NOTA da comp curada medida com núcleo travado (core-lock — a comp em si,
+//      mesmíssima simulação determinística) contra a Nº1 da busca livre.
+// Determinístico: mesma conta → mesma resposta, sempre.
+export interface MetaProbeFormation {
+  id: string; name: string; scenario: string; leaderId: string; memberIds: string[]
+}
+export interface MetaProbeRow {
+  id: string
+  name: string
+  scenarioId: string
+  /** Posição (1-based) na busca LIVRE do cenário — null = fora do top `limit`. */
+  rank: number | null
+  /** Tamanho do ranking consultado na busca livre. */
+  limit: number
+  /** Nota de simulação da comp medida com o núcleo travado (0 = não mediu). */
+  lockedSim: number
+  /** Nota de simulação da Nº1 da busca livre — a régua do cenário. */
+  topSim: number
+  /** lockedSim/topSim em % — 100 = a comp curada empata a Nº1. */
+  gapPct: number
+  /** Todos os membros existem no banco (sem kit = impossível ranquear). */
+  known: boolean
+}
+export interface MetaProbeScenario {
+  scenarioId: string
+  poolReceived: number
+  poolKept: number
+  triosTested: number
+  simsRun: number
+  ms: number
+}
+export interface MetaProbeReport {
+  rows: MetaProbeRow[]
+  hitsTop10: number
+  hitsTop20: number
+  total: number
+  /** Catálogo inteiro que entrou na busca (352 — sem filtro de conta). */
+  poolSize: number
+  scenarios: MetaProbeScenario[]
+  ms: number
+}
+
+/**
+ * Valida o motor contra formações conhecidas da comunidade.
+ * `curated` aceita CURATED_FORMATIONS (campo extra `scenario: 'all'` é ignorado
+ * com rank null — cenário inexistente não tem régua).
+ */
+export async function validateAgainstMeta(
+  account: DominusAccount,
+  curated: MetaProbeFormation[],
+  opts: { limit?: number; onProgress?: (doneScenarios: number, ofScenarios: number, label: string) => void } = {},
+): Promise<MetaProbeReport> {
+  const limit = opts.limit ?? 30
+  const t0 = Date.now()
+  const poolIds = NINJAS.map(n => n.id)
+  // agrupa por cenário (ordem de primeira aparição) — UMA busca livre por cenário
+  const byScenario = new Map<string, MetaProbeFormation[]>()
+  for (const f of curated) {
+    if (!f.scenario || f.scenario === 'all') continue
+    const arr = byScenario.get(f.scenario) || []
+    arr.push(f)
+    byScenario.set(f.scenario, arr)
+  }
+  const rows: MetaProbeRow[] = []
+  const scenarios: MetaProbeScenario[] = []
+  let done = 0
+  const of = byScenario.size
+  for (const [scId, formations] of byScenario) {
+    const sc = SCENARIOS.find(s => s.id === scId)
+    if (!sc) {
+      for (const f of formations) {
+        rows.push({ id: f.id, name: f.name, scenarioId: scId, rank: null, limit, lockedSim: 0, topSim: 0, gapPct: 0, known: f.memberIds.every(id => NINJA_BY_ID[id]) })
+      }
+      continue
+    }
+    opts.onProgress?.(done, of, `${sc.icon} ${sc.name} — busca exaustiva com o catálogo inteiro`)
+    // (1) BUSCA LIVRE com o catálogo inteiro — o ranking oficial do engine
+    const results = await optimizeDominus(poolIds, sc, limit, 'auto', account)
+    const st: MetaProbeScenario = {
+      scenarioId: scId,
+      poolReceived: RUN_STATS.poolReceived,
+      poolKept: RUN_STATS.poolKept,
+      triosTested: RUN_STATS.triosTested,
+      simsRun: RUN_STATS.simsRun,
+      ms: RUN_STATS.msElapsed,
+    }
+    scenarios.push(st)
+    const topSim = results[0]?.simScore ?? 0
+    // (2) cada comp curada: rank na busca livre + nota própria (core-lock)
+    for (const f of formations) {
+      const key = [...f.memberIds].sort().join('+')
+      const idx = results.findIndex(r => r.leaderId === f.leaderId && [...r.memberIds].sort().join('+') === key)
+      let lockedSim = 0
+      try {
+        const locked = await optimizeDominus(poolIds, sc, 2, 'auto', account, undefined, { coreIds: f.memberIds, leaderId: f.leaderId })
+        lockedSim = locked[0]?.simScore ?? 0
+      } catch { lockedSim = 0 }
+      rows.push({
+        id: f.id,
+        name: f.name,
+        scenarioId: scId,
+        rank: idx >= 0 ? idx + 1 : null,
+        limit,
+        lockedSim,
+        topSim,
+        gapPct: topSim > 0 ? Math.round((lockedSim / topSim) * 100) : 0,
+        known: f.memberIds.every(id => NINJA_BY_ID[id]),
+      })
+    }
+    done++
+  }
+  const hitsTop10 = rows.filter(r => r.rank !== null && r.rank <= 10).length
+  const hitsTop20 = rows.filter(r => r.rank !== null && r.rank <= 20).length
+  return { rows, hitsTop10, hitsTop20, total: rows.length, poolSize: poolIds.length, scenarios, ms: Date.now() - t0 }
 }
 
 export const DEFAULT_CFG = DEFAULT_LEADER_CFG

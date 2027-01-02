@@ -44,77 +44,78 @@
 }
 
 /* ============================================================
-   SISTEMA DOMINUS v7.37 — REDESIGN
-   Referências: Linear (dark impecável, tipografia ultra-nítida),
-   Cal.com (utilitário monocromático, hierarquia), Stripe (bento,
-   transições suaves), Apple (whitespace generoso).
-   Identidade: neutros puros zinc + UM acento esmeralda.
-   Os tokens vivem no :root para que TODOS os componentes shadcn
-   herdem o dark — sem vazamentos de tema claro.
+   SISTEMA DOMINUS v8.0 — IDENTIDADE DO JOGO
+   Paleta extraída dos prints do Naruto OL (dez/2026):
+   · fundo tinta azul-escura dos painéis (#181830 → #0d0d1a)
+   · molduras de madeira/bronze dos menus (#906030/#784830)
+   · laranja do botão "Usar" (#d07050/#c07050) → acento primário
+   · azul-claro dos ícones de raio (#70a0d0) → acento secundário
+   Estrutura: Linear (dark nítido) + shadcn tokens; a "cara" é
+   do jogo: painéis de tinta, hairline de bronze, botão laranja.
    ============================================================ */
 :root {
   --radius: 0.75rem;
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #0e0f11;
-  --card-foreground: #fafafa;
-  --popover: #111214;
-  --popover-foreground: #fafafa;
-  --primary: oklch(0.696 0.17 162.48);
-  --primary-foreground: #09090b;
+  --background: #0d0d1a;
+  --foreground: #f2efe9;
+  --card: #14142a;
+  --card-foreground: #f2efe9;
+  --popover: #181830;
+  --popover-foreground: #f2efe9;
+  --primary: #e07f3f;
+  --primary-foreground: #1a0f06;
   --secondary: rgba(255, 255, 255, 0.06);
-  --secondary-foreground: #fafafa;
+  --secondary-foreground: #f2efe9;
   --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #a1a1aa;
-  --accent: rgba(255, 255, 255, 0.07);
-  --accent-foreground: #fafafa;
+  --muted-foreground: #a7a2b8;
+  --accent: rgba(224, 127, 63, 0.08);
+  --accent-foreground: #f2efe9;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgba(255, 255, 255, 0.07);
-  --input: rgba(255, 255, 255, 0.09);
-  --ring: oklch(0.696 0.17 162.48 / 55%);
-  --chart-1: oklch(0.696 0.17 162.48);
-  --chart-2: oklch(0.746 0.16 232.661);
+  --border: rgba(198, 160, 104, 0.16);
+  --input: rgba(198, 160, 104, 0.24);
+  --ring: rgba(224, 127, 63, 55%);
+  --chart-1: #e07f3f;
+  --chart-2: #70a0d0;
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: #0e0f11;
-  --sidebar-foreground: #fafafa;
-  --sidebar-primary: oklch(0.696 0.17 162.48);
-  --sidebar-primary-foreground: #09090b;
-  --sidebar-accent: rgba(255, 255, 255, 0.06);
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: rgba(255, 255, 255, 0.07);
-  --sidebar-ring: oklch(0.696 0.17 162.48 / 55%);
+  --sidebar: #14142a;
+  --sidebar-foreground: #f2efe9;
+  --sidebar-primary: #e07f3f;
+  --sidebar-primary-foreground: #1a0f06;
+  --sidebar-accent: rgba(224, 127, 63, 0.08);
+  --sidebar-accent-foreground: #f2efe9;
+  --sidebar-border: rgba(198, 160, 104, 0.16);
+  --sidebar-ring: rgba(224, 127, 63, 55%);
 }
 
 /* .dark espelha o :root — a ferramenta é dark por identidade */
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #0e0f11;
-  --card-foreground: #fafafa;
-  --popover: #111214;
-  --popover-foreground: #fafafa;
-  --primary: oklch(0.696 0.17 162.48);
-  --primary-foreground: #09090b;
+  --background: #0d0d1a;
+  --foreground: #f2efe9;
+  --card: #14142a;
+  --card-foreground: #f2efe9;
+  --popover: #181830;
+  --popover-foreground: #f2efe9;
+  --primary: #e07f3f;
+  --primary-foreground: #1a0f06;
   --secondary: rgba(255, 255, 255, 0.06);
-  --secondary-foreground: #fafafa;
+  --secondary-foreground: #f2efe9;
   --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #a1a1aa;
-  --accent: rgba(255, 255, 255, 0.07);
-  --accent-foreground: #fafafa;
+  --muted-foreground: #a7a2b8;
+  --accent: rgba(224, 127, 63, 0.08);
+  --accent-foreground: #f2efe9;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgba(255, 255, 255, 0.07);
-  --input: rgba(255, 255, 255, 0.09);
-  --ring: oklch(0.696 0.17 162.48 / 55%);
-  --sidebar: #0e0f11;
-  --sidebar-foreground: #fafafa;
-  --sidebar-primary: oklch(0.696 0.17 162.48);
-  --sidebar-primary-foreground: #09090b;
-  --sidebar-accent: rgba(255, 255, 255, 0.06);
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: rgba(255, 255, 255, 0.07);
-  --sidebar-ring: oklch(0.696 0.17 162.48 / 55%);
+  --border: rgba(198, 160, 104, 0.16);
+  --input: rgba(198, 160, 104, 0.24);
+  --ring: rgba(224, 127, 63, 55%);
+  --sidebar: #14142a;
+  --sidebar-foreground: #f2efe9;
+  --sidebar-primary: #e07f3f;
+  --sidebar-primary-foreground: #1a0f06;
+  --sidebar-accent: rgba(224, 127, 63, 0.08);
+  --sidebar-accent-foreground: #f2efe9;
+  --sidebar-border: rgba(198, 160, 104, 0.16);
+  --sidebar-ring: rgba(224, 127, 63, 55%);
 }
 
 @layer base {
@@ -132,15 +133,15 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: rgba(52, 211, 153, 0.28);
-    color: #ecfdf5;
+    background: rgba(224, 127, 63, 0.32);
+    color: #fff7ec;
   }
 }
 
-/* ---- Scrollbar neutra e discreta (padrão Linear) ---- */
+/* ---- Scrollbar tom bronze (moldura do jogo) ---- */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  scrollbar-color: rgba(198, 160, 104, 0.28) transparent;
 }
 *::-webkit-scrollbar {
   width: 10px;
@@ -150,13 +151,13 @@
   background: transparent;
 }
 *::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(198, 160, 104, 0.24);
   border-radius: 8px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 *::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(224, 127, 63, 0.45);
   background-clip: padding-box;
 }
 *::-webkit-scrollbar-corner {
@@ -164,55 +165,138 @@
 }
 
 @layer components {
-  /* ---- Superfícies (Stripe bento / Linear cards) ---- */
+  /* ---- Superfícies: painel de tinta com hairline de bronze ---- */
   .panel {
-    @apply rounded-2xl border border-white/[0.06] bg-[#0e0f11];
+    @apply rounded-2xl bg-[#14142a];
+    border: 1px solid rgba(198, 160, 104, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 2px 10px rgba(0, 0, 0, 0.35);
   }
   .panel-hover {
-    @apply transition-colors duration-200 hover:border-white/[0.12];
+    @apply transition-colors duration-200;
+  }
+  .panel-hover:hover {
+    border-color: rgba(224, 127, 63, 0.38);
   }
   /* Tile interno: recuo sutil dentro de um panel */
   .tile {
-    @apply rounded-xl border border-white/[0.05] bg-white/[0.025];
+    @apply rounded-xl border border-white/[0.05] bg-white/[0.028];
   }
   .tile-active {
-    @apply border-emerald-400/30 bg-emerald-500/[0.06];
+    @apply border-orange-400/40 bg-orange-500/[0.07];
   }
+  /* v8.1 — detalhe/abas colapsáveis: UM padrão de summary com seta que gira */
+  .sum {
+    @apply cursor-pointer select-none list-none flex items-center gap-2;
+  }
+  .sum::-webkit-details-marker { display: none; }
+  .sum .chev {
+    @apply inline-flex items-center justify-center text-zinc-500 transition-transform duration-200;
+  }
+  details[open] > .sum .chev { transform: rotate(90deg); }
+  details[open] > .sum { @apply text-zinc-100; }
 
-  /* ---- Tipografia de hierarquia (Cal.com) ---- */
+  /* ---- v8.1 — CHIP: um único sistema de badge (5 tons, 1 tamanho) ---- */
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold leading-4 whitespace-nowrap;
+    @apply border-white/[0.10] bg-white/[0.03] text-zinc-400;
+  }
+  .chip-hot   { @apply border-orange-400/30 bg-orange-500/[0.08] text-orange-300; }
+  .chip-gold  { @apply border-amber-400/30 bg-amber-500/[0.08] text-amber-300; }
+  .chip-cool  { @apply border-cyan-400/30 bg-cyan-500/[0.08] text-cyan-300; }
+  .chip-mind  { @apply border-purple-400/30 bg-purple-500/[0.08] text-purple-300; }
+  .chip-warn  { @apply border-red-400/30 bg-red-500/[0.08] text-red-300; }
+
+  /* ---- Tipografia de hierarquia ---- */
   .h-card {
     @apply text-[13px] font-semibold tracking-[-0.01em] text-zinc-100;
   }
   .h-overline {
-    @apply text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500;
+    @apply text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-400;
   }
   .t-body {
     @apply text-[13px] leading-relaxed text-zinc-400;
   }
   .t-dim {
-    @apply text-[11px] leading-relaxed text-zinc-500;
+    @apply text-[11px] leading-relaxed text-zinc-400/90;
   }
   .num {
     @apply font-mono tabular-nums;
   }
 
-  /* ---- Pills de navegação/filtro ---- */
+  /* ---- Pills de navegação/filtro (idem .chip, tamanho de toque) ---- */
   .pill {
-    @apply inline-flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-zinc-300 transition-all duration-150 hover:border-white/[0.14] hover:bg-white/[0.06] hover:text-zinc-100;
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-white/[0.03] px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition-all duration-150 hover:border-orange-400/30 hover:bg-orange-500/[0.05] hover:text-orange-200;
   }
   .pill-on {
-    @apply border-emerald-400/40 bg-emerald-500/[0.08] text-emerald-300 hover:border-emerald-400/50 hover:bg-emerald-500/[0.12] hover:text-emerald-200;
+    @apply border-orange-400/45 bg-orange-500/[0.10] text-orange-300 hover:border-orange-400/60 hover:bg-orange-500/[0.14] hover:text-orange-200;
+  }
+
+  /* ---- Botão do jogo: laranja com brilho quente (padrão "Usar") ---- */
+  .btn-game {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-bold transition-all duration-150;
+    background: linear-gradient(180deg, #e8955a 0%, #d0703f 55%, #b85a2e 100%);
+    color: #fff4e6;
+    box-shadow: 0 2px 8px rgba(208, 112, 63, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .btn-game:hover {
+    background: linear-gradient(180deg, #f2a468 0%, #dc7a48 55%, #c4633a 100%);
+    box-shadow: 0 3px 12px rgba(208, 112, 63, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-300 transition-all duration-150 border border-white/[0.08] bg-white/[0.03] hover:border-orange-400/35 hover:text-orange-200 hover:bg-orange-500/[0.06];
+  }
+  /* Ação discreta inline (salvar/restaurar/recalcular) — mesma métrica sempre */
+  .link-quiet {
+    @apply text-[10px] font-mono text-cyan-400 transition-colors hover:text-cyan-300;
+  }
+
+  /* ---- v8.2 — LISTAS roláveis: scroll NATIVO (o ScrollArea do Radix com max-h
+     corta o conteúdo sem rolar no mobile). Sem repassar o scroll pra página,
+     com fim visível (fade) para nunca parecer "quebrado". ---- */
+  .scroll-y {
+    @apply overflow-y-auto min-h-0;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-gutter: stable;
+  }
+  .scroll-y-fade {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent);
+  }
+  /* Linha de abas/pills que passa da largura no mobile: rola, sem barra visível */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
 /* ============================================================
-   Efeitos de identidade (sutil — Linear não brilha, sussurra)
+   v8.1 — Encaixe: dialog mais escuro por trás, X maior, sem
+   estouro no mobile; respiro extra no fim da página (safe area).
+   ============================================================ */
+[data-slot="dialog-overlay"] {
+  background: rgba(5, 5, 14, 0.78);
+  backdrop-filter: blur(3px);
+}
+[data-slot="dialog-content"] {
+  max-width: calc(100vw - 1.25rem);
+}
+[data-slot="dialog-close"] {
+  top: 0.625rem; right: 0.625rem;
+  width: 2rem; height: 2rem;
+  border-radius: 0.5rem;
+}
+main { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+
+/* ============================================================
+   Fundo com identidade: brilho âmbar no topo (como o flash de
+   chakra das telas do jogo) + azul de tinta na base.
    ============================================================ */
 .dominus-bg {
   background-image:
-    radial-gradient(ellipse 60% 40% at 50% -8%, rgba(16, 185, 129, 0.045), transparent),
-    radial-gradient(ellipse 40% 30% at 85% 0%, rgba(255, 255, 255, 0.02), transparent);
-}
-.dominus-glow {
-  text-shadow: 0 0 8px rgba(16, 185, 129, 0.5), 0 0 24px rgba(16, 185, 129, 0.18);
+    radial-gradient(ellipse 55% 32% at 50% -6%, rgba(224, 127, 63, 0.07), transparent),
+    radial-gradient(ellipse 38% 26% at 88% 4%, rgba(112, 160, 208, 0.05), transparent);
 }

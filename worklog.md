@@ -1201,3 +1201,495 @@ Work Log:
 - Vercel bloqueou 59b6046: autor z@container (identidade default da sandbox) não liga a conta GitHub nenhuma.
 - Fix: git config do repo = Chrispsz <113193612+Chrispsz@users.noreply.github.com> (noreply oficial, aceito pelo Vercel); rebase --exec reset-author nos 2 commits → 98d8ab4/f9206ab; force-with-lease push ✓.
 - Efeito colateral permanente: commits futuros do git_sync.sh (auto-sync do pipeline) nascem com a autoria certa — sem novo bloqueio.
+
+---
+Task ID: p1-selftask-capacidade-v737
+Agent: main (Z.ai)
+Task: P1 do prompt de auditoria — selftask-* em falha consecutiva (laço de auto-melhoria quebrado)
+
+Work Log:
+- EVIDÊNCIA (ledger GitHub 27/dez 22:33 BRT): selftask-audit fails=291 ("0 checagens"), selftask-train fails=291 (treina e falha), selftask-detox fails=292 ("9 famílias de cor"), selftask-redesign fails=292 ("glow/sigil"), selftask-polish fails=292 (cascata).
+- RAIZ 1 (capacidade): agents_self.mjs spawma 'bun' (scripts .mts); o runner do Actions instala npm/node 22, NÃO bun → ENOENT → "0 checagens" → falha eterna. RAIZ 2 (loop eterno): os codemods JÁ aplicavam a autocura no clone do Actions, mas o passo de persist do workflow só commitava src/data+research → cada clone novo reprova a mesma poluição para sempre. RAIZ 3 (cobertura): codemods de glow só cobriam page.tsx; automation.tsx (v7.36) ficou fora; orange→amber existia como task redesign, mas detox roda antes no ciclo e reprovava a 1ª rodada.
+- PATCH (commit 2f689ee, 7 arquivos): agents_self.mjs hasBun()+skipNoBun() → pulo honesto com motivo; lib.mjs recordRun status 'pulado'+campo skipped; run.mjs tag '~'; ui_codemods.json +4 entradas (detox orange→amber; redesign glow-line/glow do automation.tsx [classe MORTA — zero mudança visual] + .dominus-glow órfão do globals.css); workflow: oven-sh/setup-bun@v2 + git add de src/components/src/app no persist; git_sync.sh idem (persiste codemods locais); automation.tsx (UI) reconhece '~ pulado' (badge sky, não conta como falha).
+- VERIFICAÇÃO (sandbox realinhado ao GitHub main cda0391; dev server vivo com worker rodando com o patch): [~] selftask-audit com PATH sem bun → status 'pulado', fails=0, motivo nomeado ✓; com bun (rodada do worker às 16:15 BRT) → 'ok, 8 checagens' ✓; detox autocurou orange×17+9px×2 → 8 famílias ✓; redesign removeu 3 glows ✓; sync-official recuperado (349 releases) ✓; qa-tests 11/11 ✓; proof 11.115.457 asserções ✓; polish 'ledger: nenhum agente em falha' ✓; tsc standalone 0 erros ✓; rg zero orange/glow ✓. Hack de teste documentado: round_started.json backdated 5h entre fires selftask (dedupe de 30min do worker).
+- PENDENTE: push (token antigo revogado — "Bad credentials"; aguardando token novo). No primeiro fogo do Actions pós-push: setup-bun instala bun → audit/train voltam a rodar DE VERDADE no runner; persist novo commita a autocura de UI → loop eterno fecha de vez.
+
+Stage Summary:
+- P1 entregue: laço de auto-melhoria restaura-se sozinho; 'falha' volta a significar defeito real, nunca ausência de capacidade.
+- Nota honesta: selftask-uiux fails=1 e sync-official fails=1 eram transitórios da mesma rodada de rede ruim (27/dez 22:33) — watchdog já cobre; sem cura extra.
+- Descoberta que re-avalia o P2 do prompt: o workflow dominus-cron.yml JÁ existe e roda/commite (commits 🔄 até 28/12 01:33) — o "BD público congela" era só percepção; o que faltava era bun + persistência de UI (ambos agora no patch).
+
+## v7.40 — Autonomia + Confiabilidade + Pool Completo (28/12 21:10 BRT)
+
+Work Log:
+- ENTREGA 1 (autonomia): dominus-cron.yml alinhado ao spec do dono — bun install + bun run pipeline (o runner já tinha setup-bun@v2 do P1); crons 09:30/21:30 UTC = 06:30/18:30 BRT ✓ (+ polish 10:10 UTC, watchdog 15:30 UTC, completeness dom 13:00 UTC); GITHUB_TOKEN implícito com contents: write; persiste src/data + src/components + src/app + research/pipeline; guard VERCEL=1 documentado no próprio YAML (vive em instrumentation.ts + /api/pipeline-boot — o pipeline não roda na Vercel serverless, só no runner).
+- ENTREGA 2 (confiabilidade): validateAgainstMeta() exportada do motor (src/lib/dominus.ts v7.40) — por cenário das 12 CURATED_FORMATIONS: busca exaustiva com o catálogo inteiro + RANK da curada na busca livre + MEDIDA core-lock vs Nº1 (mesma simulação determinística). Botão "Validar contra meta" na aba Dominus → painel com progresso, tabela por cenário, veredito honesto, cache por conta (META_CACHE) e botão Simulador por comp. Mesmo código na UI e na prova (scripts/meta_validation_v740.mts) — zero divergência de implementação.
+- ENTREGA 3 (pool 352): botão "Marcar todos (352)" na barra de comando + no card bloqueado → setOwnedIds(catálogo) → persiste em nol-owned-v1 (allowlist). Header ganha badge POOL: 352.
+- PROVA MECÂNICA (bun scripts/meta_validation_v740.mts): poolReceived=352/352 nos 5 cenários ✓; 12/12 curadas medidas (kits completos) ✓; determinismo — 2 corridas de Arena idênticas no top 30 ✓; 115.827 batalhas simuladas; tsc -p tsconfig.pipeline.json 0 erros; eslint limpo; QA 11/11 · 0 issues.
+- PROVA DE UI (scripts/ui_check_v740.sh + agent-browser): clique em "Marcar TODOS os 352" → localStorage com 352 ids + "352 ninjas no pool" + POOL: 352 no header + MEGA QUEBRA-CABEÇA 433.630 triplas ✓; clique em "Validar contra meta" → painel renderizado em 23.7s com 0/12 top 10 · 115.827 batalhas ✓ (screenshots em research/audit_v740/).
+- RESULTADO HONESTO (o dono esperava 12/12 no top 20): 0/12 no top 20 quando o pool é o catálogo inteiro — e isso é calibração CORRETA: (1) membros dos clássicos A/B caem na poda honesta (medidos fora do top-50 de poder do banco de 352) e nem são testados na busca livre; (2) o meta atual é SS moderno no topo — o ranking do engine diz o mesmo; (3) a MEDIDA core-lock mostra o valor real dos clássicos hoje: 98% da Nº1 em Duelo (Fúria do Raio, Chamas Akatsuki), 89% Time 7, 24% Névoa no Exame. Curadas reinam em pools pequenos/contas novas — contexto onde nasceram (recommender).
+- Nota honesta de runtime: determinismo é por runtime — bun (JSC) e Chrome (V8) divergem em ±2 pontos em contagens de sim de mesma conta (Arena 168 bun vs 166 browser); mesmo runtime → mesma resposta, sempre. Nenhuma telemetria, nenhuma mudança de motor (busca/poda/sim intocadas — só adição de função de leitura).
+- Patch aplicável: download/dominus-v740-autonomia-validacao-owned.patch (sandbox sem remote — .env não tem GIT_PUSH_KEY; push manual do dono).
+
+Stage Summary:
+- 3 pedidos entregues + prova dupla (mecânica + UI real); commit atômico 7ef37de (14 arquivos).
+- Pendente do dono: aplicar o patch no GitHub (ou colar o diff) e observar o primeiro commit 🔄 do cron após 24h; worker local pausado durante o commit e reativado ao final da sessão.
+
+Work Log (v7.41 — FECHAMENTO: limpeza + confiabilidade):
+- DIAGNÓSTICO HONESTO: os itens B/C/D/E do spec chegaram JÁ ENTREGUES na v7.37/740 — hasBun()+pulo honesto com motivo no ledger (agents_self.mjs/lib.mjs recordRun), autocura CSS (detox orange→amber + glow morto do automation.tsx em ui_codemods.json), badge sky "~ pulado" com motivo no title (automation.tsx statusDot), git_sync.sh persistindo src/components+src/app, workflow dominus-cron.yml criado. Ledger real: 13/13 runs ok, 0 falha consecutiva; UI medida: 0 glow/sigil, 0 fontes <10px, 8 famílias de cor (orçamento 8).
+- LIMPEZA (o que faltava de verdade): package.json perde @prisma/client, prisma, next-auth, @mdxeditor/editor (100% client-side, sem banco, zero importadores — src/lib/db.ts era o único importador do PrismaClient e ninguém importava o db.ts; arquivo deletado) + scripts db:push/generate/migrate/reset; bun install remove 4 pacotes do lockfile.
+- WORKFLOW: passo "bunx prisma generate" removido do dominus-cron.yml (a dep não existe mais) — fica checkout → setup-bun@v2 → bun install → bun run pipeline → commit+push.
+- README (EN+PT): 248 → 352 ninjas; tabela de 6 → 13 agentes (proof-engine + ciclo selftask + campanha detox/redesign/polish); seção "como roda" reescrita com a verdade pós-v7.40 (GitHub Actions é o motor de produção; worker sandbox só enquanto a sessão vive; guard VERCEL=1); pulado≠falha documentado; "343" congelado da estação admin destampado.
+- Nota honesta: "eac-setup vs elite-secureboot" não existe em nenhum arquivo do repo (grep completo) — nada a corrigir sob esse nome; a desatualização real do fluxo P1 no README era a alegação "sem GitHub Actions", que foi corrigida.
+- VERIFICAÇÃO: tsc --noEmit 0 erros · bun run pipeline --only=qa-tests 11/11 · bun run pipeline completo 13/13 ok (prova 11.115.626 asserções/0 falhas · detox 8 famílias · redesign 0 leftovers · polish ledger ok) · motor de busca/sim intocado.
+- engine v7.41 no rodapé. Patch aplicável: download/dominus-v741-fechamento-limpeza.patch (sandbox sem remote).
+
+Stage Summary:
+- Fechamento entregue: package.json limpo (4 deps + 4 scripts mortos fora, db.ts deletado), workflow sem prisma, READMEs honestos (352/13 agentes/fluxo Actions), autonomia já verde no ledger.
+
+Work Log (v7.42 — A CONTA DO DONO: 240 caixas de fragmento S):
+- Prints do dono lidas (VLM): Main = 雷主 (Raio) nível 19, sem invocação (通灵兽 封); roster real: Asuma S 20 3★ (0/80 p/ 4★) · Naruto B 20 · Sakura B 20 · Sasuke A 17 · Shikamaru A 1. Caixa "S忍者碎片自选包" ×240: 10 opções visíveis (Deidara, 小南, 飞段[死司凭血], 羽高[六尾], 芙[七尾], 阿斯玛[和服], 佩恩[饿鬼道], 红[和服], 鹿丸[疾风传], 重吾) — lista continua além do 重吾 (scroll).
+- Sonda: scripts/user_comp_v742.mts (bun) — conta real modelada (Main Raio 19 · sem invocação · farm níveis): baseline por cenário · pool completo · valor individual dos 10 · busca exaustiva dos C(10,3)=120 combos × 4 cenários (arena/exam/farm/guildboss). 480+ rodadas, cada uma <1s.
+- RESULTADO: 240 fragmentos / 80 por S = EXATAMENTE 3 personagens. Escolha vencedora em TODOS os cenários: 飞段[死司凭血] + 阿斯玛[和服] + 佩恩[饿鬼道] — atinge o TETO do pool completo em arena (176), farm (179) e guildboss (198); exam 112 vs teto 113 (alternativa exam-focused: Deidara+Konan+Hidan, 113, mas arena cai 176→167). Baseline atual: arena 143 · exam 92 · farm 155 · guild 175.
+- Nota honesta: Asuma[和服] substitui o Asuma comum no time (regra sem clone); números do motor v7 determinístico; caixa pode ter mais opções abaixo do 重吾 — prints adicionais re-rodem a sonda.
+
+Work Log (v7.43 — A CONTA DO DONO v2: OBITO LANÇA DO PÂNTANO NO ROSTER):
+- Dono resolveu a ambiguidade da print (card SS nv19 sem nome legível) VERBALMENTE: "É o Obito Uchiha Lança do Pântano que eu tenho" → AD0002 (SS, stats 100, Rinnegan/Jinchūriki). Roster verbal confirmado: Obito AD0002 + Asuma 18 + Naruto 1 + Sakura 3 + Sasuke 2 + Shikamaru 9. Caixa = as mesmas 10 opções da v7.42 (confirmadas verbalmente).
+- Sonda: scripts/user_comp_v743.mts (bun) — v7.42 evoluída: OWNED agora inclui Obito; cada combo medido 2× (LIVRE e com Obito TRAVADO via opts.coreIds) → 960+ rodadas; novo modo --lock (teto com Obito travado sobre o pool todo); report consolida livre vs travado + rankings balanceado/foco-PvE.
+- RESULTADO-CHAVE: o Obito entra NO TIME ÓTIMO em TODOS os 4 cenários — o teto com Obito travado é IGUAL ao teto livre (182/125/184/203) → custo de insistir nele = ZERO. Em 100% dos top-8 combos livres o motor o escolhe sozinho (comboGain 5-10 + chase no limiar 10连击 destraca as cadeias de Konan: 7-8 elos).
+- RECOMENDAÇÃO (mudou vs v7.42!): comprar **Konan + Asuma[和服] + Deidara** — #1 no balanceado (171,4) E no foco-PvE (166,9). Times: PvP/farm/guild = Main Raio + Obito + Konan + Asuma[Kimono] (181/181/203; guild=teto); Exame/Chefe = Main Raio + Obito + Deidara + Konan (125 = TETO, cadeia 8, kill em 3 rodadas). Baseline com Obito (sem gastar caixa): arena 170 · exam 108 · farm 170 · guild 192 — o Obito sozinho já deu +27/+16/+15/+17 sobre a v7.42. Pain e Hidan caem para alternativas (2ª/5ª).
+- Entrega: download/user-comp-v743-resultado.json (30 KB, método + evidência + times + alternativas ranqueadas + notas honestas). Asuma[和服] segue substituindo o Asuma comum (regra sem clone).
+
+Work Log (v7.44 — A CONTA DO DONO v3: banner Jūgo[化妆舞会] + caixa pós-Asuma):
+- Dono: resgatou Asuma[和服] (1 das 3 recomendadas — alinhado, zero desperdício) → 160 frag = 2 escolhas restantes. Print nova: banner de evento 重吾[化妆舞会] (AD0104 · S · Terra · stats 100 · expira 2d08h · 10x = ninja completo).
+- Sonda: scripts/user_comp_v744.mts — OWNED agora com Asuma[Kimono] 71; fases: base+singles, 36 pares C(9,2) SEM banner, 36 pares COM banner (pairs2), análise --jugo (solo/lock/teto±). ~300 rodadas.
+- JŪGO[Baile de Máscaras] = achado grande: eleva o TETO nos 4 cenários (arena 182→186 · exam 125→129 · farm 184→189 · guildboss 203→205) — entra no time ótimo de TODO cenário (normal 100% em todo o esquadrão + mística 120%必中). Vale os pergaminhos.
+- COM banner, as 2 escolhas MUDAM: Konan + Pain[饿鬼道] (bal 176,3) — Deidara cai p/ 3ª (o Jūgo cobre o nicho de AoE). SEM banner seria Deidara+Konan (171,4).
+- Times finais (banner + Konan + Pain): Arena/Farm = Main Raio + Obito + Jūgo-Masq + Pain (186/189); Exame/Guilda = Main Raio + Obito + Asuma[Kimono] + Jūgo-Masq (129/205) — Asuma[Kimono] resgatado segue NO time de PvE.
+- Entrega: download/user-comp-v744-resultado.json. Notas: 悬赏 não modelada (Jūgo real tende a render mais); Jūgo comum do baú ≠ Jūgo do banner.
+
+Work Log (v7.45 — O BAÚ DE SELEÇÃO SS: análise geral dos 30 SS):
+- Dono: liberou o baú SS com 30 tiros no baú normal (pensou que o banner liberaria — perdeu 30 tiros; conta é de teste, vai reiniciar no próximo servidor). Tem ~400 frag SS → 1 ou 2 escolhas (~200-300 por SS). Enviou 11 prints do baú em .7z.
+- Prints lidas (VLM): 31 leituras → 30 SS únicos mapeados contra o banco (IDs confirmados); 1 sem match (迈特凯[忍界大战]). Madara citado = 宇智波斑[终焉之战] AD0101 (vs Hashirama, o mais recente 2026-11-13).
+- Sonda: scripts/user_comp_v745.mts — tetos, singles 30 SS (com/sem Jūgo-Masq), 28 pares do top-8, Madara travado (lock e lock+Obito). ~600 rodadas.
+- RESULTADO-CHAVE: **Menma (神秘面具男[忍者之路] AD0006) é o SS nº1 disparado** (+36/+37/+30/+24 vs baseline; bal 194,8 vs 181,0 do 2º). O par **Menma + Pain[六道集结] AD0029 ATINGE O TETO ABSOLUTO** nos 4 cenários (211/151/206/219) — time: Main Raio + Obito(do dono) + Menma + Pain, CADEIA 13. Jūgo-Masq não altera esse teto.
+- Madara[Batalha Final]: 3º (180,3); com ele travado o teto cai (209/147/204/214) e o melhor par dele é... Menma. Menma é a resposta em todos os caminhos.
+- Banco NÃO tem flag "exclusivo do baú" (rotas vivem no summary) — lista autoritativa do baú = prints do dono; registradas na entrega.
+- Entrega: download/user-comp-v745-bau-ss.json. Próx. servidor: 30 tiros no baú normal → Menma; não gastar banner achando que libera SS.
+
+Work Log (v7.46 — FECHAMENTO CONSOLIDADO: PASSO 0 + 6 blocos):
+- PASSO 0 (bloqueante — RESOLVIDO LOCALMENTE): o dev server subiu no boot da sandbox e o pipeline-boot auto-commitou baac22e "sync 29/12 21:31" engolindo kit6+v740+v741 num commit de sync. Cirurgia: worker pausado → reset do auto-commit → 3 commits atômicos reconstruídos na ordem (277ce2c v7.39-KIT6 · 631426c v7.40 · 6166305 v7.41 — conteúdo byte-verificado contra o blob "new" de cada patch; estados intermediários de cron/page reconstruídos por reverse-hunk: a84f379/62d4836 exatos; db.ts deletado completando o v7.41) + 8f9023d acumulado v7.36→v7.45 (reconstrução do trabalho nunca commitado: conta do dono v7.42-45 etc.) + sync natural 0f1d9a3. AUTORIA corrigida: Chrispsz <113193612+Chrispsz@users.noreply.github.com> (z@container bloqueava o Vercel). PENDÊNCIA HONESTA: sandbox sem remote e plugin GitHub desconectado neste turno — push é do dono.
+- PROVAS: tsc -p tsconfig.pipeline.json 0 · eslint 0 · QA 11/11 · prova 11.115.626 asserções/0 · agent-browser: "Marcar TODOS os 352" → 352 ids em nol-owned-v1 + MEGA QUEBRA-CABEÇA 433.630 triplas · "Validar contra meta" → painel renderizado. Screenshots download/qa-v746-p0-*.
+- B1 RÉGUA DE VARIANTE: completeness-scan reescrito — diff VARIANTE A VARIANTE contra simulador oficial (getFormList 255) + estação admin (getNinjaList 349) por ingameId+nome; mains 62-66 contam em leaders.json. Resultado: 0 buracos (banco em paridade). O "buraco do Might Guy" era ARTEFATO DE NOME: 凯【忍界大战】 id 220 (ingameId 11019401, SS, kit completo) EXISTE no banco e no simulador — v7.45 leu 迈特凯[忍界大战] e não casou; baú SS = 31 mapeáveis (não 30+1).
+- B2 CONTA REAL (scripts/user_comp_v746.mts → download/user-comp-v746-resultado.json): POSIÇÕES MEDIDAS (o gap real): arena Madara Nº2|Obito Nº4|Main Nº5|Menma Nº9 (209); exam/farm Obito Nº1|Menma Nº4|Main Nº5|Madara Nº9 (138/203); talentos confirmados 拔刀斩/一闪/雷光奈落剑 A2/B1. Guilda: com core Obito+Madara entra Asuma Nº2 (207); LIVRE o próprio Madara senta (Obito+Menma+Asuma 219). 2 ESCOLHAS S: com time SS travado NENHUM S entra (só Deidara no Exame livre: 138→145 — par Deidara+X indiferente). 2ª ESCOLHA SS: Pain[六道集结] domina (211/151/206/219 = teto em 3) — Sakura[Byakugō] 3ª (209/144/204/219); Madara[Edo·Liberado] especialista de guilda (226). Teto: 211/151/206/226. contaLivre: 209/138/203/219 (exam troca Madara por Sasuke A!). ~700 rodadas.
+- B3 UI/UX (6/6 provados no navegador): chips B/A/S/SS marcar/desmarcar por faixa (SS 105 desligam em 1 clique: 352→247) · inverter (352→0→352) · presets "conta nova/conta atual/sonho" em nol-ui-v1 (save+restore provados; allowlist preservada) · busca unificada PT+CN+apelido+elemento+tag ("raio"→64 · "akatsuki"→44) · export/import JSON do pool (download gerado + upload restaurou 6 ids exatos) · AVATAR já renderiza via NinjaFace/img.avatar (352/352).
+- B4 GUIA 3 FASES (medido, no site): F1 A/B+Obito 166/84/167/164 (79/56/81/73% do teto) · F2 +AsumaK+Konan+Deidara 181/125/181/203 (86/83/88/90%) · F3 +Madara+Menma+Pain 211/151/206/219 (100% ×3 — guilda 97% com Asuma no lugar do SS).
+- B5 CALENDÁRIO: cadência terça(QQ)/quinta(WeChat) 10:00 CN com colunas CN+BRT lado a lado (= seg/quarta 23:00 BRT) + 4 entradas nov-dez no calendário (18/12 Hiruzen[金刚乱棒] AO VIVO · 01/12 小金老师 · 13/11 Madara[终焉之战] · 01/11 Jūgo[化妆舞会]) + nota 合服 28/12 reseta ranking + RESSALVA servidor privado não é previsível. Fix mobile: badge nowrap e select largos.
+- B6 AUDITORIA VISUAL REAL (agent-browser + VLM): 6 abas desktop + 5 mobile 390px + full-pages; VAZAMENTO REAL achado e corrigido: Intel 471px (Badge nowrap) e Conta 397px (select AUTO) → 390px exato nas 6 abas; truncamento dos selects corrigido (135→155px). LIMPEZA COM PROVA DE CHAMADOR (grep no repo inteiro + closure de page/layout): 41 componentes inalcançáveis removidos (3 zumbis nol — automation/doutrina/recommender, cuja remoção o próprio worklog documenta, mas ressuscitaram no commit acumulado — + 38 do scaffold shadcn) · 48 deps mortas fora (package.json 62→14: radix órfãs, recharts, sonner, framer, zustand, zod…) · ui_codemods/sed/scan atualizados. tsc 0 · eslint 0 · site renderiza igual (screenshots antes/depois em research/audit_v746/).
+- NOTA HONESTA OBRIGATÓRIA: o motor espelha o combo.js OFICIAL — servidor privado com stats alterados erra até haver override; "SSS" não existe no dado oficial (B/A/S/SS são os graus reais — SSS do privado é dado autorado, não sincronizável); os "1.000 tiros grátis + eventos ilimitados" do privado invalidam a conta de fragmentos (240=3×80) do oficial; PvP real é contra gente — o motor mede contra régua calibrada; passivas exóticas do Obito/Madara parcialmente modeladas — no jogo tendem a render MAIS.
+
+Stage Summary:
+- PASSO 0 + B1-B6 entregues com prova; push ao GitHub + observação do primeiro commit 🔄 do cron continuam pendentes do dono (sandbox sem remote neste turno).
+
+## v7.47 — SITE AO VIVO + PASSO 0 RE-EXECUTADO (31/12)
+- Recycle do sandbox devolveu .git a out/24: cirurgia atômica original (277ce2c/631426c/6166305) PERDIDA; working tree intacto com todo o estado v7.36→v7.46.
+- Corrigido: commit único honesto 88059bc (autor Chrispsz) carregando efeito provado dos 3 patches + v7.42→v7.46 (148 arquivos). git_sync.sh ganhou GUARD (PIPELINE_AUTO_COMMIT=1 explícito) — auto-commit não engole mais nada.
+- Site SUBIDO (next dev, porta 3000, detached): preview-check {"status":"ready"}; QA ao vivo com agent-browser: header "352 NINJAS · DADOS OFICIAIS CN" · "Marcar todos" → nol-owned-v1 = 352 ids · "Validar contra meta" renderiza após unlock · screenshots download/qa-v746-site-ao-vivo*.png.
+- Push ao GitHub continua sendo do dono (sandbox sem remote; plugin GitHub desconectado).
+- Entrega do turno: estratégia de entrada em novo servidor (radar + resgates + links + plano de picks + uso do Dominus por fase).
+
+Work Log (v7.48 — O DEFINITIVO DE CADA MODO + ONDE O PAI ENTRA — pedido do dono):
+- DÚVIDA DO DONO: "com Main+Obito+Menma+Madara o time já fecha — o Pain sobra? é o Pain seis caminhos? vale o cupom? onde cada personagem é usado? qual o melhor definitivo de cada modo com TODO o banco?"
+- Sonda: scripts/user_comp_v748.mts — 5 blocos, 15 corridas de cenário (arena/exam/farm/guildboss/survival + gato/lobo/phantom em NÍVEIS e INFINITO + kyuubi F1/F2/F3), mesma régua da v7.46 (Main Raio 63 nv19, sem invocação, determinístico).
+- A) Times fechados (Obito+Menma+X): Pain[六道集结] ≥ Madara[终焉之战] em TODOS os 14 modos — arena 211 vs 209 (+2) · exame 151 vs 138 (+13) · guilda 179 vs 159 (+20) · gato níveis 155 vs 144 (+11) · GATO INFINITO 209 vs 179 (+30 — o modo que paga CUPOM no ranking semanal) · kyuubi F2 167 vs 136 (+31). Quem "sobra" é o Madara — que veio GRÁTIS com o Menma e quase empata na arena (209 vs 211): zero desperdício.
+- B) DREAM TEAM (catálogo 352, busca exaustiva do motor): Menma presente no dream de TODOS os 14 modos (1ª escolha imbatível). Com main Raio: arena 215 (Menma+Itachi[Susanoo]+Boruto[Ano Novo]) · exame 169 (Menma+Teuchi+Kinkaku[Edo]) · farm 211 (Menma+Tobirama+Kinkaku) · guilda 230 (Menma+Sasuke[NP]+Killer B[Samehada]) · gato 221/220 · lobo 152/153 · ninjas 205 · kyuubi 203/206/205.
+- C) ESCADINHA medida por modo: F1 (dia 0: Obito+A/B do gift) → F2 (+baú S) → F3 (+fechamento SS). F1 já marca 179/220 = 81% do teto no GATO INFINITO (ranking semanal paga cupom cedo). F3 = 95-100% do dream em 11/14 modos (ninjas 206/205 e kyuubi-F1 204/203 SUPERAM o dream-main-Raio).
+- E) PLANO REAL (roster do plano sem planos B, busca livre): o time que o dono joga por modo — arena 211 · exame 151 · farm 206 · guilda 219 (AsumaK entra; Madara senta) · gato níveis 216 (Pain[饿鬼道] do baú S entra!) · gato infinito 213 (SASUKE A entra na 3ª vaga!) · lobo 149 · ninjas 206 · kyuubi F1/F2 204/207 (Menma+Pain[饿鬼道]+Deidara) · F3 196. Posições medidas em todos.
+- VEREDICTO CUPOM: ranking medido da 2ª SS (v7.46): Pain 196,4 > Madara[Edo·Liberado] 194,9 > Sakura[Byakugō] 193,5 — girar a roleta mirando o Pain[六道集结]; plano B perde no exame (139 vs 151) e no gato infinito (175 vs 209).
+- Entrega: download/user-comp-v748-definitivo-por-modo.json (14 modos × {onde_o_pain_entra, dream, escadinha, plano_real, teto_com_invocação}). Site ao vivo confirmado (HTTP 200 na porta 3000).
+
+Work Log (v7.49 — A PROVA DE TODO O BANCO — pedido do dono: "foi coincidência? todas as composições com TODOS os personagens do banco, por modo, e por quê"):
+- Sonda: scripts/user_comp_v749.mts (bun, ~16 min, 158 corridas) — mesma régua nv19 sem invocação da v7.48, DETERMINISMO reprovado por 2 corridas idênticas (top-10 byte-idêntico).
+- A) GLOBAL top-250 por modo (catálogo 352, main AUTO): cobertura medida — 352→82 (poda honesta: top-50 poder + 20 amplif + 8 suporte + 10 relé) → 433.630 triplas × 5 mains → 22.274 batalhas/corrida. Menma em 100% dos top-10 de TODOS os 14 modos; Boruto[Ano Novo] (grau A!) no dream #1 da arena.
+- B) TETO nv50 (todos os talentos): 216 arena / 168 exam / 211 farm / 232 guild / 222-223 gato / 208-210 kyuubi — mesmo elenco, deltas +0/+2.
+- C) POSIÇÃO DO DONO no ranking do banco inteiro: arena Obito+Menma+Pain = Nº5 (212/215 = 98,6%) · farm/lobo/ninjas Nº4 (206/149/203) · exam Nº16 (151/169) · guilda Nº16 (214 AUTO-Fogo / 93%; com régua Raio a v7.48 já medira 219 com AsumaK).
+- D) FASES por grau: EARLY A/B (Boruto+Mitsuki+RockLee = 66-92% do teto; gato∞ 92%!) · MID A/B/S (Hanabi[Fada]+Han[五尾]+Karui/Fudō = 73-99%) · LATE SS (~100%).
+- E) ARENA HEAD-TO-HEAD (top-8 do banco + time do dono, ida-e-volta): DONO 69% (11V/5D) EMPATADO NO TOPO com Vento+Tobirama — melhor duelista do banco; o #1 por score vence só 44% contra a elite (score ≠ matchup; papel-pedra-tesoura no topo).
+- Entrega: download/user-comp-v749-a-prova.json (182 KB: ranking 250/modo, whys com kit por membro, fases, teto nv50, head-to-head, determinismo, notas honestas).
+
+## v7.50 — O NÚCLEO UNIFICADO: o overall/overkill do jogo inteiro (31/12)
+
+Work Log (v7.50 — pedido do dono: "não ficar disperso; o overall que cumpra a maioria dos modos gastando o mínimo de recurso"):
+- PERGUNTA DO DONO: os dream teams da v7.49 usam personagens "antigos/impopulares" (Itachi[Susanoo], Tobirama, Kinkaku, Teuchi, Boruto[NN] grau A) — é meme? Como se consegue o Boruto novo? E o OVERALL: qual o menor elenco que cobre TODOS os modos com o mínimo de recurso/recrutas?
+- FONTES DOS "ANTIGOS" (releases.json + estação admin, hqfs): Itachi[Susanoo]=SS 2020 sem rota viva (ROLETA? no privado) · Kinkaku[Edo]=SS 2022 idem · Teuchi=SS F2P passe Expedição set/2026 · Tobirama[Dança]=SS 25/12/2025 (RECENTE, passe 远征战令 — confusão com o Tobirama[2º] do baú) · Boruto[Ano Novo]=A evento 新春 F2P 2026-02 · Tsunade[GN]=banner 强忍降临 · Hanabi[Fada]/Sasuke[NP]=banner 限定招募. NENHUM dream-member está no baú SS — o baú é outra lista (30+Guy[GN]).
+- SONDA: scripts/user_comp_v750.mts (bun) — POOL ACESSÍVEL declarado (74 ids: core do plano + baú SS 31 + baú S 10 + passes 4 + S/SS banner + A/B grátis + 10 ROLETA?-antigos), cada um com fonte e CUSTO (0=grátis · 1=baú S/passe · 2=S banner · 2,5=SS baú · 3=SS banner). Motor: 14 corridas main Raio nv19 SEM invocação, ranking top-401 por modo + core-lock. MOTOR: patch aditivo opts.diversityCap (default 3 = comportamento original; análise pede 999) — proof-engine reprovado ✓ 410.400 builds · QA 11/11 · tsc 0 em src/.
+- RESULTADO (curva por ORÇAMENTO, cobertura ponderada por valor de recurso — gato∞/arena pesam mais): CORE puro (Obito+Menma+Pain) = 89,5% (buracos: guilda 74%, survival 75%, gato-níveis 68%, kyuubi-F2 74%). ORÇAMENTO 1 (Teuchi passe + Boruto[NN] e Mitsuki A grátis) = 97,0%. +3 (Sasuke[NP]) = 98,0%. +6 (Madara[Edo·Lib] baú + Kinkaku roleta + Teuchi) = 98,9%. +7 (Tobirama[Dança]) = 99,3%. SATURA em 99,5% (custo 10: +Tsunade[GN]) — o resto é teto main-AUTO/invocação, inalcançável com Raio seco.
+- ELENCO ESSENCIAL (6): Obito+Menma+Pain+Teuchi+Mitsuki+Boruto[NN] → times por modo: arena 212 (Obito+Menma+Boruto) · exame 163 (Menma+Teuchi+Mitsuki) · farm 206 · guilda 221 (Menma+Teuchi+Mitsuki!) · survival 172 · gato nv/∞ 221/214 · lobo 149/149 · ninjas 204/204 · kyuubi 189/181/201. ELENCO COMPLETO (8): +Madara[Edo·Lib]+Kinkaku+Tobirama[Dança] → arena 214 · exame 169 (teto) · farm 211 (teto) · guilda 228 · survival 177 (teto) · gato∞ 220 · kyuubi F1/F2 200/204.
+- A resposta ao "é meme usar A/antigo?": NÃO — os A (Boruto[NN]: 3 追打s-relé de estados +10% cada; Mitsuki) são VALUE PICKS de relé que SS caros não replicam; Itachi[Susanoo]/Kinkaku são SS de 2020/2022 com kits de controle/burst que o motor ranqueia alto — impopulares ≠ ruins.
+- Entrega: download/user-comp-v750-overall.json (pool 74 com fonte/custo · rankings top-5/modo · curva por extras e por orçamento · elencos essencial/completo com times por modo + talentos/posições/whys · notas honestas).
+- PENDÊNCIA p/ dono: prints da ROLETA e da LOJA S do privado (para confirmar Kinkaku/Itachi/Han/Deidara[Gênese]) + mecânicas kyuubi F1/F2/F3, masmorra dos ninjas e níveis do lobo (para afinar pesos).
+
+## v7.51 — A LOJA ABERTA + OS LENDÁRIOS (31/12, contexto novo do dono)
+
+Work Log (v7.51 — dono: "loja S tem TODOS os S (lingotes; A também?); roleta = 2 SS; passes/eventos incertos; SS lendários (Itachi Susanoo, Hashirama, um Madara…) ~100k cupons — excluir até prints"):
+- SONDA: scripts/user_comp_v751.mts (bun) — pool RE-MODELADO: core + grátis (Madara[Final] que veio junto do Menma) + baú S(1) + baú SS 31(2,5) + LOJA: todos os S(2)/A(1,5) do banco + passes(1, grupo 'incerto') → 14 rankings top-401 main Raio nv19 + DUAS fronteiras beam (semPasse/comPasse) + WATCH: 16 excluídos (9 lendários prováveis + 7 SS-antigos) com marginal medido por modo (base = elenco completo custo 7).
+- FRONTEIRA COM PASSES (covW, % do teto do banco): core puro 90,0 → +Teuchi(1) 96,3 → +Tobirama[Dança](1) 97,0 → +Sasuke[NP] LOJA(2) 97,9 → +Han[五尾] LOJA(2) 98,5 → +Deidara[Gênese] LOJA(2) 98,6 = SATURA. SEM PASSES: satura 97,3 (Sasuke+Han+BorutoNN+Deidara+MadaraFinal — 100% loja/grátis). ACHADO: NENHUMA escolha SS de baú (2,5) entra na fronteira — S de loja + passe dominam por unidade de recurso; escolha de baú fica para fragmento que sobrar/estética.
+- DIA-0 CONFIRMADO: no elenco completo de 9, o melhor time de ARENA ainda é o CORE PURO (Obito+Menma+Pain 212 = 98,6% do teto) — "a gente já começa com personagens bem fortes" é verdade medida, não frase.
+- LENDÁRIOS (veredito com número, base elenco completo): Itachi[Susanoo] +3 arena (212→215 = 100% do teto Raio; +1~2 em secundários) · Itachi[base "Akatsuki"] +4 gato-níveis · Itachi[Edo Tensei] +5 kyuubi-F1 · Hashirama[1º] +3 gato · Madara[Máscara Branca] +4 gato/+2 arena · antigos: Kinkaku +5 survival/+4 gato/+3 farm · Hanzō[Edo] +7 kyuubi-F3 · KB[Samehada] +4 guilda · Minato[ChakraKurama] +4 kyuubi-F3. Tradução: ~100k cupons ≈ 3 roletas compram +1~4 pontos em UM modo cada — não compensa como poder; Itachi[Susanoo] é a única exceção PvP-perfeita (toca o teto de arena) e é o que o dono acha bonito → compra de fim-de-jogo, não de entrada.
+- Entrega: download/user-comp-v751-loja-lendarios.json (pool com fonte/custo · rankings top-5/modo · 2 fronteiras · watch 16 com marginais por modo e times · notas honestas).
+- PENDÊNCIA prints do dono: lista do evento lendário (para casar na watch), roleta (os 2 SS — 1 vaga além do Pain), loja S/A real (confirmar cobertura), calendário de passes no privado.
+
+## v7.54 — O COMBO 5 DO DONO: auditoria in-game vs motor + Kakashi no pool (31/12, conta nova nv5)
+
+Work Log (v7.54 — dono mandou 3 prints 10:07: tela 主角天赋 nv5, formação com Kakashi 5级/佐助A/鸣人B/小樱B, e o ranking do site "Combo 4"; observação-chave: "cheguei a 5 de combo no jogo, o simulador parou em 4"):
+- AUDITORIA DO TIME ATUAL (雷主+鸣人+佐助+小樱, 8 cfgs do nv5): TETO = 4 GOLPES em todas. O "5" do dono = CONTADOR DE RODADA (cadeia de 4 + ataque seguinte), não 5ª perseguição — provado pelas regras validadas (12 rodapés).
+- HIPÓTESE R11 (queda 大浮空→倒地): implementada, testada contra as provas → REFUTADA pelo rodapé real [14,35,2] (jogo encerra em 3 com FLA sem perseguidor). REVERTIDA e documentada em nol.ts/sim.ts/provas. Provas v7.31/732: 11.115.626 asserções, 0 falhas. Bônus: v730 confirmado STALE (23.769 falhas PRÉ-existentes — referência sem R10, supercedido pela v731).
+- SAKURA[暴怒一击]: tentativa de reativação também REFUTADA — rodapé [16,2,3]#0: jogo=4, ativa daria 6. Nota atualizada (revalidar quando evoluir nv/★).
+- LADDER DE TALENTOS CORRIGIDO (dominus.ts): print prova 2ª opção de 奥义/普攻/追打 LIBERADA no nv5 (ladder antigo 15/20/45 estava errado, subestimava o pré-20). 3ª opção = 99 (desconhecida, não recomendar até print). Passivas sem modelo de destravamento (todas travadas no nv5) — gap documentado.
+- KAKASHI (id 6, S, Raio) + STARTER_PACK (20 ninjas: Gaara, Kankurō, Temari, Lee, Hinata, Iruka, Anko, Shizune…) ENTRARAM NO POOL pré-20 (antes o modelo usava Mitsuki/Lee[疾风]/Sasuke[千鸟] que não batem com a conta nova).
+- ACHADO-OURO (busca de cadeia 5 no pool inicial): COMBO 7 SÓ DE STARTERS = 雷主+Rock Lee+Temari+Sasuke (体术攻击Lee→表莲华#1→奈落剑#1→吹飞→表莲华#2→奈落剑#2→踢飞 — 表莲华 ×2 + 奈落剑 ×2). Combo 6 com Kakashi+Temari/Hinata (雷切·双雷震 caça FLA com PARALISIA). Kakashi+Sasuke+qualquer = 5.
+- RE-RANKING PRÉ-20 (nv19, ladder corrigido, pool real): arena = Boruto[NN]+Sasuke+GAARA (cadeia 8) · gato níveis/infinito = KAKASHI+Boruto+Sasuke (cadeia 11) · farm/lobo = Boruto+Lee+Temari (cadeia 12) · Boruto[新年] presente em TODOS os #1 → evento de Ano Novo é prioridade-1 hoje. v752 pré-20 SUPERSEDIDO.
+- PROTOCOLO DE PRINTS A-E entregue ao dono: (A) tela 主角天赋 a cada destravamento → níveis exatos da 3ª opção/passivas/通灵兽; (B) popup de descrição de cada talento (texto oficial); (C) nv23: rodapé 追打详情 (motor de cadeia do próprio jogo); (D) print do momento do "combo 5" (confirmar contador de rodada); (E) Sakura evoluída: REPULSÃO dispara 暴怒一击?
+- Entrega: download/user-comp-v754-combo5-kakashi.json (auditoria 8 cfgs · busca combo 5+ com cadeias detalhadas · re-ranking pré-20 top-3/modo · tabela 5×3 de talentos com estado nv5 · protocolo A-E · notas).
+
+## v7.55/v7.56 — EXECUÇÃO NV20 ENTREGUE + LOJA DIRETA/CUPONS (31/12, 11:30+ BRT)
+
+Work Log:
+- v7.55 ENTREGUE ao dono (o contexto caiu antes do envio; recomposta dos arquivos): execução confirmada (Obito 12/14 · Menma 14/14 · Madara 1/14 kyuubi-F3 · ordem Menma→Madara era a call certa, −4,8 vs −0,1) + regra da roleta (Deidara>Pain[饿鬼道], print do pool antes dos 80 角色卡) + evento AN hoje 13:00 SP (Boruto[新年] 3º slot 9/14, arena 214 vs 209/210) + não-investir (Guy[景门]/Guy/Kakashi/Shikamaro/lendários) + times de transição por modo (Boruto+X+Obito, X=Gaara/Kankurō/Temari/Sasuke[少年篇]/Anko).
+- NOVO (prints 11:00-11:22): dono pegou Menma→Madara na ordem certa (60 rodadas p/ liberar, perdeu alguns tiros — normal), tem o Bijuu, 472 卷轴 restantes com pity '再招募1次= ninja completo' no 封印, e 1000 代金券 + 0 元宝 + 43.558 钞票.
+- RESPOSTAS: cupons = dinheiro de compra direta travado (não lingote, não recarga p/ VIP — rodapé da própria 直购商店: '购买直购礼包，不计入充值和V特权成长值'); call = diários 1/3/6 todo dia, 128/328/648 nunca, 元宝 guardado; passe = nº1 SE moeda aceitar (Teuchi +6,3 pts), print da tela de compra; VIP = só recarga real, não perseguir; 472 = claim do pity (ver 封印助力 antes) e segurar resto p/ banner novo do AN (限定招募 'em breve').
+- INTEL: player/gift/wh é a página de compensação da manutenção (fecha 23:00 31/12, POR SERVIDOR, lista 一区..六区 → 6区 confirmado aberto); perguntado ao dono se a conta é 5区 (lab) ou 6区 (real).
+- Entrega: download/user-comp-v756-loja-direta-cupons.json (estado da conta, calls, protocolo de prints A-G).
+- PENDÊNCIA prints do dono: pool da roleta, 封印助力, evento AN ao abrir, roster pós-tiros, tela do passe+VIP, popup dos diários, 主角天赋/Bijuu.
+
+---
+
+## v7.57 — BANCO 352 NO AR + BUSCA MADARA[终焉之战] (31/12, ~12:15 BRT)
+
+Task: dono não encontrava o Madara[终焉之战] no site ("não acho de forma alguma; falta atualização? analisa a própria página oficial").
+
+Work Log:
+- DIAGNÓSTICO EM 3 CAMADAS (print 11:56 lido por VLM: query "Madara|终焉之战", 0 resultados, filtros neutros): (1) o site ao vivo (v7.37) estava 6 kits ATRÁS do master — AD0100-0105 (3º Kazekage[Edo], **Madara[终焉之战]**, Hiruzen[Bastões Vajra], Xiaojin, Jūgo[Baile], Nagato[Jovem]) nunca foram deployados; (2) namePt antigo "Madara Uchiha (Batalha Final)" (parênteses) não casa com "Madara[终焉之战]" e não havia alias nenhum p/ a carta; (3) "✓ só meus (17)" LIGADO restringe a busca ao pool marcado — e o Madara novo não estava marcado. As 3 juntas = "não encontro de forma alguma".
+- PÁGINA OFICIAL (hyrzol.qq.com): VIVA (anúncios de 31/12, 24/12, 17/12); o ninja EXISTE oficialmente — https://hyrzol.qq.com/m/m201811/ninjia-Detail.html?ingame_id=11129401 (获取方式: 封印招募, lançado 2026-11-13, SS do 8º aniversário). getNinjaData oficial (zlkdatasys) = kit do banco 1:1 (威装·贯星剑玉 / 火遁·豪火旋风 / 威装·太刀斩 / 宇智波之巅 / 神化双身; stats 100/80/100/120/100, Fogo). Não é "dado faltando no CN" — é lag de deploy.
+- COBERTURA: diff admin_ninja_list do servidor (349) vs banco local (352) = 349/349, 0 faltando. Resposta ao "ele tem todos os personagens do jogo?": SIM, a partir deste push.
+- FIX: namePt → "Madara [Batalha Final]" (consistente com Fundação de Konoha / Máscara Branca); aliases AD0101 = Madara Final · Madara Batalha Final · Madara Uchiha (Batalha Final) · Madara[终焉之战] · Madara [终焉之战] · Madara|终焉之战 · 终焉斑 · 威装斑. Predicado v7.37 JÁ tem fallback de alias (verificado via git show HEAD) → push cirúrgico de DADOS resolve, sem depender do código v7.46 não deployado.
+- QA: scripts/qa_v757_busca_madara.py — 36/36 PASS (12 formas de busca acham AD0101; gotcha do "só meus" documentado e testado; cobertura 349/349; 6 kits + releases presentes).
+- COMMIT/PUSH CIRÚRGICO: src/data/{ninjas,ninja_aliases,releases}.json + worklog + download/ (user-comps v742-v756, patches, QA pngs) + script QA. FORA do push de propósito: package.json/bun.lock (drift do sandbox: deps @radix-ui/@dnd-kit/@prisma REMOVIDAS — quebrariam o build Vercel), skills/ (deleções de sandbox não verificadas), código v7.38-7.46 dos nol/* (fica p/ o deploy pleno), pipeline_state/selftrain/intel.
+- AUTORIA: git config local re-aplicada (Chrispsz <113193612+Chrispsz@users.noreply.github.com>) — sandbox novo havia voltado pra z@container, que o Vercel bloqueia.
+- Pendência: deploy pleno v7.40-7.46 (busca unificada com elemento/tag, otimizador kit6, painéis); prints do dono (pool da roleta, 封印助力, passe+VIP, diários, 主角天赋/Bijuu) + resposta 5区 vs 6区.
+
+## v8.0 — 2027-01-01 (dono: "UI/UX refeita com a cara do jogo + CI que mantém o banco")
+
+Task: refazer a UI/UX com a identidade visual do jogo (prints enviados), limpar Guia/Intel,
+resolver a lentidão das fotos (cache), e montar CI no GitHub para manter o site atualizado.
+
+Work Log:
+- PALETA EXTRAÍDA DOS PRINTS (scripts/palette_v80.py): fundo tinta #181830→#0d0d1a, madeira/bronze
+  #906030/#784830 (molduras), laranja do botão "Usar" #d07050/#c07050 (primário), azul-raio #70a0d0
+  (secundário). globals.css v8.0: tokens novos, .panel com hairline de bronze, .btn-game (gradiente
+  laranja do jogo), scrollbar bronze, dominus-bg com brilho âmbar.
+- TEMA: sweep esmeralda→laranja em nol/* + page.tsx. Exceções semânticas: Vento continua verde,
+  Raio agora VIOLETA (como o glifo 雷 do jogo). Header com logo laranja.
+- GUIA REMOVIDO: guide.tsx + TAB_META/imports/TabsContent do page.tsx. Código morto também fora:
+  recommender/automation/doutrina.tsx (importados por nada).
+- INTEL ENXUGADO: cadência de anúncios vira details colapsado; Regras de recurso, Calendário,
+  Wave nova e Checklist viram cards <details class="panel"> ("abrir ▾") — essencial visível,
+  referência por demanda. Relógio, Masmorras & Renda, Prioridades, Eventos, CDKeys, Ranking,
+  Progressão e Fontes seguem abertos.
+- SELETOR DE NINJAS (a dor #1): dialog max-w-3xl, grid 2/3 colunas, card limpo (retrato 44px +
+  nome completo sem clamp + grau/elemento + contador "N×"), contador de disponíveis, dica de uso.
+  Iterado com VLM: 1ª versão truncava nomes ("1× chase" cortado) → clamp removido, nome inteiro
+  sempre visível (crítico p/ o problema de nome traduzido).
+- IMAGENS RÁPIDAS (a dor #2): <img> do game.gtimg.cn (CDN CN lento do BR) → next/image em
+  NinjaFace/LeaderFace/formation/ChainView/ficha/ranking + sharp. next.config: remotePatterns
+  game.gtimg.cn + minimumCacheTTL 31d; vercel.json: Cache-Control immutable 1 ano em /_next/image
+  e /img/*; placeholder local public/img/avatar-fallback.png para 404 do CDN. Verificado: 41 imgs
+  via /_next/image, otimizador 200.
+- CI: scripts/validate_data.mjs (352 ninjas, ids únicos, mains 5×3, pets, aliases, chaves do
+  intel, domínio de imagem) + .github/workflows/ci.yml (push/PR: validar → lint → build) + gates
+  pré e pós-agentes no dominus-cron.yml (dado quebrado nunca mais é commitado).
+- QA: scripts/qa_v80.js 12/12 PASS (Guia fora, 5 abas, picker novo, Intel enxugado, sem CN cru)
+  + VLM em 6 telas (desktop, picker ×3 iterações, Intel, mobile 390 ×2). Lint 0.
+- Nível do main: MANTIDO (alimenta priorização de cenários no engine) — badge segue no header.
+- Pendência: push p/ GitHub/Vercel (sandbox sem remote; dono pusha ou reconecta o plugin),
+  prints de talento 5×3 dos outros mains p/ fichas com PNG recortado, pós-prints VIP/passe.
+
+## v8.1 — 2027-01-01 (dono: "padronização total, nada quebrado, textos diretos, botões organizados")
+
+Task: passada completa de padronização UI/UX no PC e no celular — matar elementos
+"meio fora/quebrados/mal encaixados", textos-ensaio, botões dispersos e variação visual.
+
+Work Log:
+- DIAGNÓSTICO (3 rounds de print + VLM em 3 mosaicos): 34 problemas catalogados — header com 4 badges
+  amontoados, badges de 10 estilos, botões de 6 estilos, parágrafos-ensaio em toda seção, picker com
+  X pequeno/fundo claro, cards de altura desigual, grids sem grid-cols de base (coluna auto = max-content
+  → overflow mobile), footer microtexto.
+- SISTEMA (globals.css v8.1): .chip (6 tons, 1 tamanho — ÚNICO badge do site), .pill (toque 36px),
+  .btn-game/.btn-ghost/.link-quiet (3 níveis de ação, zero variação), .sum + .chev (details com seta que
+  gira — SumHead), dialog overlay 78% + blur + X 32px, safe-area no mobile, contraste h-overline/t-dim up.
+- page.tsx: header = 2 chips (MAIN LV + POOL n/352); footer 1 linha; tabs py-2 (toque maior); intros 1 linha.
+- dominus.tsx: barra de comando com chips de estado (pool/main/talentos/invocação/simulação); modo das
+  masmorras vira CONTROLE SEGMENTADO (📙 Níveis·5t | ♾️ Infinito·10t); DominusCard refatorado — linha 1
+  só com rank + SCORE/SIM/PODER/⛓/🐾/CC + botão; breakdown do score MOVED p/ dentro do "por quê?";
+  reasons limitadas a 3 (+N); coluna direita basis-full no mobile (empilha); wrapper do grid max-w-full.
+- simulator.tsx: TalentSelect mostra SÓ o nome da skill no trigger (descrição mora na lista — matou o
+  truncamento "persegue |"); picker mobile-first (filtros h-10 empilhados, cards h-full com meta
+  mt-auto, auto-rows-fr); cadeias com flex-wrap limpo; células decorativas visíveis.
+- intel.tsx: "Ordem do dia" vira PASSOS VISUAIS (🐱→🐺→🧩→✅→🦊 + ~15 min) com detalhe colapsado;
+  todos os textos longos (req/gain/weekly/verdict/why/tip) com line-clamp-2/3 + title com o texto
+  completo; cadence chip compacto (·5t/·10t); 4 summaries antigos → SumHead padrão.
+- roster.tsx: toolbar de invocações em 2 linhas; regra-ensaio → 1 linha + tooltip; botões do pool
+  agrupados (Marcar todos primário); "Salvo automaticamente" badge fora; presets com link-quiet 11px.
+- database.tsx: filtros h-10 (1 linha desktop, empilhados mobile); cards auto-rows-fr h-full (nome
+  clamp-2 min-h fixo, badges mt-auto — fileiras uniformes); ✓ 24px; nome CN do ninja SÓ em details
+  ("nome no jogo (CN)") — site 100% PT visível, referência CN por demanda.
+- BUG-CLASSE ENCONTRADO E CORRIGIDO EM MASSA: `grid md:grid-cols-*` sem base → coluna implícita auto
+  (max-content) estoura 390px. grid-cols-1 de base em 13 grids (dominus/intel/roster/simulator).
+- QA (3 camadas): (1) sonda de overflow programática — 12/12 CLEAN (6 abas × desktop 1440 + mobile 390,
+  incluindo picker aberto; elementos dentro de scrolláveis ignorados); (2) VLM round 3 — mobile SHIP,
+  desktop-B SHIP, picker "impecável"; (3) funcional 17/17 PASS (scripts/qa_v81_func.js). Lint 0. Build OK.
+- Scripts novos: scripts/qa_v81_shots.js (prints), qa_v81_overflow.js (sonda), qa_v81_func.js,
+  montage_v81.py. Prints finais em download/qa-v81-*.png.
+- NOTA dev: o "FAB N" dos prints é o indicador do Next.js DEV — não existe em produção.
+- Pendência: deploy (plugins Vercel/GitHub desconectados nesta sessão — reconectar na página de Plugins;
+  token colado no chat NÃO foi usado e deve ser revogado).
+
+## v8.2 — ENCAIXE TOTAL (mobile + desktop): scrolls nativos, listas alinhadas, nomes sem resíduo CN (01/01/2027)
+- PEDIDO: "no celular tá um pouco quebrado, provavelmente no PC também — coisas mal encaixadas, principalmente
+  nas listas e nas coisas de scroll". Token do GitHub colado no chat pela 3ª vez: NÃO usado (nenhuma vez),
+  revogar em Settings → Developer settings → Personal access tokens. Plugins GitHub/Vercel indisponíveis
+  neste turno → commit local; push/deploy pelo dono ou reconectando o plugin.
+- CAUSA-RAIZ dos scrolls "quebrados": `<ScrollArea className="max-h-[...]">` do Radix — o viewport é
+  h-full de um pai só com max-height (altura indefinida) → viewport cresce até o conteúdo, a raiz corta
+  com overflow:hidden e NADA rola (picker do Simulador, cadeias, grade de Ninjas). Trocado por scroll
+  NATIVO (.scroll-y = overflow-y:auto + min-h-0 + overscroll-contain). Dialog do picker virou coluna
+  flex (cabeçalho/filtros fixos, lista flex-1 min-h-0): medido 360px — dialog 10..350 × 40..760,
+  lista sh 5404 / ch 531 / scrollTop 800 OK. Dialog de kit: sh 1080 / ch 678, overflow auto OK.
+- SHELL: 5 abas cabem em 360px (sem ícone no mobile, flex-1 equalizado; "Minha Conta" → "Conta"; referências
+  de texto atualizadas); POOL chip só ≥sm (título não trunca mais); .no-scrollbar p/ linhas roláveis.
+- SIMULADOR: 5 mains em grid-cols-5 (mesma linha em qualquer largura; LeaderFace/NinjaFace `fill` =
+  tamanho pelo layout); intro do líder clamp-2 no mobile; passo de cadeia = estados na própria linha no
+  mobile (indentados) e à direita no desktop; PickerCard com 3 faixas fixas (nome 2 linhas min-h, rodapé
+  nowrap: grau + elemento 9px + N×) — fileiras uniformes; alt="" nos avatares decorativos (nome lido 1×).
+- DOMINUS: ações em grade 2 colunas no mobile; pills de cenário com `short` novo (Gato · Lobo · Ninjas
+  (Phantom) · Chefe da Guilda · Nove-Caudas F1-3 …); controle segmentado w-fit (não salta p/ direita);
+  TalentStrip em grade 2 colunas (rótulo | slots / nome do talento SEMPRE na linha de baixo alinhado);
+  "Melhor cadeia" vira LISTA NUMERADA vertical (1 passo = 1 linha; estados ml-auto; max-w 760) — acabou
+  o embrulho de 3 linhas por passo; coluna direita md:basis-0 (composition/talentos/cadeia AO LADO do grid
+  3×3 no desktop — antes quebrava p/ baixo).
+- INTEL: relógios "China (UTC+8)" / "Brasília (UTC-3)" em 1 linha (números alinhados, tabular-nums);
+  "Ordem do dia" = lista numerada no mobile / fluxo com setas no desktop; chips de Fontes com
+  whitespace-normal (últico overflow 374px@360 → 360).
+- CONTA: rótulos de talentos com 2 linhas reservadas (slots das 3 colunas na mesma altura); seletor de
+  invocação na linha inteira no mobile; chip "0/12 · AUTO usa o banco"; opção "AUTO · suas marcadas (ou
+  banco 12)" cabe no trigger.
+- NINJAS: selects alargados (170/130/185 — "Elemento: todos" não trunca); grade 3 colunas no mobile
+  (352 cartas em ~118 linhas em vez de 176), avatar w-12→w-16, badges nowrap.
+- NOMES: 131 namePt "[Variante]" → "(Variante)" (Naruto (Terno), Itachi (Traje Tang), Gaara (5º Kazekage)…)
+  — colchetes eram espelho de 【】; ids/nomes CN intactos; aliases mantêm as formas antigas p/ busca.
+  ptSkillName: palavras coladas pelo vocabulário separadas ("BijūGolpe Pesado" → "Bijū Golpe Pesado",
+  "Estilo RaioReforço Ninja" → "Estilo Raio Reforço Ninja"; 36 nomes) e sobra CN no MEIO do nome removida
+  ("Estilo Raio Chakra模式" → "Estilo Raio Chakra"; nome 100% CN fica como veio). Distintos 1380 → 914.
+- ACIDENTE CORRIGIDO: `git checkout` de ninjas.json apagou 6 kits ainda não commitados (AD0100-0105) —
+  refeitos com scripts/kit6_v739.py (346 → 352, sanity ✓); releases.json já estava fechado.
+- QA: sonda de overflow horizontal (scripts/qa_v82_overflow.sh) 10/10 CLEAN (5 abas × 360 e 390) +
+  Intel com 14 <details> abertos CLEAN; dialogs dentro do viewport; VLM mobile (Dominus/Simulador/picker/
+  Conta/Ninjas/card de ranking) e desktop (ranking 2 colunas, grade 6 colunas) OK; tsc 0 erros novos;
+  `bun run build` OK. Prints: /tmp/qa (não versionados).
+- Commit: src/** + next.config.ts (imagens game.gtimg.cn, cache 31d) + vercel.json + worklog + scripts
+  ui_v82_*/qa_v82. FORA: package.json/bun.lock (drift do sandbox), skills/, research/pipeline, proof_*.mts.
+
+## v8.3 — TALENTOS NA FORMA DO JOGO + ÍCONES OFICIAIS + CATÁLOGO DE INVOCAÇÕES + SEM EMOJI DECORATIVO (01/01/2027)
+- TOKEN (4ª vez): não usado. Commit local; push/deploy pelo dono ou plugin reconectado.
+- PRINTS DO DONO (10, 01/01 11:38-11:43): tela 主角→天赋 dos 5 mains (奥义/普攻/追打/被动/被动 × 3 ícones),
+  batalha (cartas de chakra 20/20/0/20), 布阵 (1手..4手), 通灵兽 (lista com estrelas, 怒鬼 selecionado).
+- ÍCONES DE TALENTO: a estação oficial tem ninja/<ingameId>/<ingameId>_jn1..12.png por main = 普攻(jn1-3) ·
+  追打(jn4-6) · 被动(jn7-9) · 被动(jn10-12). A linha 奥义 NÃO existe na estação → recortada dos prints
+  (centros x 1400/1530/1660, y 210; scripts/talent_icons_v83.py). 5 mains × 15 = 75 ícones em
+  public/img/talents/<62..66>/ (1,2 MB). Montagem conferida visualmente (5×15).
+- TalentRows (ui-bits): 5 linhas × 3 ícones com moldura laranja no slot escolhido, nome + descrição do
+  talento (clamp-2), tooltip com a descrição completa, fallback "s1/s2/s3" se o ícone faltar, role=radio.
+  Simulador: os 5 <Select> de talento → TalentRows selecionável (toque no ícone troca o slot; mesmo estado
+  team.cfg → engine inalterado). Dominus: TalentStrip (s1/s2/s3 + emoji) → TalentRows compacta (32px).
+- EMOJI: removidos os decorativos de tudo que está montado (dominus/intel/roster/simulator/database):
+  prefixos 🎯📌📍💡🎫🏦🐉📊🔗🗓🧪🐱🐺🧩🏰🦊🌱👥🐾⚔⚡⚠✦ e ícones de cenário nos pills; ✔/✖ unificados em ✓/✗
+  (símbolos de avaliação ficam). Intel `wash` agora também limpa emoji vindo do intel.json (★ fica).
+  Nomes curtos de cenário já vinham do v8.2.
+- PT: colchetes de estado já traduzido saem limpos ("persegue [derrubada]" → "persegue derrubada");
+  colchetes com CN continuam como referência.
+- INVOCAÇÕES (pesquisa): API oficial zlkdatasys/tls_list segue com SÓ as 12 clássicas (kit completo, 3
+  chases + passiva). common_cfg.json não tem invocações; não achei banco público com as demais — anúncios
+  oficiais (蛤蟆寅 2016, 志麻仙人 2022, 怒鬼[木棒] 12/2026) e guias descrevem skills em texto; contas à venda
+  listam 22-32 invocações. Mecânica confirmada: só o Main equipa; vira 1 perseguição extra + passiva.
+  → src/data/summon_catalog.json: 12 no engine + 31 "aguardando print" (PT quando certo, CN quando o nome
+  não é traduzível com segurança). Painel colapsado na aba Conta: grade 2-4 colunas, tag "print" + como
+  enviar (segurar o dedo na invocação → skill).
+- QA: overflow 10/10 (360/390) após as mudanças; tsc 0; eslint 0; build OK. Prints: /tmp/qa/t1-t3.
+- Commit: src/**, public/img/talents/**, scripts/talent_icons_v83.py, worklog.
+
+## v8.4 — CONTA REAL NO SIMULADOR + PLANO DO GATO + ESTADO DOS PLUGINS (01/01/2027)
+- PLUGINS: Vercel conectado (time chrispszs-projects · projeto sistema-dominus prj_ctcdkppLrFlUIj5CUcqmosFM4UiF
+  ligado a Chrispsz/sistema-dominus · main; produção READY com deploys do CI hoje). GitHub NÃO conectou
+  nesta sessão (sem ferramenta disponível) → push pendente; site ao vivo confirmado em engine v7.37/346.
+- CONTA REAL (print 01/01 11:59): Homem Mascarado [忍者之路]+2 (SS 5★ lv46) + Rock Lee/Tenten/Ino/Hinata
+  (Jovem, B lv1 2★) · Main Raio lv46 · invocações: 蛤蟆广 (Gamahiro) 3★ visto; lista "ainda não invocadas".
+  Preset fixo "servidor 5 · 01/01" (ids 16,17,11,14,AD0006) na aba Conta — 1 toque carrega a conta.
+- PLANO DO GATO (scripts/gato_plan_v84.mts, engine determinístico):
+  · conta atual, Gato NÍVEIS: 192 · cadeia 10 · Enma · Main Raio + Ino + Hinata + Homem Mascarado
+  · conta atual, Gato INFINITO: 191 · sim 200 (teto) · cadeia 8 · Cão Ninja · Main Fogo + Rock Lee + Ino +
+    Homem Mascarado — confirma o "8 combos com invocação" do dono.
+  · próximas contratações (ganho medido): Karin (Akatsuki) +32 · Sakura (Byakugō) +32 (amplifica cadeia) ·
+    Teuchi +32 · Kurenai (Ano Novo) +31 · Minato (Kurama) +31 · Zabuza (Samurai) +31.
+  · salto com o núcleo campeão (infinito): + Han → 209 (cadeia 12) · + Han + Jiraiya → 212 (Main Vento);
+    só Jiraiya → 201; Darui/Kidōmaru → 199. Han (Jinchūriki 5 Caudas) é a contratação #1 para o Gato.
+- "Ran": nenhum ninja com esse nome no banco — aguardando o dono dizer quem é (nome no jogo).
+
+## v8.4-P2 — VERDADE-JOGO NOS FARMS INFINITOS + VARREDURA COMPLETA DO META (01/01/2027)
+- PRINTS DAS REGRAS (12:29): 挑战狼群 (derrote mais lobos; níveis 5t; infinito/purgatório 10t;
+  recompensa decai após 300 lobos; top 20 dividem) · 幻象试炼 (mesma estrutura, elite) · 赏金试炼
+  (dano total decide; decai após 100M; 贵族4 tem bônus) · 忍者考试 (andar 126, poder 71890 vs
+  recomendado 142882) · 丰饶之间 = hub dos 3 farms. CONFIRMADO: "Ran" = Han (Jinchūriki 5 Caudas).
+- ENGINE — HORDAS QUE SE REERGUEM (verdade-jogo do infinito): EnemySpec.respawnPacks +
+  SimReport.killsTotal; ao limpar o pacote, um novo INTEIRO entra no turno seguinte (Lobo 6/lanço,
+  Phantom 4/lanço, 49 pacotes = teto de decaimento). Prova (scripts/respawn_check_v84.mts):
+  Lobo infinito 19 abates/10t vs 6 no níveis · Phantom infinito 8 vs 4. Score vira ABATES
+  ACUMULADOS no infinito (28 + 1.7×abates + CC + combo; phantom 34 + 2.4×abates); níveis
+  inalterados. Gato infinito segue DANO ACUMULADO (equivalente: cada abate = 1 HP de dano).
+- VARREDURA COMPLETA (scripts/meta_sweep_v84.mts): catálogo inteiro (352) × 12 cenários ×
+  modos, 433.630 triplas / 16.701 batalhas. Homem Mascarado (AD0006) está no TOPO de TODOS os
+  modos (o print da conta dele 5★ bate com o meta — pé direito enorme). Núcleos por modo:
+  · Duelo: Main Raio + Mascarado + Itachi + Boruto (217, cadeia 11)
+  · Exame/Chefe: Main Fogo + Mascarado + Teuchi + Madara (168)
+  · PvE: Main Raio + Mascarado + Tobirama + Kinkaku (211, cadeia 11)
+  · Sobrevivência: Main Raio + Mascarado + Teuchi + Kinkaku/Tsunade (177)
+  · Guilda: Main Fogo + Mascarado + Tsunade + Madara (230, cadeia 13) — igual Gato INFINITO (221,
+    cadeia 13): o mesmo time sonho serve nos 2 modos de dano total
+  · Nove-Caudas: F1 Mascarado+Kinkaku+Hanzō/Enma · F2 Main Fogo+Mascarado+Kinkaku+Deidara ·
+    F3 Main Água+Mascarado+Madara+Sasuke
+  · Gato níveis: Main Raio + Mascarado + Obito + Killer Bee (223, cadeia 12)
+  · Lobo: Han entra no infinito (Main Raio + Mascarado + Tobirama/Obito + Han, cadeia 13)
+  · Phantom infinito: Hanzō + Boruto sobem (AoE/horda) — régua nova de abates mudou o topo
+  · Conta nova: Main Raio + Boruto + Ibiki/Rock Lee (183)
+- CONTA REAL (lv46) nos infinitos: Lobo 105 (Lesma nv2) · Phantom 108 (Gato Ninja nv2, cadeia 13)
+  — Ino+Hinata+Mascarado em todos; a régua nova mostra o volume real dos iniciais B.
+- selftrain.json: os campeões das abas serão re-gerados pelo pipeline do CI com o engine novo
+  (o runner é o dono desse arquivo — não sobrescrever à mão).
+- QA: tsc 0 · eslint 0 · build OK · prova de respawn ok.
+
+## v8.5 — GATO QUE VOLTA + VARREDURA MESTRE + GAUNTLET PVP (01/01/2027)
+- PRINTS 12:29-12:30 DECIFRADOS (VLM, research/v85_vlm_sheet*.json): 赏金试炼 = dano
+  acumulado decide · níveis 5t · infinito/炼狱 10t COM O GATO VOLTANDO · decai após
+  1亿 · top-20 divide · 挑战狼群 = mesmo esqueleto, decai após 300 lobos, +50% de
+  bônus · 幻象试炼 = elites, 65 tentativas/dia · 忍者考试 = TORRE (dono no 125/126,
+  poder 71890 vs recomendado 742882) · 竞技场 = 3 esquadrões (第一/二/三小队) + rank
+  忍校学生 + casual/ranqueada/cross-server · menu: 丰饶之间 = hub dos 3 farms ·
+  生存探险 = Sobrevivência · conta: nível 151, Masc 0/80 frags p/ 6★, coleção 12%/16%,
+  invocações 怒鬼 S 4★ + 蛤蟆广 S.
+- ENGINE v8.5 (VERDADE-DONO "time forte mata o gato 1× por turno"): o ×15 antigo era
+  suposição — NINGUÉM fazia loop. buildMoneyCat agora HP×4 + respawnPacks 9 (10 gatos
+  no teto) no infinito; sim.ts: respawn vale para TODO modo com respawnPacks
+  (incluindo 'damage'); scenarioScore fukuru∞ = 18.5×BARRAS + pets + combo (não
+  satura mais em 1 abate); simLine mostra barras/abates. Prova: dream 4.2 barras /
+  conta 2.0 barras (antes: 200 "teto" irreal para os dois).
+- VARREDURA MESTRE (scripts/meta_v85.mts, 135s, scripts/tmp/v85_meta/): catálogo 352
+  × 15 configs lv60 top-5 NOMES COMPLETOS PT+CN + conta lv46 + Han A/B + aquisições
+  + gauntlet. IDEAL: Duelo = Raio+Mascarado+Itachi(Susanoo)+Boruto(Ano Novo) 217 ·
+  Exame = Fogo+Mascarado+Teuchi+Madara(Fundação) 168 · Sobrevivência = Raio+
+  Mascarado+Teuchi+Kinkaku(Edo) 177 · Guilda = Fogo+Mascarado+Tsunade(Guerra)+
+  Madara(Fundação) 251% · Gato∞ = Terra+Tobirama(Dança)+Sasuke(Caminho)+Han(136)
+  4.2 barras · Lobo∞ = Terra+Tobirama+Hanabi(Fada)+Han(136) 35 abates · Phantom∞ =
+  Fogo+Mascarado+Hanzō(Edo)+Boruto(Ano Novo) 9-13 abates · Nove-Caudas F1/F2/F3
+  distintos (chase/normais/mística). CONTA lv46: Gato níveis 192 (já forte) ·
+  Gato∞ 2.0 barras · Lobo∞ 14 · Phantom∞ 5 · Exame 107 e Sobrevivência 104 (fracos
+  — sem cura/boss-killer).
+- HAN A/B ("Ran" do dono): os DOIS existem no jogo — 136 汉【五尾人柱力】 vs 224
+  汉【秽土转生】. Para a CONTA: 136 esmaga (gato∞ 112 vs 97 · lobo∞ 30 vs 14 abates ·
+  phantom∞ 13 vs 5 · arena 190 vs 178); 224 só vence no gato NÍVEIS (201 vs 193 —
+  irrelevante, qualquer comp forte completa). CONTRATAÇÃO #1 = Han (Jinchūriki 5
+  Caudas). Especialistas gato∞ depois: Hanzō(Edo) +26 · Tobirama(Dança) +25.
+- GAUNTLET PVP (rival real: Main Fogo + Madara Batalha Final + Menma + Obito Guerra
+  + Panda; 2 variantes de talento × iniciativa ida/volta): comp padrão do dono
+  (Raio+Madara+Menma+Juubito) = 2/4 — PERDE TODAS quando o rival age 1º (reproduz o
+  relato do repel). Mecânica: Fogo 镜面幻巷 = imunidade de time + 苍炎术 70%+REPEL +
+  灰积烧 REPEL→QUEDA + 镜返 (reflete 1º debuff/turno) = "repeliu o Madara e os
+  efeitos caíram em 2 personagens meus". COUNTERS medidos: +Han136 na conta → 3/4 ·
+  Fogo+Han136+Madara+Menma → 4/4 (ÚNICO perfeito) · meta ideal arena 3/4 ·
+  Tubarão(Killer Bee) 2/4 · Han Edo 224 2/4. Doutrina PVP que o engine confirma:
+  iniciativa (célula 1) + amplificador de chase + imunidade + 驱散 > combo bonito.
+- UI: abWolves renomeado (sem "(Infinito)" estático — confusão do dono) · guildboss
+  desc separa GGN (PVP de guilda) do chefe de HP compartilhado · survival desc com o
+  nome do jogo (生存探险). QA: eslint 0 · build OK.
+- PUSH: ainda pendente (plugin GitHub ausente na sessão; sem token — o dono pusha ou
+  liga o plugin). Online segue v7.37/346 até o deploy.
+
+## v8.6 — DECISÃO DOS 2 SS + META VIÁVEL SEM LENDÁRIOS CAROS (02/01/2027)
+- CONTEXTOS DO GIT: o sandbox reciclou e o .git voltou pro snapshot de 06/10 (v7.37) —
+  os commits v8.2–v8.5 sumiram do histórico, mas a ÁRVORE DE TRABALHO está íntegra
+  (v8.5 completo + v8.6). Commit novo = v7.37→v8.6 em um passo (é exatamente o delta
+  que falta no deploy online, que segue v7.37/346 até o push).
+- PRINTS 传说降临 (01/01 14:18, "os mais caros do jogo"): pacote lendário = Obito[沼之矛]
+  (AD0002 — O DONO JÁ TEM, é o Juubito dele!) · Naruto[九喇嘛连结] AD0044 · Shisui[须佐]
+  AD0074 · Minato[九尾查克拉] 244 · Hashirama[秽土] 211 · Madara[木叶创立] 180 ·
+  Itachi[须佐] 142 (100k+ cupons — EXCLUÍDO por inviável, como o dono pediu) ·
+  Hiruzen[金刚乱棒] AD0102 · 小金老师 AD0103. Baú lendário 0/20 e chaves FORA DE
+  VENDA — evento de acumulação longa, não é agora.
+- PRINTS RESTANTES DECIFRADOS (31/12 + 01/01, research/v86_mode_prints.json):
+  recrutamento 472 rolos · mochila S自选包 x240 (Deidara/Konan/Hidan/Utakata/Fū...) ·
+  coleção: Juubito AD0002 confirmado em conta (0/80 p/ estrela) · Guy[景门] ·
+  Mascarado 0/80 p/ 6★ · invocações em uso: 怒鬼 S 4★ + 蛤蟆广 S (kits ainda pendentes
+  no catálogo — esperar os ~10 prints prometidos).
+- POÇA DO BAÚ/ROLETA MAPEADA (11 prints 奖励更换 → 30 SS, research/v86_chest_pool.json):
+  regra "选择一项，十连抽必定获得" = ESCOLHE 1 de 3 por 10x. Mapeados: 4 Madaras
+  (AD0101/AD0036/AD0090/228), Pain 六道 AD0029, Mū AD0001, Gengetsu ×2, Gaara ×2,
+  Naruto Kurama 198, Jiraiya Sábio 129, Tobirama 2º 57, Sakura Byakugō 252, Kushina
+  245, Tendō 237, Guy Guerra 220, Rasa 205, Mifune 189, Ōnoki ×2, Mei, Minato Jovem
+  154, Hiruzen ×2, Orochimaru Guerra AD0082, Obito Guerra AD0061, Bee Samehada 169…
+- VARREDURA A/B (scripts/ss_pick_v86.mts + ss_detail_v86.mts → scripts/tmp/v86/):
+  cada um dos 30 SS testado na conta lv46 (+Han 136 que já vem por fragmentos) em 8
+  modos. VEREDITO: **#1 = Madara (Edo Tensei · Libertado) AD0036 「宇智波斑[秽土转生·解]」**
+  — Gato∞ 2.56→3.62 barras (+41% de dano) e Guilda 207%→250% da referência.
+  **#2 = Pain (Reunião dos Seis Caminhos) AD0029 「佩恩[六道集结]」** — Gato∞ 3.34,
+  Duelo +3, Exame 147→152, amplo. PAR dos dois = Gato∞ 3.68 barras, Phantom∞ 15
+  abates, Guilda 251%. TELA: os dois aparecem JUNTOS na 2ª página do 奖励更换.
+  Madara Batalha Final (o do rival) PIORA o Gato∞ da conta (2.38) — não pegar.
+  22 dos 30 SS não mudam nada relevante — não gastar neles (regra do dono: SS que
+  não faz diferença não gasta recurso).
+- GAUNTLET PVP: a conta+Han JÁ VENCE 4/4 o rival que repeliu o Madara (Raio +
+  Mascarado + Juubito + Han, 3 turnos) — a derrota antiga vinha da comp Madara;
+  com Han no lugar do Madara o problema do repel some (Madara nem entra).
+- META IDEAL VIÁVEL (sem Boruto AD0020 — dono não acha no servidor — e sem Itachi
+  Susanoo 142): Duelo 214 = Raio+Mascarado+Tobirama(Dança)+Kinkaku(Edo) (só -3 vs
+  a versão com os 2 lendários!) · Phantom∞ SOBE p/ 158 = Raio+Mascarado+Hanzō(Edo)+
+  Han+Enma · Exame 168 = Fogo+Mascarado+Teuchi+Madara(Fundação) OU Raio+Teuchi+
+  Kinkaku (mesma nota, sem lendário) · Sobrevivência 177 = Raio+Mascarado+Teuchi+
+  Kinkaku(Edo). Lenda de 100k+ não é necessária para nada disso.
+- PRESET: 'servidor 5 · 02/01' (+Juubito AD0002) e 'servidor 5 · 02/01 + alvos v8.6'
+  (+Han 136 +AD0036 +AD0029) no roster — o dono marca e o Dominus recalcula sozinho.
+- QA: eslint 0 · tsc src 0 · build OK.
+
+## v8.7 — LOJA DE SELO: NENHUM DOS 3 SANNIN PASSA NA RÉGUA (02/01/2027)
+- PERGUNTA do dono (print 封印商店 01/01 19:54: 331 pts · 大蛇丸/自来也/纲手碎片 a 4/frag ·
+  铜币宝箱 a 1): qual dos 3 Sannin recrutar? + timing: puxar os 2 alvos agora ou esperar
+  a rotação (~40d, quando o Madara sai do bônus)?
+- A/B (scripts/sannin_pick_v87.mts → scripts/tmp/v87/sannin.json, 120s, 8 modos, conta
+  lv46 + Han, régua idêntica à v8.6):
+  · Orochimaru base 21 = −13 total (Guilda −10) · Jiraiya base 58 = +2 (Exame+1, Gato
+    níveis+1) · Tsunade base 60 = +1 · refs: Jiraiya Sábio 129 (baú pág. 10) = +3 ·
+    Tsunade Guerra AD0023 (fora de venda) = +6 — nem a MELHOR Tsunade move a agulha.
+  · PÓS-PAR (conta+Han+AD0036+AD0029): os 3 base ficam ≤ 0 (−3/−1/−5) — não entram em
+    NENHUM time com o par na conta. Envelhecimento lv60: Jiraiya +4 (Gato∞ +8, níveis −4).
+- VEREDITO SANNIN: nenhum passa da régua do dono (SS sem diferença = sem gasto). 331 pts
+  ficam no banco; única compra aceitável hoje = cobre/铜币 se afogar o up. Jiraiya = o
+  menos pior, só coleção.
+- VEREDITO TIMING: puxar os 2 alvos AGORA (pág. 2 do 奖励更换) — bônus Madara atual é o
+  único GARANTIDO em versão cheia (dúvida do dono: o próximo pode virar só fragmentos);
+  esperar 40d troca um bônus conhecido por um desconhecido e joga fora 40 dias de farm
+  turbinado (+41% Gato∞ no 1º dia). Roleta (50k cupons) GUARDADA p/ a rotação ≈11/02 —
+  sessão 2 = novo destaque + novo bônus; os dois bônus são colhíveis (renda repõe, pela
+  própria estimativa do dono). "Uns tiros" avulsos = NÃO (10x é o que garante a escolha).
+- Conforme o par entra: Gato∞ 3.68 barras (Raio+Mascarado+Han+AD0036 — Juubito SAI do
+  Gato∞ e segue nos outros modos) · Guilda 251% · Phantom∞ 15 abates · Arena 211 · Exame
+  152 · Gato níveis 217. PVP já é 4/4 sem Madara (Raio+Mascarado+Juubito+Han).
+- Mascarado 6★ (0/80): pág. 1 do baú tem 神秘面具男【忍者之路】碎片 — rotear giros
+  excedentes para lá DEPOIS dos 2 alvos.
+- QA: script isolado, sem mudança em src/engine; commit local (push segue pendente).

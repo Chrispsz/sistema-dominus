@@ -2,7 +2,7 @@
 # DOMINUS LOOP 30min — driver persistente do pipeline autônomo (v7.30)
 # Reproduz o ciclo observado (sync+qa+selftasks a cada 30 min com auto-commit),
 # independente de processo externo. Idempotente: guarda própria PID.
-cd "$(git rev-parse --show-toplevel)" || exit 1
+cd /home/z/my-project || exit 1
 LOCK=/tmp/dominus_loop30.pid
 if [ -f "$LOCK" ] && kill -0 "$(cat "$LOCK")" 2>/dev/null; then
   echo "[loop30] já rodando (pid $(cat "$LOCK"))"; exit 0

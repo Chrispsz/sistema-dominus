@@ -18,6 +18,25 @@ import { brtNow, brief, PIPE, DATA, ROOT } from './lib.mjs';
 
 const readJson = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
 
+// v7.37 — CAPACIDADE, NÃO DEFEITO: audit e train spawnam scripts .mts que
+// exigem o runtime bun. Em hosts sem bun (ex.: runner do GitHub Actions sem
+// setup-bun) o spawnSync devolvia ENOENT e o agente "falhava" com 0 checagens
+// — 291 falhas consecutivas no ledger só por ausência de capacidade. Agora:
+// detecta a capacidade e PULA com motivo nomeado (status 'pulado', 0 falhas).
+// Instalar bun no host (ou setup-bun no workflow) restaura a execução real.
+function hasBun() {
+  try {
+    const r = spawnSync('bun', ['--version'], { encoding: 'utf8', timeout: 15_000 });
+    return r.status === 0 && !r.error;
+  } catch { return false; }
+}
+const skipNoBun = (what) => ({
+  ok: true,
+  skipped: `bun ausente no PATH — ${what} exige o runtime bun (capacidade, não defeito)`,
+  changes: ['⏭️ PULADO por capacidade: bun não instalado neste host — instalar bun restaura a execução real'],
+  summary: 'pulado (motivo): bun ausente no PATH',
+});
+
 // ---------- 1. UI/UX ----------
 export async function selftaskUiux(state) {
   const changes = [];
@@ -105,6 +124,7 @@ export async function selftaskUiux(state) {
 // ---------- 2. AUDITORIA ----------
 export async function selftaskAudit(state) {
   const t0 = Date.now();
+  if (!hasBun()) return { ...skipNoBun('a auditoria de verdade'), ms: Date.now() - t0 };
   const r = spawnSync('bun', [`${ROOT}/scripts/selftask_audit_checks.mts`], { encoding: 'utf8', timeout: 240_000 });
   const out = (r.stdout || '') + (r.stderr || '');
   let report = null;
@@ -122,6 +142,7 @@ export async function selftaskAudit(state) {
 // ---------- 3. AUTO-TREINO ----------
 export async function selftaskTrain(state) {
   const t0 = Date.now();
+  if (!hasBun()) return { ...skipNoBun('a matriz de auto-treino'), ms: Date.now() - t0 };
   const r = spawnSync('bun', [`${ROOT}/scripts/selftrain_matrix.mts`], { encoding: 'utf8', timeout: 900_000 });
   const out = (r.stdout || '') + (r.stderr || '');
   const st = readJson(`${DATA}/selftrain.json`, null);

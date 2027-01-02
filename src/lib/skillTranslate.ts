@@ -422,6 +422,9 @@ export function ptSkillDes(des: string): string {
   for (const [re, rep] of VOCAB_RULES) out = out.replace(re, rep)
   out = translateResidualBrackets(out)
   return out
+    // colchetes só ficam quando guardam referência CN; estado já traduzido vai limpo
+    .replace(/\[([^\[\]]*)\]/g, (m: string, inner: string) => (new RegExp(CJK).test(inner) ? m : inner))
+    .replace(/([a-zà-ÿāīūēōǎǐǒǔ])([A-ZÀ-ÝĀĪŪĒŌ])/g, '$1 $2')
     .replace(/\s+/g, ' ')
     .replace(/，/g, ', ').replace(/。/g, '. ').replace(/、/g, ', ')
     .replace(/\s+([,.)}])/g, '$1').replace(/([{(\[])\s+/g, '$1')
@@ -434,7 +437,27 @@ export function ptSkillName(name: string): string {
   let s = name.replace(/[【】]/g, '')
   for (const [cn, pt] of Object.entries(HOKU_CN)) s = s.split(cn).join(pt)
   for (const [cn, pt] of Object.entries(JUTSU_CN).sort((a, b) => b[0].length - a[0].length)) s = s.split(cn).join(pt)
-  return s.replace(/·\s*·/g, '·').replace(/·/g, ' · ').replace(/\s+/g, ' ').trim()
+  return tidyName(s)
+}
+
+const CJK_RUN = /[\u4e00-\u9fff]+/g
+
+/** v8.2 — acabamento do nome traduzido: palavras coladas pela troca de vocabulário
+ *  (尾兽重击 → "BijūGolpe Pesado" → "Bijū Golpe Pesado"), sobra CN no meio do nome
+ *  ("Estilo Raio Chakra模式" → "Estilo Raio Chakra") e pontuação órfã. Nome 100% CN
+ *  (sem tradução) fica como veio — é a referência para achar no jogo. */
+function tidyName(s: string): string {
+  let out = s
+    .replace(/([a-zà-ÿāīūēōǎǐǒǔńḿ])([A-ZÀ-ÝĀĪŪĒŌ])/g, '$1 $2')
+    .replace(CJK_RUN, ' ')
+  if (out.replace(/\s/g, '') === '') out = s
+  return out
+    .replace(/·\s*·/g, '·').replace(/·/g, ' · ')
+    .replace(/\(\s*\)/g, '').replace(/\[\s*\]/g, '')
+    .replace(/\s+([,.)\]])/g, '$1').replace(/([(\[])\s+/g, '$1')
+    .replace(/(\s·\s)+/g, ' · ').replace(/^[\s·]+|[\s·]+$/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
 }
 
 /** Residuo CN em contagem de chars (para o UI decidir mostrar o original). */

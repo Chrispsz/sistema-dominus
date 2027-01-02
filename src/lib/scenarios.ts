@@ -161,18 +161,26 @@ export function buildAttrition(avg: typeof STAT0): EnemySpec {
 }
 
 /** 福禄丸 — o Gato do Dinheiro.
- *  MODO INFINITO: HP×15, def×1.35, imune a CC — o gato VOLTA ao ser derrotado,
- *  então vence quem maximiza dano/turno + combo nos 10 turnos (dano total decide).
- *  NÍVEIS: gato normal de fase (HP×4, batível), TETO DE 5 TURNOS — derrotou, acabou. */
+ *  MODO INFINITO: o gato tem a MESMA casca dos níveis (HP×4) mas VOLTA a cada
+ *  derrota — v8.5 VERDADE-DONO: “time forte mata o gato 1× por turno” (loop de
+ *  10 abates), tela 赏金试炼: “无限和炼狱模式中，福禄丸会不断刷新，共10回合”.
+ *  O ×15 antigo era suposição — NINGUÉM fazia loop; agora o rank separa quem
+ *  SUSTENTA o abate por turno (dano acumulado decide, decai após 1亿).
+ *  NÍVEIS: gato normal de fase, TETO DE 5 TURNOS — derrotou, acabou. */
 export function buildMoneyCat(avg: typeof STAT0): EnemySpec {
   const inf = FARM_INFINITE
   const catKit = kitOf({ dmg: 0, heal: 0, targets: 1, cooldown: 9, chakra: 999 }, [])
   const cat = enemyUnit('福禄丸', 0, 1, avg, 1.0, catKit, true)
-  cat.hpMax *= inf ? 15 : 4
-  cat.def *= inf ? 1.35 : 1.15
-  cat.res *= inf ? 1.35 : 1.15
+  cat.hpMax *= 4
+  cat.def *= 1.15
+  cat.res *= 1.15
   cat.atk *= 0.35
-  return { name: inf ? 'Fukurukumaro ∞' : 'Fukurukumaro (nível)', units: [cat], ccImmune: true, weFirst: true, maxRounds: inf ? 10 : 5, mode: inf ? 'damage' : 'kill', interruptRhythm: 0 }
+  return {
+    name: inf ? 'Fukurukumaro ∞' : 'Fukurukumaro (nível)', units: [cat], ccImmune: true, weFirst: true,
+    maxRounds: inf ? 10 : 5, mode: inf ? 'damage' : 'kill', interruptRhythm: 0,
+    // v8.5 — 9 retornos: 1 abate por turno × 10 turnos = teto de 10 gatos
+    respawnPacks: inf ? 9 : 0,
+  }
 }
 
 // ---------------- Masmorras de farm (3, com Modo Infinito) ----------------
@@ -200,6 +208,9 @@ export function buildWolfPack(avg: typeof STAT0): EnemySpec {
       enemyUnit('狼5', 1, 1, avg, f, wolfKit, true),
       enemyUnit('狼6', 2, 1, avg, f, wolfKit),
     ],
+    // v8.4 — VERDADE-JOGO (regras na tela 挑战狼群): no INFINITO a horda volta
+    // a cada clara (recompensa decai após 300 lobos) → 49 pacotes extras de 6.
+    respawnPacks: inf ? 49 : 0,
   }
 }
 
@@ -219,6 +230,9 @@ export function buildPhantomWaves(avg: typeof STAT0): EnemySpec {
       enemyUnit('nin3', 1, 2, avg, 1.1, eliteKit),
       enemyUnit('nin4', 2, 1, avg, 1.1, eliteKit),
     ],
+    // v8.4 — VERDADE-JOGO (regras na tela 幻象试炼): infinito/purgatório de 10
+    // turnos com onda nova a cada clara → pacotes extras de 4 elites.
+    respawnPacks: inf ? 49 : 0,
   }
 }
 
@@ -300,11 +314,14 @@ export function scenarioScore(sc: string, r: SimReport): number {
       return clamp200(s)
     }
     case 'fukuru': {
-      // MODO INFINITO: dano relativo ao HP do gato (que VOLTA) + gatilhos de
-      // invocação + pico de combo. Curva reescalada p/ NÃO saturar na faixa
-      // real (40-80% de dano) — o amplificador 汉[五尾] precisava de resolução.
+      // MODO INFINITO (v8.5 VERDADE-JOGO, tela 赏金试炼): o gato VOLTA a cada
+      // derrota — 10 turnos, DANO ACUMULADO decide o rank (decai após 1亿).
+      // Régua: BARRAS de HP do gato transpostas (1 abate/turno = 10 no teto) +
+      // gatilhos de invocação + pico de combo. Quem não mata o gato NÃO satura —
+      // cada barra vale nota, igual ao ranking real de dano.
       if (farmInfiniteActive()) {
-        return clamp200(2.3 * r.enemyHpLostPct + 4 * Math.min(r.petTriggers, 4) + 0.35 * Math.min(r.comboPeak, 60))
+        const bars = r.dmgTotal / Math.max(1, r.refHp)
+        return clamp200(18.5 * bars + 0.8 * Math.min(r.petTriggers, 4) + 0.12 * Math.min(r.comboPeak, 60))
       }
       // NÍVEIS: derrotou o gato (HP×4), acabou — limpar RÁPIDO vale mais;
       // volume de combo real complementa (autômato que não trava).
@@ -312,19 +329,26 @@ export function scenarioScore(sc: string, r: SimReport): number {
       return clamp200(40 + 1.6 * r.enemyHpLostPct)
     }
     case 'abWolves': {
-      // Matilha: score por VOLUME — lobos abatidos (de 6) × CC aplicado ×
-      // volume de combo. Doutrina dos guias: AOE limpa o bando. No INFINITO
-      // a matilha volta (10 turnos de volume); nos NÍVEIS, matar tudo RÁPIDO
-      // dá bônus extra. Mortes à régua = sinal binário (wipe).
-      const killed = 6 - r.enemyAlive
+      // Matilha: score por VOLUME — lobos abatidos × CC aplicado × combo.
+      // v8.4 VERDADE-JOGO (tela 挑战狼群): no INFINITO a horda SE REERGUE a
+      // cada clara (10 turnos; recompensa decai após 300) → régua por ABATES
+      // ACUMULADOS. Nos NÍVEIS, matar tudo RÁPIDO dá bônus extra.
+      const killed = r.killsTotal ?? (6 - r.enemyAlive)
+      if (farmInfiniteActive()) {
+        return clamp200(28 + 1.7 * killed + 1.5 * Math.min(12, r.enemyCcRounds) + 6 * (r.ourAlive - 2) + 0.1 * Math.min(100, r.comboPeak) - (r.ourAlive === 0 ? 30 : 0))
+      }
       let s = 8 * killed + 1.5 * Math.min(12, r.enemyCcRounds) + 6 * (r.ourAlive - 2) + 0.1 * Math.min(100, r.comboPeak)
-      if (killed === 6) s += farmInfiniteActive() ? 18 : 18 - 3 * Math.max(0, r.ttk - 3)
+      if (killed === 6) s += 18 - 3 * Math.max(0, r.ttk - 3)
       return clamp200(s)
     }
     case 'phantom': {
-      // Masmorra dos Ninjas (Phantom): ondas de elite — limpar rápido
-      // (ttk baixo) mantém o score no teto (no INFINITO a onda seguinte
-      // entra na hora; nos NÍVEIS é a última onda).
+      // Masmorra dos Ninjas (Phantom): ondas de elite. v8.4 VERDADE-JOGO
+      // (tela 幻象试炼): no INFINITO a onda nova entra a cada clara (10
+      // turnos) → régua por ABATES ACUMULADOS; nos NÍVEIS vale limpar rápido.
+      if (farmInfiniteActive()) {
+        const killed = r.killsTotal ?? (6 - r.enemyAlive)
+        return clamp200(34 + 2.4 * killed + 0.8 * Math.min(60, r.comboPeak) + (r.ourAlive === 4 ? 8 : 0) - (r.ourAlive === 0 ? 30 : 0))
+      }
       let s = 55 + 0.8 * r.enemyHpLostPct
       if (r.enemyAlive === 0) s += 22 - 4 * Math.max(0, r.ttk - 2)
       else s -= 18

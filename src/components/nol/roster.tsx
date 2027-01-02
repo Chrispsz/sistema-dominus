@@ -1,14 +1,27 @@
 'use client'
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { NINJAS, STARTER_PACK, PETS } from '@/lib/nol'
+import { Input } from '@/components/ui/input'
+import { NINJAS, STARTER_PACK, PETS, NINJA_BY_ID } from '@/lib/nol'
 import { DominusAccount, TALENT_LADDER, unlockedAtLevel } from '@/lib/dominus'
-import { GradeBadge, SectionTitle } from './ui-bits'
-import { Crosshair, Package } from 'lucide-react'
+import { GradeBadge, SectionTitle, Chip } from './ui-bits'
+import { Crosshair, Package, Download, Upload, ChevronRight } from 'lucide-react'
+import summonCatalogJson from '@/data/summon_catalog.json'
+
+const SUMMON_CATALOG = summonCatalogJson as { pending: { cn: string; pt: string | null }[] }
+
+// v8.4 — presets fixos: a conta real do dono lida do print de 01/01/2027
+// (Main Raio lv46 · Homem Mascarado [Ninja Road] 5★ · os 4 iniciais B).
+// v8.6 — 'servidor 5 · 02/01': + Obito (Lança do Pântano) [Juubito] —
+// coleção do print de 31/12 11:20 confirma o SS em conta (ele usa no PvP padrão).
+// Próximos alvos já calculados (v8.6): + Han 136 (fragmentos) e, do baú/roleta,
+// Madara (Edo Tensei · Libertado) AD0036 + Pain (Reunião dos Seis Caminhos) AD0029.
+const BUILTIN_PRESETS: Record<string, string[]> = {
+  'servidor 5 · 01/01': ['16', '17', '11', '14', 'AD0006'],
+  'servidor 5 · 02/01': ['16', '17', '11', '14', 'AD0006', 'AD0002'],
+  'servidor 5 · 02/01 + alvos v8.6': ['16', '17', '11', '14', 'AD0006', 'AD0002', '136', 'AD0036', 'AD0029'],
+}
 
 interface Props {
   ownedIds: string[]
@@ -17,14 +30,16 @@ interface Props {
   setAccount: (a: DominusAccount) => void
   setMainLevel: (lv: number) => void
   goToDb: () => void
+  presets: Record<string, string[]>
+  savePreset: (name: string, ids: string[]) => void
 }
 
 /**
- * v7.15 — ABA SLIM: a grade de ninjas MOROU na aba 📖 Ninjas (mesma página:
- * clique = ler o kit completo, ✓ = marcar como seu). Aqui fica SÓ a conta:
- * Main, talentos e invocações — zero redundância de 346 cartas duas vezes.
+ * ABA SLIM: a grade de ninjas mora na aba 📖 Ninjas (mesma página: clique =
+ * ler o kit, ✓ = marcar como seu). Aqui fica SÓ a conta: Main, talentos e
+ * invocações — zero redundância de cartas duas vezes.
  */
-export default function Roster({ ownedIds, setOwned, account, setAccount, setMainLevel, goToDb }: Props) {
+export default function Roster({ ownedIds, setOwned, account, setAccount, setMainLevel, goToDb, presets, savePreset }: Props) {
   const ownedPets = account.ownedPets || []
   const togglePet = (id: string) => {
     const has = ownedPets.includes(id)
@@ -35,6 +50,27 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
   }
 
   const owned = useMemo(() => NINJAS.filter(n => ownedIds.includes(n.id)), [ownedIds])
+  const fileRef = useRef<HTMLInputElement | null>(null)
+
+  // EXPORT/IMPORT JSON do owned: migra a conta entre navegadores sem remarcar
+  const exportOwned = () => {
+    const payload = { app: 'sistema-dominus', chave: 'nol-owned-v1', versao: 'v8.1', exportadoEm: new Date().toISOString(), total: ownedIds.length, ownedIds }
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = `dominus-pool-${new Date().toISOString().slice(0, 10)}.json`
+    a.click()
+    URL.revokeObjectURL(a.href)
+  }
+  const importOwned = async (file: File) => {
+    try {
+      const parsed = JSON.parse(await file.text()) as unknown
+      const ids = Array.isArray(parsed) ? parsed : (parsed as { ownedIds?: unknown }).ownedIds
+      if (!Array.isArray(ids)) throw new Error('shape inesperado')
+      const valid = ids.filter(x => typeof x === 'string' && NINJA_BY_ID[x])
+      setOwned(valid)
+    } catch { window.alert('Arquivo inválido — exporte do Sistema Dominus (nol-owned-v1).') }
+  }
   const stats = {
     total: owned.length,
     SS: owned.filter(n => n.grade === 'SS').length,
@@ -49,8 +85,8 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
       {/* Main & Invocação — configuração da conta */}
       <Card className="panel">
         <CardContent className="p-5">
-          <SectionTitle icon={<Crosshair />} title="Main & Invocação" sub="O nível do Main desbloqueia talentos (escada padrão da comunidade CN — ajuste os toggles se a sua conta divergir). A invocação entra na cadeia como um perseguidor a mais." />
-          <div className="grid md:grid-cols-2 gap-3">
+          <SectionTitle icon={<Crosshair />} title="Main & Invocação" sub="O nível do Main desbloqueia talentos; a invocação entra na cadeia como um perseguidor a mais." />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {/* Nível */}
             <div className="tile p-3">
               <p className="text-xs font-bold text-zinc-200 mb-2">Nível do Main</p>
@@ -68,16 +104,17 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
                 />
               </div>
               <p className="text-[10px] text-zinc-500 mt-2">
-                Ataque Normal lv.{TALENT_LADDER.normal.join('/')} · Chase lv.{TALENT_LADDER.chase.join('/')} · Jutsu Místico lv.{TALENT_LADDER.mystic.join('/')}
+                Escada padrão da comunidade CN — desbloqueios lv.{TALENT_LADDER.normal.join('/')}. Ajuste os toggles se a sua conta divergir.
               </p>
             </div>
             {/* Talentos desbloqueados */}
             <div className="tile p-3">
               <p className="text-xs font-bold text-zinc-200 mb-2">Talentos disponíveis para o engine</p>
-              <div className="grid grid-cols-3 gap-2">
+              {/* v8.2 — rótulo com 2 linhas reservadas: os slots das 3 colunas ficam na mesma altura */}
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                 {(['normal', 'chase', 'mystic'] as const).map(kind => (
-                  <div key={kind}>
-                    <p className="text-[10px] uppercase tracking-wider text-zinc-500 mb-1">
+                  <div key={kind} className="min-w-0">
+                    <p className="h-overline mb-1 leading-tight min-h-[2.4em] flex items-end">
                       {kind === 'normal' ? 'Ataque Normal' : kind === 'chase' ? 'Chase' : 'Jutsu Místico'}
                     </p>
                     <div className="space-y-1">
@@ -85,8 +122,8 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
                         <button
                           key={i}
                           onClick={() => setAccount({ ...account, unlocked: { ...account.unlocked, [kind]: (account.unlocked?.[kind] ?? []).map((v, j) => j === i ? !v : v) } })}
-                          className={`w-full text-[10px] px-1.5 py-1 rounded border font-mono ${on
-                            ? 'border-emerald-400/40 bg-emerald-500/[0.07] text-emerald-300'
+                          className={`w-full text-[10px] px-1.5 py-1.5 rounded border font-mono ${on
+                            ? 'border-orange-400/40 bg-orange-500/[0.07] text-orange-300'
                             : 'border-white/10 bg-white/[0.02] text-zinc-600 line-through'}`}
                         >
                           slot {i + 1} {on ? '✓' : '✗'}
@@ -98,27 +135,27 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
               </div>
               <button
                 onClick={() => setAccount({ ...account, unlocked: unlockedAtLevel(account.mainLevel) })}
-                className="text-[10px] text-cyan-400 hover:text-cyan-300 mt-2 font-mono"
-              >
+                className="link-quiet mt-2">
                 ↻ recalcular pelo nível {account.mainLevel}
               </button>
             </div>
           </div>
 
-          {/* Invocações — MULTI-SELEÇÃO (v7.15): marque TODAS as que a conta tem */}
+          {/* Invocações — MULTI-SELEÇÃO: marque TODAS as que a conta tem */}
           <div className="tile p-3 mt-3">
-            <div className="flex items-center gap-2 flex-wrap mb-2">
-              <p className="text-xs font-bold text-zinc-200">Invocações (Kuchiyose) — marque TODAS as suas</p>
-              <Badge variant="outline" className="text-[10px] border-cyan-500/40 text-cyan-300 font-mono">
-                {ownedPets.length > 0 ? `${ownedPets.length}/12 marcadas` : 'nenhuma marcada = AUTO usa o banco (12 × variantes)'}
-              </Badge>
-              <Select value={account.petId === 'auto' || account.petId === 'none' ? account.petId : account.petId} onValueChange={v => setAccount({ ...account, petId: v })}>
-                <SelectTrigger className="bg-white/[0.04] border-white/10 text-xs w-fit ml-auto h-7"><SelectValue /></SelectTrigger>
+            <div className="flex items-center gap-2 flex-wrap mb-2.5">
+              <p className="text-xs font-bold text-zinc-200">Invocações (Kuchiyose)</p>
+              <Chip tone="cool">
+                {ownedPets.length > 0 ? `${ownedPets.length}/12 marcadas` : '0/12 · AUTO usa o banco'}
+              </Chip>
+              {/* v8.2 — no mobile o seletor ocupa a linha inteira (não disputa espaço com o título) */}
+              <Select value={account.petId} onValueChange={v => setAccount({ ...account, petId: v })}>
+                <SelectTrigger className="bg-white/[0.04] border-white/10 text-xs w-full sm:w-72 md:ml-auto h-9 max-w-full basis-full sm:basis-auto [&>span]:truncate [&>span]:block [&>span]:min-w-0"><SelectValue /></SelectTrigger>
                 <SelectContent className="bg-popover border-white/10">
-                  <SelectItem value="auto">🤖 AUTO — as SUAS marcadas (senão, banco 12)</SelectItem>
-                  <SelectItem value="none">✗ Sem invocação</SelectItem>
+                  <SelectItem value="auto">AUTO · suas marcadas (ou banco 12)</SelectItem>
+                  <SelectItem value="none">Sem invocação</SelectItem>
                   {PETS.filter(p => ownedPets.includes(p.id)).map(p => (
-                    <SelectItem key={p.id} value={p.id}>📌 fixar: {p.namePt || p.name}</SelectItem>
+                    <SelectItem key={p.id} value={p.id}>Fixar: {p.namePt || p.name}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -129,33 +166,55 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
                 return (
                   <button key={p.id} onClick={() => togglePet(p.id)} title={p.desPt || p.des}
                     className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg border text-left transition-colors ${has
-                      ? 'border-emerald-400/40 bg-emerald-500/[0.07]'
-                      : 'border-white/10 bg-white/[0.02] hover:border-emerald-400/40'}`}>
-                    <span className={`w-4 h-4 rounded border shrink-0 flex items-center justify-center text-[10px] ${has ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-white/[0.12]'}`}>
+                      ? 'border-orange-400/40 bg-orange-500/[0.07]'
+                      : 'border-white/10 bg-white/[0.02] hover:border-orange-400/40'}`}>
+                    <span className={`w-4 h-4 rounded border shrink-0 flex items-center justify-center text-[10px] ${has ? 'bg-orange-500 border-orange-500 text-white' : 'border-white/30 bg-black/30'}`}>
                       {has ? '✓' : ''}
                     </span>
                     <div className="min-w-0">
-                      <p className={`text-[11px] font-bold truncate ${has ? 'text-emerald-200' : 'text-zinc-400'}`}>{p.namePt || p.name}</p>
+                      <p className={`text-[11px] font-bold truncate ${has ? 'text-orange-200' : 'text-zinc-400'}`}>{p.namePt || p.name}</p>
                       <p className="text-[10px] text-zinc-500 truncate">{p.variants.length} variante(s) · {p.grade}</p>
                     </div>
                   </button>
                 )
               })}
             </div>
-            <p className="text-[10px] text-zinc-500 mt-2">
-              Regra v7.17: a mecânica de batalha das 12 do banco é COMPLETA (fonte oficial do jogo) — no AUTO o engine testa o banco
-              INTEIRO × variantes e anexa a que estende a sua cadeia (veja 🐾 no ranking). Marcou as SUAS aqui? Elas têm prioridade.
-              Fixar uma = só ela entra na conta. ✗ Sem invocação desliga tudo. Faltam FOTOS e escalas por estrela (não afetam a
-              simulação) — mande prints para completar a apresentação.
+            <p className="t-dim mt-2 line-clamp-2" title="No AUTO o engine testa o banco INTEIRO (12 × variantes) e anexa a invocação que estende a sua cadeia (veja a marca de invocação no ranking). As SUAS marcadas têm prioridade. Fixar uma = só ela entra. ✗ Sem invocação desliga tudo. Faltam FOTOS e escalas por estrela (não afetam a simulação) — mande prints para completar.">
+              No AUTO o engine testa o banco inteiro (12 × variantes) e anexa a que estende a sua cadeia — as suas marcadas têm prioridade.
             </p>
+            {/* v8.3 — catálogo do jogo: 12 com kit no engine + as que faltam (print da skill) */}
+            <details className="mt-3">
+              <summary className="sum text-[11px]">
+                <ChevronRight className="chev h-3 w-3" />
+                <span className="font-semibold text-zinc-200">Catálogo de invocações do jogo</span>
+                <span className="chip">{PETS.length} no engine · {SUMMON_CATALOG.pending.length} aguardando print</span>
+              </summary>
+              <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5">
+                {PETS.map(p => (
+                  <div key={p.id} className="tile px-2 py-1.5 flex items-center gap-1.5 min-w-0" title={p.name}>
+                    <span className="text-[11px] font-semibold text-zinc-200 truncate">{p.namePt}</span>
+                    <span className="ml-auto text-[9px] font-mono text-cyan-300 shrink-0">{p.grade}</span>
+                  </div>
+                ))}
+                {SUMMON_CATALOG.pending.map(s => (
+                  <div key={s.cn} className="tile px-2 py-1.5 flex items-center gap-1.5 min-w-0 opacity-80" title={`No jogo: ${s.cn}`}>
+                    <span className="text-[11px] text-zinc-400 truncate">{s.pt || s.cn}</span>
+                    <span className="ml-auto text-[9px] font-mono text-amber-400/80 shrink-0" title="kit ainda não está no engine — mande o print da skill (segure o dedo na invocação)">print</span>
+                  </div>
+                ))}
+              </div>
+              <p className="t-dim mt-2">
+                As {PETS.length} com kit completo já entram na simulação. Para as outras, abra a skill no jogo (segure o dedo na invocação) e mande o print — o kit entra no engine.
+              </p>
+            </details>
           </div>
         </CardContent>
       </Card>
 
-      {/* Pool da conta — SEM grade duplicada: as 346 cartas vivem na aba 📖 Ninjas */}
+      {/* Pool da conta — SEM grade duplicada: as cartas vivem na aba 📖 Ninjas */}
       <Card className="panel">
         <CardContent className="p-5">
-          <SectionTitle icon={<Package />} title="Meu Pool" sub="As cartas moram num lugar só: a aba Ninjas tem busca, filtros, o kit completo e o ✓ de posse na mesma página" />
+          <SectionTitle icon={<Package />} title="Meu Pool" sub="Busca, filtros, kit completo e o ✓ de posse moram na aba Ninjas — um lugar só." />
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-3">
             <StatBox label="Total" value={stats.total} />
             <StatBox label="SS" value={stats.SS} />
@@ -165,21 +224,65 @@ export default function Roster({ ownedIds, setOwned, account, setAccount, setMai
             <StatBox label="Com chase" value={stats.withChase} />
           </div>
           <div className="flex gap-2 flex-wrap">
-            <Button size="sm" className="bg-emerald-500 hover:bg-emerald-500/90 text-[#09090b] font-medium" onClick={() => setOwned(STARTER_PACK)}>
-              🍥 Marcar pacote de iniciante F2P
-            </Button>
-            <Button size="sm" variant="outline" className="border-white/10" onClick={() => setOwned(NINJAS.map(n => n.id))}>
-              Marcar todos
-            </Button>
-            <Button size="sm" variant="outline" className="border-white/10" onClick={() => setOwned([])}>
+            <button className="btn-game" onClick={() => setOwned(NINJAS.map(n => n.id))}>
+              <GradeBadge grade="SS" className="!ring-0" /> Marcar todos
+            </button>
+            <button className="btn-ghost" onClick={() => setOwned(STARTER_PACK)}>
+              Pacote de iniciante
+            </button>
+            <button className="btn-ghost" onClick={() => setOwned([])}>
               Limpar
-            </Button>
-            <Button size="sm" variant="outline" className="border-cyan-500/40 text-cyan-300" onClick={goToDb}>
-              📖 marcar/ler os ninjas →
-            </Button>
-            <Badge variant="outline" className="border-white/[0.12] text-zinc-400 text-xs self-center">
-              Salvo automaticamente no seu navegador
-            </Badge>
+            </button>
+            <button className="btn-ghost" onClick={goToDb}>
+              Marcar/ler os ninjas →
+            </button>
+          </div>
+          <p className="t-dim mt-2">Tudo salvo automaticamente neste navegador — exporte o JSON para migrar de aparelho.</p>
+
+          {/* PRESETS nomeados: 1 clique salva/restaura o pool inteiro */}
+          <div className="tile p-3 mt-3">
+            <p className="text-xs font-bold text-zinc-200 mb-2">Presets do pool — salvar / restaurar em 1 clique</p>
+            <div className="flex gap-2 flex-wrap items-center">
+              {[...Object.keys(BUILTIN_PRESETS), 'conta nova', 'conta atual', 'sonho'].map(name => {
+                const ids = presets[name] ?? BUILTIN_PRESETS[name]
+                const builtin = !presets[name] && !!BUILTIN_PRESETS[name]
+                const active = ids && ids.length === ownedIds.length && ids.every((id, i) => ownedIds[i] === id)
+                return (
+                  <div key={name} className={`flex items-center gap-1 rounded-lg border px-2 py-1.5 ${active ? 'border-orange-400/40 bg-orange-500/[0.07]' : 'border-white/10 bg-white/[0.02]'}`}>
+                    <span className={`text-[11px] font-bold ${active ? 'text-orange-300' : 'text-zinc-300'}`}>
+                      {name}{ids?.length ? ` (${ids.length})` : ''}
+                    </span>
+                    {!builtin && (
+                      <button onClick={() => savePreset(name, ownedIds)}
+                        title="Sobrescreve este preset com o pool ATUAL"
+                        className="link-quiet !text-[11px] px-1">salvar</button>
+                    )}
+                    {ids?.length ? (
+                      <button onClick={() => setOwned(ids)}
+                        title={builtin ? `Conta do servidor 5 em 01/01/2027: ${ids.map(id => NINJA_BY_ID[id]?.namePt).filter(Boolean).join(' · ')}` : `Restaurar: marca os ${ids.length} deste preset`}
+                        className="link-quiet !text-[11px] !text-amber-400 hover:!text-amber-300 px-1">restaurar</button>
+                    ) : (
+                      <span className="text-[10px] text-zinc-600 font-mono px-1">vazio</span>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+            <p className="t-dim mt-2 line-clamp-2" title='Use "conta nova" no servidor recém-aberto, "conta atual" para o dia a dia e "sonho" como lista de desejos (marque os SS que pretende comprar).'>
+              "conta nova" no servidor recém-aberto · "conta atual" no dia a dia · "sonho" como wishlist.
+            </p>
+          </div>
+
+          {/* EXPORT/IMPORT: o pool viaja em JSON */}
+          <div className="flex gap-2 flex-wrap mt-3">
+            <button className="btn-ghost" onClick={exportOwned}>
+              <Download className="h-3.5 w-3.5" /> Exportar pool (JSON)
+            </button>
+            <button className="btn-ghost" onClick={() => fileRef.current?.click()}>
+              <Upload className="h-3.5 w-3.5" /> Importar pool (JSON)
+            </button>
+            <input ref={fileRef} type="file" accept="application/json,.json" className="hidden"
+              onChange={e => { const f = e.target.files?.[0]; if (f) importOwned(f); e.target.value = '' }} />
           </div>
         </CardContent>
       </Card>

@@ -3775,79 +3775,73 @@
  {
   "id": "11147101",
   "name": "三代风影[秽土转生]",
-  "namePt": "三代Kazekage 秽土转生 [Edo Tensei]",
+  "namePt": "3º Kazekage (Edo Tensei)",
   "grade": "SS",
   "release": "2026-10-16",
   "how": "强忍降临",
-  "howPt": "",
+  "howPt": "Banner de Ninja Forte",
   "desc": "砂铁洪流，碾压一切防御。",
   "f2p": false,
-  "pending": true,
-  "machineTranslated": true
+  "machineTranslated": false
  },
  {
   "id": "11053501",
   "name": "重吾[化妆舞会]",
-  "namePt": "重吾 化妆舞会",
+  "namePt": "Jūgo (Baile de Máscaras)",
   "grade": "S",
   "release": "2026-11-01",
   "how": "活动招募",
-  "howPt": "Evento (F2P)",
+  "howPt": "Recrutamento de Evento",
   "desc": "咒印暴走，月光下的灾厄！",
   "f2p": true,
-  "pending": true,
-  "machineTranslated": true
+  "machineTranslated": false
  },
  {
   "id": "11129401",
   "name": "宇智波斑[终焉之战]",
-  "namePt": "UchihaMadara 终焉之战",
+  "namePt": "Madara Uchiha (Batalha Final)",
   "grade": "SS",
   "release": "2026-11-13",
   "how": "封印招募",
-  "howPt": "",
+  "howPt": "Recrutamento do Selo (premium)",
   "desc": "寄宿在双眼的真正[写轮眼]，成为危害木叶忍者村的灾祸。",
   "f2p": false,
-  "pending": true,
-  "machineTranslated": true
+  "machineTranslated": false
  },
  {
   "id": "11123301",
   "name": "长门[少年]",
-  "namePt": "Nagato 少年 [Jovem]",
+  "namePt": "Nagato (Jovem)",
   "grade": "A",
-  "release": "0000-00-00",
+  "release": "2026-11-13",
   "how": "庆典活动",
-  "howPt": "Evento (F2P)",
+  "howPt": "Evento de Celebração (F2P)",
   "desc": "轮回眼中的痛苦之子，为和平扛起命运。",
   "f2p": true,
-  "pending": true,
-  "machineTranslated": true
+  "machineTranslated": false
  },
  {
   "id": "11080701",
   "name": "小金老师",
-  "namePt": "小金老师",
+  "namePt": "Professor Xiaojin",
   "grade": "S",
   "release": "2026-12-01",
   "how": "限定招募",
   "howPt": "Recrutamento Limitado (banner)",
   "desc": "演歌臻至的指引者。",
   "f2p": false,
-  "pending": true,
-  "machineTranslated": true
+  "machineTranslated": false
  },
  {
   "id": "11024601",
   "name": "猿飞日斩[金刚乱棒]",
-  "namePt": "猿飞日斩 金刚乱棒",
+  "namePt": "Hiruzen Sarutobi (Bastões Vajra)",
   "grade": "SS",
   "release": "2026-12-18",
   "how": "远征战令",
-  "howPt": "",
+  "howPt": "Passe da Expedição Ninja (F2P)",
   "desc": "木叶忍者村的守护者。",
   "f2p": true,
-  "pending": true,
-  "machineTranslated": true
+  "machineTranslated": false
  }
 ]
